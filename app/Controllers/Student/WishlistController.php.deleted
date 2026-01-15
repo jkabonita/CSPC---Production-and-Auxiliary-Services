@@ -1,0 +1,348 @@
+<?php
+
+namespace App\Controllers\Student;
+
+use App\Controllers\BaseController;
+use App\Models\WishlistModel;
+use App\Models\NotificationModel;
+use App\Models\NotificationPreferencesModel;
+use CodeIgniter\HTTP\ResponseInterface;
+
+class WishlistController extends BaseController
+{
+    protected $wishlistModel;
+    protected $notificationModel;
+    protected $preferencesModel;
+    protected $session;
+
+    public function __construct()
+    {
+        $this->wishlistModel = new WishlistModel();
+        $this->notificationModel = new NotificationModel();
+        $this->preferencesModel = new NotificationPreferencesModel();
+        $this->session = session();
+    }
+    
+    /**
+     * Check if user is authenticated and handle AJAX requests appropriately
+     */
+    private function checkAuth()
+    {
+        if (!$this->session->get('student_logged_in')) {
+            // For AJAX requests, return JSON error instead of redirecting
+            if ($this->request->isAJAX()) {
+                return $this->response->setJSON([
+                    'success' => false,
+                    'message' => 'Please log in to access wishlist',
+                    'redirect' => '/student/login'
+                ]);
+            }
+            
+            // For regular requests, redirect
+            redirect()->to('/student/login')->send();
+            exit;
+        }
+        
+        return null;
+    }
+
+    /**
+     * Display user's wishlist
+     */
+    public function index()
+    {
+        $authCheck = $this->checkAuth();
+        if ($authCheck) return $authCheck;
+        
+        $userId = $this->session->get('student_id');
+        
+        // Get wishlist items with product details
+        $wishlistItems = $this->wishlistModel->getUserWishlist($userId);
+        
+        $data = [
+            'title' => 'My Wishlist',
+            'wishlist_items' => $wishlistItems
+        ];
+        
+        return view('student/wishlist/index', $data);
+    }
+
+    /**
+     * Add product to wishlist (AJAX)
+     */
+    public function add()
+    {
+        $authCheck = $this->checkAuth();
+        if ($authCheck) return $authCheck;
+        
+        if (!$this->request->isAJAX()) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Invalid request method'
+            ]);
+        }
+        
+        $userId = $this->session->get('student_id');
+        $request = $this->request->getJSON(true) ?? $this->request->getPost();
+        $productId = $request['product_id'] ?? null;
+        
+        if (!$productId) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Product ID is required'
+            ]);
+        }
+        
+        try {
+            $result = $this->wishlistModel->addToWishlist($userId, $productId);
+            
+            if ($result) {
+                $wishlistCount = $this->wishlistModel->getWishlistCount($userId);
+                
+                return $this->response->setJSON([
+                    'success' => true,
+                    'message' => 'Product added to wishlist',
+                    'wishlist_count' => $wishlistCount
+                ]);
+            } else {
+                return $this->response->setJSON([
+                    'success' => false,
+                    'message' => 'Failed to add product to wishlist'
+                ]);
+            }
+        } catch (\Exception $e) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Error: ' . $e->getMessage()
+            ]);
+        }
+    }
+
+    /**
+     * Remove product from wishlist (AJAX)
+     */
+    public function remove()
+    {
+        $authCheck = $this->checkAuth();
+        if ($authCheck) return $authCheck;
+        
+        if (!$this->request->isAJAX()) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Invalid request method'
+            ]);
+        }
+        
+        $userId = $this->session->get('student_id');
+        $request = $this->request->getJSON(true) ?? $this->request->getPost();
+        $productId = $request['product_id'] ?? null;
+        
+        if (!$productId) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Product ID is required'
+            ]);
+        }
+        
+        try {
+            $result = $this->wishlistModel->removeFromWishlist($userId, $productId);
+            
+            if ($result) {
+                $wishlistCount = $this->wishlistModel->getWishlistCount($userId);
+                
+                return $this->response->setJSON([
+                    'success' => true,
+                    'message' => 'Product removed from wishlist',
+                    'wishlist_count' => $wishlistCount
+                ]);
+            } else {
+                return $this->response->setJSON([
+                    'success' => false,
+                    'message' => 'Failed to remove product from wishlist'
+                ]);
+            }
+        } catch (\Exception $e) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Error: ' . $e->getMessage()
+            ]);
+        }
+    }
+
+    /**
+     * Toggle product in wishlist (AJAX)
+     */
+    public function toggle()
+    {
+        $authCheck = $this->checkAuth();
+        if ($authCheck) return $authCheck;
+        
+        if (!$this->request->isAJAX()) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Invalid request method'
+            ]);
+        }
+        
+        $userId = $this->session->get('student_id');
+        $request = $this->request->getJSON(true) ?? $this->request->getPost();
+        $productId = $request['product_id'] ?? null;
+        
+        if (!$productId) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Product ID is required'
+            ]);
+        }
+        
+        try {
+            $isInWishlist = $this->wishlistModel->isInWishlist($userId, $productId);
+            
+            if ($isInWishlist) {
+                $result = $this->wishlistModel->removeFromWishlist($userId, $productId);
+                $action = 'removed';
+                $message = 'Product removed from wishlist';
+            } else {
+                $result = $this->wishlistModel->addToWishlist($userId, $productId);
+                $action = 'added';
+                $message = 'Product added to wishlist';
+            }
+            
+            if ($result) {
+                $wishlistCount = $this->wishlistModel->getWishlistCount($userId);
+                
+                return $this->response->setJSON([
+                    'success' => true,
+                    'message' => $message,
+                    'action' => $action,
+                    'in_wishlist' => !$isInWishlist,
+                    'wishlist_count' => $wishlistCount
+                ]);
+            } else {
+                return $this->response->setJSON([
+                    'success' => false,
+                    'message' => 'Failed to update wishlist'
+                ]);
+            }
+        } catch (\Exception $e) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Error: ' . $e->getMessage()
+            ]);
+        }
+    }
+
+    /**
+     * Get wishlist items (AJAX)
+     */
+    public function getWishlistItems()
+    {
+        $authCheck = $this->checkAuth();
+        if ($authCheck) return $authCheck;
+        
+        if (!$this->request->isAJAX()) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Invalid request method'
+            ]);
+        }
+        
+        $userId = $this->session->get('student_id');
+        $limit = $this->request->getGet('limit') ?? 20;
+        
+        try {
+            $wishlistItems = $this->wishlistModel->getUserWishlist($userId, $limit);
+            $wishlistCount = $this->wishlistModel->getWishlistCount($userId);
+            
+            return $this->response->setJSON([
+                'success' => true,
+                'wishlist_items' => $wishlistItems,
+                'wishlist_count' => $wishlistCount
+            ]);
+        } catch (\Exception $e) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Error: ' . $e->getMessage()
+            ]);
+        }
+    }
+
+    /**
+     * Get wishlist modal content
+     */
+    public function getWishlistModal()
+    {
+        $authCheck = $this->checkAuth();
+        if ($authCheck) return $authCheck;
+
+        try {
+            // Load the product image helper
+            helper('ProductImage');
+            
+            $studentId = session()->get('student_id');
+            $wishlistItems = $this->wishlistModel->getUserWishlist($studentId, 10); // Limit to 10 for modal
+            $wishlistCount = $this->wishlistModel->getWishlistCount($studentId);
+
+            // Generate HTML for modal
+            $html = view('universal/wishlist_modal', [
+                'wishlist_items' => $wishlistItems,
+                'wishlist_count' => $wishlistCount
+            ]);
+
+            return $this->response->setJSON([
+                'success' => true,
+                'html' => $html,
+                'wishlist_count' => $wishlistCount
+            ]);
+        } catch (\Exception $e) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Failed to load wishlist modal: ' . $e->getMessage()
+            ]);
+        }
+    }
+
+    /**
+     * Check if products are in wishlist (for updating button states)
+     */
+    public function checkProducts()
+    {
+        $authCheck = $this->checkAuth();
+        if ($authCheck) return $authCheck;
+        
+        if (!$this->request->isAJAX()) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Invalid request method'
+            ]);
+        }
+        
+        $userId = $this->session->get('student_id');
+        $request = $this->request->getJSON(true) ?? $this->request->getPost();
+        $productIds = $request['product_ids'] ?? [];
+        
+        if (empty($productIds) || !is_array($productIds)) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Product IDs array is required'
+            ]);
+        }
+        
+        try {
+            $results = [];
+            foreach ($productIds as $productId) {
+                $results[$productId] = $this->wishlistModel->isInWishlist($userId, $productId);
+            }
+            
+            return $this->response->setJSON([
+                'success' => true,
+                'results' => $results
+            ]);
+        } catch (\Exception $e) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Error: ' . $e->getMessage()
+            ]);
+        }
+    }
+}

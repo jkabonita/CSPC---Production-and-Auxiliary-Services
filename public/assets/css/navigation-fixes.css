@@ -1,0 +1,192 @@
+/* Navigation CSS Fixes */
+
+/* Ensure dropdowns appear above other elements */
+.relative {
+    position: relative;
+}
+
+#userDropdownMenu {
+    z-index: 9999;
+}
+
+/* Profile photo styling */
+.profile-photo-wrapper {
+    border-radius: 50%;
+    padding: 2px;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-photo {
+    border-radius: 50%;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
+
+/* Gradient animations for Google photos */
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.profile-photo-wrapper[style*="gradient"] {
+    animation: gradient 3s ease infinite;
+}
+
+/* Dropdown animation */
+#userDropdownMenu {
+    transition: all 0.2s ease-in-out;
+    transform-origin: top right;
+}
+
+#userDropdownMenu.hidden {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+}
+
+#userDropdownMenu:not(.hidden) {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+/* Chevron rotation */
+#dropdownChevron {
+    transition: transform 0.2s ease-in-out;
+}
+
+/* Mobile menu */
+#mobileMenu {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Cart badge */
+.cart-badge {
+    min-width: 20px;
+    min-height: 20px;
+    font-size: 11px;
+    line-height: 1;
+}
+
+/* Navigation link hover effects */
+.nav-link {
+    position: relative;
+    transition: all 0.2s ease-in-out;
+}
+
+.nav-link:hover {
+    transform: translateY(-1px);
+}
+
+/* Dropdown item hover effects */
+.dropdown-item {
+    transition: all 0.15s ease-in-out;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(59, 130, 246, 0.05);
+}
+
+/* Button styles */
+.btn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid currentColor;
+}
+
+.btn-outline:hover {
+    background-color: currentColor;
+    color: white;
+}
+
+/* Primary color variables */
+:root {
+    --primary-50: #eff6ff;
+    --primary-100: #dbeafe;
+    --primary-200: #bfdbfe;
+    --primary-300: #93c5fd;
+    --primary-400: #60a5fa;
+    --primary-500: #3b82f6;
+    --primary-600: #2563eb;
+    --primary-700: #1d4ed8;
+    --primary-800: #1e40af;
+    --primary-900: #1e3a8a;
+}
+
+.bg-primary-600 {
+    background-color: var(--primary-600);
+}
+
+.bg-primary-700 {
+    background-color: var(--primary-700);
+}
+
+.text-primary-100 {
+    color: var(--primary-100);
+}
+
+.text-primary-600 {
+    color: var(--primary-600);
+}
+
+.text-primary-900 {
+    color: var(--primary-900);
+}
+
+.border-primary-700 {
+    border-color: var(--primary-700);
+}
+
+.hover\:bg-primary-700:hover {
+    background-color: var(--primary-700);
+}
+
+.hover\:text-primary-600:hover {
+    color: var(--primary-600);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    #userDropdownMenu {
+        right: 0;
+        left: auto;
+        width: 100vw;
+        max-width: 320px;
+    }
+}
+
+/* Focus styles for accessibility */
+button:focus,
+a:focus {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 2px;
+}
+
+/* Loading states */
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

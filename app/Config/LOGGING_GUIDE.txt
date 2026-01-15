@@ -1,0 +1,349 @@
+================================================================================
+  AUTOMATIC ERROR LOGGING GUIDE - ProdAxsys
+================================================================================
+
+📋 OVERVIEW
+-----------
+The application now has comprehensive automatic error logging enabled throughout
+the entire project. All errors, exceptions, database queries, and user activities
+are automatically logged to help you debug faster and develop more efficiently.
+
+📁 LOG FILES LOCATION
+---------------------
+All logs are stored in: writable/logs/
+
+Log files are named by date: log-YYYY-MM-DD.log
+Example: log-2025-10-19.log
+
+Each log entry includes:
+- Timestamp
+- Log level (ERROR, WARNING, INFO, DEBUG, CRITICAL)
+- Message
+- Context data (JSON formatted)
+- File and line number (for errors)
+- Stack trace (for exceptions)
+
+
+🎯 WHAT IS AUTOMATICALLY LOGGED
+--------------------------------
+
+1. ✅ ALL EXCEPTIONS
+   - Any uncaught exceptions
+   - Full stack trace
+   - Request URL and method
+   - User context
+
+2. ✅ PHP ERRORS
+   - All PHP warnings, notices, and errors
+   - File and line number
+   - Error severity level
+
+3. ✅ DATABASE QUERIES (Development only)
+   - All SQL queries executed
+   - Query parameters
+   - Query duration
+   - Slow queries (>1 second) logged as WARNINGS
+
+4. ✅ HTTP REQUESTS
+   - Every HTTP request to your application
+   - Method (GET, POST, etc.)
+   - URI
+   - IP address
+   - User agent
+
+5. ✅ API REQUESTS/RESPONSES
+   - All API endpoints
+   - Request parameters
+   - Response data
+   - Timestamps
+
+
+🔧 USING THE LOGGING FUNCTIONS IN YOUR CODE
+--------------------------------------------
+
+The logging helper is automatically loaded. Use these functions anywhere:
+
+1. LOG GENERAL ERRORS
+   -------------------
+   log_error('User registration failed', [
+       'user_id' => $userId,
+       'email' => $email,
+       'reason' => 'Email already exists'
+   ]);
+
+2. LOG DEBUG INFORMATION
+   ----------------------
+   log_debug('Processing order', [
+       'order_id' => $orderId,
+       'items' => $items,
+       'total' => $total
+   ]);
+
+3. LOG INFO MESSAGES
+   ------------------
+   log_info('Payment processed successfully', [
+       'transaction_id' => $transactionId,
+       'amount' => $amount
+   ]);
+
+4. LOG WARNINGS
+   -------------
+   log_warning('Low stock alert', [
+       'product_id' => $productId,
+       'current_stock' => $stock,
+       'threshold' => 10
+   ]);
+
+5. LOG CRITICAL ERRORS
+   --------------------
+   log_critical('Database connection failed', [
+       'host' => $host,
+       'error' => $error
+   ]);
+
+6. LOG DATABASE ERRORS
+   --------------------
+   try {
+       $db->query($sql);
+   } catch (Exception $e) {
+       log_database_error(
+           'Query execution failed',
+           $sql,
+           $bindings
+       );
+   }
+
+7. LOG EXCEPTIONS
+   --------------
+   try {
+       // Your code
+   } catch (Exception $e) {
+       log_exception($e, [
+           'additional_context' => 'value'
+       ]);
+       throw $e; // Re-throw if needed
+   }
+
+8. LOG USER ACTIVITY
+   -----------------
+   log_user_activity('User logged in', $userId, [
+       'login_method' => 'google',
+       'device' => 'mobile'
+   ]);
+
+9. LOG API REQUESTS
+   ----------------
+   log_api_request(
+       '/api/orders',
+       'POST',
+       $requestData,
+       $responseData
+   );
+
+10. MEASURE PERFORMANCE
+    -------------------
+    // Start timer
+    start_timer('image_upload');
+    
+    // ... your code ...
+    
+    // End timer and log
+    end_timer('image_upload', true, [
+        'file_size' => $fileSize,
+        'format' => $format
+    ]);
+    
+    // Or manually
+    log_performance('complex_calculation', $duration, [
+        'records_processed' => $count
+    ]);
+
+
+📝 USING IN CONTROLLERS
+------------------------
+
+All controllers should extend BaseController which includes automatic logging.
+
+Example controller:
+
+```php
+<?php
+namespace App\Controllers;
+
+class OrderController extends BaseController
+{
+    public function create()
+    {
+        // Automatic request logging is already happening
+        
+        // Validate with logging
+        if (!$this->validateWithLogging($rules)) {
+            return $this->respondWithError('Validation failed');
+        }
+        
+        // Execute with automatic error logging
+        return $this->executeWithLogging(function() {
+            $order = $this->orderModel->create($data);
+            
+            // Custom logging
+            log_user_activity('Order created', $userId, [
+                'order_id' => $order->id
+            ]);
+            
+            return $this->respondWithJson($order);
+        }, 'Create Order');
+    }
+    
+    public function process($orderId)
+    {
+        try {
+            start_timer('order_processing');
+            
+            // Your code
+            $result = $this->processOrder($orderId);
+            
+            end_timer('order_processing');
+            
+            return $this->respondWithJson($result);
+            
+        } catch (\Exception $e) {
+            log_exception($e, [
+                'order_id' => $orderId
+            ]);
+            return $this->respondWithError('Processing failed');
+        }
+    }
+}
+```
+
+
+🎨 CONFIGURING LOG LEVELS
+--------------------------
+
+Edit .env file:
+
+logger.threshold = 9   # Development (log everything)
+logger.threshold = 4   # Production (errors and above only)
+
+Log Levels:
+0 = Logging disabled
+1 = Emergency
+2 = Alert
+3 = Critical
+4 = Errors
+5 = Warnings
+6 = Notices
+7 = Info
+8 = Debug
+9 = All messages
+
+
+📊 VIEWING LOGS
+---------------
+
+1. FILE-BASED:
+   tail -f writable/logs/log-2025-10-19.log
+   
+   Windows:
+   Get-Content writable/logs/log-2025-10-19.log -Tail 100 -Wait
+
+2. SEARCH LOGS:
+   grep "ERROR" writable/logs/log-2025-10-19.log
+   grep "order_id" writable/logs/log-2025-10-19.log
+   
+   Windows:
+   Select-String -Path "writable/logs/log-*.log" -Pattern "ERROR"
+
+3. VIEW RECENT ERRORS:
+   grep "ERROR\|CRITICAL" writable/logs/log-2025-10-19.log | tail -20
+
+
+🚀 PERFORMANCE TIPS
+-------------------
+
+1. In PRODUCTION:
+   - Set logger.threshold = 4 (errors only)
+   - Disable database query logging
+   - Keep exception logging enabled
+
+2. In DEVELOPMENT:
+   - Set logger.threshold = 9 (everything)
+   - Enable all logging for debugging
+   - Use log_debug() liberally
+
+3. For SPECIFIC DEBUGGING:
+   - Add log_debug() statements where needed
+   - Use start_timer() and end_timer() for performance
+   - Log API requests and responses
+
+
+🔍 DEBUGGING WORKFLOW
+---------------------
+
+1. Reproduce the error
+2. Check latest log file:
+   writable/logs/log-YYYY-MM-DD.log
+
+3. Search for ERROR or CRITICAL:
+   grep "ERROR\|CRITICAL" writable/logs/log-*.log
+
+4. Look for stack traces and context data
+5. Add more log_debug() if needed
+6. Fix the issue
+7. Verify in logs that error is resolved
+
+
+⚠️ IMPORTANT NOTES
+------------------
+
+1. Log files can grow large - consider log rotation in production
+2. Don't log sensitive data (passwords, tokens, credit cards)
+3. Use appropriate log levels
+4. Review logs regularly
+5. In production, set threshold to 4 or lower
+6. Database query logging is only in development mode
+
+
+💡 EXAMPLES OF GOOD LOGGING
+----------------------------
+
+GOOD ✅:
+  log_error('Payment processing failed', [
+      'order_id' => $orderId,
+      'error_code' => $errorCode,
+      'amount' => $amount
+  ]);
+
+BAD ❌:
+  log_error('Error'); // Not enough context
+
+GOOD ✅:
+  log_user_activity('Profile updated', $userId, [
+      'fields_changed' => ['email', 'phone'],
+      'updated_by' => $adminId
+  ]);
+
+BAD ❌:
+  log_info('Updated'); // Missing context
+
+
+📞 TROUBLESHOOTING
+------------------
+
+Q: Logs not appearing?
+A: Check .env has logger.threshold = 9 and writable/logs/ is writable
+
+Q: Too many logs?
+A: Reduce logger.threshold or disable debug logging in production
+
+Q: Want to disable query logging?
+A: Edit app/Config/Events.php and remove/comment DB query logging
+
+Q: Need logs in database instead?
+A: Create custom handler in app/Config/Logger.php
+
+
+================================================================================
+  For more information, see CodeIgniter 4 documentation:
+  https://codeigniter.com/user_guide/general/logging.html
+================================================================================

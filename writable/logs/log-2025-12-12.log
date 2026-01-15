@@ -1,0 +1,96 @@
+CRITICAL - 2025-12-12 21:19:25 --> ErrorException: include_once(/home/vol15_7/ezyro.com/ezyro_40558282/htdocs/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory
+[Method: GET, Route: /]
+in SYSTEMPATH\Common.php on line 641.
+ 1 SYSTEMPATH\Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(/home/vol15_7/ezyro.com/ezyro_40558282/htdocs/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory', 'C:\\Users\\aboni\\Desktop\\newprodaxsys\\vendor\\codeigniter4\\framework\\system\\Common.php', 641)
+ 2 SYSTEMPATH\Common.php(641): include_once()
+ 3 SYSTEMPATH\Autoloader\Autoloader.php(504): helper([...])
+ 4 SYSTEMPATH\Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(true)
+ 5 SYSTEMPATH\Boot.php(127): CodeIgniter\Boot::initializeKint()
+ 6 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+CRITICAL - 2025-12-12 21:19:25 --> ErrorException: Uncaught ErrorException: Undefined array key "args" in C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php:445
+Stack trace:
+#0 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php(445): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array...', 'C:\\Users\\aboni\\...', 445)
+#1 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php(419): CodeIgniter\Debug\Exceptions->maskSensitiveData(Array, Array)
+#2 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php(392): CodeIgniter\Debug\Exceptions->collectVars(Object(ErrorException), 500)
+#3 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php(399): CodeIgniter\Debug\Exceptions->CodeIgniter\Debug\{closure}()
+#4 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php(194): CodeIgniter\Debug\Exceptions->render(Object(ErrorException), 500)
+#5 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(ErrorException))
+#6 {main}
+  thrown
+【Previous Exception】
+ErrorException
+include_once(/home/vol15_7/ezyro.com/ezyro_40558282/htdocs/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory
+#0 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(/h...', 'C:\\Users\\aboni\\...', 641)
+#1 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Common.php(641): include_once()
+#2 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Autoloader\Autoloader.php(504): helper(Array)
+#3 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(true)
+#4 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Boot.php(127): CodeIgniter\Boot::initializeKint()
+#5 C:\Users\aboni\Desktop\newprodaxsys\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#6 {main}
+[Method: GET, Route: /]
+in SYSTEMPATH\Debug\Exceptions.php on line 445.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2025-12-12 21:20:24 --> ErrorException: include_once(/home/vol15_7/ezyro.com/ezyro_40558282/htdocs/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory
+[Method: GET, Route: /]
+in SYSTEMPATH\Common.php on line 641.
+ 1 SYSTEMPATH\Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(/home/vol15_7/ezyro.com/ezyro_40558282/htdocs/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory', 'C:\\Users\\aboni\\Desktop\\newprodaxsys\\vendor\\codeigniter4\\framework\\system\\Common.php', 641)
+ 2 SYSTEMPATH\Common.php(641): include_once()
+ 3 SYSTEMPATH\Autoloader\Autoloader.php(504): helper([...])
+ 4 SYSTEMPATH\Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(true)
+ 5 SYSTEMPATH\Boot.php(127): CodeIgniter\Boot::initializeKint()
+ 6 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+CRITICAL - 2025-12-12 21:20:24 --> ErrorException: Uncaught ErrorException: Undefined array key "args" in C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php:445
+Stack trace:
+#0 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php(445): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array...', 'C:\\Users\\aboni\\...', 445)
+#1 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php(419): CodeIgniter\Debug\Exceptions->maskSensitiveData(Array, Array)
+#2 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php(392): CodeIgniter\Debug\Exceptions->collectVars(Object(ErrorException), 500)
+#3 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php(399): CodeIgniter\Debug\Exceptions->CodeIgniter\Debug\{closure}()
+#4 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php(194): CodeIgniter\Debug\Exceptions->render(Object(ErrorException), 500)
+#5 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(ErrorException))
+#6 {main}
+  thrown
+【Previous Exception】
+ErrorException
+include_once(/home/vol15_7/ezyro.com/ezyro_40558282/htdocs/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory
+#0 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(/h...', 'C:\\Users\\aboni\\...', 641)
+#1 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Common.php(641): include_once()
+#2 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Autoloader\Autoloader.php(504): helper(Array)
+#3 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(true)
+#4 C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Boot.php(127): CodeIgniter\Boot::initializeKint()
+#5 C:\Users\aboni\Desktop\newprodaxsys\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#6 {main}
+[Method: GET, Route: /]
+in SYSTEMPATH\Debug\Exceptions.php on line 445.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2025-12-12 21:38:17 --> ErrorException: include_once(C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Helpers\kint_helper.php): Failed to open stream: No such file or directory
+[Method: GET, Route: /]
+in SYSTEMPATH\Common.php on line 641.
+ 1 SYSTEMPATH\Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(C:\\Users\\aboni\\Desktop\\newprodaxsys\\vendor\\codeigniter4\\framework\\system\\Helpers\\kint_helper.php): Failed to open stream: No such file or directory', 'C:\\Users\\aboni\\Desktop\\snewprodaxsys\\vendor\\codeigniter4\\framework\\system\\Common.php', 641)
+ 2 SYSTEMPATH\Common.php(641): include_once()
+ 3 SYSTEMPATH\Autoloader\Autoloader.php(504): helper([...])
+ 4 SYSTEMPATH\Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(true)
+ 5 SYSTEMPATH\Boot.php(127): CodeIgniter\Boot::initializeKint()
+ 6 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+CRITICAL - 2025-12-12 21:38:18 --> ErrorException: Uncaught ErrorException: Undefined array key "args" in C:\Users\aboni\Desktop\snewprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php:445
+Stack trace:
+#0 C:\Users\aboni\Desktop\snewprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php(445): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array...', 'C:\\Users\\aboni\\...', 445)
+#1 C:\Users\aboni\Desktop\snewprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php(419): CodeIgniter\Debug\Exceptions->maskSensitiveData(Array, Array)
+#2 C:\Users\aboni\Desktop\snewprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php(392): CodeIgniter\Debug\Exceptions->collectVars(Object(ErrorException), 500)
+#3 C:\Users\aboni\Desktop\snewprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php(399): CodeIgniter\Debug\Exceptions->CodeIgniter\Debug\{closure}()
+#4 C:\Users\aboni\Desktop\snewprodaxsys\vendor\codeigniter4\framework\system\Debug\Exceptions.php(194): CodeIgniter\Debug\Exceptions->render(Object(ErrorException), 500)
+#5 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(ErrorException))
+#6 {main}
+  thrown
+【Previous Exception】
+ErrorException
+include_once(C:\Users\aboni\Desktop\newprodaxsys\vendor\codeigniter4\framework\system\Helpers\kint_helper.php): Failed to open stream: No such file or directory
+#0 C:\Users\aboni\Desktop\snewprodaxsys\vendor\codeigniter4\framework\system\Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(C:...', 'C:\\Users\\aboni\\...', 641)
+#1 C:\Users\aboni\Desktop\snewprodaxsys\vendor\codeigniter4\framework\system\Common.php(641): include_once()
+#2 C:\Users\aboni\Desktop\snewprodaxsys\vendor\codeigniter4\framework\system\Autoloader\Autoloader.php(504): helper(Array)
+#3 C:\Users\aboni\Desktop\snewprodaxsys\vendor\codeigniter4\framework\system\Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(true)
+#4 C:\Users\aboni\Desktop\snewprodaxsys\vendor\codeigniter4\framework\system\Boot.php(127): CodeIgniter\Boot::initializeKint()
+#5 C:\Users\aboni\Desktop\snewprodaxsys\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#6 {main}
+[Method: GET, Route: /]
+in SYSTEMPATH\Debug\Exceptions.php on line 445.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()

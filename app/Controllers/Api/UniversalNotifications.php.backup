@@ -1,0 +1,149 @@
+<?php
+
+namespace App\Controllers\Api;
+
+use CodeIgniter\RESTful\ResourceController;
+use CodeIgniter\API\ResponseTrait;
+
+class UniversalNotifications extends ResourceController
+{
+    use ResponseTrait;
+
+    /**
+     * Check for recent notifications since a given timestamp
+     */
+    public function checkRecent()
+    {
+        try {
+            // Get the 'since' parameter from query string
+            $since = $this->request->getGet('since');
+            
+            // For now, return empty result as there's no notification system implemented
+            $data = [
+                'notifications' => [],
+                'count' => 0,
+                'has_new' => false,
+                'last_check' => date('c')
+            ];
+
+            return $this->respond([
+                'success' => true,
+                'message' => 'No new notifications',
+                'data' => $data,
+                'timestamp' => date('c'),
+                'status_code' => 200
+            ]);
+
+        } catch (\Exception $e) {
+            log_message('error', '[UNIVERSAL-NOTIFICATIONS] Error in checkRecent: ' . $e->getMessage());
+            
+            return $this->respond([
+                'success' => false,
+                'message' => 'Failed to check notifications',
+                'error' => $e->getMessage(),
+                'timestamp' => date('c'),
+                'status_code' => 500
+            ], 500);
+        }
+    }
+
+    /**
+     * Get unread notification count
+     */
+    public function unreadCount()
+    {
+        try {
+            // For now, return 0 as there's no notification system implemented
+            $data = [
+                'unread_count' => 0,
+                'total_count' => 0,
+                'last_updated' => date('c')
+            ];
+
+            return $this->respond([
+                'success' => true,
+                'message' => 'Unread count retrieved',
+                'data' => $data,
+                'timestamp' => date('c'),
+                'status_code' => 200
+            ]);
+
+        } catch (\Exception $e) {
+            log_message('error', '[UNIVERSAL-NOTIFICATIONS] Error in unreadCount: ' . $e->getMessage());
+            
+            return $this->respond([
+                'success' => false,
+                'message' => 'Failed to get unread count',
+                'error' => $e->getMessage(),
+                'timestamp' => date('c'),
+                'status_code' => 500
+            ], 500);
+        }
+    }
+
+    /**
+     * Mark notifications as read
+     */
+    public function markAsRead()
+    {
+        try {
+            // For future implementation when notification system is built
+            return $this->respond([
+                'success' => true,
+                'message' => 'Notifications marked as read',
+                'data' => ['marked_count' => 0],
+                'timestamp' => date('c'),
+                'status_code' => 200
+            ]);
+
+        } catch (\Exception $e) {
+            log_message('error', '[UNIVERSAL-NOTIFICATIONS] Error in markAsRead: ' . $e->getMessage());
+            
+            return $this->respond([
+                'success' => false,
+                'message' => 'Failed to mark notifications as read',
+                'error' => $e->getMessage(),
+                'timestamp' => date('c'),
+                'status_code' => 500
+            ], 500);
+        }
+    }
+
+    /**
+     * Get all notifications for the current user
+     */
+    public function getAllNotifications()
+    {
+        try {
+            // For now, return empty result as there's no notification system implemented
+            $data = [
+                'notifications' => [],
+                'pagination' => [
+                    'current_page' => 1,
+                    'total_pages' => 0,
+                    'total_items' => 0,
+                    'items_per_page' => 20
+                ]
+            ];
+
+            return $this->respond([
+                'success' => true,
+                'message' => 'Notifications retrieved',
+                'data' => $data,
+                'timestamp' => date('c'),
+                'status_code' => 200
+            ]);
+
+        } catch (\Exception $e) {
+            log_message('error', '[UNIVERSAL-NOTIFICATIONS] Error in getAllNotifications: ' . $e->getMessage());
+            
+            return $this->respond([
+                'success' => false,
+                'message' => 'Failed to retrieve notifications',
+                'error' => $e->getMessage(),
+                'timestamp' => date('c'),
+                'status_code' => 500
+            ], 500);
+        }
+    }
+}

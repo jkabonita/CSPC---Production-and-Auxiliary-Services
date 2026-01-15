@@ -1,0 +1,398 @@
+/* E-commerce Image Styling - Shopee/Lazada Standards */
+
+/* ===== SHOPEE-STYLE PRODUCT GRID ===== */
+.shopee-products-grid {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(2, 1fr); /* Mobile: 2 columns */
+    margin: 0;
+    padding: 0;
+}
+
+/* Tablet: 3 columns */
+@media (min-width: 576px) {
+    .shopee-products-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+}
+
+/* Desktop: 4 columns */
+@media (min-width: 768px) {
+    .shopee-products-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+}
+
+/* Large Desktop: 5 columns */
+@media (min-width: 1200px) {
+    .shopee-products-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+    }
+}
+
+/* ===== SHOPEE PRODUCT CARD ===== */
+.shopee-product-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+    height: auto;
+}
+
+.shopee-product-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+}
+
+/* ===== SHOPEE IMAGE CONTAINER ===== */
+.shopee-image-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+.shopee-image-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.shopee-product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.shopee-product-card:hover .shopee-product-image {
+    transform: scale(1.05);
+}
+
+/* ===== STOCK BADGE ===== */
+.shopee-stock-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    min-width: 20px;
+    text-align: center;
+}
+
+.shopee-in-stock {
+    background: #00AA5B;
+}
+
+.shopee-out-stock {
+    background: #ff4757;
+}
+
+/* ===== PRODUCT INFO SECTION ===== */
+.shopee-product-info {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* ===== PRODUCT NAME ===== */
+.shopee-product-name {
+    font-size: 13px;
+    font-weight: 400;
+    color: #333;
+    line-height: 1.3;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 34px;
+    max-height: 34px;
+}
+
+/* ===== PRICE SECTION ===== */
+.shopee-price-section {
+    margin: 2px 0;
+}
+
+.shopee-price {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ee4d2d;
+}
+
+/* ===== CATEGORY ===== */
+.shopee-category {
+    font-size: 10px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 2px 0;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.shopee-actions {
+    display: flex;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.shopee-btn-cart {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 28px;
+    border: 1px solid #ee4d2d;
+    background: white;
+    color: #ee4d2d;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.shopee-btn-cart:hover {
+    background: #ee4d2d;
+    color: white;
+}
+
+.shopee-btn-buy {
+    flex: 1;
+    height: 28px;
+    border: none;
+    background: #ee4d2d;
+    color: white;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.shopee-btn-buy:hover {
+    background: #d73527;
+}
+
+.shopee-btn-disabled {
+    flex: 1;
+    height: 28px;
+    border: none;
+    background: #ccc;
+    color: #666;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: not-allowed;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* ===== MOBILE SPECIFIC ADJUSTMENTS ===== */
+@media (max-width: 576px) {
+    .shopee-product-name {
+        font-size: 12px;
+        min-height: 30px;
+        max-height: 30px;
+    }
+    
+    .shopee-price {
+        font-size: 14px;
+    }
+    
+    .shopee-category {
+        font-size: 9px;
+    }
+    
+    .shopee-btn-buy {
+        font-size: 10px;
+    }
+    
+    .shopee-product-info {
+        padding: 6px;
+    }
+}
+
+/* ===== LEGACY STYLES (keeping for compatibility) ===== */
+
+/* Product Image Container Styles */
+.product-image-container {
+    position: relative;
+    overflow: hidden;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    aspect-ratio: 1/1;
+}
+
+.product-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-image-container:hover img {
+    transform: scale(1.05);
+}
+
+/* Product Grid Styling */
+.product-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+/* Responsive Product Image Sizes */
+@media (max-width: 640px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    
+    .product-image-container {
+        border-radius: 6px;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+    }
+}
+
+@media (min-width: 1025px) {
+    .product-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 20px;
+    }
+}
+
+/* Product Detail Image */
+.product-detail-image {
+    max-width: 600px;
+    width: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #f5f5f5;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .product-detail-image {
+        max-width: 400px;
+        border-radius: 8px;
+    }
+}
+
+/* Related Products */
+.related-products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+@media (max-width: 640px) {
+    .related-products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
+
+/* Admin Product Images */
+.admin-product-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+    aspect-ratio: 1/1;
+}
+
+/* Cart and Order Images */
+.cart-item-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+    aspect-ratio: 1/1;
+}
+
+.order-item-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    object-fit: cover;
+    aspect-ratio: 1/1;
+}
+
+/* Thumbnail Images */
+.thumbnail-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 6px;
+    object-fit: cover;
+    aspect-ratio: 1/1;
+}
+
+/* Image Loading States */
+.image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f5f5;
+    color: #9ca3af;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Image Zoom Effect for Product Details */
+.zoomable-image {
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+}
+
+.zoomable-image:hover {
+    transform: scale(1.1);
+}
+
+/* E-commerce Platform Specific Adjustments */
+.shopee-style-grid .product-image-container {
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+}
+
+.lazada-style-grid .product-image-container {
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* High-DPI Display Support */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .product-image-container img {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+} 

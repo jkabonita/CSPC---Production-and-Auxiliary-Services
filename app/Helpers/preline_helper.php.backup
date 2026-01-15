@@ -1,0 +1,413 @@
+<?php
+
+/**
+ * Preline UI Helper for ProdAxSys Admin
+ * 
+ * This helper provides Preline UI component functions for consistent implementation
+ * across the admin panel.
+ * 
+ * @version 1.0.0
+ * @author ProdAxSys Development Team
+ */
+
+if (!function_exists('preline_card')) {
+    /**
+     * Generate Preline Card Component
+     * 
+     * @param string $body Card body content
+     * @param string|null $header Card header content
+     * @param string|null $footer Card footer content
+     * @param string $variant Card variant (default, primary, success, warning, danger)
+     * @return string HTML for the card component
+     */
+    function preline_card($body, $header = null, $footer = null, $variant = 'default') {
+        $baseClasses = 'bg-white border border-gray-200 rounded-xl shadow-sm dark:bg-gray-800 dark:border-gray-700';
+        $headerClasses = 'py-3 px-4 border-b border-gray-200 dark:border-gray-700';
+        $bodyClasses = 'p-4';
+        $footerClasses = 'py-3 px-4 border-t border-gray-200 dark:border-gray-700';
+        
+        $variants = [
+            'default' => 'bg-white dark:bg-gray-800',
+            'primary' => 'bg-blue-50 border-blue-200 dark:bg-blue-900/20 dark:border-blue-800',
+            'success' => 'bg-green-50 border-green-200 dark:bg-green-900/20 dark:border-green-800',
+            'warning' => 'bg-yellow-50 border-yellow-200 dark:bg-yellow-900/20 dark:border-yellow-800',
+            'danger' => 'bg-red-50 border-red-200 dark:bg-red-900/20 dark:border-red-800'
+        ];
+        
+        $variantClass = $variants[$variant] ?? $variants['default'];
+        $classes = $baseClasses . ' ' . $variantClass;
+
+        $html = '<div class="' . $classes . '">';
+        
+        if ($header) {
+            $html .= '<div class="' . $headerClasses . '">' . $header . '</div>';
+        }
+        
+        $html .= '<div class="' . $bodyClasses . '">' . $body . '</div>';
+        
+        if ($footer) {
+            $html .= '<div class="' . $footerClasses . '">' . $footer . '</div>';
+        }
+        
+        $html .= '</div>';
+
+        return $html;
+    }
+}
+
+if (!function_exists('preline_button')) {
+    /**
+     * Generate Preline Button Component
+     * 
+     * @param string $content Button content (text/HTML)
+     * @param string $variant Button variant (primary, secondary, success, warning, danger, outline, ghost)
+     * @param string $size Button size (sm, md, lg, xl)
+     * @param array $attributes Additional HTML attributes
+     * @return string HTML for the button component
+     */
+    function preline_button($content, $variant = 'primary', $size = 'md', $attributes = []) {
+        $baseClasses = 'inline-flex items-center justify-center gap-x-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none';
+        
+        $sizes = [
+            'sm' => 'px-3 py-2 text-sm',
+            'md' => 'px-4 py-2 text-sm',
+            'lg' => 'px-5 py-3 text-base',
+            'xl' => 'px-6 py-4 text-base'
+        ];
+        
+        $variants = [
+            'primary' => 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500 dark:focus:ring-offset-gray-800',
+            'secondary' => 'bg-gray-600 text-white hover:bg-gray-700 focus:ring-gray-500 dark:focus:ring-offset-gray-800',
+            'success' => 'bg-green-600 text-white hover:bg-green-700 focus:ring-green-500 dark:focus:ring-offset-gray-800',
+            'warning' => 'bg-yellow-600 text-white hover:bg-yellow-700 focus:ring-yellow-500 dark:focus:ring-offset-gray-800',
+            'danger' => 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 dark:focus:ring-offset-gray-800',
+            'outline' => 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:ring-blue-500 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700',
+            'ghost' => 'text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:ring-blue-500 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-700'
+        ];
+
+        $sizeClass = $sizes[$size] ?? $sizes['md'];
+        $variantClass = $variants[$variant] ?? $variants['primary'];
+        $classes = $baseClasses . ' ' . $sizeClass . ' ' . $variantClass;
+        
+        $attrs = [];
+        foreach ($attributes as $key => $value) {
+            if ($key === 'class') {
+                $classes .= ' ' . $value;
+            } else {
+                $attrs[] = $key . '="' . htmlspecialchars($value) . '"';
+            }
+        }
+
+        return '<button class="' . $classes . '" ' . implode(' ', $attrs) . '>' . $content . '</button>';
+    }
+}
+
+if (!function_exists('preline_badge')) {
+    /**
+     * Generate Preline Badge Component
+     * 
+     * @param string $content Badge content
+     * @param string $variant Badge variant (primary, secondary, success, warning, danger)
+     * @param string $size Badge size (sm, md, lg)
+     * @param string|null $icon Badge icon class
+     * @return string HTML for the badge component
+     */
+    function preline_badge($content, $variant = 'primary', $size = 'md', $icon = null) {
+        $baseClasses = 'inline-flex items-center gap-x-1.5 py-1.5 px-3 rounded-full text-xs font-medium';
+        
+        $variants = [
+            'primary' => 'bg-blue-100 text-blue-800 dark:bg-blue-800/30 dark:text-blue-500',
+            'secondary' => 'bg-gray-100 text-gray-800 dark:bg-gray-800/30 dark:text-gray-500',
+            'success' => 'bg-green-100 text-green-800 dark:bg-green-800/30 dark:text-green-500',
+            'warning' => 'bg-yellow-100 text-yellow-800 dark:bg-yellow-800/30 dark:text-yellow-500',
+            'danger' => 'bg-red-100 text-red-800 dark:bg-red-800/30 dark:text-red-500'
+        ];
+        
+        $sizes = [
+            'sm' => 'py-0.5 px-2 text-xs',
+            'md' => 'py-1 px-2.5 text-xs',
+            'lg' => 'py-1.5 px-3 text-sm'
+        ];
+
+        $sizeClass = $sizes[$size] ?? $sizes['md'];
+        $variantClass = $variants[$variant] ?? $variants['primary'];
+        $classes = $baseClasses . ' ' . $sizeClass . ' ' . $variantClass;
+        
+        $iconHtml = $icon ? '<i class="' . $icon . '"></i>' : '';
+        
+        return '<span class="' . $classes . '">' . $iconHtml . $content . '</span>';
+    }
+}
+
+if (!function_exists('preline_avatar')) {
+    /**
+     * Generate Preline Avatar Component
+     * 
+     * @param string $content Avatar content (initials, icon, etc.)
+     * @param string $size Avatar size (xs, sm, md, lg, xl)
+     * @param string|null $src Image source URL
+     * @return string HTML for the avatar component
+     */
+    function preline_avatar($content = '', $size = 'md', $src = null) {
+        $baseClasses = 'inline-flex items-center justify-center rounded-full';
+        
+        $sizes = [
+            'xs' => 'h-6 w-6 text-xs',
+            'sm' => 'h-8 w-8 text-sm',
+            'md' => 'h-10 w-10 text-base',
+            'lg' => 'h-12 w-12 text-lg',
+            'xl' => 'h-16 w-16 text-xl'
+        ];
+        
+        $sizeClass = $sizes[$size] ?? $sizes['md'];
+        
+        if ($src) {
+            $classes = $baseClasses . ' ' . $sizeClass . ' bg-gray-100 dark:bg-gray-600';
+            return '<img class="' . $classes . '" src="' . $src . '" alt="Avatar" />';
+        } else {
+            $classes = $baseClasses . ' ' . $sizeClass . ' bg-gray-500 text-white font-medium';
+            return '<div class="' . $classes . '">' . $content . '</div>';
+        }
+    }
+}
+
+if (!function_exists('preline_alert')) {
+    /**
+     * Generate Preline Alert Component
+     * 
+     * @param string $message Alert message
+     * @param string $type Alert type (success, warning, danger, info)
+     * @param bool $dismissible Whether the alert can be dismissed
+     * @return string HTML for the alert component
+     */
+    function preline_alert($message, $type = 'info', $dismissible = false) {
+        $baseClasses = 'rounded-xl border p-4';
+        
+        $variants = [
+            'success' => 'bg-green-50 border-green-200 text-green-800 dark:bg-green-800/10 dark:border-green-900 dark:text-green-500',
+            'warning' => 'bg-yellow-50 border-yellow-200 text-yellow-800 dark:bg-yellow-800/10 dark:border-yellow-900 dark:text-yellow-500',
+            'danger' => 'bg-red-50 border-red-200 text-red-800 dark:bg-red-800/10 dark:border-red-900 dark:text-red-500',
+            'info' => 'bg-blue-50 border-blue-200 text-blue-800 dark:bg-blue-800/10 dark:border-blue-900 dark:text-blue-500'
+        ];
+        
+        $icons = [
+            'success' => 'fas fa-check-circle',
+            'warning' => 'fas fa-exclamation-triangle',
+            'danger' => 'fas fa-exclamation-circle',
+            'info' => 'fas fa-info-circle'
+        ];
+        
+        $variantClass = $variants[$type] ?? $variants['info'];
+        $iconClass = $icons[$type] ?? $icons['info'];
+        $classes = $baseClasses . ' ' . $variantClass;
+        
+        if ($dismissible) {
+            $classes .= ' relative pr-12';
+        }
+        
+        $html = '<div class="' . $classes . '">';
+        $html .= '<div class="flex items-start">';
+        $html .= '<div class="flex-shrink-0"><i class="' . $iconClass . '"></i></div>';
+        $html .= '<div class="ml-3 flex-1">' . $message . '</div>';
+        
+        if ($dismissible) {
+            $html .= '<button type="button" class="absolute top-3 right-3 inline-flex rounded-lg p-1.5 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-600" onclick="this.closest(\'.alert\').remove()">';
+            $html .= '<i class="fas fa-times text-sm"></i>';
+            $html .= '</button>';
+        }
+        
+        $html .= '</div></div>';
+        
+        return $html;
+    }
+}
+
+if (!function_exists('preline_modal')) {
+    /**
+     * Generate Preline Modal Structure
+     * 
+     * @param string $id Modal ID
+     * @param string $title Modal title
+     * @param string $content Modal content
+     * @param string $footer Modal footer content
+     * @param string $size Modal size (sm, md, lg, xl)
+     * @return string HTML for the modal component
+     */
+    function preline_modal($id, $title, $content, $footer = '', $size = 'md') {
+        $sizes = [
+            'sm' => 'sm:max-w-sm',
+            'md' => 'sm:max-w-lg',
+            'lg' => 'sm:max-w-2xl',
+            'xl' => 'sm:max-w-4xl'
+        ];
+        
+        $sizeClass = $sizes[$size] ?? $sizes['md'];
+        
+        return '
+        <div id="' . $id . '" class="hs-overlay fixed inset-0 z-[60] overflow-x-hidden overflow-y-auto bg-gray-900/80 backdrop-blur-sm hidden">
+            <div class="hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-500 mt-0 opacity-0 ease-out transition-all ' . $sizeClass . ' w-full m-3 mx-auto">
+                <div class="flex flex-col bg-white border border-gray-200 shadow-xl rounded-xl pointer-events-auto dark:bg-gray-800 dark:border-gray-700">
+                    <!-- Header -->
+                    <div class="flex justify-between items-center py-4 px-6 border-b border-gray-200 dark:border-gray-700">
+                        <h3 class="font-bold text-gray-800 dark:text-white">' . $title . '</h3>
+                        <button type="button" class="flex justify-center items-center size-7 text-sm font-semibold rounded-full border border-transparent text-gray-800 hover:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none dark:text-white dark:hover:bg-gray-700" data-hs-overlay="#' . $id . '">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Body -->
+                    <div class="p-6 overflow-y-auto">
+                        ' . $content . '
+                    </div>
+                    
+                    ' . ($footer ? '
+                    <!-- Footer -->
+                    <div class="flex justify-end items-center gap-x-2 py-3 px-6 border-t border-gray-200 dark:border-gray-700">
+                        ' . $footer . '
+                    </div>
+                    ' : '') . '
+                </div>
+            </div>
+        </div>';
+    }
+}
+
+if (!function_exists('preline_dropdown')) {
+    /**
+     * Generate Preline Dropdown Component
+     * 
+     * @param string $trigger Dropdown trigger content
+     * @param array $items Dropdown menu items
+     * @param string $position Dropdown position (left, right)
+     * @return string HTML for the dropdown component
+     */
+    function preline_dropdown($trigger, $items = [], $position = 'right') {
+        $positionClass = $position === 'left' ? 'left-0' : 'right-0';
+        
+        $html = '<div class="hs-dropdown relative inline-flex">';
+        $html .= '<button type="button" class="hs-dropdown-toggle inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent text-gray-600 hover:text-blue-600 focus:outline-none focus:text-blue-600 dark:text-gray-400 dark:hover:text-blue-500 dark:focus:text-blue-500">';
+        $html .= $trigger;
+        $html .= '</button>';
+        
+        $html .= '<div class="hs-dropdown-menu transition-[opacity,margin] duration-200 hs-dropdown-open:opacity-100 opacity-0 min-w-48 bg-white shadow-md rounded-lg p-2 dark:bg-gray-800 dark:border dark:border-gray-700 absolute top-full ' . $positionClass . ' z-10">';
+        
+        foreach ($items as $item) {
+            if (is_array($item)) {
+                $html .= '<a class="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300 dark:focus:bg-gray-700" href="' . ($item['url'] ?? '#') . '">';
+                if (isset($item['icon'])) {
+                    $html .= '<i class="' . $item['icon'] . '"></i>';
+                }
+                $html .= $item['text'] ?? '';
+                $html .= '</a>';
+            } else {
+                $html .= $item;
+            }
+        }
+        
+        $html .= '</div></div>';
+        
+        return $html;
+    }
+}
+
+if (!function_exists('preline_breadcrumb')) {
+    /**
+     * Generate Preline Breadcrumb Component
+     * 
+     * @param array $items Breadcrumb items
+     * @return string HTML for the breadcrumb component
+     */
+    function preline_breadcrumb($items = []) {
+        $html = '<nav class="flex items-center space-x-1 text-sm text-gray-500 dark:text-gray-400">';
+        
+        foreach ($items as $index => $item) {
+            $isLast = ($index === count($items) - 1);
+            
+            $html .= '<div class="flex items-center">';
+            
+            if ($isLast) {
+                $html .= '<span class="text-gray-900 font-medium dark:text-white">' . $item['text'] . '</span>';
+            } else {
+                $html .= '<a href="' . ($item['url'] ?? '#') . '" class="hover:text-blue-600 dark:hover:text-blue-400">' . $item['text'] . '</a>';
+                $html .= '<span class="mx-2 text-gray-400 dark:text-gray-500">/</span>';
+            }
+            
+            $html .= '</div>';
+        }
+        
+        $html .= '</nav>';
+        
+        return $html;
+    }
+}
+
+if (!function_exists('preline_toast')) {
+    /**
+     * Generate JavaScript code for showing a toast notification
+     * 
+     * @param string $message Toast message
+     * @param string $type Toast type (success, warning, danger, info)
+     * @param int $duration Toast duration in milliseconds
+     * @return string JavaScript code for showing toast
+     */
+    function preline_toast($message, $type = 'info', $duration = 5000) {
+        return "showToast('" . addslashes($message) . "', '" . $type . "', " . $duration . ");";
+    }
+}
+
+if (!function_exists('preline_table')) {
+    /**
+     * Generate Preline Table Component
+     * 
+     * @param array $headers Table headers
+     * @param array $rows Table rows
+     * @param array $options Table options
+     * @return string HTML for the table component
+     */
+    function preline_table($headers = [], $rows = [], $options = []) {
+        $responsive = $options['responsive'] ?? true;
+        $striped = $options['striped'] ?? false;
+        $hoverable = $options['hoverable'] ?? true;
+        
+        $tableClasses = 'w-full';
+        $wrapperClasses = $responsive ? 'overflow-x-auto' : '';
+        $rowClasses = '';
+        
+        if ($hoverable) {
+            $rowClasses .= ' hover:bg-gray-50 dark:hover:bg-gray-700';
+        }
+        
+        $html = '<div class="' . $wrapperClasses . '">';
+        $html .= '<table class="' . $tableClasses . '">';
+        
+        // Headers
+        if (!empty($headers)) {
+            $html .= '<thead>';
+            $html .= '<tr class="border-b border-gray-200 dark:border-gray-700">';
+            foreach ($headers as $header) {
+                $html .= '<th class="text-left py-3 px-4 font-semibold text-gray-900 dark:text-white">' . $header . '</th>';
+            }
+            $html .= '</tr>';
+            $html .= '</thead>';
+        }
+        
+        // Body
+        $html .= '<tbody>';
+        foreach ($rows as $rowIndex => $row) {
+            $stripedClass = ($striped && $rowIndex % 2 === 1) ? ' bg-gray-50 dark:bg-gray-800' : '';
+            $html .= '<tr class="' . $rowClasses . $stripedClass . ' transition-colors duration-200">';
+            
+            foreach ($row as $cell) {
+                $html .= '<td class="px-4 py-3">' . $cell . '</td>';
+            }
+            
+            $html .= '</tr>';
+        }
+        $html .= '</tbody>';
+        
+        $html .= '</table>';
+        $html .= '</div>';
+        
+        return $html;
+    }
+}

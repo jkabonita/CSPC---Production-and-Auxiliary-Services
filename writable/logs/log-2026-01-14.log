@@ -1,0 +1,1438 @@
+ERROR - 2026-01-14 00:14:56 --> [PHP WARNING] chmod(): Operation not permitted
+Context: {
+    "file": "\/var\/www\/html\/app\/Services\/ImageService.php",
+    "line": 518,
+    "severity": 2,
+    "timestamp": "2026-01-14 00:14:56"
+}
+CRITICAL - 2026-01-14 00:16:15 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Controller or its method is not found: \\App\\Controllers\\Home::get.wellKnown",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound('Controller or i...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-14 00:16:15",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 00:16:15 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Controller or i...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 00:16:49 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Controller or its method is not found: \\App\\Controllers\\Home::get.wellKnown",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound('Controller or i...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-14 00:16:48",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 00:16:49 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Controller or i...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 00:24:21 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-14 00:24:21",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 00:24:21 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 00:24:32 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-14 00:24:32",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 00:24:32 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 00:24:37 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-14 00:24:36",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 00:24:37 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 00:24:53 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-14 00:24:53",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 00:24:53 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 00:25:01 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-14 00:25:01",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 00:25:01 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 00:25:20 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-14 00:25:20",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 00:25:20 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 00:25:22 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-14 00:25:22",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 00:25:22 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 00:26:19 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-14 00:26:19",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 00:26:19 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 00:27:17 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-14 00:27:17",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 00:27:17 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 00:27:45 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-14 00:27:45",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 00:27:45 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 00:27:52 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-14 00:27:51",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 00:27:52 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 13:54:15 --> [EXCEPTION] CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value.
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\ConfigException",
+    "message": "When responding to a credentialed request, the server must not specify the \"*\" wildcard for the Access-Control-Allow-Origin response-header value.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php",
+    "line": 121,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(135): CodeIgniter\\HTTP\\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(211): CodeIgniter\\HTTP\\Cors->setAllowOrigin(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Cors.php(84): CodeIgniter\\HTTP\\Cors->addResponseHeaders(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(241): CodeIgniter\\Filters\\Cors->before(Object(CodeIgniter\\HTTP\\IncomingRequest), NULL)\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(221): CodeIgniter\\Filters\\Filters->runBefore(Array)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(479): CodeIgniter\\Filters\\Filters->run('student\/dashboa...', 'before')\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#9 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#10 {main}",
+    "timestamp": "2026-01-14 13:54:15",
+    "url": "\/student\/dashboard",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 13:54:15 --> ErrorException: Uncaught CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value. in /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php:121
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(135): CodeIgniter\HTTP\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(211): CodeIgniter\HTTP\Cors->setAllowOrigin(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Filters/Cors.php(84): CodeIgniter\HTTP\Cors->addResponseHeaders(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#3 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(241): CodeIgniter\Filters\Cors->before(Object(CodeIgniter\HTTP\IncomingRequest), NULL)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(221): CodeIgniter\Filters\Filters->runBefore(Array)
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(479): CodeIgniter\Filters\Filters->run('student/dashboa...', 'before')
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+  thrown
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/HTTP/Cors.php on line 121.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 13:54:16 --> [EXCEPTION] CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value.
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\ConfigException",
+    "message": "When responding to a credentialed request, the server must not specify the \"*\" wildcard for the Access-Control-Allow-Origin response-header value.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php",
+    "line": 121,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(135): CodeIgniter\\HTTP\\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(211): CodeIgniter\\HTTP\\Cors->setAllowOrigin(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Cors.php(84): CodeIgniter\\HTTP\\Cors->addResponseHeaders(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(241): CodeIgniter\\Filters\\Cors->before(Object(CodeIgniter\\HTTP\\IncomingRequest), NULL)\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(221): CodeIgniter\\Filters\\Filters->runBefore(Array)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(479): CodeIgniter\\Filters\\Filters->run('student\/dashboa...', 'before')\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#9 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#10 {main}",
+    "timestamp": "2026-01-14 13:54:16",
+    "url": "\/student\/dashboard",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 13:54:16 --> ErrorException: Uncaught CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value. in /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php:121
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(135): CodeIgniter\HTTP\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(211): CodeIgniter\HTTP\Cors->setAllowOrigin(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Filters/Cors.php(84): CodeIgniter\HTTP\Cors->addResponseHeaders(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#3 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(241): CodeIgniter\Filters\Cors->before(Object(CodeIgniter\HTTP\IncomingRequest), NULL)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(221): CodeIgniter\Filters\Filters->runBefore(Array)
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(479): CodeIgniter\Filters\Filters->run('student/dashboa...', 'before')
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+  thrown
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/HTTP/Cors.php on line 121.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 13:54:52 --> [EXCEPTION] CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value.
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\ConfigException",
+    "message": "When responding to a credentialed request, the server must not specify the \"*\" wildcard for the Access-Control-Allow-Origin response-header value.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php",
+    "line": 121,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(135): CodeIgniter\\HTTP\\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(211): CodeIgniter\\HTTP\\Cors->setAllowOrigin(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Cors.php(84): CodeIgniter\\HTTP\\Cors->addResponseHeaders(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(241): CodeIgniter\\Filters\\Cors->before(Object(CodeIgniter\\HTTP\\IncomingRequest), NULL)\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(221): CodeIgniter\\Filters\\Filters->runBefore(Array)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(479): CodeIgniter\\Filters\\Filters->run('student\/dashboa...', 'before')\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#9 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#10 {main}",
+    "timestamp": "2026-01-14 13:54:52",
+    "url": "\/student\/dashboard",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 13:54:52 --> ErrorException: Uncaught CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value. in /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php:121
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(135): CodeIgniter\HTTP\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(211): CodeIgniter\HTTP\Cors->setAllowOrigin(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Filters/Cors.php(84): CodeIgniter\HTTP\Cors->addResponseHeaders(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#3 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(241): CodeIgniter\Filters\Cors->before(Object(CodeIgniter\HTTP\IncomingRequest), NULL)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(221): CodeIgniter\Filters\Filters->runBefore(Array)
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(479): CodeIgniter\Filters\Filters->run('student/dashboa...', 'before')
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+  thrown
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/HTTP/Cors.php on line 121.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 13:54:53 --> [EXCEPTION] CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value.
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\ConfigException",
+    "message": "When responding to a credentialed request, the server must not specify the \"*\" wildcard for the Access-Control-Allow-Origin response-header value.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php",
+    "line": 121,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(135): CodeIgniter\\HTTP\\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(211): CodeIgniter\\HTTP\\Cors->setAllowOrigin(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Cors.php(84): CodeIgniter\\HTTP\\Cors->addResponseHeaders(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(241): CodeIgniter\\Filters\\Cors->before(Object(CodeIgniter\\HTTP\\IncomingRequest), NULL)\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(221): CodeIgniter\\Filters\\Filters->runBefore(Array)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(479): CodeIgniter\\Filters\\Filters->run('student\/dashboa...', 'before')\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#9 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#10 {main}",
+    "timestamp": "2026-01-14 13:54:53",
+    "url": "\/student\/dashboard",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 13:54:53 --> ErrorException: Uncaught CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value. in /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php:121
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(135): CodeIgniter\HTTP\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(211): CodeIgniter\HTTP\Cors->setAllowOrigin(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Filters/Cors.php(84): CodeIgniter\HTTP\Cors->addResponseHeaders(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#3 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(241): CodeIgniter\Filters\Cors->before(Object(CodeIgniter\HTTP\IncomingRequest), NULL)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(221): CodeIgniter\Filters\Filters->runBefore(Array)
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(479): CodeIgniter\Filters\Filters->run('student/dashboa...', 'before')
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+  thrown
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/HTTP/Cors.php on line 121.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 13:56:55 --> [EXCEPTION] CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value.
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\ConfigException",
+    "message": "When responding to a credentialed request, the server must not specify the \"*\" wildcard for the Access-Control-Allow-Origin response-header value.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php",
+    "line": 121,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(135): CodeIgniter\\HTTP\\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(211): CodeIgniter\\HTTP\\Cors->setAllowOrigin(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Cors.php(84): CodeIgniter\\HTTP\\Cors->addResponseHeaders(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(241): CodeIgniter\\Filters\\Cors->before(Object(CodeIgniter\\HTTP\\IncomingRequest), NULL)\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(221): CodeIgniter\\Filters\\Filters->runBefore(Array)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(479): CodeIgniter\\Filters\\Filters->run('student\/dashboa...', 'before')\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#9 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#10 {main}",
+    "timestamp": "2026-01-14 13:56:55",
+    "url": "\/student\/dashboard",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 13:56:55 --> ErrorException: Uncaught CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value. in /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php:121
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(135): CodeIgniter\HTTP\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(211): CodeIgniter\HTTP\Cors->setAllowOrigin(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Filters/Cors.php(84): CodeIgniter\HTTP\Cors->addResponseHeaders(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#3 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(241): CodeIgniter\Filters\Cors->before(Object(CodeIgniter\HTTP\IncomingRequest), NULL)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(221): CodeIgniter\Filters\Filters->runBefore(Array)
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(479): CodeIgniter\Filters\Filters->run('student/dashboa...', 'before')
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+  thrown
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/HTTP/Cors.php on line 121.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 13:56:57 --> [EXCEPTION] CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value.
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\ConfigException",
+    "message": "When responding to a credentialed request, the server must not specify the \"*\" wildcard for the Access-Control-Allow-Origin response-header value.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php",
+    "line": 121,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(135): CodeIgniter\\HTTP\\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(211): CodeIgniter\\HTTP\\Cors->setAllowOrigin(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Cors.php(84): CodeIgniter\\HTTP\\Cors->addResponseHeaders(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(241): CodeIgniter\\Filters\\Cors->before(Object(CodeIgniter\\HTTP\\IncomingRequest), NULL)\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(221): CodeIgniter\\Filters\\Filters->runBefore(Array)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(479): CodeIgniter\\Filters\\Filters->run('student\/dashboa...', 'before')\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#9 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#10 {main}",
+    "timestamp": "2026-01-14 13:56:57",
+    "url": "\/student\/dashboard",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 13:56:57 --> ErrorException: Uncaught CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value. in /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php:121
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(135): CodeIgniter\HTTP\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(211): CodeIgniter\HTTP\Cors->setAllowOrigin(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Filters/Cors.php(84): CodeIgniter\HTTP\Cors->addResponseHeaders(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#3 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(241): CodeIgniter\Filters\Cors->before(Object(CodeIgniter\HTTP\IncomingRequest), NULL)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(221): CodeIgniter\Filters\Filters->runBefore(Array)
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(479): CodeIgniter\Filters\Filters->run('student/dashboa...', 'before')
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+  thrown
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/HTTP/Cors.php on line 121.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 13:58:32 --> [EXCEPTION] CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value.
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\ConfigException",
+    "message": "When responding to a credentialed request, the server must not specify the \"*\" wildcard for the Access-Control-Allow-Origin response-header value.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php",
+    "line": 121,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(135): CodeIgniter\\HTTP\\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(211): CodeIgniter\\HTTP\\Cors->setAllowOrigin(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Cors.php(84): CodeIgniter\\HTTP\\Cors->addResponseHeaders(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(241): CodeIgniter\\Filters\\Cors->before(Object(CodeIgniter\\HTTP\\IncomingRequest), NULL)\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(221): CodeIgniter\\Filters\\Filters->runBefore(Array)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(479): CodeIgniter\\Filters\\Filters->run('student\/dashboa...', 'before')\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#9 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#10 {main}",
+    "timestamp": "2026-01-14 13:58:32",
+    "url": "\/student\/dashboard",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 13:58:32 --> ErrorException: Uncaught CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value. in /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php:121
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(135): CodeIgniter\HTTP\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(211): CodeIgniter\HTTP\Cors->setAllowOrigin(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Filters/Cors.php(84): CodeIgniter\HTTP\Cors->addResponseHeaders(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#3 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(241): CodeIgniter\Filters\Cors->before(Object(CodeIgniter\HTTP\IncomingRequest), NULL)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(221): CodeIgniter\Filters\Filters->runBefore(Array)
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(479): CodeIgniter\Filters\Filters->run('student/dashboa...', 'before')
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+  thrown
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/HTTP/Cors.php on line 121.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 13:58:51 --> [EXCEPTION] CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value.
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\ConfigException",
+    "message": "When responding to a credentialed request, the server must not specify the \"*\" wildcard for the Access-Control-Allow-Origin response-header value.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php",
+    "line": 121,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(135): CodeIgniter\\HTTP\\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(211): CodeIgniter\\HTTP\\Cors->setAllowOrigin(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Cors.php(84): CodeIgniter\\HTTP\\Cors->addResponseHeaders(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(241): CodeIgniter\\Filters\\Cors->before(Object(CodeIgniter\\HTTP\\IncomingRequest), NULL)\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(221): CodeIgniter\\Filters\\Filters->runBefore(Array)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(479): CodeIgniter\\Filters\\Filters->run('student\/dashboa...', 'before')\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#9 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#10 {main}",
+    "timestamp": "2026-01-14 13:58:51",
+    "url": "\/student\/dashboard",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 13:58:51 --> ErrorException: Uncaught CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value. in /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php:121
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(135): CodeIgniter\HTTP\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(211): CodeIgniter\HTTP\Cors->setAllowOrigin(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Filters/Cors.php(84): CodeIgniter\HTTP\Cors->addResponseHeaders(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#3 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(241): CodeIgniter\Filters\Cors->before(Object(CodeIgniter\HTTP\IncomingRequest), NULL)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(221): CodeIgniter\Filters\Filters->runBefore(Array)
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(479): CodeIgniter\Filters\Filters->run('student/dashboa...', 'before')
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+  thrown
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/HTTP/Cors.php on line 121.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 13:58:52 --> [EXCEPTION] CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value.
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\ConfigException",
+    "message": "When responding to a credentialed request, the server must not specify the \"*\" wildcard for the Access-Control-Allow-Origin response-header value.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php",
+    "line": 121,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(135): CodeIgniter\\HTTP\\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(211): CodeIgniter\\HTTP\\Cors->setAllowOrigin(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Cors.php(84): CodeIgniter\\HTTP\\Cors->addResponseHeaders(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(241): CodeIgniter\\Filters\\Cors->before(Object(CodeIgniter\\HTTP\\IncomingRequest), NULL)\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(221): CodeIgniter\\Filters\\Filters->runBefore(Array)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(479): CodeIgniter\\Filters\\Filters->run('', 'before')\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#9 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#10 {main}",
+    "timestamp": "2026-01-14 13:58:52",
+    "url": "\/",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 13:58:52 --> ErrorException: Uncaught CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value. in /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php:121
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(135): CodeIgniter\HTTP\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(211): CodeIgniter\HTTP\Cors->setAllowOrigin(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Filters/Cors.php(84): CodeIgniter\HTTP\Cors->addResponseHeaders(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#3 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(241): CodeIgniter\Filters\Cors->before(Object(CodeIgniter\HTTP\IncomingRequest), NULL)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(221): CodeIgniter\Filters\Filters->runBefore(Array)
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(479): CodeIgniter\Filters\Filters->run('', 'before')
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+  thrown
+[Method: GET, Route: /]
+in SYSTEMPATH/HTTP/Cors.php on line 121.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 13:58:53 --> [EXCEPTION] CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value.
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\ConfigException",
+    "message": "When responding to a credentialed request, the server must not specify the \"*\" wildcard for the Access-Control-Allow-Origin response-header value.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php",
+    "line": 121,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(135): CodeIgniter\\HTTP\\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(211): CodeIgniter\\HTTP\\Cors->setAllowOrigin(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Cors.php(84): CodeIgniter\\HTTP\\Cors->addResponseHeaders(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(241): CodeIgniter\\Filters\\Cors->before(Object(CodeIgniter\\HTTP\\IncomingRequest), NULL)\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(221): CodeIgniter\\Filters\\Filters->runBefore(Array)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(479): CodeIgniter\\Filters\\Filters->run('', 'before')\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#9 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#10 {main}",
+    "timestamp": "2026-01-14 13:58:53",
+    "url": "\/",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 13:58:53 --> ErrorException: Uncaught CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value. in /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php:121
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(135): CodeIgniter\HTTP\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(211): CodeIgniter\HTTP\Cors->setAllowOrigin(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Filters/Cors.php(84): CodeIgniter\HTTP\Cors->addResponseHeaders(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#3 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(241): CodeIgniter\Filters\Cors->before(Object(CodeIgniter\HTTP\IncomingRequest), NULL)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(221): CodeIgniter\Filters\Filters->runBefore(Array)
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(479): CodeIgniter\Filters\Filters->run('', 'before')
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+  thrown
+[Method: GET, Route: /]
+in SYSTEMPATH/HTTP/Cors.php on line 121.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 13:59:15 --> [EXCEPTION] CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value.
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\ConfigException",
+    "message": "When responding to a credentialed request, the server must not specify the \"*\" wildcard for the Access-Control-Allow-Origin response-header value.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php",
+    "line": 121,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(135): CodeIgniter\\HTTP\\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(211): CodeIgniter\\HTTP\\Cors->setAllowOrigin(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Cors.php(84): CodeIgniter\\HTTP\\Cors->addResponseHeaders(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(241): CodeIgniter\\Filters\\Cors->before(Object(CodeIgniter\\HTTP\\IncomingRequest), NULL)\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(221): CodeIgniter\\Filters\\Filters->runBefore(Array)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(479): CodeIgniter\\Filters\\Filters->run('', 'before')\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#9 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#10 {main}",
+    "timestamp": "2026-01-14 13:59:15",
+    "url": "\/",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 13:59:15 --> ErrorException: Uncaught CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value. in /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php:121
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(135): CodeIgniter\HTTP\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(211): CodeIgniter\HTTP\Cors->setAllowOrigin(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Filters/Cors.php(84): CodeIgniter\HTTP\Cors->addResponseHeaders(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#3 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(241): CodeIgniter\Filters\Cors->before(Object(CodeIgniter\HTTP\IncomingRequest), NULL)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(221): CodeIgniter\Filters\Filters->runBefore(Array)
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(479): CodeIgniter\Filters\Filters->run('', 'before')
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+  thrown
+[Method: GET, Route: /]
+in SYSTEMPATH/HTTP/Cors.php on line 121.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 13:59:45 --> [EXCEPTION] CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value.
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\ConfigException",
+    "message": "When responding to a credentialed request, the server must not specify the \"*\" wildcard for the Access-Control-Allow-Origin response-header value.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php",
+    "line": 121,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(135): CodeIgniter\\HTTP\\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(211): CodeIgniter\\HTTP\\Cors->setAllowOrigin(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Cors.php(84): CodeIgniter\\HTTP\\Cors->addResponseHeaders(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(241): CodeIgniter\\Filters\\Cors->before(Object(CodeIgniter\\HTTP\\IncomingRequest), NULL)\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(221): CodeIgniter\\Filters\\Filters->runBefore(Array)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(479): CodeIgniter\\Filters\\Filters->run('', 'before')\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#9 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#10 {main}",
+    "timestamp": "2026-01-14 13:59:45",
+    "url": "\/",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 13:59:45 --> ErrorException: Uncaught CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value. in /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php:121
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(135): CodeIgniter\HTTP\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(211): CodeIgniter\HTTP\Cors->setAllowOrigin(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Filters/Cors.php(84): CodeIgniter\HTTP\Cors->addResponseHeaders(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#3 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(241): CodeIgniter\Filters\Cors->before(Object(CodeIgniter\HTTP\IncomingRequest), NULL)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(221): CodeIgniter\Filters\Filters->runBefore(Array)
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(479): CodeIgniter\Filters\Filters->run('', 'before')
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+  thrown
+[Method: GET, Route: /]
+in SYSTEMPATH/HTTP/Cors.php on line 121.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 14:00:01 --> [EXCEPTION] CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value.
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\ConfigException",
+    "message": "When responding to a credentialed request, the server must not specify the \"*\" wildcard for the Access-Control-Allow-Origin response-header value.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php",
+    "line": 121,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(135): CodeIgniter\\HTTP\\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/HTTP\/Cors.php(211): CodeIgniter\\HTTP\\Cors->setAllowOrigin(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Cors.php(84): CodeIgniter\\HTTP\\Cors->addResponseHeaders(Object(CodeIgniter\\HTTP\\IncomingRequest), Object(CodeIgniter\\HTTP\\Response))\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(241): CodeIgniter\\Filters\\Cors->before(Object(CodeIgniter\\HTTP\\IncomingRequest), NULL)\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Filters\/Filters.php(221): CodeIgniter\\Filters\\Filters->runBefore(Array)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(479): CodeIgniter\\Filters\\Filters->run('', 'before')\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#9 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#10 {main}",
+    "timestamp": "2026-01-14 14:00:01",
+    "url": "\/",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 14:00:01 --> ErrorException: Uncaught CodeIgniter\Exceptions\ConfigException: When responding to a credentialed request, the server must not specify the "*" wildcard for the Access-Control-Allow-Origin response-header value. in /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php:121
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(135): CodeIgniter\HTTP\Cors->checkWildcardAndCredentials('allowedOrigins', 'Access-Control-...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/HTTP/Cors.php(211): CodeIgniter\HTTP\Cors->setAllowOrigin(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Filters/Cors.php(84): CodeIgniter\HTTP\Cors->addResponseHeaders(Object(CodeIgniter\HTTP\IncomingRequest), Object(CodeIgniter\HTTP\Response))
+#3 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(241): CodeIgniter\Filters\Cors->before(Object(CodeIgniter\HTTP\IncomingRequest), NULL)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Filters/Filters.php(221): CodeIgniter\Filters\Filters->runBefore(Array)
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(479): CodeIgniter\Filters\Filters->run('', 'before')
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+  thrown
+[Method: GET, Route: /]
+in SYSTEMPATH/HTTP/Cors.php on line 121.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 14:01:01 --> [EXCEPTION] CodeIgniter\Cookie\Exceptions\CookieException: Using the "SameSite=None" attribute requires setting the "Secure" attribute.
+Context: {
+    "exception_class": "CodeIgniter\\Cookie\\Exceptions\\CookieException",
+    "message": "Using the \"SameSite=None\" attribute requires setting the \"Secure\" attribute.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Cookie\/Cookie.php",
+    "line": 801,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Cookie\/Cookie.php(801): CodeIgniter\\Cookie\\Exceptions\\CookieException::forInvalidSameSiteNone()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Cookie\/Cookie.php(260): CodeIgniter\\Cookie\\Cookie->validateSameSite('None', false)\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Session\/Session.php(192): CodeIgniter\\Cookie\\Cookie->__construct('ci_session', '', Array)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/Services.php(705): CodeIgniter\\Session\\Session->__construct(Object(CodeIgniter\\Session\\Handlers\\FileHandler), Object(Config\\Session))\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(312): CodeIgniter\\Config\\Services::session(Object(Config\\Session), false)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(251): CodeIgniter\\Config\\BaseService::__callStatic('session', Array)\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/Services.php(668): CodeIgniter\\Config\\BaseService::getSharedInstance('session', NULL)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(321): CodeIgniter\\Config\\Services::session()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(202): CodeIgniter\\Config\\BaseService::__callStatic('session', Array)\n#9 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Common.php(995): CodeIgniter\\Config\\BaseService::get('session')\n#10 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Common.php(968): service('session')\n#11 \/var\/www\/html\/app\/Controllers\/Student\/Dashboard.php(22): session()\n#12 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(903): App\\Controllers\\Student\\Dashboard->__construct()\n#13 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(498): CodeIgniter\\CodeIgniter->createController()\n#14 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#15 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#16 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#17 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#18 {main}",
+    "timestamp": "2026-01-14 14:01:01",
+    "url": "\/student\/dashboard",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 14:01:01 --> ErrorException: Uncaught CodeIgniter\Cookie\Exceptions\CookieException: Using the "SameSite=None" attribute requires setting the "Secure" attribute. in /var/www/html/vendor/codeigniter4/framework/system/Cookie/Cookie.php:801
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Cookie/Cookie.php(801): CodeIgniter\Cookie\Exceptions\CookieException::forInvalidSameSiteNone()
+#1 /var/www/html/vendor/codeigniter4/framework/system/Cookie/Cookie.php(260): CodeIgniter\Cookie\Cookie->validateSameSite('None', false)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Session/Session.php(192): CodeIgniter\Cookie\Cookie->__construct('ci_session', '', Array)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Config/Services.php(705): CodeIgniter\Session\Session->__construct(Object(CodeIgniter\Session\Handlers\FileHandler), Object(Config\Session))
+#4 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(312): CodeIgniter\Config\Services::session(Object(Config\Session), false)
+#5 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic('session', Array)
+#6 /var/www/html/vendor/codeigniter4/framework/system/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance('session', NULL)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic('session', Array)
+#9 /var/www/html/vendor/codeigniter4/framework/system/Common.php(995): CodeIgniter\Config\BaseService::get('session')
+#10 /var/www/html/vendor/codeigniter4/framework/system/Common.php(968): service('session')
+#11 /var/www/html/app/Controllers/Student/Dashboard.php(22): session()
+#12 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(903): App\Controllers\Student\Dashboard->__construct()
+#13 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(498): CodeIgniter\CodeIgniter->createController()
+#14 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#15 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#16 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#17 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#18 {main}
+  thrown
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/Cookie/Cookie.php on line 801.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 14:01:04 --> [EXCEPTION] CodeIgniter\Cookie\Exceptions\CookieException: Using the "SameSite=None" attribute requires setting the "Secure" attribute.
+Context: {
+    "exception_class": "CodeIgniter\\Cookie\\Exceptions\\CookieException",
+    "message": "Using the \"SameSite=None\" attribute requires setting the \"Secure\" attribute.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Cookie\/Cookie.php",
+    "line": 801,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Cookie\/Cookie.php(801): CodeIgniter\\Cookie\\Exceptions\\CookieException::forInvalidSameSiteNone()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Cookie\/Cookie.php(260): CodeIgniter\\Cookie\\Cookie->validateSameSite('None', false)\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Session\/Session.php(192): CodeIgniter\\Cookie\\Cookie->__construct('ci_session', '', Array)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/Services.php(705): CodeIgniter\\Session\\Session->__construct(Object(CodeIgniter\\Session\\Handlers\\FileHandler), Object(Config\\Session))\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(312): CodeIgniter\\Config\\Services::session(Object(Config\\Session), false)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(251): CodeIgniter\\Config\\BaseService::__callStatic('session', Array)\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/Services.php(668): CodeIgniter\\Config\\BaseService::getSharedInstance('session', NULL)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(321): CodeIgniter\\Config\\Services::session()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(202): CodeIgniter\\Config\\BaseService::__callStatic('session', Array)\n#9 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Common.php(995): CodeIgniter\\Config\\BaseService::get('session')\n#10 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Common.php(968): service('session')\n#11 \/var\/www\/html\/app\/Controllers\/Student\/Dashboard.php(22): session()\n#12 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(903): App\\Controllers\\Student\\Dashboard->__construct()\n#13 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(498): CodeIgniter\\CodeIgniter->createController()\n#14 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#15 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#16 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#17 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#18 {main}",
+    "timestamp": "2026-01-14 14:01:04",
+    "url": "\/student\/dashboard",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 14:01:04 --> ErrorException: Uncaught CodeIgniter\Cookie\Exceptions\CookieException: Using the "SameSite=None" attribute requires setting the "Secure" attribute. in /var/www/html/vendor/codeigniter4/framework/system/Cookie/Cookie.php:801
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Cookie/Cookie.php(801): CodeIgniter\Cookie\Exceptions\CookieException::forInvalidSameSiteNone()
+#1 /var/www/html/vendor/codeigniter4/framework/system/Cookie/Cookie.php(260): CodeIgniter\Cookie\Cookie->validateSameSite('None', false)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Session/Session.php(192): CodeIgniter\Cookie\Cookie->__construct('ci_session', '', Array)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Config/Services.php(705): CodeIgniter\Session\Session->__construct(Object(CodeIgniter\Session\Handlers\FileHandler), Object(Config\Session))
+#4 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(312): CodeIgniter\Config\Services::session(Object(Config\Session), false)
+#5 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic('session', Array)
+#6 /var/www/html/vendor/codeigniter4/framework/system/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance('session', NULL)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic('session', Array)
+#9 /var/www/html/vendor/codeigniter4/framework/system/Common.php(995): CodeIgniter\Config\BaseService::get('session')
+#10 /var/www/html/vendor/codeigniter4/framework/system/Common.php(968): service('session')
+#11 /var/www/html/app/Controllers/Student/Dashboard.php(22): session()
+#12 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(903): App\Controllers\Student\Dashboard->__construct()
+#13 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(498): CodeIgniter\CodeIgniter->createController()
+#14 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#15 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#16 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#17 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#18 {main}
+  thrown
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/Cookie/Cookie.php on line 801.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 14:01:22 --> [EXCEPTION] CodeIgniter\Cookie\Exceptions\CookieException: Using the "SameSite=None" attribute requires setting the "Secure" attribute.
+Context: {
+    "exception_class": "CodeIgniter\\Cookie\\Exceptions\\CookieException",
+    "message": "Using the \"SameSite=None\" attribute requires setting the \"Secure\" attribute.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Cookie\/Cookie.php",
+    "line": 801,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Cookie\/Cookie.php(801): CodeIgniter\\Cookie\\Exceptions\\CookieException::forInvalidSameSiteNone()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Cookie\/Cookie.php(260): CodeIgniter\\Cookie\\Cookie->validateSameSite('None', false)\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Session\/Session.php(192): CodeIgniter\\Cookie\\Cookie->__construct('ci_session', '', Array)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/Services.php(705): CodeIgniter\\Session\\Session->__construct(Object(CodeIgniter\\Session\\Handlers\\FileHandler), Object(Config\\Session))\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(312): CodeIgniter\\Config\\Services::session(Object(Config\\Session), false)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(251): CodeIgniter\\Config\\BaseService::__callStatic('session', Array)\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/Services.php(668): CodeIgniter\\Config\\BaseService::getSharedInstance('session', NULL)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(321): CodeIgniter\\Config\\Services::session()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(202): CodeIgniter\\Config\\BaseService::__callStatic('session', Array)\n#9 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Common.php(995): CodeIgniter\\Config\\BaseService::get('session')\n#10 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Common.php(968): service('session')\n#11 \/var\/www\/html\/app\/Controllers\/Student\/Dashboard.php(22): session()\n#12 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(903): App\\Controllers\\Student\\Dashboard->__construct()\n#13 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(498): CodeIgniter\\CodeIgniter->createController()\n#14 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#15 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#16 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#17 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#18 {main}",
+    "timestamp": "2026-01-14 14:01:22",
+    "url": "\/student\/dashboard",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 14:01:22 --> ErrorException: Uncaught CodeIgniter\Cookie\Exceptions\CookieException: Using the "SameSite=None" attribute requires setting the "Secure" attribute. in /var/www/html/vendor/codeigniter4/framework/system/Cookie/Cookie.php:801
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Cookie/Cookie.php(801): CodeIgniter\Cookie\Exceptions\CookieException::forInvalidSameSiteNone()
+#1 /var/www/html/vendor/codeigniter4/framework/system/Cookie/Cookie.php(260): CodeIgniter\Cookie\Cookie->validateSameSite('None', false)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Session/Session.php(192): CodeIgniter\Cookie\Cookie->__construct('ci_session', '', Array)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Config/Services.php(705): CodeIgniter\Session\Session->__construct(Object(CodeIgniter\Session\Handlers\FileHandler), Object(Config\Session))
+#4 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(312): CodeIgniter\Config\Services::session(Object(Config\Session), false)
+#5 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic('session', Array)
+#6 /var/www/html/vendor/codeigniter4/framework/system/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance('session', NULL)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic('session', Array)
+#9 /var/www/html/vendor/codeigniter4/framework/system/Common.php(995): CodeIgniter\Config\BaseService::get('session')
+#10 /var/www/html/vendor/codeigniter4/framework/system/Common.php(968): service('session')
+#11 /var/www/html/app/Controllers/Student/Dashboard.php(22): session()
+#12 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(903): App\Controllers\Student\Dashboard->__construct()
+#13 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(498): CodeIgniter\CodeIgniter->createController()
+#14 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#15 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#16 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#17 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#18 {main}
+  thrown
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/Cookie/Cookie.php on line 801.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 14:01:33 --> [EXCEPTION] CodeIgniter\Cookie\Exceptions\CookieException: Using the "SameSite=None" attribute requires setting the "Secure" attribute.
+Context: {
+    "exception_class": "CodeIgniter\\Cookie\\Exceptions\\CookieException",
+    "message": "Using the \"SameSite=None\" attribute requires setting the \"Secure\" attribute.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Cookie\/Cookie.php",
+    "line": 801,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Cookie\/Cookie.php(801): CodeIgniter\\Cookie\\Exceptions\\CookieException::forInvalidSameSiteNone()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Cookie\/Cookie.php(260): CodeIgniter\\Cookie\\Cookie->validateSameSite('None', false)\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Session\/Session.php(192): CodeIgniter\\Cookie\\Cookie->__construct('ci_session', '', Array)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/Services.php(705): CodeIgniter\\Session\\Session->__construct(Object(CodeIgniter\\Session\\Handlers\\FileHandler), Object(Config\\Session))\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(312): CodeIgniter\\Config\\Services::session(Object(Config\\Session), false)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(251): CodeIgniter\\Config\\BaseService::__callStatic('session', Array)\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/Services.php(668): CodeIgniter\\Config\\BaseService::getSharedInstance('session', NULL)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(321): CodeIgniter\\Config\\Services::session()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(202): CodeIgniter\\Config\\BaseService::__callStatic('session', Array)\n#9 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Common.php(995): CodeIgniter\\Config\\BaseService::get('session')\n#10 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Common.php(968): service('session')\n#11 \/var\/www\/html\/app\/Controllers\/Student\/Dashboard.php(22): session()\n#12 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(903): App\\Controllers\\Student\\Dashboard->__construct()\n#13 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(498): CodeIgniter\\CodeIgniter->createController()\n#14 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#15 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#16 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#17 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#18 {main}",
+    "timestamp": "2026-01-14 14:01:33",
+    "url": "\/student\/dashboard",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 14:01:33 --> ErrorException: Uncaught CodeIgniter\Cookie\Exceptions\CookieException: Using the "SameSite=None" attribute requires setting the "Secure" attribute. in /var/www/html/vendor/codeigniter4/framework/system/Cookie/Cookie.php:801
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Cookie/Cookie.php(801): CodeIgniter\Cookie\Exceptions\CookieException::forInvalidSameSiteNone()
+#1 /var/www/html/vendor/codeigniter4/framework/system/Cookie/Cookie.php(260): CodeIgniter\Cookie\Cookie->validateSameSite('None', false)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Session/Session.php(192): CodeIgniter\Cookie\Cookie->__construct('ci_session', '', Array)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Config/Services.php(705): CodeIgniter\Session\Session->__construct(Object(CodeIgniter\Session\Handlers\FileHandler), Object(Config\Session))
+#4 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(312): CodeIgniter\Config\Services::session(Object(Config\Session), false)
+#5 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic('session', Array)
+#6 /var/www/html/vendor/codeigniter4/framework/system/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance('session', NULL)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic('session', Array)
+#9 /var/www/html/vendor/codeigniter4/framework/system/Common.php(995): CodeIgniter\Config\BaseService::get('session')
+#10 /var/www/html/vendor/codeigniter4/framework/system/Common.php(968): service('session')
+#11 /var/www/html/app/Controllers/Student/Dashboard.php(22): session()
+#12 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(903): App\Controllers\Student\Dashboard->__construct()
+#13 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(498): CodeIgniter\CodeIgniter->createController()
+#14 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#15 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#16 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#17 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#18 {main}
+  thrown
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/Cookie/Cookie.php on line 801.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 14:01:50 --> [EXCEPTION] CodeIgniter\Cookie\Exceptions\CookieException: Using the "SameSite=None" attribute requires setting the "Secure" attribute.
+Context: {
+    "exception_class": "CodeIgniter\\Cookie\\Exceptions\\CookieException",
+    "message": "Using the \"SameSite=None\" attribute requires setting the \"Secure\" attribute.",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Cookie\/Cookie.php",
+    "line": 801,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Cookie\/Cookie.php(801): CodeIgniter\\Cookie\\Exceptions\\CookieException::forInvalidSameSiteNone()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Cookie\/Cookie.php(260): CodeIgniter\\Cookie\\Cookie->validateSameSite('None', false)\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Session\/Session.php(192): CodeIgniter\\Cookie\\Cookie->__construct('ci_session', '', Array)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/Services.php(705): CodeIgniter\\Session\\Session->__construct(Object(CodeIgniter\\Session\\Handlers\\FileHandler), Object(Config\\Session))\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(312): CodeIgniter\\Config\\Services::session(Object(Config\\Session), false)\n#5 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(251): CodeIgniter\\Config\\BaseService::__callStatic('session', Array)\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/Services.php(668): CodeIgniter\\Config\\BaseService::getSharedInstance('session', NULL)\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(321): CodeIgniter\\Config\\Services::session()\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Config\/BaseService.php(202): CodeIgniter\\Config\\BaseService::__callStatic('session', Array)\n#9 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Common.php(995): CodeIgniter\\Config\\BaseService::get('session')\n#10 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Common.php(968): service('session')\n#11 \/var\/www\/html\/app\/Controllers\/Student\/Dashboard.php(22): session()\n#12 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(903): App\\Controllers\\Student\\Dashboard->__construct()\n#13 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(498): CodeIgniter\\CodeIgniter->createController()\n#14 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#15 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#16 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#17 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#18 {main}",
+    "timestamp": "2026-01-14 14:01:49",
+    "url": "\/student\/dashboard",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 14:01:50 --> ErrorException: Uncaught CodeIgniter\Cookie\Exceptions\CookieException: Using the "SameSite=None" attribute requires setting the "Secure" attribute. in /var/www/html/vendor/codeigniter4/framework/system/Cookie/Cookie.php:801
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Cookie/Cookie.php(801): CodeIgniter\Cookie\Exceptions\CookieException::forInvalidSameSiteNone()
+#1 /var/www/html/vendor/codeigniter4/framework/system/Cookie/Cookie.php(260): CodeIgniter\Cookie\Cookie->validateSameSite('None', false)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Session/Session.php(192): CodeIgniter\Cookie\Cookie->__construct('ci_session', '', Array)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Config/Services.php(705): CodeIgniter\Session\Session->__construct(Object(CodeIgniter\Session\Handlers\FileHandler), Object(Config\Session))
+#4 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(312): CodeIgniter\Config\Services::session(Object(Config\Session), false)
+#5 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic('session', Array)
+#6 /var/www/html/vendor/codeigniter4/framework/system/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance('session', NULL)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic('session', Array)
+#9 /var/www/html/vendor/codeigniter4/framework/system/Common.php(995): CodeIgniter\Config\BaseService::get('session')
+#10 /var/www/html/vendor/codeigniter4/framework/system/Common.php(968): service('session')
+#11 /var/www/html/app/Controllers/Student/Dashboard.php(22): session()
+#12 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(903): App\Controllers\Student\Dashboard->__construct()
+#13 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(498): CodeIgniter\CodeIgniter->createController()
+#14 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#15 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#16 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#17 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#18 {main}
+  thrown
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/Cookie/Cookie.php on line 801.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 14:09:52 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-14 14:09:52",
+    "url": "\/sta",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 14:09:52 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: sta]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 14:52:57 --> [VEHICLE_PASS_STORE] === SUBMISSION RECEIVED ===
+CRITICAL - 2026-01-14 14:52:57 --> [VEHICLE_PASS_STORE] Timestamp: 2026-01-14 14:52:57
+CRITICAL - 2026-01-14 14:52:58 --> [VEHICLE_PASS_STORE] Request Method: POST
+CRITICAL - 2026-01-14 14:52:58 --> [VEHICLE_PASS_STORE] User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36
+CRITICAL - 2026-01-14 14:52:58 --> [VEHICLE_PASS_STORE] IP Address: 172.18.0.1
+CRITICAL - 2026-01-14 14:52:58 --> [VEHICLE_PASS_STORE] Session Data: {"__ci_last_regenerate":1768371600,"_ci_previous_url":"http:\/\/10.209.8.6:8080\/student\/vehicle-pass\/create","csrf_token_name":"d6c96203dc6a43ce4583a355ce52a67e","all_active_sessions":{"student_3":{"session_id":"student_3","user_type":"student","user_id":"3","data":{"user":{"google_id":"oSync3Ex9MOYs36LsDyVPpGVMrl1","email":"abonita.jancee5@gmail.com","password":"$2y$10$7Yp1CkLmoHrUiID9\/YZ\/zOUIW5CHuilWsWVoAP848ponlTM8UkyAC","auth_provider":"google.com","email_verified":"1","last_login":"2026-01-14 14:47:47","created_at":"2026-01-14 00:27:16","updated_at":"2026-01-14 14:47:47","security_level":"4","last_login_ip":"172.18.0.1","student_id":"3","name":"Jancee Kenn Abonita","student_id_number":null,"student_id_card_image":null,"student_id_card_uploaded_at":null,"student_id_verification_method":"manual","phone":null,"address":null,"program":null,"college":null,"photo":"google_4f7ff92c9e487d63de0ec3afb4f4808f.jpg","google_photo":"https:\/\/lh3.googleusercontent.com\/a\/ACg8ocLzRfqEKzzSj83ZHxkoaI0O0Jo0t4O7cOSLedX8Ba-KWzlYAA=s96-c","google_photo_synced":"1","total_spent":"0.00","date_of_birth":null,"bio":null,"profile_photo":null,"id":"3","profile_id":"3"},"logged_in":true,"id":"3","name":"Jancee Kenn Abonita","email":"abonita.jancee5@gmail.com","photo":"google_4f7ff92c9e487d63de0ec3afb4f4808f.jpg","photo_url":"http:\/\/10.209.8.6:8080\/profile-photo\/google_4f7ff92c9e487d63de0ec3afb4f4808f.jpg","google_photo":"http:\/\/10.209.8.6:8080\/profile-photo\/google_4f7ff92c9e487d63de0ec3afb4f4808f.jpg","created_at":"2026-01-14 00:27:16","id_number":null,"phone":null,"program":null,"college":null,"address":null,"google_id":"oSync3Ex9MOYs36LsDyVPpGVMrl1","session_token":"840e586ad6a6307f60685ea991234bd35310cdb62b4a131fd656447135299802","login_timestamp":1768373267,"security_level":"4","email_verified":"1","has_password":true,"needs_password_setup":false,"needs_student_id_setup":false},"created_at":1768373267,"last_activity":1768373267}},"session_history":[{"user_type":"student","user_id":1,"timestamp":1768373243,"ip_address":"172.18.0.1","action":"login"},{"user_type":"student","user_id":3,"timestamp":1768373267,"ip_address":"172.18.0.1","action":"login"}],"cart_count":0,"active_session_id":"student_3","student_logged_in":true,"student_id":"3","student_name":"Jancee Kenn Abonita","student_email":"abonita.jancee5@gmail.com","student_photo":"google_4f7ff92c9e487d63de0ec3afb4f4808f.jpg","student_photo_url":"http:\/\/10.209.8.6:8080\/profile-photo\/google_4f7ff92c9e487d63de0ec3afb4f4808f.jpg","student_google_photo":"http:\/\/10.209.8.6:8080\/profile-photo\/google_4f7ff92c9e487d63de0ec3afb4f4808f.jpg","has_password":true,"needs_password_setup":false,"student_id_number":null,"needs_student_id_setup":false}
+CRITICAL - 2026-01-14 14:52:58 --> [VEHICLE_PASS_STORE] POST Data: {"csrf_token_name":"d6c96203dc6a43ce4583a355ce52a67e","applicant_type":"visitor","applicant_name":"Kathleen Tess Intia Hugo","applicant_name_verified":"Kathleen Tess Intia Hugo","applicant_dob":"2004-06-03","applicant_dob_verified":"2004-06-03","id_expiry":"2027-06-03","id_expiry_verified":"2027-06-03","license_number":"E07-23-000013","license_number_verified":"E07-23-000013","address":"Zone 6, Goyudan, Bato, Camarines Sur","address_verified":"Zone 6, Goyudan, Bato, Camarines Sur","vehicle_type":"motorcycle","vehicle_make":"KYMCO","vehicle_model":"Civic","vehicle_year":"2003","vehicle_color":"Black","plate_number":"TG6288","plate_number_verified":"","dpa_agreement":"on"}
+CRITICAL - 2026-01-14 14:52:58 --> [VEHICLE_PASS_STORE] Files: ["or_document","cr_document","id_document","student_id_scan"]
+ERROR - 2026-01-14 15:31:34 --> [PHP WARNING] chmod(): Operation not permitted
+Context: {
+    "file": "\/var\/www\/html\/app\/Services\/ImageService.php",
+    "line": 518,
+    "severity": 2,
+    "timestamp": "2026-01-14 15:31:33"
+}
+ERROR - 2026-01-14 15:37:12 --> mysqli_sql_exception: Unknown column 'status' in 'where clause' in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(327): mysqli->query('\n            SE...', 0)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\n            SE...')
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\n            SE...')
+#3 /var/www/html/app/Controllers/Admin/Dashboard.php(577): CodeIgniter\Database\BaseConnection->query('\n            SE...')
+#4 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-01-14 15:37:12 --> [EXCEPTION] Error: Call to a member function getRow() on bool
+Context: {
+    "exception_class": "Error",
+    "message": "Call to a member function getRow() on bool",
+    "code": 0,
+    "file": "\/var\/www\/html\/app\/Controllers\/Admin\/Dashboard.php",
+    "line": 581,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Admin\\Dashboard->getQuickStats()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Admin\\Dashboard))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#5 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#6 {main}",
+    "timestamp": "2026-01-14 15:37:12",
+    "url": "\/admin\/dashboard\/quick-stats",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 15:37:12 --> ErrorException: Uncaught Error: Call to a member function getRow() on bool in /var/www/html/app/Controllers/Admin/Dashboard.php:581
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#2 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+  thrown
+[Method: GET, Route: admin/dashboard/quick-stats]
+in APPPATH/Controllers/Admin/Dashboard.php on line 581.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-01-14 15:42:12 --> mysqli_sql_exception: Unknown column 'status' in 'where clause' in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(327): mysqli->query('\n            SE...', 0)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\n            SE...')
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\n            SE...')
+#3 /var/www/html/app/Controllers/Admin/Dashboard.php(577): CodeIgniter\Database\BaseConnection->query('\n            SE...')
+#4 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-01-14 15:42:12 --> [EXCEPTION] Error: Call to a member function getRow() on bool
+Context: {
+    "exception_class": "Error",
+    "message": "Call to a member function getRow() on bool",
+    "code": 0,
+    "file": "\/var\/www\/html\/app\/Controllers\/Admin\/Dashboard.php",
+    "line": 581,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Admin\\Dashboard->getQuickStats()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Admin\\Dashboard))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#5 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#6 {main}",
+    "timestamp": "2026-01-14 15:42:12",
+    "url": "\/admin\/dashboard\/quick-stats",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 15:42:12 --> ErrorException: Uncaught Error: Call to a member function getRow() on bool in /var/www/html/app/Controllers/Admin/Dashboard.php:581
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#2 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+  thrown
+[Method: GET, Route: admin/dashboard/quick-stats]
+in APPPATH/Controllers/Admin/Dashboard.php on line 581.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-01-14 15:47:12 --> mysqli_sql_exception: Unknown column 'status' in 'where clause' in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(327): mysqli->query('\n            SE...', 0)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\n            SE...')
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\n            SE...')
+#3 /var/www/html/app/Controllers/Admin/Dashboard.php(577): CodeIgniter\Database\BaseConnection->query('\n            SE...')
+#4 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-01-14 15:47:12 --> [EXCEPTION] Error: Call to a member function getRow() on bool
+Context: {
+    "exception_class": "Error",
+    "message": "Call to a member function getRow() on bool",
+    "code": 0,
+    "file": "\/var\/www\/html\/app\/Controllers\/Admin\/Dashboard.php",
+    "line": 581,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Admin\\Dashboard->getQuickStats()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Admin\\Dashboard))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#5 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#6 {main}",
+    "timestamp": "2026-01-14 15:47:12",
+    "url": "\/admin\/dashboard\/quick-stats",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 15:47:12 --> ErrorException: Uncaught Error: Call to a member function getRow() on bool in /var/www/html/app/Controllers/Admin/Dashboard.php:581
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#2 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+  thrown
+[Method: GET, Route: admin/dashboard/quick-stats]
+in APPPATH/Controllers/Admin/Dashboard.php on line 581.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-01-14 15:52:12 --> mysqli_sql_exception: Unknown column 'status' in 'where clause' in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(327): mysqli->query('\n            SE...', 0)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\n            SE...')
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\n            SE...')
+#3 /var/www/html/app/Controllers/Admin/Dashboard.php(577): CodeIgniter\Database\BaseConnection->query('\n            SE...')
+#4 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-01-14 15:52:12 --> [EXCEPTION] Error: Call to a member function getRow() on bool
+Context: {
+    "exception_class": "Error",
+    "message": "Call to a member function getRow() on bool",
+    "code": 0,
+    "file": "\/var\/www\/html\/app\/Controllers\/Admin\/Dashboard.php",
+    "line": 581,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Admin\\Dashboard->getQuickStats()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Admin\\Dashboard))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#5 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#6 {main}",
+    "timestamp": "2026-01-14 15:52:12",
+    "url": "\/admin\/dashboard\/quick-stats",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 15:52:12 --> ErrorException: Uncaught Error: Call to a member function getRow() on bool in /var/www/html/app/Controllers/Admin/Dashboard.php:581
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#2 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+  thrown
+[Method: GET, Route: admin/dashboard/quick-stats]
+in APPPATH/Controllers/Admin/Dashboard.php on line 581.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-14 15:56:32 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-14 15:56:32",
+    "url": "\/auth\/login",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 15:56:32 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: auth/login]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-01-14 15:57:11 --> mysqli_sql_exception: Unknown column 'status' in 'where clause' in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(327): mysqli->query('\n            SE...', 0)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\n            SE...')
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\n            SE...')
+#3 /var/www/html/app/Controllers/Admin/Dashboard.php(577): CodeIgniter\Database\BaseConnection->query('\n            SE...')
+#4 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-01-14 15:57:11 --> [EXCEPTION] Error: Call to a member function getRow() on bool
+Context: {
+    "exception_class": "Error",
+    "message": "Call to a member function getRow() on bool",
+    "code": 0,
+    "file": "\/var\/www\/html\/app\/Controllers\/Admin\/Dashboard.php",
+    "line": 581,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Admin\\Dashboard->getQuickStats()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Admin\\Dashboard))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#5 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#6 {main}",
+    "timestamp": "2026-01-14 15:57:11",
+    "url": "\/admin\/dashboard\/quick-stats",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 15:57:11 --> ErrorException: Uncaught Error: Call to a member function getRow() on bool in /var/www/html/app/Controllers/Admin/Dashboard.php:581
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#2 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+  thrown
+[Method: GET, Route: admin/dashboard/quick-stats]
+in APPPATH/Controllers/Admin/Dashboard.php on line 581.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-01-14 16:02:11 --> mysqli_sql_exception: Unknown column 'status' in 'where clause' in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(327): mysqli->query('\n            SE...', 0)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\n            SE...')
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\n            SE...')
+#3 /var/www/html/app/Controllers/Admin/Dashboard.php(577): CodeIgniter\Database\BaseConnection->query('\n            SE...')
+#4 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-01-14 16:02:11 --> [EXCEPTION] Error: Call to a member function getRow() on bool
+Context: {
+    "exception_class": "Error",
+    "message": "Call to a member function getRow() on bool",
+    "code": 0,
+    "file": "\/var\/www\/html\/app\/Controllers\/Admin\/Dashboard.php",
+    "line": 581,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Admin\\Dashboard->getQuickStats()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Admin\\Dashboard))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#5 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#6 {main}",
+    "timestamp": "2026-01-14 16:02:11",
+    "url": "\/admin\/dashboard\/quick-stats",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 16:02:11 --> ErrorException: Uncaught Error: Call to a member function getRow() on bool in /var/www/html/app/Controllers/Admin/Dashboard.php:581
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#2 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+  thrown
+[Method: GET, Route: admin/dashboard/quick-stats]
+in APPPATH/Controllers/Admin/Dashboard.php on line 581.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-01-14 16:07:27 --> mysqli_sql_exception: Unknown column 'status' in 'where clause' in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(327): mysqli->query('\n            SE...', 0)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\n            SE...')
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\n            SE...')
+#3 /var/www/html/app/Controllers/Admin/Dashboard.php(577): CodeIgniter\Database\BaseConnection->query('\n            SE...')
+#4 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-01-14 16:07:27 --> [EXCEPTION] Error: Call to a member function getRow() on bool
+Context: {
+    "exception_class": "Error",
+    "message": "Call to a member function getRow() on bool",
+    "code": 0,
+    "file": "\/var\/www\/html\/app\/Controllers\/Admin\/Dashboard.php",
+    "line": 581,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Admin\\Dashboard->getQuickStats()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Admin\\Dashboard))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#5 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#6 {main}",
+    "timestamp": "2026-01-14 16:07:27",
+    "url": "\/admin\/dashboard\/quick-stats",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 16:07:28 --> ErrorException: Uncaught Error: Call to a member function getRow() on bool in /var/www/html/app/Controllers/Admin/Dashboard.php:581
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#2 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+  thrown
+[Method: GET, Route: admin/dashboard/quick-stats]
+in APPPATH/Controllers/Admin/Dashboard.php on line 581.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-01-14 16:12:33 --> mysqli_sql_exception: Unknown column 'status' in 'where clause' in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(327): mysqli->query('\n            SE...', 0)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\n            SE...')
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\n            SE...')
+#3 /var/www/html/app/Controllers/Admin/Dashboard.php(577): CodeIgniter\Database\BaseConnection->query('\n            SE...')
+#4 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-01-14 16:12:33 --> [EXCEPTION] Error: Call to a member function getRow() on bool
+Context: {
+    "exception_class": "Error",
+    "message": "Call to a member function getRow() on bool",
+    "code": 0,
+    "file": "\/var\/www\/html\/app\/Controllers\/Admin\/Dashboard.php",
+    "line": 581,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Admin\\Dashboard->getQuickStats()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Admin\\Dashboard))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#5 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#6 {main}",
+    "timestamp": "2026-01-14 16:12:33",
+    "url": "\/admin\/dashboard\/quick-stats",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 16:12:33 --> ErrorException: Uncaught Error: Call to a member function getRow() on bool in /var/www/html/app/Controllers/Admin/Dashboard.php:581
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#2 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+  thrown
+[Method: GET, Route: admin/dashboard/quick-stats]
+in APPPATH/Controllers/Admin/Dashboard.php on line 581.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-01-14 16:17:38 --> mysqli_sql_exception: Unknown column 'status' in 'where clause' in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(327): mysqli->query('\n            SE...', 0)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\n            SE...')
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\n            SE...')
+#3 /var/www/html/app/Controllers/Admin/Dashboard.php(577): CodeIgniter\Database\BaseConnection->query('\n            SE...')
+#4 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-01-14 16:17:38 --> [EXCEPTION] Error: Call to a member function getRow() on bool
+Context: {
+    "exception_class": "Error",
+    "message": "Call to a member function getRow() on bool",
+    "code": 0,
+    "file": "\/var\/www\/html\/app\/Controllers\/Admin\/Dashboard.php",
+    "line": 581,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Admin\\Dashboard->getQuickStats()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Admin\\Dashboard))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#5 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#6 {main}",
+    "timestamp": "2026-01-14 16:17:38",
+    "url": "\/admin\/dashboard\/quick-stats",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 16:17:38 --> ErrorException: Uncaught Error: Call to a member function getRow() on bool in /var/www/html/app/Controllers/Admin/Dashboard.php:581
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#2 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+  thrown
+[Method: GET, Route: admin/dashboard/quick-stats]
+in APPPATH/Controllers/Admin/Dashboard.php on line 581.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-01-14 16:22:43 --> mysqli_sql_exception: Unknown column 'status' in 'where clause' in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(327): mysqli->query('\n            SE...', 0)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\n            SE...')
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\n            SE...')
+#3 /var/www/html/app/Controllers/Admin/Dashboard.php(577): CodeIgniter\Database\BaseConnection->query('\n            SE...')
+#4 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-01-14 16:22:43 --> [EXCEPTION] Error: Call to a member function getRow() on bool
+Context: {
+    "exception_class": "Error",
+    "message": "Call to a member function getRow() on bool",
+    "code": 0,
+    "file": "\/var\/www\/html\/app\/Controllers\/Admin\/Dashboard.php",
+    "line": 581,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Admin\\Dashboard->getQuickStats()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Admin\\Dashboard))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#5 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#6 {main}",
+    "timestamp": "2026-01-14 16:22:43",
+    "url": "\/admin\/dashboard\/quick-stats",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 16:22:43 --> ErrorException: Uncaught Error: Call to a member function getRow() on bool in /var/www/html/app/Controllers/Admin/Dashboard.php:581
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#2 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+  thrown
+[Method: GET, Route: admin/dashboard/quick-stats]
+in APPPATH/Controllers/Admin/Dashboard.php on line 581.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-01-14 16:27:47 --> mysqli_sql_exception: Unknown column 'status' in 'where clause' in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(327): mysqli->query('\n            SE...', 0)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\n            SE...')
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\n            SE...')
+#3 /var/www/html/app/Controllers/Admin/Dashboard.php(577): CodeIgniter\Database\BaseConnection->query('\n            SE...')
+#4 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-01-14 16:27:47 --> [EXCEPTION] Error: Call to a member function getRow() on bool
+Context: {
+    "exception_class": "Error",
+    "message": "Call to a member function getRow() on bool",
+    "code": 0,
+    "file": "\/var\/www\/html\/app\/Controllers\/Admin\/Dashboard.php",
+    "line": 581,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Admin\\Dashboard->getQuickStats()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Admin\\Dashboard))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#5 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#6 {main}",
+    "timestamp": "2026-01-14 16:27:47",
+    "url": "\/admin\/dashboard\/quick-stats",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 16:27:48 --> ErrorException: Uncaught Error: Call to a member function getRow() on bool in /var/www/html/app/Controllers/Admin/Dashboard.php:581
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#2 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+  thrown
+[Method: GET, Route: admin/dashboard/quick-stats]
+in APPPATH/Controllers/Admin/Dashboard.php on line 581.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-01-14 16:32:15 --> mysqli_sql_exception: Unknown column 'status' in 'where clause' in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(327): mysqli->query('\n            SE...', 0)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\n            SE...')
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\n            SE...')
+#3 /var/www/html/app/Controllers/Admin/Dashboard.php(577): CodeIgniter\Database\BaseConnection->query('\n            SE...')
+#4 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-01-14 16:32:15 --> [EXCEPTION] Error: Call to a member function getRow() on bool
+Context: {
+    "exception_class": "Error",
+    "message": "Call to a member function getRow() on bool",
+    "code": 0,
+    "file": "\/var\/www\/html\/app\/Controllers\/Admin\/Dashboard.php",
+    "line": 581,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Admin\\Dashboard->getQuickStats()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Admin\\Dashboard))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#5 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#6 {main}",
+    "timestamp": "2026-01-14 16:32:15",
+    "url": "\/admin\/dashboard\/quick-stats",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 16:32:15 --> ErrorException: Uncaught Error: Call to a member function getRow() on bool in /var/www/html/app/Controllers/Admin/Dashboard.php:581
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#2 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+  thrown
+[Method: GET, Route: admin/dashboard/quick-stats]
+in APPPATH/Controllers/Admin/Dashboard.php on line 581.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-01-14 16:37:16 --> mysqli_sql_exception: Unknown column 'status' in 'where clause' in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(327): mysqli->query('\n            SE...', 0)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\n            SE...')
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\n            SE...')
+#3 /var/www/html/app/Controllers/Admin/Dashboard.php(577): CodeIgniter\Database\BaseConnection->query('\n            SE...')
+#4 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#5 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-01-14 16:37:16 --> [EXCEPTION] Error: Call to a member function getRow() on bool
+Context: {
+    "exception_class": "Error",
+    "message": "Call to a member function getRow() on bool",
+    "code": 0,
+    "file": "\/var\/www\/html\/app\/Controllers\/Admin\/Dashboard.php",
+    "line": 581,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Admin\\Dashboard->getQuickStats()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Admin\\Dashboard))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#4 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#5 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#6 {main}",
+    "timestamp": "2026-01-14 16:37:16",
+    "url": "\/admin\/dashboard\/quick-stats",
+    "method": "GET"
+}
+CRITICAL - 2026-01-14 16:37:16 --> ErrorException: Uncaught Error: Call to a member function getRow() on bool in /var/www/html/app/Controllers/Admin/Dashboard.php:581
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Admin\Dashboard->getQuickStats()
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Admin\Dashboard))
+#2 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+  thrown
+[Method: GET, Route: admin/dashboard/quick-stats]
+in APPPATH/Controllers/Admin/Dashboard.php on line 581.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
