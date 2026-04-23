@@ -1,0 +1,533 @@
+ERROR - 2025-12-10 14:02:38 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 217,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:02:38"
+}
+ERROR - 2025-12-10 14:02:38 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 225,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:02:38"
+}
+ERROR - 2025-12-10 14:02:38 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 226,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:02:38"
+}
+ERROR - 2025-12-10 14:02:38 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 227,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:02:38"
+}
+ERROR - 2025-12-10 14:02:38 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 230,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:02:38"
+}
+ERROR - 2025-12-10 14:02:38 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 231,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:02:38"
+}
+ERROR - 2025-12-10 14:02:42 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 217,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:02:42"
+}
+ERROR - 2025-12-10 14:02:42 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 225,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:02:42"
+}
+ERROR - 2025-12-10 14:02:42 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 226,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:02:42"
+}
+ERROR - 2025-12-10 14:02:42 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 227,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:02:42"
+}
+ERROR - 2025-12-10 14:02:42 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 230,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:02:42"
+}
+ERROR - 2025-12-10 14:02:42 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 231,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:02:42"
+}
+ERROR - 2025-12-10 14:03:16 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 217,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:03:16"
+}
+ERROR - 2025-12-10 14:03:16 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 225,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:03:16"
+}
+ERROR - 2025-12-10 14:03:16 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 226,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:03:16"
+}
+ERROR - 2025-12-10 14:03:16 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 227,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:03:16"
+}
+ERROR - 2025-12-10 14:03:16 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 230,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:03:16"
+}
+ERROR - 2025-12-10 14:03:16 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 231,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:03:16"
+}
+ERROR - 2025-12-10 14:04:05 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 217,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:05"
+}
+ERROR - 2025-12-10 14:04:05 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 225,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:05"
+}
+ERROR - 2025-12-10 14:04:05 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 226,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:05"
+}
+ERROR - 2025-12-10 14:04:05 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 227,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:05"
+}
+ERROR - 2025-12-10 14:04:05 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 230,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:05"
+}
+ERROR - 2025-12-10 14:04:05 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 231,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:05"
+}
+ERROR - 2025-12-10 14:04:18 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 217,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:18"
+}
+ERROR - 2025-12-10 14:04:18 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 225,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:18"
+}
+ERROR - 2025-12-10 14:04:18 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 226,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:18"
+}
+ERROR - 2025-12-10 14:04:18 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 227,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:18"
+}
+ERROR - 2025-12-10 14:04:18 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 230,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:18"
+}
+ERROR - 2025-12-10 14:04:18 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 231,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:18"
+}
+ERROR - 2025-12-10 14:04:19 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 217,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:19"
+}
+ERROR - 2025-12-10 14:04:19 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 225,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:19"
+}
+ERROR - 2025-12-10 14:04:19 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 226,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:19"
+}
+ERROR - 2025-12-10 14:04:19 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 227,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:19"
+}
+ERROR - 2025-12-10 14:04:19 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 230,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:19"
+}
+ERROR - 2025-12-10 14:04:19 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 231,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:19"
+}
+ERROR - 2025-12-10 14:04:20 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 217,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:20"
+}
+ERROR - 2025-12-10 14:04:20 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 225,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:20"
+}
+ERROR - 2025-12-10 14:04:20 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 226,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:20"
+}
+ERROR - 2025-12-10 14:04:20 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 227,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:20"
+}
+ERROR - 2025-12-10 14:04:20 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 230,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:20"
+}
+ERROR - 2025-12-10 14:04:20 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 231,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:04:20"
+}
+ERROR - 2025-12-10 14:05:20 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 217,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:05:20"
+}
+ERROR - 2025-12-10 14:05:20 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 225,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:05:20"
+}
+ERROR - 2025-12-10 14:05:20 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 226,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:05:20"
+}
+ERROR - 2025-12-10 14:05:20 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 227,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:05:20"
+}
+ERROR - 2025-12-10 14:05:20 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 230,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:05:20"
+}
+ERROR - 2025-12-10 14:05:20 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 231,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:05:20"
+}
+ERROR - 2025-12-10 14:07:54 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 217,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:07:54"
+}
+ERROR - 2025-12-10 14:07:54 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 225,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:07:54"
+}
+ERROR - 2025-12-10 14:07:54 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 226,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:07:54"
+}
+ERROR - 2025-12-10 14:07:54 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 227,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:07:54"
+}
+ERROR - 2025-12-10 14:07:54 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 230,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:07:54"
+}
+ERROR - 2025-12-10 14:07:54 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 231,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:07:54"
+}
+ERROR - 2025-12-10 14:10:55 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 217,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:10:55"
+}
+ERROR - 2025-12-10 14:10:55 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 225,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:10:55"
+}
+ERROR - 2025-12-10 14:10:55 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 226,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:10:55"
+}
+ERROR - 2025-12-10 14:10:55 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 227,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:10:55"
+}
+ERROR - 2025-12-10 14:10:55 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 230,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:10:55"
+}
+ERROR - 2025-12-10 14:10:55 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 231,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:10:55"
+}
+ERROR - 2025-12-10 14:14:55 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 217,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:14:55"
+}
+ERROR - 2025-12-10 14:14:55 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 225,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:14:55"
+}
+ERROR - 2025-12-10 14:14:55 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 226,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:14:55"
+}
+ERROR - 2025-12-10 14:14:55 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 227,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:14:55"
+}
+ERROR - 2025-12-10 14:14:55 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 230,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:14:55"
+}
+ERROR - 2025-12-10 14:14:55 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 231,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:14:55"
+}
+ERROR - 2025-12-10 14:16:30 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 217,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:16:30"
+}
+ERROR - 2025-12-10 14:16:30 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 225,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:16:30"
+}
+ERROR - 2025-12-10 14:16:30 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 226,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:16:30"
+}
+ERROR - 2025-12-10 14:16:30 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 227,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:16:30"
+}
+ERROR - 2025-12-10 14:16:30 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 230,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:16:30"
+}
+ERROR - 2025-12-10 14:16:30 --> [PHP WARNING] Trying to access array offset on null
+Context: {
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Debug\/Toolbar.php",
+    "line": 231,
+    "severity": 2,
+    "timestamp": "2025-12-10 14:16:30"
+}
+CRITICAL - 2025-12-10 14:16:58 --> [EXCEPTION] CodeIgniter\View\Exceptions\ViewException: Invalid file: "cashier/layout.php"
+Context: {
+    "exception_class": "CodeIgniter\\View\\Exceptions\\ViewException",
+    "message": "Invalid file: \"cashier\/layout.php\"",
+    "code": 0,
+    "file": "\/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Exceptions\/FrameworkException.php",
+    "line": 39,
+    "trace": "#0 \/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/View\/View.php(214): CodeIgniter\\Exceptions\\FrameworkException::forInvalidFile('cashier\/layout....')\n#1 \/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/View\/View.php(242): CodeIgniter\\View\\View->render('cashier\/layout', Array, true)\n#2 \/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Common.php(1167): CodeIgniter\\View\\View->render('cashier\/pending...', Array, true)\n#3 \/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/app\/Controllers\/Cashier\/Dashboard.php(962): view('cashier\/pending...', Array)\n#4 \/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Cashier\\Dashboard->pendingPayments()\n#5 \/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Cashier\\Dashboard))\n#6 \/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#7 \/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#8 \/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#9 \/home\/vol15_7\/ezyro.com\/ezyro_40558282\/htdocs\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#10 {main}",
+    "timestamp": "2025-12-10 14:16:58",
+    "url": "\/cashier\/pending-payments?type=vehicle_passes",
+    "method": "GET"
+}
+CRITICAL - 2025-12-10 14:16:58 --> ErrorException: Uncaught CodeIgniter\View\Exceptions\ViewException: Invalid file: "cashier/layout.php" in /home/vol15_7/ezyro.com/ezyro_40558282/htdocs/vendor/codeigniter4/framework/system/Exceptions/FrameworkException.php:39
+Stack trace:
+#0 /home/vol15_7/ezyro.com/ezyro_40558282/htdocs/vendor/codeigniter4/framework/system/View/View.php(214): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('cashier/layout....')
+#1 /home/vol15_7/ezyro.com/ezyro_40558282/htdocs/vendor/codeigniter4/framework/system/View/View.php(242): CodeIgniter\View\View->render('cashier/layout', Array, true)
+#2 /home/vol15_7/ezyro.com/ezyro_40558282/htdocs/vendor/codeigniter4/framework/system/Common.php(1167): CodeIgniter\View\View->render('cashier/pending...', Array, true)
+#3 /home/vol15_7/ezyro.com/ezyro_40558282/htdocs/app/Controllers/Cashier/Dashboard.php(962): view('cashier/pending...', Array)
+#4 /home/vol15_7/ezyro.com/ezyro_40558282/htdocs/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Cashier\Dashboard->pendingPayments()
+#5 /home/vol15_7/ezyro.com/ezyro_40558282/htdocs/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Cashier\Dashboard))
+#6 /home/vol15_7/ezyro.com/ezyro_40558282/htdocs/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 /home/vol15_7/ezyro.com/ezyro_40558282/htdocs/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 /home/vol15_7/ezyro.com/ezyro_40558282/htdocs/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 /home/vol15_7/ezyro.com/ezyro_40558282/htdocs/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+  thrown
+[Method: GET, Route: cashier/pending-payments]
+in SYSTEMPATH/Exceptions/FrameworkException.php on line 39.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()

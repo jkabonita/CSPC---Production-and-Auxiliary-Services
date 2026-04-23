@@ -1,0 +1,569 @@
+CRITICAL - 2026-01-13 00:25:23 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Controller or its method is not found: \\App\\Controllers\\Home::get.wellKnown",
+    "code": 404,
+    "file": "C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound('Controller or i...')\n#1 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\public\\index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\rewrite.php(44): require_once('C:\\\\Users\\\\aboni\\\\...')\n#6 {main}",
+    "timestamp": "2026-01-13 00:25:23",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-13 00:25:23 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown in C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php:983
+Stack trace:
+#0 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Controller or i...')
+#1 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#6 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH\CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-13 00:26:57 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Controller or its method is not found: \\App\\Controllers\\Home::get.wellKnown",
+    "code": 404,
+    "file": "C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound('Controller or i...')\n#1 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\public\\index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\rewrite.php(44): require_once('C:\\\\Users\\\\aboni\\\\...')\n#6 {main}",
+    "timestamp": "2026-01-13 00:26:57",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-13 00:26:57 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown in C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php:983
+Stack trace:
+#0 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Controller or i...')
+#1 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#6 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH\CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-01-13 01:01:35 --> Error connecting to the database: mysqli_sql_exception: No such file or directory in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:201
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(201): mysqli->real_connect('p:localhost', 'root', Object(SensitiveParameterValue), 'prodaxsys', 3306, '', 34)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(true)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Model.php(210): CodeIgniter\Database\BaseBuilder->get()
+#5 /var/www/html/vendor/codeigniter4/framework/system/BaseModel.php(611): CodeIgniter\Model->doFind(true, '3')
+#6 /var/www/html/app/Models/StudentModel.php(29): CodeIgniter\BaseModel->find('3')
+#7 /var/www/html/app/Controllers/Student/Dashboard.php(47): App\Models\StudentModel->find('3')
+#8 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Student\Dashboard->index()
+#9 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student\Dashboard))
+#10 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#13 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No such file or directory in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:246
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(true)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Model.php(210): CodeIgniter\Database\BaseBuilder->get()
+#4 /var/www/html/vendor/codeigniter4/framework/system/BaseModel.php(611): CodeIgniter\Model->doFind(true, '3')
+#5 /var/www/html/app/Models/StudentModel.php(29): CodeIgniter\BaseModel->find('3')
+#6 /var/www/html/app/Controllers/Student/Dashboard.php(47): App\Models\StudentModel->find('3')
+#7 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Student\Dashboard->index()
+#8 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student\Dashboard))
+#9 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#11 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-01-13 01:01:35 --> [EXCEPTION] CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No such file or directory
+Context: {
+    "exception_class": "CodeIgniter\\Database\\Exceptions\\DatabaseException",
+    "message": "Unable to connect to the database.\nMain connection [MySQLi]: No such file or directory",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Database\/BaseConnection.php",
+    "line": 465,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Database\/BaseConnection.php(614): CodeIgniter\\Database\\BaseConnection->initialize()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Database\/BaseBuilder.php(1649): CodeIgniter\\Database\\BaseConnection->query('SELECT *\\nFROM `...', Array, false)\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Model.php(210): CodeIgniter\\Database\\BaseBuilder->get()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/BaseModel.php(611): CodeIgniter\\Model->doFind(true, '3')\n#4 \/var\/www\/html\/app\/Models\/StudentModel.php(29): CodeIgniter\\BaseModel->find('3')\n#5 \/var\/www\/html\/app\/Controllers\/Student\/Dashboard.php(47): App\\Models\\StudentModel->find('3')\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Student\\Dashboard->index()\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Student\\Dashboard))\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#9 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#10 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#11 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#12 {main}",
+    "timestamp": "2026-01-13 01:01:35",
+    "url": "\/student\/dashboard",
+    "method": "GET"
+}
+CRITICAL - 2026-01-13 01:01:35 --> ErrorException: Uncaught CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No such file or directory in /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php:465
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Model.php(210): CodeIgniter\Database\BaseBuilder->get()
+#3 /var/www/html/vendor/codeigniter4/framework/system/BaseModel.php(611): CodeIgniter\Model->doFind(true, '3')
+#4 /var/www/html/app/Models/StudentModel.php(29): CodeIgniter\BaseModel->find('3')
+#5 /var/www/html/app/Controllers/Student/Dashboard.php(47): App\Models\StudentModel->find('3')
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Student\Dashboard->index()
+#7 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student\Dashboard))
+#8 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 {main}
+  thrown
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/Database/BaseConnection.php on line 465.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-13 01:01:36 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-13 01:01:36",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-13 01:01:36 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-01-13 01:01:50 --> Error connecting to the database: mysqli_sql_exception: No such file or directory in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:201
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(201): mysqli->real_connect('p:localhost', 'root', Object(SensitiveParameterValue), 'prodaxsys', 3306, '', 34)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(true)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Model.php(210): CodeIgniter\Database\BaseBuilder->get()
+#5 /var/www/html/vendor/codeigniter4/framework/system/BaseModel.php(611): CodeIgniter\Model->doFind(true, '3')
+#6 /var/www/html/app/Models/StudentModel.php(29): CodeIgniter\BaseModel->find('3')
+#7 /var/www/html/app/Controllers/Student/Dashboard.php(47): App\Models\StudentModel->find('3')
+#8 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Student\Dashboard->index()
+#9 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student\Dashboard))
+#10 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#13 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No such file or directory in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:246
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(true)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Model.php(210): CodeIgniter\Database\BaseBuilder->get()
+#4 /var/www/html/vendor/codeigniter4/framework/system/BaseModel.php(611): CodeIgniter\Model->doFind(true, '3')
+#5 /var/www/html/app/Models/StudentModel.php(29): CodeIgniter\BaseModel->find('3')
+#6 /var/www/html/app/Controllers/Student/Dashboard.php(47): App\Models\StudentModel->find('3')
+#7 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Student\Dashboard->index()
+#8 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student\Dashboard))
+#9 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#11 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-01-13 01:01:50 --> [EXCEPTION] CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No such file or directory
+Context: {
+    "exception_class": "CodeIgniter\\Database\\Exceptions\\DatabaseException",
+    "message": "Unable to connect to the database.\nMain connection [MySQLi]: No such file or directory",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Database\/BaseConnection.php",
+    "line": 465,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Database\/BaseConnection.php(614): CodeIgniter\\Database\\BaseConnection->initialize()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Database\/BaseBuilder.php(1649): CodeIgniter\\Database\\BaseConnection->query('SELECT *\\nFROM `...', Array, false)\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Model.php(210): CodeIgniter\\Database\\BaseBuilder->get()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/BaseModel.php(611): CodeIgniter\\Model->doFind(true, '3')\n#4 \/var\/www\/html\/app\/Models\/StudentModel.php(29): CodeIgniter\\BaseModel->find('3')\n#5 \/var\/www\/html\/app\/Controllers\/Student\/Dashboard.php(47): App\\Models\\StudentModel->find('3')\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Student\\Dashboard->index()\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Student\\Dashboard))\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#9 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#10 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#11 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#12 {main}",
+    "timestamp": "2026-01-13 01:01:50",
+    "url": "\/student\/dashboard",
+    "method": "GET"
+}
+CRITICAL - 2026-01-13 01:01:50 --> ErrorException: Uncaught CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No such file or directory in /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php:465
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Model.php(210): CodeIgniter\Database\BaseBuilder->get()
+#3 /var/www/html/vendor/codeigniter4/framework/system/BaseModel.php(611): CodeIgniter\Model->doFind(true, '3')
+#4 /var/www/html/app/Models/StudentModel.php(29): CodeIgniter\BaseModel->find('3')
+#5 /var/www/html/app/Controllers/Student/Dashboard.php(47): App\Models\StudentModel->find('3')
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Student\Dashboard->index()
+#7 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student\Dashboard))
+#8 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 {main}
+  thrown
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/Database/BaseConnection.php on line 465.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-13 01:01:52 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Controller or its method is not found: \\App\\Controllers\\Home::get.wellKnown",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound('Controller or i...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-13 01:01:52",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-13 01:01:52 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Controller or i...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-01-13 01:01:59 --> Error connecting to the database: mysqli_sql_exception: No such file or directory in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:201
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(201): mysqli->real_connect('p:localhost', 'root', Object(SensitiveParameterValue), 'prodaxsys', 3306, '', 34)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(true)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Model.php(210): CodeIgniter\Database\BaseBuilder->get()
+#5 /var/www/html/vendor/codeigniter4/framework/system/BaseModel.php(611): CodeIgniter\Model->doFind(true, '3')
+#6 /var/www/html/app/Models/StudentModel.php(29): CodeIgniter\BaseModel->find('3')
+#7 /var/www/html/app/Controllers/Student/Dashboard.php(47): App\Models\StudentModel->find('3')
+#8 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Student\Dashboard->index()
+#9 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student\Dashboard))
+#10 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#13 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No such file or directory in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:246
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(true)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Model.php(210): CodeIgniter\Database\BaseBuilder->get()
+#4 /var/www/html/vendor/codeigniter4/framework/system/BaseModel.php(611): CodeIgniter\Model->doFind(true, '3')
+#5 /var/www/html/app/Models/StudentModel.php(29): CodeIgniter\BaseModel->find('3')
+#6 /var/www/html/app/Controllers/Student/Dashboard.php(47): App\Models\StudentModel->find('3')
+#7 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Student\Dashboard->index()
+#8 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student\Dashboard))
+#9 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#11 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-01-13 01:01:59 --> [EXCEPTION] CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No such file or directory
+Context: {
+    "exception_class": "CodeIgniter\\Database\\Exceptions\\DatabaseException",
+    "message": "Unable to connect to the database.\nMain connection [MySQLi]: No such file or directory",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Database\/BaseConnection.php",
+    "line": 465,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Database\/BaseConnection.php(614): CodeIgniter\\Database\\BaseConnection->initialize()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Database\/BaseBuilder.php(1649): CodeIgniter\\Database\\BaseConnection->query('SELECT *\\nFROM `...', Array, false)\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Model.php(210): CodeIgniter\\Database\\BaseBuilder->get()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/BaseModel.php(611): CodeIgniter\\Model->doFind(true, '3')\n#4 \/var\/www\/html\/app\/Models\/StudentModel.php(29): CodeIgniter\\BaseModel->find('3')\n#5 \/var\/www\/html\/app\/Controllers\/Student\/Dashboard.php(47): App\\Models\\StudentModel->find('3')\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Student\\Dashboard->index()\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Student\\Dashboard))\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#9 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#10 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#11 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#12 {main}",
+    "timestamp": "2026-01-13 01:01:59",
+    "url": "\/student\/dashboard",
+    "method": "GET"
+}
+CRITICAL - 2026-01-13 01:01:59 --> ErrorException: Uncaught CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No such file or directory in /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php:465
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Model.php(210): CodeIgniter\Database\BaseBuilder->get()
+#3 /var/www/html/vendor/codeigniter4/framework/system/BaseModel.php(611): CodeIgniter\Model->doFind(true, '3')
+#4 /var/www/html/app/Models/StudentModel.php(29): CodeIgniter\BaseModel->find('3')
+#5 /var/www/html/app/Controllers/Student/Dashboard.php(47): App\Models\StudentModel->find('3')
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Student\Dashboard->index()
+#7 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student\Dashboard))
+#8 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 {main}
+  thrown
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/Database/BaseConnection.php on line 465.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-13 01:02:01 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Controller or its method is not found: \\App\\Controllers\\Home::get.wellKnown",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound('Controller or i...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-13 01:02:01",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-13 01:02:01 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Controller or i...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-01-13 01:02:17 --> Error connecting to the database: mysqli_sql_exception: No such file or directory in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:201
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(201): mysqli->real_connect('p:localhost', 'root', Object(SensitiveParameterValue), 'prodaxsys', 3306, '', 34)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(true)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Model.php(210): CodeIgniter\Database\BaseBuilder->get()
+#5 /var/www/html/vendor/codeigniter4/framework/system/BaseModel.php(611): CodeIgniter\Model->doFind(true, '3')
+#6 /var/www/html/app/Models/StudentModel.php(29): CodeIgniter\BaseModel->find('3')
+#7 /var/www/html/app/Controllers/Student/Dashboard.php(47): App\Models\StudentModel->find('3')
+#8 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Student\Dashboard->index()
+#9 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student\Dashboard))
+#10 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#13 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No such file or directory in /var/www/html/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:246
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(true)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#2 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Model.php(210): CodeIgniter\Database\BaseBuilder->get()
+#4 /var/www/html/vendor/codeigniter4/framework/system/BaseModel.php(611): CodeIgniter\Model->doFind(true, '3')
+#5 /var/www/html/app/Models/StudentModel.php(29): CodeIgniter\BaseModel->find('3')
+#6 /var/www/html/app/Controllers/Student/Dashboard.php(47): App\Models\StudentModel->find('3')
+#7 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Student\Dashboard->index()
+#8 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student\Dashboard))
+#9 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#11 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-01-13 01:02:17 --> [EXCEPTION] CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No such file or directory
+Context: {
+    "exception_class": "CodeIgniter\\Database\\Exceptions\\DatabaseException",
+    "message": "Unable to connect to the database.\nMain connection [MySQLi]: No such file or directory",
+    "code": 0,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Database\/BaseConnection.php",
+    "line": 465,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Database\/BaseConnection.php(614): CodeIgniter\\Database\\BaseConnection->initialize()\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Database\/BaseBuilder.php(1649): CodeIgniter\\Database\\BaseConnection->query('SELECT *\\nFROM `...', Array, false)\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Model.php(210): CodeIgniter\\Database\\BaseBuilder->get()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/BaseModel.php(611): CodeIgniter\\Model->doFind(true, '3')\n#4 \/var\/www\/html\/app\/Models\/StudentModel.php(29): CodeIgniter\\BaseModel->find('3')\n#5 \/var\/www\/html\/app\/Controllers\/Student\/Dashboard.php(47): App\\Models\\StudentModel->find('3')\n#6 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(933): App\\Controllers\\Student\\Dashboard->index()\n#7 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(507): CodeIgniter\\CodeIgniter->runController(Object(App\\Controllers\\Student\\Dashboard))\n#8 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(354): CodeIgniter\\CodeIgniter->handleRequest(NULL, Object(Config\\Cache), false)\n#9 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#10 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#11 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#12 {main}",
+    "timestamp": "2026-01-13 01:02:17",
+    "url": "\/student\/dashboard",
+    "method": "GET"
+}
+CRITICAL - 2026-01-13 01:02:17 --> ErrorException: Uncaught CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No such file or directory in /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php:465
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#1 /var/www/html/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Model.php(210): CodeIgniter\Database\BaseBuilder->get()
+#3 /var/www/html/vendor/codeigniter4/framework/system/BaseModel.php(611): CodeIgniter\Model->doFind(true, '3')
+#4 /var/www/html/app/Models/StudentModel.php(29): CodeIgniter\BaseModel->find('3')
+#5 /var/www/html/app/Controllers/Student/Dashboard.php(47): App\Models\StudentModel->find('3')
+#6 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(933): App\Controllers\Student\Dashboard->index()
+#7 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Student\Dashboard))
+#8 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 {main}
+  thrown
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/Database/BaseConnection.php on line 465.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-13 01:02:17 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Controller or its method is not found: \\App\\Controllers\\Home::get.wellKnown",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound('Controller or i...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-13 01:02:17",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-13 01:02:17 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Controller or i...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-13 01:02:52 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Controller or its method is not found: \\App\\Controllers\\Home::get.wellKnown",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound('Controller or i...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-13 01:02:52",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-13 01:02:52 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Controller or i...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-13 01:03:08 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Controller or its method is not found: \\App\\Controllers\\Home::get.wellKnown",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound('Controller or i...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-13 01:03:08",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-13 01:03:08 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Controller or i...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-13 01:03:15 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Controller or its method is not found: \\App\\Controllers\\Home::get.wellKnown",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound('Controller or i...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-13 01:03:14",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-13 01:03:15 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Controller or i...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-13 01:03:31 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Controller or its method is not found: \\App\\Controllers\\Home::get.wellKnown",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound('Controller or i...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-13 01:03:31",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-13 01:03:31 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Controller or i...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-13 01:03:54 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Controller or its method is not found: \\App\\Controllers\\Home::get.wellKnown",
+    "code": 404,
+    "file": "\/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound('Controller or i...')\n#1 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 \/var\/www\/html\/vendor\/codeigniter4\/framework\/system\/Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 \/var\/www\/html\/public\/index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 {main}",
+    "timestamp": "2026-01-13 01:03:54",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-13 01:03:54 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown in /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php:983
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Controller or i...')
+#1 /var/www/html/vendor/codeigniter4/framework/system/CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-13 09:36:07 --> ErrorException: include_once(/var/www/html/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory
+[Method: GET, Route: /]
+in SYSTEMPATH\Common.php on line 641.
+ 1 SYSTEMPATH\Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(/var/www/html/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory', 'C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Common.php', 641)
+ 2 SYSTEMPATH\Common.php(641): include_once()
+ 3 SYSTEMPATH\Autoloader\Autoloader.php(504): helper([...])
+ 4 SYSTEMPATH\Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(false)
+ 5 SYSTEMPATH\Boot.php(127): CodeIgniter\Boot::initializeKint()
+ 6 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+CRITICAL - 2026-01-13 09:36:07 --> ErrorException: Uncaught ErrorException: Undefined array key "args" in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php:445
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(445): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array...', 'C:\\Users\\aboni\\...', 445)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(419): CodeIgniter\Debug\Exceptions->maskSensitiveData(Array, Array)
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(392): CodeIgniter\Debug\Exceptions->collectVars(Object(ErrorException), 500)
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(399): CodeIgniter\Debug\Exceptions->CodeIgniter\Debug\{closure}()
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(194): CodeIgniter\Debug\Exceptions->render(Object(ErrorException), 500)
+#5 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(ErrorException))
+#6 {main}
+  thrown
+【Previous Exception】
+ErrorException
+include_once(/var/www/html/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(/v...', 'C:\\Users\\aboni\\...', 641)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Common.php(641): include_once()
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Autoloader\Autoloader.php(504): helper(Array)
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(false)
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(127): CodeIgniter\Boot::initializeKint()
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#6 {main}
+[Method: GET, Route: /]
+in SYSTEMPATH\Debug\Exceptions.php on line 445.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-01-13 22:04:43 --> [VERIFY FAIL] No matching record found for UserID: 1, Code: 916412, Email: abonita.jancee@gmail.com
+ERROR - 2026-01-13 22:04:44 --> [VERIFY FAIL] No matching record found for UserID: 1, Code: 916412, Email: abonita.jancee@gmail.com
+ERROR - 2026-01-13 22:04:53 --> Verification session expired - no user ID in session

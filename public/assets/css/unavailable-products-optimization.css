@@ -1,0 +1,386 @@
+/* 
+===============================================
+UNAVAILABLE PRODUCTS LAYOUT OPTIMIZATION
+===============================================
+Optimized CSS for better visual representation of unavailable products
+*/
+
+/* Base unavailable product styling */
+.product-card.unavailable {
+    position: relative;
+    opacity: 0.7;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card.unavailable:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+/* Unavailable overlay effect */
+.product-card.unavailable::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(156, 163, 175, 0.1) 0%, rgba(107, 114, 128, 0.1) 100%);
+    border-radius: 12px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Unavailable badge - top right positioning */
+.unavailable-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    z-index: 2;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(8px);
+}
+
+/* Temporarily unavailable badge - distinct styling */
+.temporarily-unavailable-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    z-index: 2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(8px);
+    max-width: calc(100% - 16px);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Image desaturation and overlay for unavailable products */
+.product-card.unavailable .product-image {
+    filter: grayscale(40%) brightness(0.9);
+    transition: filter 0.3s ease;
+}
+
+.product-card.unavailable:hover .product-image {
+    filter: grayscale(20%) brightness(1);
+}
+
+/* Product image container positioning */
+.product-image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+/* Price styling for unavailable products */
+.product-card.unavailable .product-price {
+    color: #6b7280;
+    text-decoration: line-through;
+}
+
+.product-card.unavailable .price-badge {
+    background: linear-gradient(135deg, #9ca3af, #6b7280);
+    opacity: 0.8;
+}
+
+/* Button styling for unavailable products */
+.unavailable-product-button {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
+}
+
+.unavailable-product-button:hover {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(245, 158, 11, 0.3);
+}
+
+.unavailable-product-button:active {
+    transform: translateY(0);
+}
+
+/* Status indicator dots */
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-indicator.unavailable {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-indicator.out-of-stock {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.status-indicator.in-stock {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.status-dot.unavailable {
+    background-color: #f59e0b;
+}
+
+.status-dot.out-of-stock {
+    background-color: #ef4444;
+}
+
+.status-dot.in-stock {
+    background-color: #10b981;
+}
+
+/* Product card content adjustments */
+.product-card.unavailable .product-title {
+    color: #6b7280;
+}
+
+.product-card.unavailable .product-description {
+    color: #9ca3af;
+}
+
+/* Improved price display */
+.product-price {
+    display: block;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: visible;
+}
+
+/* Ensure price badge doesn't overlap */
+.price-badge {
+    max-width: fit-content;
+    white-space: nowrap;
+}
+
+/* Better responsive price layout */
+@media (max-width: 640px) {
+    .product-price {
+        font-size: 1.25rem !important;
+    }
+}
+
+/* Quick actions overlay for unavailable products */
+.product-card.unavailable .quick-actions {
+    background: rgba(249, 250, 251, 0.95);
+    backdrop-filter: blur(8px);
+}
+
+/* Pre-order button styling */
+.pre-order-button {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.pre-order-button:hover {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    transform: scale(1.05);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 640px) {
+    .temporarily-unavailable-badge {
+        font-size: 9px;
+        padding: 4px 6px;
+        max-width: calc(100% - 12px);
+    }
+    
+    .unavailable-badge {
+        font-size: 9px;
+        padding: 3px 6px;
+    }
+    
+    .unavailable-product-button {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}
+
+/* Animation for unavailable badge */
+@keyframes unavailablePulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.temporarily-unavailable-badge,
+.unavailable-badge {
+    animation: unavailablePulse 2s ease-in-out infinite;
+}
+
+/* Grid layout optimization for unavailable products */
+.products-grid .product-card.unavailable {
+    order: 1; /* Push unavailable products to the end */
+}
+
+.products-grid .product-card:not(.unavailable) {
+    order: 0; /* Keep available products first */
+}
+
+/* Focus and accessibility improvements */
+.product-card.unavailable:focus-within {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+.unavailable-product-button:focus {
+    outline: 2px solid #fbbf24;
+    outline-offset: 2px;
+}
+
+/* Test button hiding (production ready) */
+.product-card .test-button {
+    display: none !important;
+}
+
+/* Debug mode - only show test buttons when explicitly enabled */
+body.debug-mode .product-card .test-button {
+    display: block !important;
+}
+
+/* Improved spacing for unavailable products */
+.product-card.unavailable .product-info {
+    padding-top: 12px;
+}
+
+/* Better visual hierarchy for unavailable products */
+.product-card.unavailable .product-category {
+    background-color: #f3f4f6;
+    color: #6b7280;
+}
+
+/* Stock warning for low stock items */
+.stock-warning {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+}
+
+/* Notification badge for pre-orders */
+.pre-order-notification {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #ef4444;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+/* Enhanced hover effects for unavailable products */
+.product-card.unavailable:hover .temporarily-unavailable-badge {
+    transform: scale(1.05);
+}
+
+.product-card.unavailable:hover .unavailable-badge {
+    transform: scale(1.05);
+}
+
+/* Improved loading states */
+.product-button-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.product-button-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .product-card.unavailable::before {
+        background: linear-gradient(135deg, rgba(55, 65, 81, 0.2) 0%, rgba(31, 41, 55, 0.2) 100%);
+    }
+    
+    .status-indicator.unavailable {
+        background-color: #451a03;
+        color: #fbbf24;
+    }
+    
+    .product-card.unavailable .product-title {
+        color: #9ca3af;
+    }
+}

@@ -1,0 +1,51 @@
+# Version control
+.git
+.gitignore
+.github
+
+# IDE files
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files (will be handled separately)
+.env.example
+
+# Logs
+*.log
+writable/logs/*
+!writable/logs/.gitkeep
+
+# Cache
+writable/cache/*
+!writable/cache/.gitkeep
+writable/session/*
+!writable/session/.gitkeep
+
+# Dependencies
+vendor/.git
+node_modules
+
+# Documentation
+README.md
+CHANGELOG.md
+LICENSE
+
+# Docker files (avoid recursion)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Large upload directories (mount as volumes instead)
+public/uploads/*
+
+# Tests
+tests
+phpunit.xml
+.phpunit.result.cache

@@ -1,0 +1,789 @@
+<?php
+
+namespace App\Controllers\Student;
+
+use App\Controllers\BaseController;
+use App\Models\ProductModel;
+use App\Models\CategoryModel;
+use App\Models\ShoppingCartModel;
+use App\Models\OrderModel;
+use App\Models\OrderItemModel;
+use App\Models\StudentModel;
+use App\Models\FeaturedBannerModel;
+use App\Services\QRCodeService;
+use App\Services\ActivityLogger;
+
+class Shopping extends BaseController
+{
+    protected $session;
+    protected $productModel;
+    protected $categoryModel;
+    protected $cartModel;
+    protected $orderModel;
+    protected $orderItemModel;
+    protected $studentModel;
+    protected $qrCodeService;
+    protected $featuredBannerModel;
+    protected $activityLogger;
+
+    public function __construct()
+    {
+        // Load the product image helper
+        helper('ProductImage');
+        
+        $this->session = session();
+        $this->productModel = new ProductModel();
+        $this->categoryModel = new CategoryModel();
+        $this->cartModel = new ShoppingCartModel();
+        $this->orderModel = new OrderModel();
+        $this->orderItemModel = new OrderItemModel();
+        $this->studentModel = new StudentModel();
+        $this->qrCodeService = new QRCodeService();
+        $this->featuredBannerModel = new FeaturedBannerModel();
+        $this->activityLogger = new ActivityLogger();
+    }
+
+    public function index()
+    {
+        // Get more products for landing page (16 for better grid display)
+        // Include inactive products so students can see them but know they're unavailable
+        $products = $this->productModel->getProductsWithCategory(16, true);
+        $categories = $this->categoryModel->getCategoriesWithProductCount();
+        
+        // Get featured banners (max 3)
+        $featuredBanners = $this->featuredBannerModel->getActiveBanners(3);
+        
+        $cartCount = 0;
+        if ($this->isStudentLoggedIn()) {
+            $cartCount = $this->cartModel->getCartItemCount($this->session->get('student_id'));
+        }
+
+        // Calculate some stats for landing page
+        $totalProducts = count($products);
+        $inStockProducts = count(array_filter($products, function($product) {
+            return $product['stock'] > 0 && $product['status'] === 'active';
+        }));
+
+        return view('student/shopping/products', [
+            'title' => 'Shop PRODAXSYS - Quality Products Online | Campus Store',
+            'page_title' => 'Shop PRODAXSYS - Campus Store',
+            'products' => $products,
+            'categories' => $categories,
+            'featuredBanners' => $featuredBanners,
+            'cartCount' => $cartCount,
+            'totalProducts' => $totalProducts,
+            'inStockProducts' => $inStockProducts,
+            'meta_description' => 'Your modern campus store experience. Shop quality products with easy QR checkout and convenient campus pickup from PRODAXSYS.',
+            'meta_keywords' => 'PRODAXSYS, campus store, online shopping, QR payment, student portal, electronics, books, stationery, campus pickup'
+        ]);
+    }
+
+    public function category($categoryId)
+    {
+        $category = $this->categoryModel->find($categoryId);
+        if (!$category) {
+            return redirect()->to('/')->with('error', 'Category not found.');
+        }
+
+        // Include inactive products in category view
+        $products = $this->productModel->getProductsByCategory($categoryId, null, true);
+        $categories = $this->categoryModel->getCategoriesWithProductCount();
+        
+        $cartCount = 0;
+        if ($this->isStudentLoggedIn()) {
+            $cartCount = $this->cartModel->getCartItemCount($this->session->get('student_id'));
+        }
+
+        return view('student/shopping/category', [
+            'title' => $category['name'] . ' - ProdAxSys Shop',
+            'products' => $products,
+            'categories' => $categories,
+            'currentCategory' => $category,
+            'cartCount' => $cartCount
+        ]);
+    }
+
+    public function product($id)
+    {
+        // Include inactive products in single product view so students can see details
+        $product = $this->productModel->getProductWithCategory($id, true);
+        if (!$product) {
+            return redirect()->to('/')->with('error', 'Product not found.');
+        }
+
+        $relatedProducts = $this->productModel->getProductsByCategory($product['category_id'], 4);
+        
+        // Get purchase count for this product
+        $purchaseCount = $this->productModel->getProductPurchaseCount($id);
+        
+        $cartCount = 0;
+        if ($this->isStudentLoggedIn()) {
+            $cartCount = $this->cartModel->getCartItemCount($this->session->get('student_id'));
+        }
+
+        return view('student/shopping/product', [
+            'title' => $product['name'] . ' - ProdAxSys Shop',
+            'product' => $product,
+            'relatedProducts' => $relatedProducts,
+            'cartCount' => $cartCount,
+            'purchaseCount' => $purchaseCount
+        ]);
+    }
+
+    public function addToCart()
+    {
+        if (!$this->isStudentLoggedIn()) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Please login to add items to cart.',
+                'redirect' => '/login'
+            ]);
+        }
+
+        $productId = $this->request->getPost('product_id');
+        $quantity = $this->request->getPost('quantity') ?? 1;
+        $studentId = $this->session->get('student_id');
+
+        $product = $this->productModel->find($productId);
+        if (!$product || $product['status'] !== 'active') {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Product not found or unavailable.'
+            ]);
+        }
+
+        if ($product['stock'] < $quantity) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Insufficient stock available.'
+            ]);
+        }
+
+        if ($this->cartModel->addToCart($studentId, $productId, $quantity)) {
+            // Log activity
+            try {
+                $this->activityLogger->logAddToCart(
+                    $studentId,
+                    $productId,
+                    $product['name'],
+                    $quantity,
+                    $product['price']
+                );
+            } catch (\Exception $e) {
+                log_message('error', 'Failed to log add to cart activity: ' . $e->getMessage());
+            }
+            
+            $cartCount = $this->cartModel->getCartItemCount($studentId);
+            return $this->response->setJSON([
+                'success' => true,
+                'message' => 'Item added to cart successfully!',
+                'cartCount' => $cartCount
+            ]);
+        } else {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Failed to add item to cart.'
+            ]);
+        }
+    }
+
+    public function cart()
+    {
+        if (!$this->isStudentLoggedIn()) {
+            return redirect()->to('/login');
+        }
+
+        $studentId = $this->session->get('student_id');
+        $cartItems = $this->cartModel->getCartItemsWithProduct($studentId);
+        $cartTotal = $this->cartModel->getCartTotal($studentId);
+        $cartCount = $this->cartModel->getCartItemCount($studentId);
+
+        return view('student/shopping/cart', [
+            'title' => 'Shopping Cart - PRODAXSYS',
+            'cartItems' => $cartItems,
+            'cartTotal' => $cartTotal,
+            'cartCount' => $cartCount
+        ]);
+    }
+
+    public function updateCart()
+    {
+        if (!$this->isStudentLoggedIn()) {
+            return $this->response->setJSON(['success' => false, 'message' => 'Not authenticated']);
+        }
+
+        $productId = $this->request->getPost('product_id');
+        $quantity = $this->request->getPost('quantity');
+        $studentId = $this->session->get('student_id');
+
+        // Get current cart item to track old quantity
+        $currentCartItem = $this->cartModel->getCartItem($studentId, $productId);
+        $product = $this->productModel->find($productId);
+        
+        if ($this->cartModel->updateQuantity($studentId, $productId, $quantity)) {
+            // Log activity if we have the required data
+            if ($currentCartItem && $product) {
+                try {
+                    $this->activityLogger->logUpdateCart(
+                        $studentId,
+                        $productId,
+                        $product['name'],
+                        $currentCartItem['quantity'],
+                        $quantity
+                    );
+                } catch (\Exception $e) {
+                    log_message('error', 'Failed to log update cart activity: ' . $e->getMessage());
+                }
+            }
+            
+            $cartTotal = $this->cartModel->getCartTotal($studentId);
+            $cartCount = $this->cartModel->getCartItemCount($studentId);
+            
+            return $this->response->setJSON([
+                'success' => true,
+                'cartTotal' => number_format($cartTotal, 2),
+                'cartCount' => $cartCount
+            ]);
+        }
+
+        return $this->response->setJSON(['success' => false, 'message' => 'Failed to update cart']);
+    }
+
+    public function removeFromCart()
+    {
+        if (!$this->isStudentLoggedIn()) {
+            return $this->response->setJSON(['success' => false, 'message' => 'Not authenticated']);
+        }
+
+        $productId = $this->request->getPost('product_id');
+        $studentId = $this->session->get('student_id');
+
+        // Get cart item details before removing for activity logging
+        $cartItem = $this->cartModel->getCartItem($studentId, $productId);
+        $product = $this->productModel->find($productId);
+
+        if ($this->cartModel->removeFromCart($studentId, $productId)) {
+            // Log activity
+            if ($cartItem && $product) {
+                try {
+                    $this->activityLogger->logRemoveFromCart(
+                        $studentId,
+                        $productId,
+                        $product['name'],
+                        $cartItem['quantity']
+                    );
+                } catch (\Exception $e) {
+                    log_message('error', 'Failed to log remove from cart activity: ' . $e->getMessage());
+                }
+            }
+            
+            $cartTotal = $this->cartModel->getCartTotal($studentId);
+            $cartCount = $this->cartModel->getCartItemCount($studentId);
+            
+            return $this->response->setJSON([
+                'success' => true,
+                'cartTotal' => number_format($cartTotal, 2),
+                'cartCount' => $cartCount
+            ]);
+        }
+
+        return $this->response->setJSON(['success' => false, 'message' => 'Failed to remove item']);
+    }
+
+    public function checkout()
+    {
+        if (!$this->isStudentLoggedIn()) {
+            return redirect()->to('/login');
+        }
+
+        $studentId = $this->session->get('student_id');
+        $cartItems = $this->cartModel->getCartItemsWithProduct($studentId);
+        
+        // Get student information for Google autofill
+        $student = $this->studentModel->find($studentId);
+
+        // Check if this is a buy now checkout
+        $isBuyNow = $this->request->getGet('buy_now') === 'true';
+        $buyNowProduct = null;
+        
+        if ($isBuyNow) {
+            $productId = $this->request->getGet('product_id');
+            $quantity = $this->request->getGet('quantity') ?? 1;
+            
+            if ($productId) {
+                $product = $this->productModel->find($productId);
+                if ($product) {
+                    $buyNowProduct = [
+                        'product_id' => $product['id'],
+                        'name' => $product['name'],
+                        'price' => $product['price'],
+                        'quantity' => $quantity,
+                        'image' => $product['image'],
+                        'image_path' => base_url('assets/images/products/' . $product['image']),
+                        'subtotal' => $product['price'] * $quantity
+                    ];
+                }
+            }
+        } else {
+            // For regular cart checkout, check if cart is empty
+            if (empty($cartItems)) {
+                return redirect()->to('/student/shopping')->with('error', 'Your cart is empty. Please add items before proceeding to checkout.');
+            }
+        }
+
+        return view('student/shopping/checkout', [
+            'title' => 'Checkout - PRODAXSYS',
+            'cartItems' => $cartItems,
+            'cartTotal' => $this->cartModel->getCartTotal($studentId),
+            'student' => $student,
+            'isBuyNow' => $isBuyNow,
+            'buyNowProduct' => $buyNowProduct
+        ]);
+    }
+
+    public function processOrder()
+    {
+        if (!$this->isStudentLoggedIn()) {
+            return redirect()->to('/login');
+        }
+
+        $studentId = $this->session->get('student_id');
+        $cartItems = $this->cartModel->getCartItemsWithProduct($studentId);
+        
+        if (empty($cartItems)) {
+            return redirect()->to('/shop/cart')->with('error', 'Your cart is empty.');
+        }
+
+        // Start database transaction
+        $db = \Config\Database::connect();
+        $db->transStart();
+
+        try {
+            // Generate order with 7-day QR expiration
+            $orderNumber = $this->orderModel->generateOrderNumber();
+            $verificationToken = $this->orderModel->generateVerificationToken();
+            $qrExpiresAt = date('Y-m-d H:i:s', strtotime('+7 days')); // QR expires in 7 days as per requirements
+            $totalAmount = $this->cartModel->getCartTotal($studentId);
+
+            log_message('info', '[ORDER-PROCESS] Starting order creation for student: ' . $studentId . ', total: ' . $totalAmount);
+
+            // Create order
+            $orderData = [
+                'order_number' => $orderNumber,
+                'student_id' => (int) $studentId,
+                'total_amount' => (float) $totalAmount,
+                'verification_token' => $verificationToken,
+                'qr_expires_at' => $qrExpiresAt,
+                'order_type' => 'cart',
+                'status' => 'pending' // Explicitly set status to pending
+            ];
+            
+            $orderId = $this->orderModel->insert($orderData);
+            
+            if (!$orderId) {
+                throw new \Exception('Failed to create order');
+            }
+            
+            log_message('info', '[ORDER-PROCESS] Order created with ID: ' . $orderId);
+
+            // Create order items and generate QR codes
+            foreach ($cartItems as $item) {
+                $orderItemData = [
+                    'order_id' => (int) $orderId,
+                    'product_id' => (int) $item['product_id'],
+                    'quantity' => (int) $item['quantity'],
+                    'price' => (float) $item['price']
+                ];
+                
+                $orderItemId = $this->orderItemModel->insert($orderItemData);
+                
+                if (!$orderItemId) {
+                    throw new \Exception('Failed to create order item for product: ' . $item['product_id']);
+                }
+                
+                log_message('info', '[ORDER-PROCESS] Order item created with ID: ' . $orderItemId);
+
+                // Generate QR code for individual item
+                $itemQRData = json_encode([
+                    'type' => 'item',
+                    'order_id' => $orderId,
+                    'order_item_id' => $orderItemId,
+                    'product_id' => $item['product_id'],
+                    'token' => $verificationToken,
+                    'expires_at' => $qrExpiresAt
+                ]);
+
+                // Update order item with QR code
+                $updateResult = $this->orderItemModel->update($orderItemId, ['qr_code' => $itemQRData]);
+                
+                if (!$updateResult) {
+                    log_message('warning', '[ORDER-PROCESS] Failed to update order item QR code for item: ' . $orderItemId);
+                }
+
+                // Update product stock
+                $stockUpdateResult = $this->productModel->updateStock($item['product_id'], $item['quantity']);
+                
+                if (!$stockUpdateResult) {
+                    log_message('warning', '[ORDER-PROCESS] Failed to update stock for product: ' . $item['product_id']);
+                }
+            }
+
+            // Generate comprehensive order QR data
+            $orderQRData = [
+                'id' => $orderId,
+                'order_number' => $orderNumber,
+                'student_id' => $studentId,
+                'total_amount' => $totalAmount,
+                'status' => 'pending',
+                'created_at' => date('Y-m-d H:i:s'),
+                'generated_at' => date('Y-m-d H:i:s'),
+                'expires_at' => $qrExpiresAt,
+                'verification_code' => 'ORD' . str_pad($orderId, 6, '0', STR_PAD_LEFT) . 'VER',
+                'verification_token' => $verificationToken
+            ];
+            
+            log_message('info', '[ORDER-PROCESS] Generating QR code with QRCodeService');
+            
+            // Generate QR code using QRCodeService
+            $qrResult = $this->qrCodeService->generateOrderQR($orderQRData);
+            
+            if ($qrResult['success']) {
+                log_message('info', '[ORDER-PROCESS] QR code generated successfully: ' . $qrResult['file_name']);
+                
+                // Update order with QR file reference
+                $orderUpdateResult = $this->orderModel->update($orderId, [
+                    'qr_code' => $qrResult['file_name'],
+                    'verification_code' => $orderQRData['verification_code']
+                ]);
+                
+                if (!$orderUpdateResult) {
+                    log_message('warning', '[ORDER-PROCESS] Failed to update order with QR code reference');
+                }
+            } else {
+                log_message('error', '[ORDER-PROCESS] Failed to generate QR code: ' . $qrResult['error']);
+                // Continue without QR code - order can still be processed
+            }
+
+            // Clear cart
+            $this->cartModel->clearCart($studentId);
+            
+            // Log order placement activity
+            try {
+                $this->activityLogger->logOrderPlaced($studentId, $orderNumber, $totalAmount, count($cartItems));
+            } catch (\Exception $e) {
+                log_message('error', 'Failed to log order placed activity: ' . $e->getMessage());
+            }
+            
+            log_message('info', '[ORDER-PROCESS] Order processing completed successfully: ' . $orderNumber);
+            
+            // Complete transaction
+            $db->transComplete();
+            
+            if ($db->transStatus() === false) {
+                throw new \Exception('Database transaction failed');
+            }
+
+            return redirect()->to('/shop/order/' . $orderId)->with('success', 'Order placed successfully!');
+            
+        } catch (\Exception $e) {
+            // Rollback transaction
+            $db->transRollback();
+            
+            log_message('error', '[ORDER-PROCESS] Error processing order: ' . $e->getMessage());
+            log_message('error', '[ORDER-PROCESS] Stack trace: ' . $e->getTraceAsString());
+            
+            return redirect()->back()->with('error', 'Failed to process order. Please try again.');
+        }
+    }
+
+    public function order($orderId)
+    {
+        if (!$this->isStudentLoggedIn()) {
+            return redirect()->to('/login');
+        }
+
+        $order = $this->orderModel->find($orderId);
+        if (!$order || $order['student_id'] != $this->session->get('student_id')) {
+            return redirect()->to('/')->with('error', 'Order not found.');
+        }
+
+        $orderItems = $this->orderItemModel->getOrderItemsWithProduct($orderId);
+
+        return view('student/shopping/order', [
+            'title' => 'Order #' . $order['order_number'] . ' - PRODAXSYS',
+            'order' => $order,
+            'orderItems' => $orderItems
+        ]);
+    }
+
+    /**
+     * Buy Now Checkout - Direct checkout for a single product
+     */
+    public function buyNowCheckout($productId, $quantity = 1)
+    {
+        if (!$this->isStudentLoggedIn()) {
+            return redirect()->to('/login');
+        }
+
+        $product = $this->productModel->find($productId);
+        if (!$product || $product['status'] !== 'active') {
+            return redirect()->to('/')->with('error', 'Product not found or unavailable.');
+        }
+
+        // Validate quantity
+        $quantity = max(1, (int)$quantity);
+        if ($product['stock'] < $quantity) {
+            return redirect()->to('/shop/product/' . $productId)
+                ->with('error', 'Insufficient stock available. Only ' . $product['stock'] . ' items left.');
+        }
+
+        // Create a temporary cart item for buy now
+        $buyNowItem = [
+            'product_id' => $product['id'],
+            'name' => $product['name'],
+            'price' => $product['price'],
+            'image' => $product['image'],
+            'quantity' => $quantity,
+            'stock' => $product['stock']
+        ];
+
+        $total = $product['price'] * $quantity;
+        
+        // Get student information for Google autofill
+        $studentId = $this->session->get('student_id');
+        $student = $this->studentModel->find($studentId);
+
+        return view('student/shopping/checkout', [
+            'title' => 'Buy Now Checkout - PRODAXSYS',
+            'cartItems' => [$buyNowItem],
+            'cartTotal' => $total,
+            'isBuyNow' => true,
+            'buyNowProduct' => $buyNowItem,
+            'student' => $student
+        ]);
+    }
+
+    /**
+     * Process Buy Now Order - Create order directly without cart
+     */
+    public function processBuyNow()
+    {
+        if (!$this->isStudentLoggedIn()) {
+            return redirect()->to('/login');
+        }
+
+        $productId = $this->request->getPost('product_id');
+        $quantity = (int)($this->request->getPost('quantity') ?? 1);
+
+        if (!$productId) {
+            return redirect()->to('/')->with('error', 'Product ID is required.');
+        }
+
+        $product = $this->productModel->find($productId);
+        if (!$product || $product['status'] !== 'active') {
+            return redirect()->to('/')->with('error', 'Product not found or unavailable.');
+        }
+
+        // Validate stock
+        if ($product['stock'] < $quantity) {
+            return redirect()->to('/checkout/buy-now/' . $productId)
+                ->with('error', 'Insufficient stock available.');
+        }
+
+        $studentId = $this->session->get('student_id');
+        $totalAmount = $product['price'] * $quantity;
+
+        // Generate order
+        $orderNumber = $this->orderModel->generateOrderNumber();
+        $verificationToken = $this->orderModel->generateVerificationToken();
+        $qrExpiresAt = date('Y-m-d H:i:s', strtotime('+7 days')); // QR expires in 7 days as per requirements
+
+        try {
+            // Create order
+            $orderId = $this->orderModel->insert([
+                'order_number' => $orderNumber,
+                'student_id' => $studentId,
+                'total_amount' => $totalAmount,
+                'verification_token' => $verificationToken,
+                'qr_expires_at' => $qrExpiresAt,
+                'order_type' => 'buy_now',
+                'status' => 'pending' // Explicitly set status to pending
+            ]);
+
+            if ($orderId) {
+                // Create order item
+                $orderItemId = $this->orderItemModel->insert([
+                    'order_id' => $orderId,
+                    'product_id' => $product['id'],
+                    'quantity' => $quantity,
+                    'price' => $product['price']
+                ]);
+
+                // Generate comprehensive order QR data
+                $orderQRData = [
+                    'id' => $orderId,
+                    'order_number' => $orderNumber,
+                    'student_id' => $studentId,
+                    'total_amount' => $totalAmount,
+                    'status' => 'pending',
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'generated_at' => date('Y-m-d H:i:s'),
+                    'expires_at' => $qrExpiresAt,
+                    'verification_code' => 'ORD' . str_pad($orderId, 6, '0', STR_PAD_LEFT) . 'VER',
+                    'verification_token' => $verificationToken
+                ];
+                
+                // Generate QR code using QRCodeService
+                $qrResult = $this->qrCodeService->generateOrderQR($orderQRData);
+                
+                if ($qrResult['success']) {
+                    log_message('info', '[BUY-NOW] QR code generated successfully: ' . $qrResult['file_name']);
+                    
+                    // Update order with QR file reference
+                    $this->orderModel->update($orderId, [
+                        'qr_code' => $qrResult['file_name'],
+                        'verification_code' => $orderQRData['verification_code']
+                    ]);
+                } else {
+                    log_message('error', '[BUY-NOW] Failed to generate QR code: ' . $qrResult['error']);
+                    // Continue without QR code - order can still be processed
+                }
+
+                // Update product stock
+                $this->productModel->updateStock($product['id'], $quantity);
+
+                log_message('info', '[BUY-NOW] Order created successfully: ' . $orderNumber . ' for student: ' . $studentId);
+
+                return redirect()->to('/shop/order/' . $orderId)
+                    ->with('success', 'Your order has been placed successfully! Order #' . $orderNumber);
+
+            } else {
+                throw new \Exception('Failed to create order');
+            }
+
+        } catch (\Exception $e) {
+            log_message('error', '[BUY-NOW] Error processing buy now order: ' . $e->getMessage());
+            return redirect()->to('/checkout/buy-now/' . $productId)
+                ->with('error', 'An error occurred while processing your order. Please try again.');
+        }
+    }
+
+    /**
+     * Show QR Code for order
+     */
+    public function showQRCode($orderId)
+    {
+        if (!$this->isStudentLoggedIn()) {
+            return redirect()->to('/login');
+        }
+
+        $order = $this->orderModel->find($orderId);
+        if (!$order || $order['student_id'] != $this->session->get('student_id')) {
+            return redirect()->to('/')->with('error', 'Order not found.');
+        }
+
+        // Check if QR code is expired
+        $isExpired = $order['qr_expires_at'] && strtotime($order['qr_expires_at']) < time();
+
+        $orderItems = $this->orderItemModel->getOrderItemsWithProduct($orderId);
+
+        return view('student/shopping/qr_code', [
+            'title' => 'QR Code - Order #' . $order['order_number'],
+            'order' => $order,
+            'orderItems' => $orderItems,
+            'isExpired' => $isExpired
+        ]);
+    }
+
+    /**
+     * Serve QR Code Image
+     */
+    public function serveQRImage($filename)
+    {
+        $filePath = WRITEPATH . 'uploads/qr_codes/' . $filename;
+        
+        if (!file_exists($filePath)) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        // Security check - ensure user owns this QR code
+        if ($this->isStudentLoggedIn()) {
+            $studentId = $this->session->get('student_id');
+            
+            // Extract order number from filename to verify ownership
+            $orderNumber = explode('_', $filename)[1] ?? '';
+            if ($orderNumber) {
+                $order = $this->orderModel->where('order_number', $orderNumber)->first();
+                if (!$order || $order['student_id'] != $studentId) {
+                    throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+                }
+            }
+        }
+
+        $mimeType = 'image/png';
+        
+        return $this->response
+            ->setHeader('Content-Type', $mimeType)
+            ->setHeader('Content-Length', filesize($filePath))
+            ->setBody(file_get_contents($filePath));
+    }
+
+    private function isStudentLoggedIn(): bool
+    {
+        return $this->session->get('student_logged_in') && $this->session->get('student_id');
+    }
+
+    /**
+     * Get product details for quick view
+     */
+    public function getProductDetails($productId)
+    {
+        try {
+            $product = $this->productModel->getProductWithCategory($productId, true);
+            
+            if (!$product) {
+                return $this->response->setJSON([
+                    'success' => false,
+                    'message' => 'Product not found'
+                ])->setStatusCode(404);
+            }
+
+            // Parse images JSON array
+            $images = [];
+            if (!empty($product['images'])) {
+                $imagesData = json_decode($product['images'], true);
+                if (is_array($imagesData)) {
+                    $images = $imagesData;
+                }
+            }
+            
+            // If no images in the array but has main image, use main image
+            if (empty($images) && !empty($product['image'])) {
+                $images = [$product['image']];
+            }
+
+            return $this->response->setJSON([
+                'success' => true,
+                'data' => [
+                    'id' => $product['id'],
+                    'name' => $product['name'],
+                    'description' => $product['description'],
+                    'price' => $product['price'],
+                    'stock' => $product['stock'],
+                    'status' => $product['status'],
+                    'image' => $product['image'], // Main image
+                    'images' => $images, // Array of all images
+                    'category_name' => $product['category_name'],
+                    'created_at' => $product['created_at']
+                ]
+            ]);
+
+        } catch (\Exception $e) {
+            log_message('error', 'Product details API error: ' . $e->getMessage());
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Error loading product details'
+            ])->setStatusCode(500);
+        }
+    }
+}

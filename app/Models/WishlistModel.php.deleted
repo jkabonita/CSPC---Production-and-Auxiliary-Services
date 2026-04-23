@@ -1,0 +1,297 @@
+<?php
+
+namespace App\Models;
+
+use CodeIgniter\Model;
+
+class WishlistModel extends Model
+{
+    protected $table = 'wishlists';
+    protected $primaryKey = 'id';
+    protected $allowedFields = [
+        'user_id',
+        'product_id',
+        'notify_when_available',
+        'priority',
+        'notes',
+        'created_at',
+        'updated_at'
+    ];
+    
+    protected $useTimestamps = true;
+    protected $createdField = 'created_at';
+    protected $updatedField = 'updated_at';
+    
+    protected $validationRules = [
+        'user_id' => 'required|integer',
+        'product_id' => 'required|integer',
+        'notify_when_available' => 'permit_empty|in_list[0,1]',
+        'priority' => 'permit_empty|in_list[low,medium,high]',
+        'notes' => 'permit_empty|max_length[1000]'
+    ];
+    
+    protected $validationMessages = [
+        'user_id' => [
+            'required' => 'User ID is required',
+            'integer' => 'User ID must be a valid integer'
+        ],
+        'product_id' => [
+            'required' => 'Product ID is required',
+            'integer' => 'Product ID must be a valid integer'
+        ],
+        'priority' => [
+            'in_list' => 'Priority must be low, medium, or high'
+        ]
+    ];
+
+    /**
+     * Get user's wishlist with product details
+     */
+    public function getUserWishlist($userId, $limit = null, $offset = 0)
+    {
+        $builder = $this->db->table($this->table . ' w');
+        $builder->select('
+            w.*,
+            p.name as product_name,
+            p.price,
+            p.stock,
+            p.image,
+            p.images,
+            p.status as product_status,
+            p.sku,
+            c.name as category_name
+        ');
+        $builder->join('products p', 'w.product_id = p.id', 'left');
+        $builder->join('categories c', 'p.category_id = c.id', 'left');
+        $builder->where('w.user_id', $userId);
+        $builder->orderBy('w.created_at', 'DESC');
+        
+        if ($limit) {
+            $builder->limit($limit, $offset);
+        }
+        
+        return $builder->get()->getResultArray();
+    }
+
+    /**
+     * Check if product is in user's wishlist
+     */
+    public function isInWishlist($userId, $productId)
+    {
+        return $this->where([
+            'user_id' => $userId,
+            'product_id' => $productId
+        ])->first() !== null;
+    }
+
+    /**
+     * Add product to wishlist
+     */
+    public function addToWishlist($userId, $productId, $data = [])
+    {
+        $wishlistData = array_merge([
+            'user_id' => $userId,
+            'product_id' => $productId,
+            'notify_when_available' => 1,
+            'priority' => 'medium'
+        ], $data);
+        
+        // Check if already exists
+        if ($this->isInWishlist($userId, $productId)) {
+            return [
+                'success' => false,
+                'message' => 'Product is already in your wishlist'
+            ];
+        }
+        
+        $result = $this->insert($wishlistData);
+        
+        if ($result) {
+            return [
+                'success' => true,
+                'message' => 'Product added to wishlist successfully',
+                'wishlist_id' => $result
+            ];
+        }
+        
+        return [
+            'success' => false,
+            'message' => 'Failed to add product to wishlist'
+        ];
+    }
+
+    /**
+     * Remove product from wishlist
+     */
+    public function removeFromWishlist($userId, $productId)
+    {
+        $result = $this->where([
+            'user_id' => $userId,
+            'product_id' => $productId
+        ])->delete();
+        
+        if ($result) {
+            return [
+                'success' => true,
+                'message' => 'Product removed from wishlist'
+            ];
+        }
+        
+        return [
+            'success' => false,
+            'message' => 'Failed to remove product from wishlist'
+        ];
+    }
+
+    /**
+     * Update wishlist item
+     */
+    public function updateWishlistItem($userId, $productId, $data)
+    {
+        $wishlistItem = $this->where([
+            'user_id' => $userId,
+            'product_id' => $productId
+        ])->first();
+        
+        if (!$wishlistItem) {
+            return [
+                'success' => false,
+                'message' => 'Wishlist item not found'
+            ];
+        }
+        
+        $result = $this->update($wishlistItem['id'], $data);
+        
+        if ($result) {
+            return [
+                'success' => true,
+                'message' => 'Wishlist item updated successfully'
+            ];
+        }
+        
+        return [
+            'success' => false,
+            'message' => 'Failed to update wishlist item'
+        ];
+    }
+
+    /**
+     * Get wishlist count for user
+     */
+    public function getWishlistCount($userId)
+    {
+        return $this->where('user_id', $userId)->countAllResults();
+    }
+
+    /**
+     * Get users who have product in wishlist and want notifications
+     */
+    public function getUsersToNotify($productId)
+    {
+        $builder = $this->db->table($this->table . ' w');
+        $builder->select('w.*, sa.email, sp.first_name, sp.last_name');
+        $builder->join('students_auth sa', 'w.user_id = sa.id');
+        $builder->join('student_profiles sp', 'w.user_id = sp.user_id', 'left');
+        $builder->where([
+            'w.product_id' => $productId,
+            'w.notify_when_available' => 1
+        ]);
+        
+        return $builder->get()->getResultArray();
+    }
+
+    /**
+     * Get wishlist statistics for user
+     */
+    public function getWishlistStats($userId)
+    {
+        $builder = $this->db->table($this->table . ' w');
+        $builder->select('
+            COUNT(*) as total_items,
+            SUM(CASE WHEN p.stock > 0 THEN 1 ELSE 0 END) as available_items,
+            SUM(CASE WHEN p.stock = 0 THEN 1 ELSE 0 END) as out_of_stock_items,
+            AVG(p.price) as average_price,
+            SUM(p.price) as total_value
+        ');
+        $builder->join('products p', 'w.product_id = p.id');
+        $builder->where('w.user_id', $userId);
+        
+        return $builder->get()->getRowArray();
+    }
+
+    /**
+     * Clear user's entire wishlist
+     */
+    public function clearWishlist($userId)
+    {
+        $result = $this->where('user_id', $userId)->delete();
+        
+        if ($result) {
+            return [
+                'success' => true,
+                'message' => 'Wishlist cleared successfully'
+            ];
+        }
+        
+        return [
+            'success' => false,
+            'message' => 'Failed to clear wishlist'
+        ];
+    }
+
+    /**
+     * Get products that just came back in stock (for notifications)
+     */
+    public function getProductsBackInStock()
+    {
+        // This would be called when stock is updated
+        // Returns products that have wishlist items and stock > 0
+        $builder = $this->db->table($this->table . ' w');
+        $builder->select('DISTINCT w.product_id, p.name, p.stock, p.price, p.image');
+        $builder->join('products p', 'w.product_id = p.id');
+        $builder->where([
+            'p.stock >' => 0,
+            'p.status' => 'active',
+            'w.notify_when_available' => 1
+        ]);
+        
+        return $builder->get()->getResultArray();
+    }
+
+    /**
+     * Toggle wishlist notification for specific item
+     */
+    public function toggleNotification($userId, $productId)
+    {
+        $wishlistItem = $this->where([
+            'user_id' => $userId,
+            'product_id' => $productId
+        ])->first();
+        
+        if (!$wishlistItem) {
+            return [
+                'success' => false,
+                'message' => 'Wishlist item not found'
+            ];
+        }
+        
+        $newStatus = $wishlistItem['notify_when_available'] ? 0 : 1;
+        
+        $result = $this->update($wishlistItem['id'], [
+            'notify_when_available' => $newStatus
+        ]);
+        
+        if ($result) {
+            return [
+                'success' => true,
+                'message' => $newStatus ? 'Notifications enabled' : 'Notifications disabled',
+                'notify_when_available' => $newStatus
+            ];
+        }
+        
+        return [
+            'success' => false,
+            'message' => 'Failed to update notification preference'
+        ];
+    }
+}

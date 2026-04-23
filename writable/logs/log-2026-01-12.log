@@ -1,0 +1,290 @@
+CRITICAL - 2026-01-12 00:15:19 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Controller or its method is not found: \\App\\Controllers\\Home::get.wellKnown",
+    "code": 404,
+    "file": "C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound('Controller or i...')\n#1 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\public\\index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\rewrite.php(44): require_once('C:\\\\Users\\\\aboni\\\\...')\n#6 {main}",
+    "timestamp": "2026-01-12 00:15:19",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-12 00:15:19 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown in C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php:983
+Stack trace:
+#0 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Controller or i...')
+#1 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#6 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH\CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-12 00:16:46 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Controller or its method is not found: \\App\\Controllers\\Home::get.wellKnown",
+    "code": 404,
+    "file": "C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound('Controller or i...')\n#1 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\public\\index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\rewrite.php(44): require_once('C:\\\\Users\\\\aboni\\\\...')\n#6 {main}",
+    "timestamp": "2026-01-12 00:16:46",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-12 00:16:46 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown in C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php:983
+Stack trace:
+#0 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Controller or i...')
+#1 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#6 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH\CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-12 00:17:25 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Controller or its method is not found: \\App\\Controllers\\Home::get.wellKnown",
+    "code": 404,
+    "file": "C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound('Controller or i...')\n#1 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\public\\index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\rewrite.php(44): require_once('C:\\\\Users\\\\aboni\\\\...')\n#6 {main}",
+    "timestamp": "2026-01-12 00:17:25",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-12 00:17:25 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown in C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php:983
+Stack trace:
+#0 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Controller or i...')
+#1 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#6 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH\CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-12 00:18:33 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Controller or its method is not found: \\App\\Controllers\\Home::get.wellKnown",
+    "code": 404,
+    "file": "C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound('Controller or i...')\n#1 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\public\\index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\rewrite.php(44): require_once('C:\\\\Users\\\\aboni\\\\...')\n#6 {main}",
+    "timestamp": "2026-01-12 00:18:33",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-12 00:18:33 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown in C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php:983
+Stack trace:
+#0 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Controller or i...')
+#1 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#6 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH\CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-12 00:21:25 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Controller or its method is not found: \\App\\Controllers\\Home::get.wellKnown",
+    "code": 404,
+    "file": "C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound('Controller or i...')\n#1 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\public\\index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\rewrite.php(44): require_once('C:\\\\Users\\\\aboni\\\\...')\n#6 {main}",
+    "timestamp": "2026-01-12 00:21:25",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-01-12 00:21:25 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Controller or its method is not found: \App\Controllers\Home::get.wellKnown in C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php:983
+Stack trace:
+#0 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound('Controller or i...')
+#1 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#6 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH\CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-12 16:59:54 --> ErrorException: include_once(C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Helpers\kint_helper.php): Failed to open stream: No such file or directory
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/Common.php on line 641.
+ 1 SYSTEMPATH/Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Helpers\\kint_helper.php): Failed to open stream: No such file or directory', '/var/www/html/vendor/codeigniter4/framework/system/Common.php', 641)
+ 2 SYSTEMPATH/Common.php(641): include_once()
+ 3 SYSTEMPATH/Autoloader/Autoloader.php(504): helper([...])
+ 4 SYSTEMPATH/Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(true)
+ 5 SYSTEMPATH/Boot.php(57): CodeIgniter\Boot::initializeKint()
+ 6 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-01-12 16:59:54 --> ErrorException: Uncaught ErrorException: Undefined array key "args" in /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php:445
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(445): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array...', '/var/www/html/v...', 445)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(419): CodeIgniter\Debug\Exceptions->maskSensitiveData(Array, Array)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(392): CodeIgniter\Debug\Exceptions->collectVars(Object(ErrorException), 500)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(399): CodeIgniter\Debug\Exceptions->CodeIgniter\Debug\{closure}()
+#4 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(194): CodeIgniter\Debug\Exceptions->render(Object(ErrorException), 500)
+#5 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(ErrorException))
+#6 {main}
+  thrown
+【Previous Exception】
+ErrorException
+include_once(C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Helpers\kint_helper.php): Failed to open stream: No such file or directory
+#0 /var/www/html/vendor/codeigniter4/framework/system/Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(C:...', '/var/www/html/v...', 641)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Common.php(641): include_once()
+#2 /var/www/html/vendor/codeigniter4/framework/system/Autoloader/Autoloader.php(504): helper(Array)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(true)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(57): CodeIgniter\Boot::initializeKint()
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/Debug/Exceptions.php on line 445.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-12 16:59:57 --> ErrorException: include_once(C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Helpers\kint_helper.php): Failed to open stream: No such file or directory
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/Common.php on line 641.
+ 1 SYSTEMPATH/Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Helpers\\kint_helper.php): Failed to open stream: No such file or directory', '/var/www/html/vendor/codeigniter4/framework/system/Common.php', 641)
+ 2 SYSTEMPATH/Common.php(641): include_once()
+ 3 SYSTEMPATH/Autoloader/Autoloader.php(504): helper([...])
+ 4 SYSTEMPATH/Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(true)
+ 5 SYSTEMPATH/Boot.php(57): CodeIgniter\Boot::initializeKint()
+ 6 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-01-12 16:59:57 --> ErrorException: Uncaught ErrorException: Undefined array key "args" in /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php:445
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(445): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array...', '/var/www/html/v...', 445)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(419): CodeIgniter\Debug\Exceptions->maskSensitiveData(Array, Array)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(188): CodeIgniter\Debug\Exceptions->collectVars(Object(ErrorException), 500)
+#3 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(ErrorException))
+#4 {main}
+  thrown
+【Previous Exception】
+ErrorException
+include_once(C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Helpers\kint_helper.php): Failed to open stream: No such file or directory
+#0 /var/www/html/vendor/codeigniter4/framework/system/Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(C:...', '/var/www/html/v...', 641)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Common.php(641): include_once()
+#2 /var/www/html/vendor/codeigniter4/framework/system/Autoloader/Autoloader.php(504): helper(Array)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(true)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(57): CodeIgniter\Boot::initializeKint()
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/Debug/Exceptions.php on line 445.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-12 17:00:39 --> ErrorException: include_once(C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Helpers\kint_helper.php): Failed to open stream: No such file or directory
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/Common.php on line 641.
+ 1 SYSTEMPATH/Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Helpers\\kint_helper.php): Failed to open stream: No such file or directory', '/var/www/html/vendor/codeigniter4/framework/system/Common.php', 641)
+ 2 SYSTEMPATH/Common.php(641): include_once()
+ 3 SYSTEMPATH/Autoloader/Autoloader.php(504): helper([...])
+ 4 SYSTEMPATH/Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(true)
+ 5 SYSTEMPATH/Boot.php(57): CodeIgniter\Boot::initializeKint()
+ 6 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-01-12 17:00:39 --> ErrorException: Uncaught ErrorException: Undefined array key "args" in /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php:445
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(445): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array...', '/var/www/html/v...', 445)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(419): CodeIgniter\Debug\Exceptions->maskSensitiveData(Array, Array)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(392): CodeIgniter\Debug\Exceptions->collectVars(Object(ErrorException), 500)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(399): CodeIgniter\Debug\Exceptions->CodeIgniter\Debug\{closure}()
+#4 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(194): CodeIgniter\Debug\Exceptions->render(Object(ErrorException), 500)
+#5 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(ErrorException))
+#6 {main}
+  thrown
+【Previous Exception】
+ErrorException
+include_once(C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Helpers\kint_helper.php): Failed to open stream: No such file or directory
+#0 /var/www/html/vendor/codeigniter4/framework/system/Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(C:...', '/var/www/html/v...', 641)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Common.php(641): include_once()
+#2 /var/www/html/vendor/codeigniter4/framework/system/Autoloader/Autoloader.php(504): helper(Array)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(true)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(57): CodeIgniter\Boot::initializeKint()
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/Debug/Exceptions.php on line 445.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-12 17:00:40 --> ErrorException: include_once(C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Helpers\kint_helper.php): Failed to open stream: No such file or directory
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/Common.php on line 641.
+ 1 SYSTEMPATH/Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Helpers\\kint_helper.php): Failed to open stream: No such file or directory', '/var/www/html/vendor/codeigniter4/framework/system/Common.php', 641)
+ 2 SYSTEMPATH/Common.php(641): include_once()
+ 3 SYSTEMPATH/Autoloader/Autoloader.php(504): helper([...])
+ 4 SYSTEMPATH/Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(true)
+ 5 SYSTEMPATH/Boot.php(57): CodeIgniter\Boot::initializeKint()
+ 6 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-01-12 17:00:40 --> ErrorException: Uncaught ErrorException: Undefined array key "args" in /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php:445
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(445): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array...', '/var/www/html/v...', 445)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(419): CodeIgniter\Debug\Exceptions->maskSensitiveData(Array, Array)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(188): CodeIgniter\Debug\Exceptions->collectVars(Object(ErrorException), 500)
+#3 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(ErrorException))
+#4 {main}
+  thrown
+【Previous Exception】
+ErrorException
+include_once(C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Helpers\kint_helper.php): Failed to open stream: No such file or directory
+#0 /var/www/html/vendor/codeigniter4/framework/system/Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(C:...', '/var/www/html/v...', 641)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Common.php(641): include_once()
+#2 /var/www/html/vendor/codeigniter4/framework/system/Autoloader/Autoloader.php(504): helper(Array)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(true)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(57): CodeIgniter\Boot::initializeKint()
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/Debug/Exceptions.php on line 445.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-12 17:00:55 --> ErrorException: include_once(C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Helpers\kint_helper.php): Failed to open stream: No such file or directory
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/Common.php on line 641.
+ 1 SYSTEMPATH/Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Helpers\\kint_helper.php): Failed to open stream: No such file or directory', '/var/www/html/vendor/codeigniter4/framework/system/Common.php', 641)
+ 2 SYSTEMPATH/Common.php(641): include_once()
+ 3 SYSTEMPATH/Autoloader/Autoloader.php(504): helper([...])
+ 4 SYSTEMPATH/Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(false)
+ 5 SYSTEMPATH/Boot.php(57): CodeIgniter\Boot::initializeKint()
+ 6 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-01-12 17:00:55 --> ErrorException: Uncaught ErrorException: Undefined array key "args" in /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php:445
+Stack trace:
+#0 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(445): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array...', '/var/www/html/v...', 445)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(419): CodeIgniter\Debug\Exceptions->maskSensitiveData(Array, Array)
+#2 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(392): CodeIgniter\Debug\Exceptions->collectVars(Object(ErrorException), 500)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(399): CodeIgniter\Debug\Exceptions->CodeIgniter\Debug\{closure}()
+#4 /var/www/html/vendor/codeigniter4/framework/system/Debug/Exceptions.php(194): CodeIgniter\Debug\Exceptions->render(Object(ErrorException), 500)
+#5 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(ErrorException))
+#6 {main}
+  thrown
+【Previous Exception】
+ErrorException
+include_once(C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Helpers\kint_helper.php): Failed to open stream: No such file or directory
+#0 /var/www/html/vendor/codeigniter4/framework/system/Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(C:...', '/var/www/html/v...', 641)
+#1 /var/www/html/vendor/codeigniter4/framework/system/Common.php(641): include_once()
+#2 /var/www/html/vendor/codeigniter4/framework/system/Autoloader/Autoloader.php(504): helper(Array)
+#3 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(false)
+#4 /var/www/html/vendor/codeigniter4/framework/system/Boot.php(57): CodeIgniter\Boot::initializeKint()
+#5 /var/www/html/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#6 {main}
+[Method: GET, Route: student/dashboard]
+in SYSTEMPATH/Debug/Exceptions.php on line 445.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-01-12 17:00:56 --> ErrorException: include_once(C:\Users\aboni\Desktop\Desktop 2025\snewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Helpers\kint_helper.php): Failed to open stream: No such file or directory
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH/Common.php on line 641.
+ 1 SYSTEMPATH/Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(C:\\Users\\aboni\\Desktop\\Desktop 2025\\snewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Helpers\\kint_helper.php): Failed to open stream: No such file or directory', '/var/www/html/vendor/codeigniter4/framework/system/Common.php', 641)
+ 2 SYSTEMPATH/Common.php(641): include_once()
+ 3 SYSTEMPATH/Autoloader/Autoloader.php(504): helper([...])
+ 4 SYSTEMPATH/Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(false)
+ 5 SYSTEMPATH/Boot.php(57): CodeIgniter\Boot::initializeKint()
+ 6 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
