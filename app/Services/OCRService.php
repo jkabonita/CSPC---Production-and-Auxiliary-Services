@@ -2052,6 +2052,8 @@ class OCRService
             $pathInfo = pathinfo($imagePath);
             $compressedPath = $pathInfo['dirname'] . '/compressed_' . $pathInfo['basename'];
             $compressedPath = str_replace(['png', 'gif', 'webp'], 'jpg', $compressedPath);
+            
+          
 
             // Reduce to max 1280px on longest side
             $scale = min(1280 / max($width, $height), 1);

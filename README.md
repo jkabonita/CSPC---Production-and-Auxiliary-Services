@@ -1,17 +1,52 @@
-# ProdAxSys - Production and Auxiliary Services Management System
+<div align="center">
 
-**Version:** 4.x  
-**PHP Version:** 8.1+  
-**Framework:** CodeIgniter 4  
-**Deployment:** Docker Ready  
+<img src="https://s6.imgcdn.dev/Ymud4a.png" alt="ProdAxSys Logo" height="120">
 
-A comprehensive web-based management system for Camarines Sur Polytechnic Colleges (CSPC) Production and Auxiliary Services. The system manages product orders, vehicle pass applications, user authentication, notifications, and reporting.
+# ProdAxSys
+
+### Production and Auxiliary Services Management System
+
+A comprehensive web-based management system for the
+**Production and Auxiliary Services** of
+**Camarines Sur Polytechnic Colleges (CSPC)**, Nabua, Camarines Sur, Philippines.
+
+It manages product sales, vehicle pass applications, multi-role authentication,
+real-time notifications, QR-code verification, and reporting.
+
+<br>
+
+<img src="https://s6.imgcdn.dev/YmuVkB.png" alt="CSPC Logo" height="70">
+&nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://s6.imgcdn.dev/Ymu30w.png" alt="CCS Logo" height="70">
+
+<br><br>
+
+![Status](https://img.shields.io/badge/status-in%20production-success)
+![Live](https://img.shields.io/badge/live-pax.cspc.edu.ph-2563EB)
+![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php&logoColor=white)
+![CodeIgniter](https://img.shields.io/badge/CodeIgniter-4.x-EF4223?logo=codeigniter&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+**🌐 Live Deployment: [pax.cspc.edu.ph](https://pax.cspc.edu.ph)**
+
+</div>
+
+---
+
+> **Production Notice**
+> ProdAxSys is **actively in production** at **Camarines Sur Polytechnic Colleges (CSPC), Nabua, Camarines Sur**,
+> serving the institution's Production and Auxiliary Services. It is deployed at
+> **[pax.cspc.edu.ph](https://pax.cspc.edu.ph)** running on **Docker** containers hosted on the
+> college's **institutional server and cloud infrastructure**.
 
 ---
 
 ## Table of Contents
 
 - [Overview](#overview)
+- [Deployment Environment](#deployment-environment)
 - [System Architecture](#system-architecture)
 - [Features](#features)
 - [User Roles](#user-roles)
@@ -19,6 +54,7 @@ A comprehensive web-based management system for Camarines Sur Polytechnic Colleg
 - [Project Structure](#project-structure)
 - [Installation](#installation)
 - [Docker Deployment](#docker-deployment)
+- [Production Deployment (pax.cspc.edu.ph)](#production-deployment-paxcspceduph)
 - [Configuration](#configuration)
 - [Database Schema](#database-schema)
 - [API Endpoints](#api-endpoints)
@@ -42,6 +78,22 @@ ProdAxSys (Production and Auxiliary Services System) is a full-stack web applica
 - **Multi-Role Dashboard** - Separate interfaces for Students, Admins, GSU Admins, and Cashiers
 - **Real-time Notifications** - In-app and email notifications for all system events
 - **QR Code Integration** - Secure QR codes for order pickup and vehicle pass verification
+
+---
+
+## Deployment Environment
+
+ProdAxSys is in live production for Camarines Sur Polytechnic Colleges.
+
+| Property | Value |
+|----------|-------|
+| **Live URL** | [https://pax.cspc.edu.ph](https://pax.cspc.edu.ph) |
+| **Institution** | Camarines Sur Polytechnic Colleges (CSPC) |
+| **Department** | Production and Auxiliary Services |
+| **Location** | Nabua, Camarines Sur, Philippines |
+| **Runtime** | Docker containers (PHP/Apache, MySQL 8.0) |
+| **Hosting** | CSPC institutional server & cloud infrastructure |
+| **Environment** | `CI_ENVIRONMENT=production` |
 
 ---
 
@@ -478,17 +530,64 @@ docker-compose down
 
 For detailed Docker deployment instructions, see [README.Docker.md](README.Docker.md).
 
-### Default Credentials
+---
 
-After deployment, use these credentials to access the system:
+## Production Deployment (pax.cspc.edu.ph)
 
-| Role | Username | Password |
-|------|----------|----------|
-| **Admin** | prodaxsys | prodaxsys |
-| **GSU Admin** | gsuadmin | gsuadmin |
-| **Cashier** | cashierpaxs | cashierpaxs |
+The live instance runs on **CSPC institutional server & cloud infrastructure** using the same
+Docker stack defined in `docker-compose.yml`, fronted by the college's reverse proxy/HTTPS
+termination for the `pax.cspc.edu.ph` domain.
 
-> **Note:** For security, change these default credentials after your first login in a production environment.
+### Production Topology
+
+```
+                    Internet
+                       │
+                       ▼
+        ┌───────────────────────────────┐
+        │  CSPC Edge / Reverse Proxy     │
+        │  (HTTPS · pax.cspc.edu.ph)     │
+        └───────────────┬───────────────┘
+                        │
+                        ▼
+        ┌───────────────────────────────┐
+        │  Docker Host (Institutional    │
+        │  Server / Cloud)               │
+        │                                │
+        │  ┌──────────────┐  ┌─────────┐ │
+        │  │ prodaxsys_app│  │prodaxsys│ │
+        │  │ PHP / Apache │◄─┤  _db    │ │
+        │  │ (CI4)        │  │MySQL 8.0│ │
+        │  └──────────────┘  └─────────┘ │
+        │       prodaxsys-network        │
+        └───────────────────────────────┘
+```
+
+### Production Checklist
+
+1. **Environment** — set `CI_ENVIRONMENT=production` (already the default in `docker-compose.yml`).
+2. **Base URL** — set `app.baseURL = https://pax.cspc.edu.ph/` in `.env`.
+3. **Secrets** — provide real values via `.env` (never commit it; it is git-ignored):
+   - Database credentials (override the default `root`/`root`).
+   - SMTP credentials for email notifications.
+   - Google OAuth client ID/secret.
+   - `encryption.key` for secure QR payloads.
+4. **HTTPS** — terminate TLS at the institutional reverse proxy and forward to the `app` container.
+5. **Persistence** — the `mysql-data` Docker volume and `public/uploads` bind mount retain data and uploads across restarts.
+6. **phpMyAdmin** — restrict or disable the `phpmyadmin` service (port 8081) in production.
+7. **Backups** — schedule regular `mysqldump` backups of the `prodaxsys` database.
+
+### Deploy / Update
+
+```bash
+# On the institutional Docker host
+git pull
+docker-compose up -d --build
+docker-compose exec app php spark migrate
+docker-compose exec app php spark cache:clear
+```
+
+> **Security:** Change the default credentials below immediately after the first production login.
 
 ---
 
@@ -496,7 +595,9 @@ After deployment, use these credentials to access the system:
 
 ### App Configuration (`app/Config/App.php`)
 ```php
+// Local development
 public string $baseURL = 'http://localhost:8080/';
+// Production (set via .env): app.baseURL = 'https://pax.cspc.edu.ph/'
 public string $defaultLocale = 'en';
 public string $timezone = 'Asia/Manila';
 ```
@@ -796,7 +897,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Support
 
 For support and queries:
-- **Institution:** Camarines Sur Polytechnic Colleges
+- **Live System:** [https://pax.cspc.edu.ph](https://pax.cspc.edu.ph)
+- **Institution:** Camarines Sur Polytechnic Colleges (CSPC)
 - **Department:** Production and Auxiliary Services
 - **Location:** Nabua, Camarines Sur, Philippines
 
@@ -813,7 +915,18 @@ For support and queries:
 - OCR document processing
 - Print preview system
 - Student-Admin messaging
+- Public (guest) product browsing
+- Production deployment at pax.cspc.edu.ph
 
 ---
 
-*Built with CodeIgniter 4 for Camarines Sur Polytechnic Colleges*
+<div align="center">
+
+<img src="https://s6.imgcdn.dev/YmuVkB.png" alt="CSPC Logo" height="60">
+
+**Built with CodeIgniter 4 for Camarines Sur Polytechnic Colleges**
+Production and Auxiliary Services · Nabua, Camarines Sur, Philippines
+
+[pax.cspc.edu.ph](https://pax.cspc.edu.ph)
+
+</div>

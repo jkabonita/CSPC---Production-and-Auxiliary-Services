@@ -421,6 +421,130 @@ helper('ProductImage');
     padding: 0.5rem;
     border-radius: 0.25rem;
 }
+
+/* ==========================================
+   OPTIMIZED MODAL LAYOUTS - Wide & Fitted
+   ========================================== */
+
+/* Full-width modal for better content display */
+.modal-fullwidth .modal-dialog {
+    max-width: 95%;
+    width: 95%;
+    margin: 1.75rem auto;
+}
+
+/* Extra-wide modal variant */
+.modal-xxl .modal-dialog {
+    max-width: 1400px;
+}
+
+/* Ensure all XL modals use maximum available width */
+.modal-dialog.modal-xl {
+    max-width: 1200px;
+}
+
+.modal-dialog.modal-lg {
+    max-width: 900px;
+}
+
+/* Compact modal body padding for better space usage */
+.modal-body {
+    padding: 1.25rem;
+}
+
+/* Tighter card spacing inside modals */
+.modal .card {
+    margin-bottom: 1rem !important;
+}
+
+.modal .card-body {
+    padding: 1rem !important;
+}
+
+.modal .card-header {
+    padding: 0.5rem 1rem !important;
+}
+
+/* Better form group spacing in modals */
+.modal .form-group {
+    margin-bottom: 0.75rem !important;
+}
+
+.modal .form-label {
+    margin-bottom: 0.25rem !important;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Compact input sizes */
+.modal .form-control,
+.modal .form-select {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+/* Make tables in modals more compact and readable */
+.modal .table th {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.modal .table td {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    vertical-align: middle;
+}
+
+/* Grid layout optimization for modal forms */
+.modal-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+/* Responsive stacking for narrow screens */
+@media (max-width: 992px) {
+    .modal-dialog.modal-xl,
+    .modal-dialog.modal-lg {
+        max-width: 95%;
+        margin: 1rem auto;
+    }
+}
+
+/* Category modal specific - two-column layout */
+#categoryModal .modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#categoryModal .categories-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    #categoryModal .categories-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Stock update modal - better layout */
+#stockUpdateModal .modal-body {
+    padding: 1.5rem;
+}
+
+/* Variations modal - compact grid */
+#variationsModal .table {
+    font-size: 0.85rem;
+}
+
+#variationsModal .btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+}
 </style>
 <?= $this->endSection() ?>
 
@@ -861,7 +985,7 @@ helper('ProductImage');
 
 <!-- Category Management Modal -->
 <div class="modal fade" id="categoryModal" tabindex="-1" role="dialog" aria-labelledby="categoryModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-dialog modal-xl" role="document">
         <div class="modal-content">
             <div class="modal-header bg-secondary text-white">
                 <div class="d-flex align-items-center">
@@ -877,83 +1001,82 @@ helper('ProductImage');
             </div>
             
             <div class="modal-body">
-                <!-- Add Category Form -->
-                <div class="row mb-4">
-                    <div class="col-12">
-                        <div class="card bg-light">
-                            <div class="card-body p-3">
-                                <h6 class="card-title mb-3">
-                                    <i class="mdi mdi-plus-circle text-primary me-2"></i>
-                                    Add New Category
+                <!-- Two-Column Layout: Add Form (Left) + Categories List (Right) -->
+                <div class="row">
+                    <!-- Left Column - Add Category Form -->
+                    <div class="col-lg-4 col-md-5">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-primary text-white py-2">
+                                <h6 class="mb-0">
+                                    <i class="mdi mdi-plus-circle me-2"></i>Add New Category
                                 </h6>
+                            </div>
+                            <div class="card-body">
                                 <form id="addCategoryForm">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label class="form-label">Category Name <span class="text-danger">*</span></label>
-                                                <input type="text" id="category-name" required class="form-control" placeholder="Enter category name">
-                                                <div class="invalid-feedback"></div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label class="form-label">Description</label>
-                                                <input type="text" id="category-description" class="form-control" placeholder="Optional description">
-                                            </div>
-                                        </div>
+                                    <div class="form-group mb-3">
+                                        <label class="form-label">Category Name <span class="text-danger">*</span></label>
+                                        <input type="text" id="category-name" required class="form-control" placeholder="e.g., Uniforms, P.E. Wear">
+                                        <div class="invalid-feedback"></div>
                                     </div>
-                                    <div class="d-flex gap-2 mt-2">
-                                        <button type="button" class="btn btn-primary btn-sm" onclick="saveCategory()">
-                                            <i class="mdi mdi-content-save"></i> Add Category
+                                    <div class="form-group mb-3">
+                                        <label class="form-label">Description</label>
+                                        <textarea id="category-description" class="form-control" rows="2" placeholder="Brief category description (optional)"></textarea>
+                                    </div>
+                                    <div class="d-grid gap-2">
+                                        <button type="button" class="btn btn-primary" onclick="saveCategory()">
+                                            <i class="mdi mdi-content-save me-1"></i> Add Category
                                         </button>
                                         <button type="button" class="btn btn-outline-secondary btn-sm" onclick="clearCategoryForm()">
-                                            <i class="mdi mdi-close"></i> Clear
+                                            <i class="mdi mdi-close me-1"></i> Clear Form
                                         </button>
                                     </div>
                                 </form>
                             </div>
                         </div>
                     </div>
-                </div>
-                
-                <!-- Categories List -->
-                <div class="row">
-                    <div class="col-12">
-                        <h6 class="mb-3">
-                            <i class="mdi mdi-format-list-bulleted text-secondary me-2"></i>
-                            Existing Categories
-                        </h6>
-                        
-                        <div class="table-responsive">
-                            <table class="table table-hover mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>Category Name</th>
-                                        <th>Description</th>
-                                        <th>Products</th>
-                                        <th>Created</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="categories-tbody">
-                                    <!-- Categories will be loaded here -->
-                                </tbody>
-                            </table>
-                        </div>
-                        
-                        <!-- Loading State -->
-                        <div id="categories-loading" class="text-center py-4" style="display: none;">
-                            <div class="spinner-border text-primary" role="status">
-                                <span class="visually-hidden">Loading...</span>
+                    
+                    <!-- Right Column - Categories List -->
+                    <div class="col-lg-8 col-md-7">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-light py-2 d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0">
+                                    <i class="mdi mdi-format-list-bulleted text-secondary me-2"></i>Existing Categories
+                                </h6>
+                                <span class="badge bg-secondary" id="category-count-badge">0 categories</span>
                             </div>
-                            <p class="mt-2 text-muted">Loading categories...</p>
-                        </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                                    <table class="table table-hover table-striped mb-0">
+                                        <thead class="table-light sticky-top">
+                                            <tr>
+                                                <th style="min-width: 150px;">Category Name</th>
+                                                <th style="min-width: 200px;">Description</th>
+                                                <th class="text-center" style="width: 80px;">Products</th>
+                                                <th style="width: 100px;">Created</th>
+                                                <th class="text-center" style="width: 100px;">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="categories-tbody">
+                                            <!-- Categories will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <!-- Loading State -->
+                                <div id="categories-loading" class="text-center py-4" style="display: none;">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="mt-2 text-muted mb-0">Loading categories...</p>
+                                </div>
                         
-                        <!-- Empty State -->
-                        <div id="categories-empty" class="text-center py-4" style="display: none;">
-                            <i class="mdi mdi-folder-open text-muted" style="font-size: 3rem; opacity: 0.5;"></i>
-                            <h6 class="text-muted">No Categories Found</h6>
-                            <p class="text-muted">Add your first category using the form above.</p>
+                                <!-- Empty State -->
+                                <div id="categories-empty" class="text-center py-4" style="display: none;">
+                                    <i class="mdi mdi-folder-open text-muted" style="font-size: 3rem; opacity: 0.5;"></i>
+                                    <h6 class="text-muted">No Categories Found</h6>
+                                    <p class="text-muted mb-0">Add your first category using the form.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1365,7 +1488,7 @@ helper('ProductImage');
 
 <!-- Simplified Stock Update Modal -->
 <div class="modal fade" id="stockUpdateModal" tabindex="-1" role="dialog" aria-labelledby="stockUpdateModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-dialog modal-xl" role="document">
         <div class="modal-content">
             <div class="modal-header bg-info text-white">
                 <div class="d-flex align-items-center">
@@ -1385,66 +1508,91 @@ helper('ProductImage');
                     <input type="hidden" id="stock-product-id">
                     <input type="hidden" id="stock-has-variations">
                     
-                    <!-- Product Info -->
-                    <div class="row mb-4">
-                        <div class="col-12">
-                            <div class="card bg-light">
-                                <div class="card-body p-3">
+                    <div class="row">
+                        <!-- Left Column - Product Info & Simple Stock -->
+                        <div class="col-lg-5">
+                            <!-- Product Info Card -->
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-header bg-light py-2">
+                                    <h6 class="mb-0"><i class="mdi mdi-cube-outline text-info me-2"></i>Product Info</h6>
+                                </div>
+                                <div class="card-body">
                                     <div class="d-flex align-items-center">
-                                        <img id="stock-product-image" src="#" alt="Product" class="me-3" style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover;">
+                                        <img id="stock-product-image" src="#" alt="Product" class="me-3" style="width: 80px; height: 80px; border-radius: 8px; object-fit: cover; border: 2px solid #e9ecef;">
                                         <div>
-                                            <h6 id="stock-product-name" class="mb-1">Product Name</h6>
-                                            <p id="stock-product-sku" class="text-muted mb-0 small">SKU: -</p>
+                                            <h5 id="stock-product-name" class="mb-1">Product Name</h5>
+                                            <p id="stock-product-sku" class="text-muted mb-0"><i class="mdi mdi-barcode me-1"></i>SKU: -</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Simple Stock Edit (for products without variations) -->
+                            <div id="simple-stock-container">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-header bg-info text-white py-2">
+                                        <h6 class="mb-0"><i class="mdi mdi-counter me-2"></i>Update Stock Quantity</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="form-group mb-3">
+                                            <label class="form-label fw-bold">New Stock Level <span class="text-danger">*</span></label>
+                                            <input type="number" id="current-stock-edit" required class="form-control form-control-lg" min="0" placeholder="Enter quantity">
+                                            <small class="form-text text-muted">Enter the new total stock quantity</small>
+                                            <div class="invalid-feedback"></div>
+                                        </div>
+                                        
+                                        <!-- Stock Status Display -->
+                                        <div class="form-group mb-0">
+                                            <label class="form-label">Stock Status Preview</label>
+                                            <div id="stock-status-display" class="p-2 bg-light rounded">
+                                                <span class="badge bg-secondary">Enter stock to see status</span>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    
-                    <!-- Simple Stock Edit (for products without variations) -->
-                    <div id="simple-stock-container" class="row mb-3">
-                        <div class="col-12">
-                            <div class="form-group">
-                                <label class="form-label">Current Stock <span class="text-danger">*</span></label>
-                                <input type="number" id="current-stock-edit" required class="form-control" min="0" placeholder="Enter stock quantity">
-                                <small class="form-text text-muted">Enter the new stock quantity for this product</small>
-                                <div class="invalid-feedback"></div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Variation Stock Edit (for products with variations) -->
-                    <div id="variation-stock-container" style="display: none;">
-                        <div class="alert alert-info">
-                            <i class="mdi mdi-information me-2"></i>
-                            <strong>Product with Variations:</strong> Update stock for each variation option below.
-                        </div>
                         
-                        <!-- Base Stock (optional) -->
-                        <div class="row mb-3">
-                            <div class="col-12">
-                                <div class="form-group">
-                                    <label class="form-label">Base Stock</label>
-                                    <input type="number" id="base-stock-edit" class="form-control" min="0" placeholder="Base stock (optional)">
-                                    <small class="form-text text-muted">Base stock level for the product (optional)</small>
+                        <!-- Right Column - Variation Stock Edit -->
+                        <div class="col-lg-7">
+                            <!-- Variation Stock Edit (for products with variations) -->
+                            <div id="variation-stock-container" style="display: none;">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-header bg-warning py-2">
+                                        <h6 class="mb-0"><i class="mdi mdi-format-list-checks me-2"></i>Variation Stock Levels</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="alert alert-info py-2 mb-3">
+                                            <i class="mdi mdi-information me-2"></i>
+                                            <strong>Product with Variations:</strong> Update stock for each variation below.
+                                        </div>
+                                        
+                                        <!-- Base Stock (optional) -->
+                                        <div class="form-group mb-3">
+                                            <label class="form-label">Base Stock <span class="badge bg-secondary">Optional</span></label>
+                                            <input type="number" id="base-stock-edit" class="form-control" min="0" placeholder="Base stock level">
+                                        </div>
+                                        
+                                        <!-- Variations List -->
+                                        <div id="variation-stocks-list" class="border rounded p-2" style="max-height: 300px; overflow-y: auto;">
+                                            <!-- Variation stock inputs will be dynamically loaded here -->
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        
-                        <!-- Variations List -->
-                        <div id="variation-stocks-list">
-                            <!-- Variation stock inputs will be dynamically loaded here -->
-                        </div>
-                    </div>
-                    
-                    <!-- Stock Status Display -->
-                    <div class="row mb-3">
-                        <div class="col-12">
-                            <div class="form-group">
-                                <label class="form-label">Stock Status</label>
-                                <div id="stock-status-display" class="p-2">
-                                    <span class="badge bg-secondary">Enter stock to see status</span>
+                            
+                            <!-- Quick Stock Tips (shown when no variations) -->
+                            <div id="stock-tips-container" class="card border-0 shadow-sm h-100">
+                                <div class="card-header bg-light py-2">
+                                    <h6 class="mb-0"><i class="mdi mdi-lightbulb-outline text-warning me-2"></i>Stock Management Tips</h6>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-unstyled mb-0">
+                                        <li class="mb-2"><i class="mdi mdi-check-circle text-success me-2"></i>Keep stock above 10 units to avoid low-stock alerts</li>
+                                        <li class="mb-2"><i class="mdi mdi-check-circle text-success me-2"></i>Update stock immediately after receiving shipments</li>
+                                        <li class="mb-2"><i class="mdi mdi-check-circle text-success me-2"></i>Monitor products with variations individually</li>
+                                        <li class="mb-0"><i class="mdi mdi-alert-circle text-warning me-2"></i>Out of stock products will be hidden from customers</li>
+                                    </ul>
                                 </div>
                             </div>
                         </div>
@@ -1487,91 +1635,99 @@ helper('ProductImage');
                     <input type="hidden" id="edit-has-variations" value="0">
                     
                     <div class="row">
-                        <!-- Left Column - Product Details -->
-                        <div class="col-md-8">
+                        <!-- Left Column - Basic Info & Category -->
+                        <div class="col-lg-4 col-md-6">
                             <!-- Basic Info Section -->
                             <div class="card border-0 shadow-sm mb-3">
-                                <div class="card-header bg-light py-2">
-                                    <h6 class="mb-0"><i class="mdi mdi-information-outline text-primary me-2"></i>Basic Information</h6>
+                                <div class="card-header bg-primary text-white py-2">
+                                    <h6 class="mb-0"><i class="mdi mdi-information-outline me-2"></i>Basic Information</h6>
                                 </div>
                                 <div class="card-body">
-                                    <div class="row">
-                                        <div class="col-md-8">
-                                            <div class="form-group mb-3">
-                                                <label class="form-label">Product Name</label>
-                                                <input type="text" name="name" id="edit-product-name" class="form-control" placeholder="Enter product name">
-                                                <div class="invalid-feedback"></div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group mb-3">
-                                                <label class="form-label">SKU</label>
-                                                <input type="text" name="sku" id="edit-product-sku" class="form-control" placeholder="Auto-generated" readonly>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    
                                     <div class="form-group mb-3">
-                                        <label class="form-label">Description</label>
-                                        <textarea name="description" id="edit-product-description" class="form-control" rows="2" placeholder="Enter product description"></textarea>
+                                        <label class="form-label">Product Name <span class="text-danger">*</span></label>
+                                        <input type="text" name="name" id="edit-product-name" class="form-control" placeholder="Enter product name">
                                         <div class="invalid-feedback"></div>
                                     </div>
                                     
                                     <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group mb-0">
-                                                <label class="form-label">Category</label>
-                                                <select name="category_id" id="edit-product-category" class="form-control">
-                                                    <option value="">Select Category</option>
-                                                </select>
-                                                <div class="invalid-feedback"></div>
+                                        <div class="col-6">
+                                            <div class="form-group mb-3">
+                                                <label class="form-label">SKU</label>
+                                                <input type="text" name="sku" id="edit-product-sku" class="form-control form-control-sm" placeholder="Auto" readonly>
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group mb-0" id="edit-stock-group">
-                                                <label class="form-label">Stock Quantity</label>
-                                                <input type="number" name="stock" id="edit-initial-stock" class="form-control" min="0" placeholder="Current stock">
-                                                <small class="form-text text-muted">Leave empty to keep current stock</small>
-                                                <div class="invalid-feedback"></div>
+                                        <div class="col-6">
+                                            <div class="form-group mb-3">
+                                                <label class="form-label">Category</label>
+                                                <select name="category_id" id="edit-product-category" class="form-control form-control-sm">
+                                                    <option value="">Select</option>
+                                                </select>
                                             </div>
                                         </div>
                                     </div>
+                                    
+                                    <div class="form-group mb-0">
+                                        <label class="form-label">Description</label>
+                                        <textarea name="description" id="edit-product-description" class="form-control" rows="3" placeholder="Product description"></textarea>
+                                    </div>
                                 </div>
                             </div>
-                            
+                        </div>
+                        
+                        <!-- Middle Column - Pricing & Stock -->
+                        <div class="col-lg-4 col-md-6">
                             <!-- Pricing Section -->
                             <div class="card border-0 shadow-sm mb-3" id="edit-base-pricing-section">
-                                <div class="card-header bg-light py-2">
-                                    <h6 class="mb-0"><i class="mdi mdi-currency-php text-success me-2"></i>Pricing <span class="badge bg-danger">Required</span></h6>
+                                <div class="card-header bg-success text-white py-2">
+                                    <h6 class="mb-0"><i class="mdi mdi-currency-php me-2"></i>Pricing & Stock</h6>
                                 </div>
                                 <div class="card-body">
                                     <div class="row">
-                                        <div class="col-md-4">
-                                            <div class="form-group mb-0">
+                                        <div class="col-6">
+                                            <div class="form-group mb-3">
                                                 <label class="form-label">Cost Price <span class="text-danger">*</span></label>
-                                                <div class="input-group">
+                                                <div class="input-group input-group-sm">
                                                     <span class="input-group-text">₱</span>
                                                     <input type="number" name="cost_price" id="edit-product-cost" required class="form-control" step="0.01" min="0" placeholder="0.00">
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group mb-0">
-                                                <label class="form-label">Selling Price <span class="text-danger">*</span></label>
-                                                <div class="input-group">
+                                        <div class="col-6">
+                                            <div class="form-group mb-3">
+                                                <label class="form-label">Sell Price <span class="text-danger">*</span></label>
+                                                <div class="input-group input-group-sm">
                                                     <span class="input-group-text">₱</span>
                                                     <input type="number" name="price" id="edit-selling-price" required class="form-control" step="0.01" min="0" placeholder="0.00">
                                                 </div>
-                                                <div class="invalid-feedback"></div>
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group mb-0">
-                                                <label class="form-label">Profit Preview</label>
-                                                <div class="form-control-plaintext">
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <div class="form-group mb-3" id="edit-stock-group">
+                                                <label class="form-label">Stock Qty</label>
+                                                <input type="number" name="stock" id="edit-initial-stock" class="form-control form-control-sm" min="0" placeholder="Qty">
+                                                <small class="form-text text-muted">Leave empty to keep</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="form-group mb-3">
+                                                <label class="form-label">Profit</label>
+                                                <div class="pt-1">
                                                     <span id="edit-profit-display" class="badge bg-success fs-6">₱0.00</span>
                                                 </div>
                                             </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Quick Calculator -->
+                                    <div class="border-top pt-3">
+                                        <small class="text-muted d-block mb-2"><i class="mdi mdi-calculator me-1"></i>Margin Calculator</small>
+                                        <div class="d-flex gap-2">
+                                            <button type="button" class="btn btn-outline-secondary btn-sm flex-fill" onclick="setEditMargin(10)">+10%</button>
+                                            <button type="button" class="btn btn-outline-secondary btn-sm flex-fill" onclick="setEditMargin(20)">+20%</button>
+                                            <button type="button" class="btn btn-outline-secondary btn-sm flex-fill" onclick="setEditMargin(30)">+30%</button>
                                         </div>
                                     </div>
                                 </div>
@@ -1580,48 +1736,47 @@ helper('ProductImage');
                             <!-- Variations Notice Section -->
                             <div class="card border-0 shadow-sm mb-3" id="edit-variations-notice" style="display: none;">
                                 <div class="card-header bg-warning py-2">
-                                    <h6 class="mb-0"><i class="mdi mdi-format-list-bulleted text-dark me-2"></i>Product Variations</h6>
+                                    <h6 class="mb-0"><i class="mdi mdi-format-list-bulleted me-2"></i>Variations</h6>
                                 </div>
-                                <div class="card-body">
-                                    <div class="alert alert-info mb-2">
-                                        <i class="mdi mdi-information me-2"></i>
-                                        <strong>This product has variations.</strong> Pricing and stock are managed per variation option.
-                                    </div>
-                                    <div id="edit-variations-summary">
+                                <div class="card-body py-2">
+                                    <p class="small text-muted mb-2">
+                                        <i class="mdi mdi-information me-1"></i>Pricing & stock managed per variation.
+                                    </p>
+                                    <div id="edit-variations-summary" class="small">
                                         <!-- Variations summary will be loaded here -->
                                     </div>
-                                    <button type="button" class="btn btn-warning btn-sm mt-2" onclick="openVariationsFromEdit()">
-                                        <i class="mdi mdi-cog"></i> Manage Variations
+                                    <button type="button" class="btn btn-warning btn-sm w-100 mt-2" onclick="openVariationsFromEdit()">
+                                        <i class="mdi mdi-cog me-1"></i> Manage Variations
                                     </button>
                                 </div>
                             </div>
                         </div>
                         
                         <!-- Right Column - Images -->
-                        <div class="col-md-4">
+                        <div class="col-lg-4 col-md-12">
                             <div class="card border-0 shadow-sm h-100">
-                                <div class="card-header bg-light py-2">
-                                    <h6 class="mb-0"><i class="mdi mdi-image-multiple text-info me-2"></i>Product Images</h6>
+                                <div class="card-header bg-info text-white py-2">
+                                    <h6 class="mb-0"><i class="mdi mdi-image-multiple me-2"></i>Product Images</h6>
                                 </div>
                                 <div class="card-body">
                                     <!-- Current Images Display -->
                                     <div id="edit-current-images" class="mb-3">
-                                        <label class="form-label small text-muted">Current Images</label>
-                                        <div id="edit-images-grid" class="row g-2">
+                                        <label class="form-label small text-muted mb-1">Current Images</label>
+                                        <div id="edit-images-grid" class="row g-1">
                                             <!-- Current images will be loaded here -->
                                         </div>
-                                        <div id="edit-no-images-msg" class="text-center text-muted py-3" style="display: none;">
-                                            <i class="mdi mdi-image-off" style="font-size: 2rem; opacity: 0.5;"></i>
-                                            <p class="small mb-0">No images uploaded</p>
+                                        <div id="edit-no-images-msg" class="text-center text-muted py-2" style="display: none;">
+                                            <i class="mdi mdi-image-off" style="font-size: 1.5rem; opacity: 0.5;"></i>
+                                            <p class="small mb-0">No images</p>
                                         </div>
                                     </div>
                                     
                                     <!-- Drag & Drop Upload Zone -->
-                                    <div class="upload-dropzone mb-3" id="edit-upload-dropzone" onclick="document.getElementById('edit-product-images').click()">
-                                        <div id="edit-upload-placeholder">
-                                            <i class="mdi mdi-cloud-upload text-success" style="font-size: 2.5rem;"></i>
-                                            <p class="text-muted mb-1"><strong>Add New Images</strong></p>
-                                            <small class="text-muted">Click or drag • Max 5 total • 2MB each</small>
+                                    <div class="upload-dropzone mb-2 py-3" id="edit-upload-dropzone" onclick="document.getElementById('edit-product-images').click()" style="border: 2px dashed #dee2e6; border-radius: 8px; cursor: pointer; transition: all 0.2s;">
+                                        <div id="edit-upload-placeholder" class="text-center">
+                                            <i class="mdi mdi-cloud-upload text-success" style="font-size: 2rem;"></i>
+                                            <p class="text-muted mb-0 small"><strong>Add Images</strong></p>
+                                            <small class="text-muted">Max 5 • 2MB each</small>
                                         </div>
                                     </div>
                                     
@@ -1629,19 +1784,19 @@ helper('ProductImage');
                                            accept="image/jpeg,image/png,image/jpg,image/webp,image/gif" multiple>
                                     
                                     <!-- New Images Preview -->
-                                    <div id="edit-new-images-preview" class="row g-2" style="display: none;"></div>
+                                    <div id="edit-new-images-preview" class="row g-1" style="display: none;"></div>
                                     
-                                    <!-- Image Count -->
+                                    <!-- Image Count & Clear -->
                                     <div class="d-flex justify-content-between align-items-center mt-2">
-                                        <small class="text-muted"><span id="edit-image-count">0</span>/5 images</small>
-                                        <button type="button" class="btn btn-outline-danger btn-sm" id="edit-clear-new-images-btn" style="display: none;" onclick="clearEditNewImages()">
-                                            <i class="mdi mdi-delete"></i> Clear New
+                                        <small class="text-muted"><i class="mdi mdi-image me-1"></i><span id="edit-image-count">0</span>/5</small>
+                                        <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2" id="edit-clear-new-images-btn" style="display: none;" onclick="clearEditNewImages()">
+                                            <i class="mdi mdi-delete"></i> Clear
                                         </button>
                                     </div>
                                     
                                     <!-- Warning -->
-                                    <div id="edit-image-count-warning" class="alert alert-warning mt-2 py-2" style="display: none;">
-                                        <small><i class="mdi mdi-alert"></i> Maximum 5 images allowed.</small>
+                                    <div id="edit-image-count-warning" class="alert alert-warning mt-2 py-1 mb-0" style="display: none;">
+                                        <small><i class="mdi mdi-alert"></i> Max 5 images</small>
                                     </div>
                                 </div>
                             </div>
@@ -1650,11 +1805,11 @@ helper('ProductImage');
                 </form>
             </div>
             
-            <div class="modal-footer">
-                <button type="button" class="btn btn-outline-warning" onclick="openVariationsFromEdit()" id="edit-manage-variations-btn" style="display: none;">
-                    <i class="mdi mdi-format-list-bulleted"></i> Manage Variations
+            <div class="modal-footer py-2">
+                <button type="button" class="btn btn-outline-warning btn-sm" onclick="openVariationsFromEdit()" id="edit-manage-variations-btn" style="display: none;">
+                    <i class="mdi mdi-format-list-bulleted"></i> Variations
                 </button>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">
                     <i class="mdi mdi-close"></i> Cancel
                 </button>
                 <button type="button" class="btn btn-success" onclick="saveEditedProduct()" id="edit-save-btn">
@@ -2851,6 +3006,33 @@ document.addEventListener('DOMContentLoaded', function() {
         editImagesInput.addEventListener('change', handleEditImagesPreview);
     }
 });
+
+/**
+ * Set selling price based on margin percentage for Edit modal
+ * @param {number} marginPercent - The margin percentage to add (e.g., 10, 20, 30)
+ */
+function setEditMargin(marginPercent) {
+    const costInput = document.getElementById('edit-product-cost');
+    const sellInput = document.getElementById('edit-selling-price');
+    const profitDisplay = document.getElementById('edit-profit-display');
+    
+    const costPrice = parseFloat(costInput.value) || 0;
+    
+    if (costPrice <= 0) {
+        showAlert('warning', 'Please enter a cost price first');
+        return;
+    }
+    
+    const sellingPrice = costPrice * (1 + marginPercent / 100);
+    sellInput.value = sellingPrice.toFixed(2);
+    
+    // Update profit display
+    const profit = sellingPrice - costPrice;
+    if (profitDisplay) {
+        profitDisplay.textContent = '₱' + profit.toFixed(2);
+        profitDisplay.className = profit >= 0 ? 'badge bg-success fs-6' : 'badge bg-danger fs-6';
+    }
+}
 
 // Save edited product - OPTIMIZED for optional fields and max 5 images
 function saveEditedProduct() {

@@ -128,25 +128,40 @@ helper('photo');
 
                                         <!-- Action Buttons - matching products page -->
                                         <div class="space-y-2">
-                                            <!-- Buy Now Button -->
-                                            <button type="button" 
-                                                    onclick="buyNow(<?= $product['id'] ?>)"
-                                                    class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-medium py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center">
-                                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                                                </svg>
-                                                Buy Now
-                                            </button>
-                                            
-                                            <!-- Add to Cart Button -->
-                                            <button type="button" 
-                                                    onclick="addToCart(<?= $product['id'] ?>)"
-                                                    class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center">
-                                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m-.4-1H2m5.4 13a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0z"/>
-                                                </svg>
-                                                Add to Cart
-                                            </button>
+                                            <?php if ($isSignedIn): ?>
+                                                <!-- Buy Now Button -->
+                                                <button type="button" 
+                                                        onclick="buyNow(<?= $product['id'] ?>)"
+                                                        class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-medium py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center">
+                                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                                    </svg>
+                                                    Buy Now
+                                                </button>
+                                                
+                                                <!-- Add to Cart Button -->
+                                                <button type="button" 
+                                                        onclick="addToCart(<?= $product['id'] ?>)"
+                                                        class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center">
+                                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m-.4-1H2m5.4 13a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                                    </svg>
+                                                    Add to Cart
+                                                </button>
+                                            <?php else: ?>
+                                                <!-- Guest: prompt sign in to purchase -->
+                                                <a href="<?= base_url('/login') ?>"
+                                                   class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center">
+                                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+                                                    </svg>
+                                                    Sign In to Purchase
+                                                </a>
+                                                <a href="<?= base_url('/student/products/' . $product['id']) ?>"
+                                                   class="block w-full text-center border border-stroke text-black py-2.5 px-4 rounded-lg font-medium hover:bg-gray-2 transition-colors duration-200">
+                                                    View Details
+                                                </a>
+                                            <?php endif; ?>
                                         </div>
                                     </div>
                                 </div>
@@ -195,12 +210,21 @@ helper('photo');
                                         </div>
 
                                         <div class="space-y-2">
-                                            <button type="button" onclick="addToPreOrder(<?= $product['id'] ?>)" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-medium py-3 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center">
-                                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5-5-5h5v-13z"/>
-                                                </svg>
-                                                Pre-Order
-                                            </button>
+                                            <?php if ($isSignedIn): ?>
+                                                <button type="button" onclick="addToPreOrder(<?= $product['id'] ?>)" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-medium py-3 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center">
+                                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5-5-5h5v-13z"/>
+                                                    </svg>
+                                                    Pre-Order
+                                                </button>
+                                            <?php else: ?>
+                                                <a href="<?= base_url('/login') ?>" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-medium py-3 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center">
+                                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+                                                    </svg>
+                                                    Sign In to Pre-Order
+                                                </a>
+                                            <?php endif; ?>
                                             <a href="<?= base_url('/student/products/' . $product['id']) ?>" class="block w-full text-center border border-stroke text-black py-2 px-4 rounded-lg font-medium hover:bg-gray-2 transition-colors duration-200">View Details</a>
                                         </div>
                                     </div>
@@ -231,7 +255,7 @@ helper('photo');
         </div>
         
         <!-- View All Button -->
-        <?php if (!empty($featuredProducts) && count($featuredProducts) >= 4): ?>
+        <?php if (!empty($featuredActive) || !empty($featuredInactive)): ?>
             <div class="mt-12 text-center">
                 <a href="<?= base_url('/student/products') ?>" 
                    class="inline-flex items-center px-8 py-4 bg-gray-2 text-black font-semibold rounded-xl border border-stroke hover:bg-stroke transition-colors duration-200">

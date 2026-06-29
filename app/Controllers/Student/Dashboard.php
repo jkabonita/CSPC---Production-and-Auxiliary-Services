@@ -36,7 +36,10 @@ class Dashboard extends BaseController
         // Get student data if signed in
         $student = null;
         $dashboardData = [];
-        
+
+        // Featured products are PUBLIC - always load them so guests can browse the catalog
+        $featured = $this->getFeaturedProducts();
+
         if ($isSignedIn) {
             $studentId = $this->session->get('student_id');
             
@@ -58,19 +61,39 @@ class Dashboard extends BaseController
                 $this->session->set('student_photo', $studentData['photo']);
             }
             
-            // Fetch dashboard statistics from database
+            // Fetch dashboard statistics from database (student-specific data)
             $dashboardData = $this->getDashboardData($studentId);
         } else {
-            log_message('warning', '[Student Dashboard] Unauthorized access attempt - No session');
+            log_message('debug', '[Student Dashboard] Guest view - showing public featured products');
         }
 
         return view('student/dashboard/index', array_merge([
             'title' => 'Student Dashboard - PRODAXSYS',
             'isSignedIn' => $isSignedIn,
             'student' => $student
-        ], $dashboardData));
+        ], $featured, $dashboardData));
     }
     
+    /**
+     * Get public featured products separated by availability.
+     * Available to everyone (guests and signed-in users).
+     */
+    private function getFeaturedProducts(): array
+    {
+        try {
+            return [
+                'featuredActive'   => $this->productModel->getProductsByAvailability('in_stock', 6),
+                'featuredInactive' => $this->productModel->getProductsByAvailability('out_of_stock', 6),
+            ];
+        } catch (\Exception $e) {
+            log_message('error', '[Student Dashboard] Featured products error: ' . $e->getMessage());
+            return [
+                'featuredActive'   => [],
+                'featuredInactive' => [],
+            ];
+        }
+    }
+
     /**
      * Get dashboard data from database
      */
@@ -82,10 +105,6 @@ class Dashboard extends BaseController
             
             // Get recent orders with product details
             $recentOrders = $this->getRecentOrdersWithDetails($studentId, 5);
-            
-            // Get featured products separated by availability
-            $featuredActive = $this->productModel->getProductsByAvailability('in_stock', 6);
-            $featuredInactive = $this->productModel->getProductsByAvailability('out_of_stock', 6);
             
             // Get member since date from database
             $db = \Config\Database::connect();
@@ -111,8 +130,6 @@ class Dashboard extends BaseController
                 'completedOrders' => $orderStats['completed'],
                 'totalSpent' => $orderStats['total_spent'],
                 'recentOrders' => $recentOrders,
-                'featuredActive' => $featuredActive,
-                'featuredInactive' => $featuredInactive,
                 'memberSince' => $memberSince,
                 'cartCount' => $cartCount
             ];

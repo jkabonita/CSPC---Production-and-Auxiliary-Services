@@ -144,13 +144,25 @@
         <!-- Personal Information -->
         <div class="bg-white rounded-lg shadow-card border border-stroke">
             <div class="p-6 border-b border-stroke">
-                <h2 class="text-title-sm font-semibold text-black">
-                    <i class="fas fa-user text-primary mr-2"></i>Personal Information
-                </h2>
+                <div class="flex items-center justify-between">
+                    <h2 class="text-title-sm font-semibold text-black">
+                        <i class="fas fa-user text-primary mr-2"></i>Personal Information
+                    </h2>
+                    <button type="button" id="editPersonalInfoBtn" onclick="showEditWarningModal('personal')" 
+                            class="px-2.5 py-1.5 bg-red-500 text-white text-xs font-medium rounded hover:bg-red-600 transition-colors flex items-center">
+                        <i class="fas fa-edit mr-1"></i>Edit
+                    </button>
+                </div>
                 <div class="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
                     <div class="flex items-center">
                         <i class="fas fa-info-circle text-blue-600 mr-2"></i>
                         <p class="text-sm font-medium text-blue-800">All personal information fields are required. OCR will auto-fill when you upload your ID.</p>
+                    </div>
+                </div>
+                <div id="editWarningBanner" class="hidden mt-3 p-3 bg-yellow-50 border-2 border-yellow-400 rounded-lg">
+                    <div class="flex items-center">
+                        <i class="fas fa-exclamation-triangle text-yellow-600 mr-2"></i>
+                        <p class="text-sm font-medium text-yellow-800">⚠️ Manual editing mode is active. Changes may result in inaccurate information.</p>
                     </div>
                 </div>
             </div>
@@ -428,17 +440,23 @@
                     </div>
                     
                     <div class="md:col-span-2">
-                        <label for="plate_number" class="block text-sm font-medium text-black mb-2">
-                            Plate Number <span class="text-meta-1">*</span>
-                            <span class="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">
-                                <i class="fas fa-lock mr-1 text-xs"></i>Auto-filled from CR
-                            </span>
-                        </label>
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="plate_number" class="block text-sm font-medium text-black">
+                                Plate Number <span class="text-meta-1">*</span>
+                                <span id="plateNumberLockBadge" class="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">
+                                    <i class="fas fa-lock mr-1 text-xs"></i>Auto-filled from CR
+                                </span>
+                            </label>
+                            <button type="button" id="editPlateNumberBtn" onclick="showEditWarningModal('plate')" 
+                                    class="px-2 py-1 bg-red-500 text-white text-xs font-medium rounded hover:bg-red-600 transition-colors flex items-center">
+                                <i class="fas fa-edit mr-1"></i>Edit
+                            </button>
+                        </div>
                         <div class="relative">
                             <input type="text" name="plate_number" id="plate_number" required readonly
                                    value="<?= esc(old('plate_number')) ?>"
                                    placeholder="Will be auto-filled from CR document"
-                                   style="text-transform: uppercase;"
+                                 
                                    class="w-full px-4 py-3 border-2 border-green-300 rounded-lg bg-green-50 cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent"
                                    title="This field is automatically filled from your CR document via OCR and cannot be edited manually"
                                    data-original-value=""
@@ -449,16 +467,20 @@
                                    oncopy="return false;"
                                    oncut="return false;"
                                    ondrop="return false;">
-                            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                            <div id="plateNumberLockIcon" class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
                                 <i class="fas fa-lock text-green-500"></i>
                             </div>
                             <!-- Hidden field to store the OCR-verified plate number -->
                             <input type="hidden" name="plate_number_verified" id="plate_number_verified" value="">
                         </div>
-                        <p class="mt-1 text-xs text-green-700 bg-green-50 px-3 py-2 rounded border border-green-200">
+                        <p id="plateNumberLockedInfo" class="mt-1 text-xs text-green-700 bg-green-50 px-3 py-2 rounded border border-green-200">
                             <i class="fas fa-info-circle mr-1"></i>
                             <strong>Locked Field:</strong> This plate number is automatically extracted from your Certificate of Registration (CR) document via OCR. 
                             If incorrect, please re-upload your CR document.
+                        </p>
+                        <p id="plateNumberUnlockedWarning" class="hidden mt-1 text-xs text-yellow-700 bg-yellow-50 px-3 py-2 rounded border border-yellow-400">
+                            <i class="fas fa-exclamation-triangle mr-1"></i>
+                            <strong>Warning:</strong> Manual editing is enabled. Changes may result in plate number mismatch with your CR document.
                         </p>
                     </div>
                 </div>
@@ -2328,6 +2350,10 @@ let ocrVerifiedData = {
 // Security monitoring interval ID (to stop on form submission)
 let securityMonitorInterval = null;
 
+// Store observers and input handlers for cleanup
+let securityObservers = [];
+let securityInputHandlers = [];
+
 // Security: List of all secured personal information fields
 const SECURE_PERSONAL_FIELDS = [
     { id: 'applicant_name', verifiedId: 'applicant_name_verified', label: 'Full Name' },
@@ -2379,14 +2405,21 @@ function monitorSecureFields() {
             attributeOldValue: true
         });
         
+        // Store observer for later cleanup
+        securityObservers.push({ observer, field });
+        
         // Also monitor for direct value changes via input event
-        field.addEventListener('input', function() {
+        const inputHandler = function() {
             const verifiedValue = verifiedField ? verifiedField.value : null;
             if (verifiedValue && this.value !== verifiedValue) {
                 console.error(`🚨 [SECURITY] ${fieldConfig.label} manual change attempt blocked!`);
                 this.value = verifiedValue;
             }
-        });
+        };
+        field.addEventListener('input', inputHandler);
+        
+        // Store handler for later cleanup
+        securityInputHandlers.push({ field, handler: inputHandler });
         
         console.log(`✅ [SECURITY] Monitoring active for: ${fieldConfig.label}`);
     });
@@ -2422,13 +2455,30 @@ function monitorSecureFields() {
     console.log('✅ [SECURITY] Secure field monitoring activated for all personal information fields');
 }
 
-// Stop security monitoring (called before form submission)
+// Stop security monitoring (called before form submission or when unlocking fields)
 function stopSecurityMonitoring() {
+    // Clear interval
     if (securityMonitorInterval) {
         clearInterval(securityMonitorInterval);
         securityMonitorInterval = null;
-        console.log('🔓 [SECURITY] Security monitoring stopped for form submission');
+        console.log('🔓 [SECURITY] Security interval cleared');
     }
+    
+    // Disconnect all MutationObservers
+    securityObservers.forEach(item => {
+        item.observer.disconnect();
+        console.log('🔓 [SECURITY] Observer disconnected for field');
+    });
+    securityObservers = [];
+    
+    // Remove all input event handlers
+    securityInputHandlers.forEach(item => {
+        item.field.removeEventListener('input', item.handler);
+        console.log('🔓 [SECURITY] Input handler removed for field');
+    });
+    securityInputHandlers = [];
+    
+    console.log('🔓 [SECURITY] All security monitoring stopped');
 }
 
 
@@ -2856,6 +2906,10 @@ function closeCROCRModal() {
 /**
  * Monitor CR OCR-verified fields for tampering
  */
+// Store CR observers and input handlers for cleanup
+let crSecurityObservers = [];
+let crSecurityInputHandlers = [];
+
 function monitorCRSecureFields() {
     const secureFields = ['plate_number', 'vehicle_year', 'vehicle_make'];
     
@@ -2866,13 +2920,15 @@ function monitorCRSecureFields() {
         const originalValue = field.dataset.ocrValue;
         
         // Monitor for input changes
-        field.addEventListener('input', function(e) {
+        const inputHandler = function(e) {
             if (this.dataset.ocrVerified === 'true' && originalValue) {
                 console.warn(`🚨 [CR-SECURITY] Attempt to modify ${fieldId} blocked!`);
                 this.value = originalValue;
                 showCRTamperWarning(fieldId);
             }
-        });
+        };
+        field.addEventListener('input', inputHandler);
+        crSecurityInputHandlers.push({ field, handler: inputHandler });
         
         // Monitor for attribute changes
         const observer = new MutationObserver(function(mutations) {
@@ -2887,9 +2943,33 @@ function monitorCRSecureFields() {
         });
         
         observer.observe(field, { attributes: true });
+        crSecurityObservers.push({ observer, field });
     });
     
     console.log('✅ [CR-SECURITY] CR secure field monitoring activated');
+}
+
+/**
+ * Stop CR security monitoring (called when unlocking plate number field)
+ */
+function stopCRSecurityMonitoring() {
+    // Disconnect all CR MutationObservers
+    crSecurityObservers.forEach(item => {
+        item.observer.disconnect();
+        console.log('🔓 [CR-SECURITY] Observer disconnected');
+    });
+    crSecurityObservers = [];
+    
+    // Remove all CR input event handlers
+    crSecurityInputHandlers.forEach(item => {
+        item.field.removeEventListener('input', item.handler);
+        // Clear OCR verification flags
+        item.field.dataset.ocrVerified = 'false';
+        console.log('🔓 [CR-SECURITY] Input handler removed');
+    });
+    crSecurityInputHandlers = [];
+    
+    console.log('🔓 [CR-SECURITY] All CR security monitoring stopped');
 }
 
 /**
@@ -2931,6 +3011,307 @@ function showCRTamperWarning(fieldId) {
 }
 
 // Note: OR and CR plate number OCR removed - users will manually enter plate number
+
+// =====================================================
+// EDIT LOCKED FIELDS FUNCTIONALITY
+// =====================================================
+
+let personalFieldsUnlocked = false;
+let plateFieldUnlocked = false;
+
+/**
+ * Show warning modal before allowing edit of locked fields
+ * @param {string} type - 'personal' for personal info fields, 'plate' for plate number
+ */
+function showEditWarningModal(type) {
+    const modalTitle = type === 'personal' ? 'Edit Personal Info' : 'Edit Plate Number';
+    
+    const modal = document.createElement('div');
+    modal.className = 'fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 p-4';
+    modal.id = 'editWarningModal';
+    
+    modal.innerHTML = `
+        <div class="bg-white rounded-lg shadow-xl max-w-xs w-full">
+            <div class="p-3 border-b border-gray-200 bg-red-50">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 w-8 h-8 bg-red-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-exclamation-triangle text-white text-sm"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-bold text-gray-900">${modalTitle}</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-3 space-y-2">
+                <div class="bg-yellow-50 border border-yellow-300 rounded p-2">
+                    <p class="text-xs text-yellow-800">
+                        <i class="fas fa-exclamation-circle mr-1"></i>
+                        <strong>Warning:</strong> Editing may cause rejection if info doesn't match your documents.
+                    </p>
+                </div>
+                
+                <div class="text-xs text-gray-600 space-y-1">
+                    <p><i class="fas fa-times-circle text-red-500 mr-1"></i>May not match official documents</p>
+                    <p><i class="fas fa-times-circle text-red-500 mr-1"></i>GSU will verify against uploads</p>
+                </div>
+                
+                <label class="flex items-start p-2 bg-gray-50 rounded cursor-pointer hover:bg-gray-100">
+                    <input type="checkbox" id="editConfirmCheckbox" class="h-4 w-4 mt-0.5 text-red-500 rounded border-gray-300 focus:ring-red-400">
+                    <span class="ml-2 text-xs text-gray-700">I understand and accept the risks</span>
+                </label>
+            </div>
+            
+            <div class="p-3 border-t border-gray-200 flex gap-2">
+                <button onclick="closeEditWarningModal()" 
+                        class="flex-1 px-3 py-2 bg-gray-200 text-gray-700 text-xs font-medium rounded hover:bg-gray-300 transition-colors">
+                    Cancel
+                </button>
+                <button onclick="confirmUnlockFields('${type}')" id="confirmUnlockBtn"
+                        class="flex-1 px-3 py-2 bg-red-500 text-white text-xs font-medium rounded transition-colors opacity-50 cursor-not-allowed" disabled>
+                    <i class="fas fa-unlock mr-1"></i>Unlock
+                </button>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    
+    // Enable confirm button only when checkbox is checked
+    const checkbox = document.getElementById('editConfirmCheckbox');
+    const confirmBtn = document.getElementById('confirmUnlockBtn');
+    
+    checkbox.addEventListener('change', function() {
+        if (this.checked) {
+            confirmBtn.disabled = false;
+            confirmBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            confirmBtn.classList.add('hover:bg-red-600');
+        } else {
+            confirmBtn.disabled = true;
+            confirmBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            confirmBtn.classList.remove('hover:bg-red-600');
+        }
+    });
+    
+    // Close on background click
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            closeEditWarningModal();
+        }
+    });
+}
+
+/**
+ * Close edit warning modal
+ */
+function closeEditWarningModal() {
+    const modal = document.getElementById('editWarningModal');
+    if (modal) {
+        modal.remove();
+    }
+}
+
+/**
+ * Confirm unlock and enable editing of locked fields
+ * @param {string} type - 'personal' or 'plate'
+ */
+function confirmUnlockFields(type) {
+    closeEditWarningModal();
+    
+    if (type === 'personal') {
+        unlockPersonalInfoFields();
+    } else if (type === 'plate') {
+        unlockPlateNumberField();
+    }
+    
+    // Show success notification
+    showUnlockSuccessNotification(type);
+}
+
+/**
+ * Unlock all personal information fields for editing
+ */
+function unlockPersonalInfoFields() {
+    const personalFields = [
+        { id: 'applicant_name', label: 'Full Name' },
+        { id: 'applicant_dob', label: 'Date of Birth' },
+        { id: 'id_expiry', label: 'ID Expiration Date' },
+        { id: 'license_number', label: 'License Number' },
+        { id: 'address', label: 'Address' }
+    ];
+    
+    personalFields.forEach(field => {
+        const element = document.getElementById(field.id);
+        if (element) {
+            // Remove readonly attribute
+            element.removeAttribute('readonly');
+            
+            // CRITICAL: Set inline event handler properties to null (removeAttribute alone doesn't work)
+            element.onfocus = null;
+            element.onkeydown = null;
+            element.onpaste = null;
+            element.oncopy = null;
+            element.oncut = null;
+            element.ondrop = null;
+            
+            // Also remove the attributes for cleanup
+            element.removeAttribute('onfocus');
+            element.removeAttribute('onkeydown');
+            element.removeAttribute('onpaste');
+            element.removeAttribute('oncopy');
+            element.removeAttribute('oncut');
+            element.removeAttribute('ondrop');
+            
+            // Update styling to indicate editable state
+            element.classList.remove('bg-blue-50', 'border-blue-300', 'cursor-not-allowed');
+            element.classList.add('bg-yellow-50', 'border-yellow-400');
+            element.style.cursor = 'text';
+            
+            // Update lock icon to unlocked
+            const container = element.closest('.relative');
+            if (container) {
+                const lockIcon = container.querySelector('.pointer-events-none i');
+                if (lockIcon) {
+                    lockIcon.className = 'fas fa-unlock text-yellow-500';
+                }
+            }
+            
+            // Update the badge label
+            const labelContainer = element.closest('.mt-4') || element.closest('div');
+            if (labelContainer) {
+                const badge = labelContainer.querySelector('.bg-blue-100');
+                if (badge) {
+                    badge.className = badge.className.replace('bg-blue-100 text-blue-800', 'bg-yellow-100 text-yellow-800');
+                    badge.innerHTML = '<i class="fas fa-unlock mr-1 text-xs"></i>Manually Editable';
+                }
+            }
+            
+            console.log(`✅ [UNLOCK] Unlocked field: ${field.label}`);
+        }
+    });
+    
+    // Stop security monitoring for these fields
+    stopSecurityMonitoring();
+    
+    // Show warning banner
+    const warningBanner = document.getElementById('editWarningBanner');
+    if (warningBanner) {
+        warningBanner.classList.remove('hidden');
+    }
+    
+    // Update the edit button
+    const editBtn = document.getElementById('editPersonalInfoBtn');
+    if (editBtn) {
+        editBtn.innerHTML = '<i class="fas fa-check mr-2"></i>Fields Unlocked';
+        editBtn.classList.remove('bg-red-500', 'hover:bg-red-600');
+        editBtn.classList.add('bg-yellow-500', 'cursor-default');
+        editBtn.onclick = null;
+    }
+    
+    personalFieldsUnlocked = true;
+    console.log('🔓 [UNLOCK] All personal information fields are now editable');
+}
+
+/**
+ * Unlock plate number field for editing
+ */
+function unlockPlateNumberField() {
+    // Stop CR security monitoring first
+    stopCRSecurityMonitoring();
+    
+    const plateField = document.getElementById('plate_number');
+    if (plateField) {
+        // Clear OCR verification data
+        plateField.dataset.ocrVerified = 'false';
+        plateField.dataset.ocrValue = '';
+        
+        // Remove readonly attribute
+        plateField.removeAttribute('readonly');
+        
+        // CRITICAL: Set inline event handler properties to null (removeAttribute alone doesn't work)
+        plateField.onfocus = null;
+        plateField.onkeydown = null;
+        plateField.onpaste = null;
+        plateField.oncopy = null;
+        plateField.oncut = null;
+        plateField.ondrop = null;
+        
+        // Also remove the attributes for cleanup
+        plateField.removeAttribute('onfocus');
+        plateField.removeAttribute('onkeydown');
+        plateField.removeAttribute('onpaste');
+        plateField.removeAttribute('oncopy');
+        plateField.removeAttribute('oncut');
+        plateField.removeAttribute('ondrop');
+        
+        // Update styling to indicate editable state
+        plateField.classList.remove('bg-green-50', 'border-green-300', 'cursor-not-allowed');
+        plateField.classList.add('bg-yellow-50', 'border-yellow-400');
+        plateField.style.cursor = 'text';
+        
+        // Update lock icon
+        const lockIcon = document.getElementById('plateNumberLockIcon');
+        if (lockIcon) {
+            lockIcon.innerHTML = '<i class="fas fa-unlock text-yellow-500"></i>';
+        }
+        
+        // Update badge
+        const badge = document.getElementById('plateNumberLockBadge');
+        if (badge) {
+            badge.className = 'ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-100 text-yellow-800';
+            badge.innerHTML = '<i class="fas fa-unlock mr-1 text-xs"></i>Manually Editable';
+        }
+        
+        // Toggle info messages
+        const lockedInfo = document.getElementById('plateNumberLockedInfo');
+        const unlockedWarning = document.getElementById('plateNumberUnlockedWarning');
+        if (lockedInfo) lockedInfo.classList.add('hidden');
+        if (unlockedWarning) unlockedWarning.classList.remove('hidden');
+        
+        // Update edit button
+        const editBtn = document.getElementById('editPlateNumberBtn');
+        if (editBtn) {
+            editBtn.innerHTML = '<i class="fas fa-check mr-1"></i>Unlocked';
+            editBtn.classList.remove('bg-red-500', 'hover:bg-red-600');
+            editBtn.classList.add('bg-yellow-500', 'cursor-default');
+            editBtn.onclick = null;
+        }
+        
+        plateFieldUnlocked = true;
+        console.log('🔓 [UNLOCK] Plate number field is now editable');
+    }
+}
+
+/**
+ * Show success notification after unlocking fields
+ * @param {string} type - 'personal' or 'plate'
+ */
+function showUnlockSuccessNotification(type) {
+    const fieldName = type === 'personal' ? 'Personal Information' : 'Plate Number';
+    
+    const notification = document.createElement('div');
+    notification.className = 'fixed top-4 right-4 bg-yellow-500 text-white px-6 py-4 rounded-lg shadow-xl z-50 max-w-sm animate-pulse';
+    notification.innerHTML = `
+        <div class="flex items-start">
+            <i class="fas fa-unlock-alt mr-3 mt-1 text-xl"></i>
+            <div>
+                <p class="font-bold">Fields Unlocked</p>
+                <p class="text-sm mt-1">${fieldName} fields are now editable.</p>
+                <p class="text-xs mt-2 opacity-90">Remember: Changes may affect your application approval.</p>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Auto-remove after 5 seconds
+    setTimeout(() => {
+        if (notification.parentNode) {
+            notification.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+            setTimeout(() => notification.remove(), 300);
+        }
+    }, 5000);
+}
 
 </script>
 

@@ -10,6 +10,7 @@ namespace App\Services;
  */
 class QREncryptionService
 {
+    
     private string $encryptionKey;
     private ?string $cipher = null;
     private string $hashAlgo = 'sha256';
