@@ -878,6 +878,24 @@ tail -f writable/logs/log-$(date +%Y-%m-%d).log
 
 ---
 
+## Development Team
+
+ProdAxSys was developed by a dedicated team from the **College of Computer Studies, CSPC** as part of a capstone project for the Production and Auxiliary Services department.
+
+<div align="center">
+
+| Role | Name | Course | Social |
+|------|------|--------|---------|
+| 🏆 **Project Head Leader** | Julian Paul M. Padua | BSIT - 4B | [![Facebook](https://img.shields.io/badge/Facebook-1877F2?logo=facebook&logoColor=white&style=flat-square)](https://www.facebook.com/julianpaul.padua) [![Instagram](https://img.shields.io/badge/Instagram-E4405F?logo=instagram&logoColor=white&style=flat-square)](https://www.instagram.com/juwlsssss/) |
+| 💻 **System Developer** | Jancee Kenn E. Abonita | BSIT - 4B | [![Instagram](https://img.shields.io/badge/Instagram-E4405F?logo=instagram&logoColor=white&style=flat-square)](http://instagram.com/heyitsjancee) [![Email](https://img.shields.io/badge/Email-EA4335?logo=gmail&logoColor=white&style=flat-square)](mailto:abonita.jancee@gmail.com) |
+| 🤝 **Project Head Assistant** | Kathleen Tess Hugo | BSIT - 4A | [![Facebook](https://img.shields.io/badge/Facebook-1877F2?logo=facebook&logoColor=white&style=flat-square)](https://www.facebook.com/kathleen.hugo13) |
+
+</div>
+
+> **Full-stack system built with CodeIgniter 4** · Web-Based Management System for CSPC's Production and Auxiliary Services with Inventory and Sales Tracking
+
+---
+
 ## Contributing
 
 1. Fork the repository
@@ -922,7 +940,7 @@ For support and queries:
 
 <div align="center">
 
-<img src="https://s6.imgcdn.dev/YmuVkB.png" alt="CSPC Logo" height="60">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Camarines_Sur_Polytechnic_Colleges_Logo.png/960px-Camarines_Sur_Polytechnic_Colleges_Logo.png" alt="CSPC Logo" height="60">
 
 **Built with CodeIgniter 4 for Camarines Sur Polytechnic Colleges**
 Production and Auxiliary Services · Nabua, Camarines Sur, Philippines
