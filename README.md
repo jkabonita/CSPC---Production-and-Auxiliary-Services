@@ -15,7 +15,7 @@ real-time notifications, QR-code verification, and reporting.
 
 <br>
 
-<img src="https://s6.imgcdn.dev/YmuVkB.png" alt="CSPC Logo" height="70">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Camarines_Sur_Polytechnic_Colleges_Logo.png/960px-Camarines_Sur_Polytechnic_Colleges_Logo.png" alt="CSPC Logo" height="70">
 &nbsp;&nbsp;&nbsp;&nbsp;
 <img src="https://s6.imgcdn.dev/Ymu30w.png" alt="CCS Logo" height="70">
 
