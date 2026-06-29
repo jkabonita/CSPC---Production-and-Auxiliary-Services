@@ -884,11 +884,34 @@ ProdAxSys was developed by a dedicated team from the **College of Computer Studi
 
 <div align="center">
 
-| Role | Name | Course | Social |
-|------|------|--------|---------|
-| 🏆 **Project Head Leader** | Julian Paul M. Padua | BSIT - 4B | [![Facebook](https://img.shields.io/badge/Facebook-1877F2?logo=facebook&logoColor=white&style=flat-square)](https://www.facebook.com/julianpaul.padua) [![Instagram](https://img.shields.io/badge/Instagram-E4405F?logo=instagram&logoColor=white&style=flat-square)](https://www.instagram.com/juwlsssss/) |
-| 💻 **System Developer** | Jancee Kenn E. Abonita | BSIT - 4B | [![Instagram](https://img.shields.io/badge/Instagram-E4405F?logo=instagram&logoColor=white&style=flat-square)](http://instagram.com/heyitsjancee) [![Email](https://img.shields.io/badge/Email-EA4335?logo=gmail&logoColor=white&style=flat-square)](mailto:abonita.jancee@gmail.com) |
-| 🤝 **Project Head Assistant** | Kathleen Tess Hugo | BSIT - 4A | [![Facebook](https://img.shields.io/badge/Facebook-1877F2?logo=facebook&logoColor=white&style=flat-square)](https://www.facebook.com/kathleen.hugo13) |
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="https://s6.imgcdn.dev/YmutqL.jpg" width="140" height="187" style="border-radius:12px; object-fit:cover; object-position:top;" alt="Julian Paul M. Padua"><br><br>
+      <strong>Julian Paul M. Padua</strong><br>
+      🏆 Project Head Leader<br>
+      <sub>BSIT - 4B &nbsp;·&nbsp; Camarines Sur Polytechnic Colleges</sub><br><br>
+      <a href="https://www.facebook.com/julianpaul.padua"><img src="https://img.shields.io/badge/Facebook-1877F2?logo=facebook&logoColor=white&style=flat-square" alt="Facebook"></a>
+      <a href="https://www.instagram.com/juwlsssss/"><img src="https://img.shields.io/badge/Instagram-E4405F?logo=instagram&logoColor=white&style=flat-square" alt="Instagram"></a>
+    </td>
+    <td align="center" width="33%">
+      <img src="https://s6.imgcdn.dev/Ymu98q.jpg" width="140" height="187" style="border-radius:12px; object-fit:cover; object-position:top;" alt="Jancee Kenn E. Abonita"><br><br>
+      <strong>Jancee Kenn E. Abonita</strong><br>
+      💻 System Developer<br>
+      <sub>BSIT - 4B &nbsp;·&nbsp; Camarines Sur Polytechnic Colleges</sub><br><br>
+      <a href="https://www.facebook.com/theonlyjancee"><img src="https://img.shields.io/badge/Facebook-1877F2?logo=facebook&logoColor=white&style=flat-square" alt="Facebook"></a>
+      <a href="http://instagram.com/heyitsjancee"><img src="https://img.shields.io/badge/Instagram-E4405F?logo=instagram&logoColor=white&style=flat-square" alt="Instagram"></a>
+      <a href="mailto:abonita.jancee@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?logo=gmail&logoColor=white&style=flat-square" alt="Email"></a>
+    </td>
+    <td align="center" width="33%">
+      <img src="https://s6.imgcdn.dev/Ymufvu.jpg" width="140" height="187" style="border-radius:12px; object-fit:cover; object-position:top;" alt="Kathleen Tess Hugo"><br><br>
+      <strong>Kathleen Tess Hugo</strong><br>
+      🤝 Project Head Assistant<br>
+      <sub>BSIT - 4A &nbsp;·&nbsp; Camarines Sur Polytechnic Colleges</sub><br><br>
+      <a href="https://www.facebook.com/kathleen.hugo13"><img src="https://img.shields.io/badge/Facebook-1877F2?logo=facebook&logoColor=white&style=flat-square" alt="Facebook"></a>
+    </td>
+  </tr>
+</table>
 
 </div>
 
