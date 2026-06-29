@@ -1,0 +1,443 @@
+CRITICAL - 2026-02-12 05:24:32 --> ErrorException: include_once(/var/www/html/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory
+[Method: GET, Route: /]
+in SYSTEMPATH\Common.php on line 641.
+ 1 SYSTEMPATH\Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(/var/www/html/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory', 'C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Common.php', 641)
+ 2 SYSTEMPATH\Common.php(641): include_once()
+ 3 SYSTEMPATH\Autoloader\Autoloader.php(504): helper([...])
+ 4 SYSTEMPATH\Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(false)
+ 5 SYSTEMPATH\Boot.php(127): CodeIgniter\Boot::initializeKint()
+ 6 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+CRITICAL - 2026-02-12 05:24:33 --> ErrorException: Uncaught ErrorException: Undefined array key "args" in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php:445
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(445): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array...', 'C:\\Users\\aboni\\...', 445)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(419): CodeIgniter\Debug\Exceptions->maskSensitiveData(Array, Array)
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(392): CodeIgniter\Debug\Exceptions->collectVars(Object(ErrorException), 500)
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(399): CodeIgniter\Debug\Exceptions->CodeIgniter\Debug\{closure}()
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(194): CodeIgniter\Debug\Exceptions->render(Object(ErrorException), 500)
+#5 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(ErrorException))
+#6 {main}
+  thrown
+【Previous Exception】
+ErrorException
+include_once(/var/www/html/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(/v...', 'C:\\Users\\aboni\\...', 641)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Common.php(641): include_once()
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Autoloader\Autoloader.php(504): helper(Array)
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(false)
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(127): CodeIgniter\Boot::initializeKint()
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#6 {main}
+[Method: GET, Route: /]
+in SYSTEMPATH\Debug\Exceptions.php on line 445.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-02-12 05:24:35 --> ErrorException: include_once(/var/www/html/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory
+[Method: GET, Route: /]
+in SYSTEMPATH\Common.php on line 641.
+ 1 SYSTEMPATH\Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(/var/www/html/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory', 'C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Common.php', 641)
+ 2 SYSTEMPATH\Common.php(641): include_once()
+ 3 SYSTEMPATH\Autoloader\Autoloader.php(504): helper([...])
+ 4 SYSTEMPATH\Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(false)
+ 5 SYSTEMPATH\Boot.php(127): CodeIgniter\Boot::initializeKint()
+ 6 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+CRITICAL - 2026-02-12 05:24:35 --> ErrorException: Uncaught ErrorException: Undefined array key "args" in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php:445
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(445): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array...', 'C:\\Users\\aboni\\...', 445)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(419): CodeIgniter\Debug\Exceptions->maskSensitiveData(Array, Array)
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(392): CodeIgniter\Debug\Exceptions->collectVars(Object(ErrorException), 500)
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(399): CodeIgniter\Debug\Exceptions->CodeIgniter\Debug\{closure}()
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(194): CodeIgniter\Debug\Exceptions->render(Object(ErrorException), 500)
+#5 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(ErrorException))
+#6 {main}
+  thrown
+【Previous Exception】
+ErrorException
+include_once(/var/www/html/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(/v...', 'C:\\Users\\aboni\\...', 641)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Common.php(641): include_once()
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Autoloader\Autoloader.php(504): helper(Array)
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(false)
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(127): CodeIgniter\Boot::initializeKint()
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#6 {main}
+[Method: GET, Route: /]
+in SYSTEMPATH\Debug\Exceptions.php on line 445.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-02-12 05:24:44 --> ErrorException: include_once(/var/www/html/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory
+[Method: GET, Route: /]
+in SYSTEMPATH\Common.php on line 641.
+ 1 SYSTEMPATH\Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(/var/www/html/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory', 'C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Common.php', 641)
+ 2 SYSTEMPATH\Common.php(641): include_once()
+ 3 SYSTEMPATH\Autoloader\Autoloader.php(504): helper([...])
+ 4 SYSTEMPATH\Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(false)
+ 5 SYSTEMPATH\Boot.php(127): CodeIgniter\Boot::initializeKint()
+ 6 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+CRITICAL - 2026-02-12 05:24:44 --> ErrorException: Uncaught ErrorException: Undefined array key "args" in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php:445
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(445): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array...', 'C:\\Users\\aboni\\...', 445)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(419): CodeIgniter\Debug\Exceptions->maskSensitiveData(Array, Array)
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(392): CodeIgniter\Debug\Exceptions->collectVars(Object(ErrorException), 500)
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(399): CodeIgniter\Debug\Exceptions->CodeIgniter\Debug\{closure}()
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Debug\Exceptions.php(194): CodeIgniter\Debug\Exceptions->render(Object(ErrorException), 500)
+#5 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler(Object(ErrorException))
+#6 {main}
+  thrown
+【Previous Exception】
+ErrorException
+include_once(/var/www/html/vendor/codeigniter4/framework/system/Helpers/kint_helper.php): Failed to open stream: No such file or directory
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Common.php(641): CodeIgniter\Debug\Exceptions->errorHandler(2, 'include_once(/v...', 'C:\\Users\\aboni\\...', 641)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Common.php(641): include_once()
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Autoloader\Autoloader.php(504): helper(Array)
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(331): CodeIgniter\Autoloader\Autoloader->initializeKint(false)
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(127): CodeIgniter\Boot::initializeKint()
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#6 {main}
+[Method: GET, Route: /]
+in SYSTEMPATH\Debug\Exceptions.php on line 445.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-02-12 12:25:43 --> [PHP WARNING] mysqli::real_connect(): php_network_getaddresses: getaddrinfo for prodaxsys_db failed: No such host is known. 
+Context: {
+    "file": "C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Database\\MySQLi\\Connection.php",
+    "line": 201,
+    "severity": 2,
+    "timestamp": "2026-02-12 12:25:43"
+}
+ERROR - 2026-02-12 12:25:43 --> Error connecting to the database: mysqli_sql_exception: php_network_getaddresses: getaddrinfo for prodaxsys_db failed: No such host is known.  in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect('p:prodaxsys_db', 'root', Object(SensitiveParameterValue), 'prodaxsys', 3306, '', 34)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(true)
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Model.php(330): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\BaseModel.php(715): CodeIgniter\Model->doFirst()
+#6 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\app\Controllers\UnifiedAuth.php(98): CodeIgniter\BaseModel->first()
+#7 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(933): App\Controllers\UnifiedAuth->attemptLogin()
+#8 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\UnifiedAuth))
+#9 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: php_network_getaddresses: getaddrinfo for prodaxsys_db failed: No such host is known.  in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:246
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(true)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Model.php(330): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\BaseModel.php(715): CodeIgniter\Model->doFirst()
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\app\Controllers\UnifiedAuth.php(98): CodeIgniter\BaseModel->first()
+#6 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(933): App\Controllers\UnifiedAuth->attemptLogin()
+#7 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\UnifiedAuth))
+#8 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#13 {main}
+ERROR - 2026-02-12 12:25:43 --> [UNIFIED-AUTH] Login error: Unable to connect to the database.
+Main connection [MySQLi]: php_network_getaddresses: getaddrinfo for prodaxsys_db failed: No such host is known. 
+ERROR - 2026-02-12 12:25:50 --> [PHP WARNING] mysqli::real_connect(): php_network_getaddresses: getaddrinfo for prodaxsys_db failed: No such host is known. 
+Context: {
+    "file": "C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Database\\MySQLi\\Connection.php",
+    "line": 201,
+    "severity": 2,
+    "timestamp": "2026-02-12 12:25:50"
+}
+ERROR - 2026-02-12 12:25:50 --> Error connecting to the database: mysqli_sql_exception: php_network_getaddresses: getaddrinfo for prodaxsys_db failed: No such host is known.  in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect('p:prodaxsys_db', 'root', Object(SensitiveParameterValue), 'prodaxsys', 3306, '', 34)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(true)
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Model.php(330): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\BaseModel.php(715): CodeIgniter\Model->doFirst()
+#6 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\app\Controllers\UnifiedAuth.php(98): CodeIgniter\BaseModel->first()
+#7 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(933): App\Controllers\UnifiedAuth->attemptLogin()
+#8 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\UnifiedAuth))
+#9 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: php_network_getaddresses: getaddrinfo for prodaxsys_db failed: No such host is known.  in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:246
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(true)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Model.php(330): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\BaseModel.php(715): CodeIgniter\Model->doFirst()
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\app\Controllers\UnifiedAuth.php(98): CodeIgniter\BaseModel->first()
+#6 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(933): App\Controllers\UnifiedAuth->attemptLogin()
+#7 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\UnifiedAuth))
+#8 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#13 {main}
+ERROR - 2026-02-12 12:25:50 --> [UNIFIED-AUTH] Login error: Unable to connect to the database.
+Main connection [MySQLi]: php_network_getaddresses: getaddrinfo for prodaxsys_db failed: No such host is known. 
+CRITICAL - 2026-02-12 12:26:05 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\public\\index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\rewrite.php(44): require_once('C:\\\\Users\\\\aboni\\\\...')\n#6 {main}",
+    "timestamp": "2026-02-12 12:26:05",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-02-12 12:26:05 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php:983
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#6 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH\CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-02-12 12:26:11 --> [PHP WARNING] mysqli::real_connect(): php_network_getaddresses: getaddrinfo for prodaxsys_db failed: No such host is known. 
+Context: {
+    "file": "C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Database\\MySQLi\\Connection.php",
+    "line": 201,
+    "severity": 2,
+    "timestamp": "2026-02-12 12:26:11"
+}
+ERROR - 2026-02-12 12:26:11 --> Error connecting to the database: mysqli_sql_exception: php_network_getaddresses: getaddrinfo for prodaxsys_db failed: No such host is known.  in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect('p:prodaxsys_db', 'root', Object(SensitiveParameterValue), 'prodaxsys', 3306, '', 34)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(true)
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Model.php(330): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\BaseModel.php(715): CodeIgniter\Model->doFirst()
+#6 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\app\Controllers\UnifiedAuth.php(98): CodeIgniter\BaseModel->first()
+#7 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(933): App\Controllers\UnifiedAuth->attemptLogin()
+#8 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\UnifiedAuth))
+#9 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: php_network_getaddresses: getaddrinfo for prodaxsys_db failed: No such host is known.  in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:246
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(true)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Model.php(330): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\BaseModel.php(715): CodeIgniter\Model->doFirst()
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\app\Controllers\UnifiedAuth.php(98): CodeIgniter\BaseModel->first()
+#6 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(933): App\Controllers\UnifiedAuth->attemptLogin()
+#7 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\UnifiedAuth))
+#8 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#13 {main}
+ERROR - 2026-02-12 12:26:11 --> [UNIFIED-AUTH] Login error: Unable to connect to the database.
+Main connection [MySQLi]: php_network_getaddresses: getaddrinfo for prodaxsys_db failed: No such host is known. 
+CRITICAL - 2026-02-12 12:26:12 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\public\\index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\rewrite.php(44): require_once('C:\\\\Users\\\\aboni\\\\...')\n#6 {main}",
+    "timestamp": "2026-02-12 12:26:12",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-02-12 12:26:12 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php:983
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#6 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH\CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-02-12 12:26:45 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\public\\index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\rewrite.php(44): require_once('C:\\\\Users\\\\aboni\\\\...')\n#6 {main}",
+    "timestamp": "2026-02-12 12:26:45",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-02-12 12:26:45 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php:983
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#6 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH\CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+ERROR - 2026-02-12 12:26:50 --> [PHP WARNING] mysqli::real_connect(): php_network_getaddresses: getaddrinfo for prodaxsys_db failed: No such host is known. 
+Context: {
+    "file": "C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Database\\MySQLi\\Connection.php",
+    "line": 201,
+    "severity": 2,
+    "timestamp": "2026-02-12 12:26:50"
+}
+ERROR - 2026-02-12 12:26:50 --> Error connecting to the database: mysqli_sql_exception: php_network_getaddresses: getaddrinfo for prodaxsys_db failed: No such host is known.  in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(201): mysqli->real_connect('p:prodaxsys_db', 'root', Object(SensitiveParameterValue), 'prodaxsys', 3306, '', 34)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(true)
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Model.php(330): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\BaseModel.php(715): CodeIgniter\Model->doFirst()
+#6 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\app\Controllers\UnifiedAuth.php(98): CodeIgniter\BaseModel->first()
+#7 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(933): App\Controllers\UnifiedAuth->attemptLogin()
+#8 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\UnifiedAuth))
+#9 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: php_network_getaddresses: getaddrinfo for prodaxsys_db failed: No such host is known.  in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:246
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseConnection.php(419): CodeIgniter\Database\MySQLi\Connection->connect(true)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseConnection.php(614): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Model.php(330): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\BaseModel.php(715): CodeIgniter\Model->doFirst()
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\app\Controllers\UnifiedAuth.php(98): CodeIgniter\BaseModel->first()
+#6 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(933): App\Controllers\UnifiedAuth->attemptLogin()
+#7 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\UnifiedAuth))
+#8 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#13 {main}
+ERROR - 2026-02-12 12:26:50 --> [UNIFIED-AUTH] Login error: Unable to connect to the database.
+Main connection [MySQLi]: php_network_getaddresses: getaddrinfo for prodaxsys_db failed: No such host is known. 
+CRITICAL - 2026-02-12 12:28:12 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\public\\index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\rewrite.php(44): require_once('C:\\\\Users\\\\aboni\\\\...')\n#6 {main}",
+    "timestamp": "2026-02-12 12:28:12",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-02-12 12:28:12 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php:983
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#6 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH\CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-02-12 12:28:16 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\public\\index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\rewrite.php(44): require_once('C:\\\\Users\\\\aboni\\\\...')\n#6 {main}",
+    "timestamp": "2026-02-12 12:28:16",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-02-12 12:28:16 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php:983
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#6 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH\CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-02-12 12:37:11 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\public\\index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\rewrite.php(44): require_once('C:\\\\Users\\\\aboni\\\\...')\n#6 {main}",
+    "timestamp": "2026-02-12 12:37:11",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-02-12 12:37:11 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php:983
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#6 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH\CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-02-12 12:40:51 --> [EXCEPTION] CodeIgniter\Exceptions\PageNotFoundException: Page Not Found
+Context: {
+    "exception_class": "CodeIgniter\\Exceptions\\PageNotFoundException",
+    "message": "Page Not Found",
+    "code": 404,
+    "file": "C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php",
+    "line": 983,
+    "trace": "#0 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(983): CodeIgniter\\Exceptions\\PageNotFoundException::forPageNotFound(NULL)\n#1 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\CodeIgniter.php(360): CodeIgniter\\CodeIgniter->display404errors(Object(CodeIgniter\\Exceptions\\PageNotFoundException))\n#2 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(363): CodeIgniter\\CodeIgniter->run()\n#3 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\Boot.php(68): CodeIgniter\\Boot::runCodeIgniter(Object(CodeIgniter\\CodeIgniter))\n#4 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\public\\index.php(59): CodeIgniter\\Boot::bootWeb(Object(Config\\Paths))\n#5 C:\\Users\\aboni\\Desktop\\dockersnewprodaxsysfordeployment\\vendor\\codeigniter4\\framework\\system\\rewrite.php(44): require_once('C:\\\\Users\\\\aboni\\\\...')\n#6 {main}",
+    "timestamp": "2026-02-12 12:40:51",
+    "url": "\/.well-known\/appspecific\/com.chrome.devtools.json",
+    "method": "GET"
+}
+CRITICAL - 2026-02-12 12:40:51 --> ErrorException: Uncaught CodeIgniter\Exceptions\PageNotFoundException: Page Not Found in C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php:983
+Stack trace:
+#0 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(983): CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(NULL)
+#1 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\CodeIgniter.php(360): CodeIgniter\CodeIgniter->display404errors(Object(CodeIgniter\Exceptions\PageNotFoundException))
+#2 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#3 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#4 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#5 C:\Users\aboni\Desktop\dockersnewprodaxsysfordeployment\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('C:\\Users\\aboni\\...')
+#6 {main}
+  thrown
+[Method: GET, Route: .well-known/appspecific/com.chrome.devtools.json]
+in SYSTEMPATH\CodeIgniter.php on line 983.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
