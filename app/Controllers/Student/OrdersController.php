@@ -173,7 +173,7 @@ class OrdersController extends BaseController
         $studentId = session()->get('student_id');
         
         if (!$studentId) {
-            return redirect()->to('/auth/login');
+            return redirect()->to('/login');
         }
 
         try {
@@ -812,7 +812,7 @@ class OrdersController extends BaseController
             $studentId = session()->get('student_id');
             
             if (!$studentId) {
-                return redirect()->to('/auth/login');
+                return redirect()->to('/login');
             }
 
             $order = $this->orderModel->where('id', $orderId)
