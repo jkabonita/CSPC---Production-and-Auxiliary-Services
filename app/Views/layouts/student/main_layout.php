@@ -13,12 +13,12 @@
     <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
     
     <!-- Preload critical images for About modal -->
-    <link rel="preload" as="image" href="https://s6.imgcdn.dev/Ymu30w.png">
-    <link rel="preload" as="image" href="https://s6.imgcdn.dev/YmuVkB.png">
-    <link rel="preload" as="image" href="https://s6.imgcdn.dev/Ymud4a.png">
-    <link rel="preload" as="image" href="https://s6.imgcdn.dev/YmutqL.jpg">
-    <link rel="preload" as="image" href="https://s6.imgcdn.dev/Ymu98q.jpg">
-    <link rel="preload" as="image" href="https://s6.imgcdn.dev/Ymufvu.jpg">
+    <link rel="preload" as="image" href="https://i.ibb.co/0px4GQgf/CCS.png">
+    <link rel="preload" as="image" href="https://i.ibb.co/xSRYYbSS/Camarines-Sur-Polytechnic-Colleges-Logo-1.png">
+    <link rel="preload" as="image" href="https://iili.io/K2vC8c7.th.png">
+    <link rel="preload" as="image" href="https://i.ibb.co/4ZPWVZKm/Julian-Paul-M-Padua.jpg">
+    <link rel="preload" as="image" href="https://i.ibb.co/hxJ03bn5/Jancee-Kenn-E-Abonita.jpg">
+    <link rel="preload" as="image" href="https://i.ibb.co/LX8P5Yzp/Kathleen-Hugo.jpg">
     
     <!-- App Configuration for JavaScript -->
     <script>
@@ -455,7 +455,7 @@ log_message('info', '[MAIN-LAYOUT-AUTH] Setup detection delegated to JavaScript 
                 <div class="flex items-center">
                     <div class="flex-shrink-0">
                         <a href="<?= base_url('/student/dashboard') ?>" class="flex items-center">
-                            <img class="h-8 w-auto" src="https://s6.imgcdn.dev/Ymud4a.png" alt="PRODAXSYS">
+                            <img class="h-8 w-auto" src="https://iili.io/K2vC8c7.th.png" alt="">
                         
                         </a>
                     </div>
@@ -782,8 +782,8 @@ log_message('info', '[MAIN-LAYOUT-AUTH] Setup detection delegated to JavaScript 
     <!-- Cart Modal -->
     <?= $this->include('student/components/cart_modal') ?>
     
-    <!-- Quick View Modal DISABLED - Products now redirect directly -->
-    <?php // $this->include('student/components/quick_view_modal'); // disabled: products redirect directly ?>
+    <?php /* Quick View Modal DISABLED - Products now redirect directly
+    $this->include('student/components/quick_view_modal'); */ ?>
     
     <!-- Setup Modals -->
     <?= $this->include('student/components/password_setup_modal') ?>
@@ -2039,14 +2039,14 @@ log_message('info', '[MAIN-LAYOUT-AUTH] Setup detection delegated to JavaScript 
         <div class="modal-backdrop fixed inset-0 bg-gradient-to-br from-black/70 via-primary/20 to-black/70 backdrop-blur-md" onclick="closeAboutModal()"></div>
         
         <!-- Modal Container - Properly centered and responsive -->
-        <div class="fixed inset-0 flex items-center justify-center p-3 sm:p-5 md:p-6 lg:p-8 pointer-events-none">
-            <div class="modal-content relative w-full max-w-[34rem] sm:max-w-[46rem] md:max-w-[56rem] lg:max-w-[64rem] xl:max-w-[72rem] bg-white rounded-2xl lg:rounded-3xl shadow-2xl pointer-events-auto overflow-y-auto max-h-[92vh] sm:max-h-[94vh]">
+        <div class="fixed inset-0 flex items-center justify-center p-3 sm:p-6 pointer-events-none">
+            <div class="modal-content relative w-full max-w-[52rem] bg-white rounded-2xl shadow-2xl pointer-events-auto overflow-hidden max-h-[95vh]">
                 
                 <!-- Close Button - Positioned outside overflow area with high z-index -->
                 <button type="button" onclick="closeAboutModal()" 
-                        class="absolute top-3 right-3 sm:top-4 sm:right-4 lg:top-5 lg:right-5 z-[100] w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11 flex items-center justify-center rounded-full bg-white hover:bg-gray-100 text-gray-700 hover:text-gray-900 transition-all duration-300 hover:rotate-90 shadow-xl border-2 border-gray-200 hover:border-gray-300 hover:shadow-2xl"
+                        class="absolute top-3 right-3 sm:top-4 sm:right-4 z-[100] w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-white hover:bg-gray-100 text-gray-700 hover:text-gray-900 transition-all duration-300 hover:rotate-90 shadow-xl border-2 border-gray-200 hover:border-gray-300 hover:shadow-2xl"
                         style="box-shadow: 0 4px 15px rgba(0,0,0,0.15);">
-                    <svg class="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
                 </button>
@@ -2055,69 +2055,69 @@ log_message('info', '[MAIN-LAYOUT-AUTH] Setup detection delegated to JavaScript 
                 <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-yellow-400 to-blue-600 z-10"></div>
                 
                 <!-- Modal Header - Premium Gradient (Static) -->
-                <div class="relative px-5 sm:px-7 md:px-9 lg:px-12 py-4 sm:py-5 md:py-6 lg:py-8 overflow-hidden" style="background: linear-gradient(105deg, #1E40AF 0%, #2563EB 25%, #D97706 45%, #F59E0B 55%, #2563EB 75%, #1E40AF 100%);">
+                <div class="relative px-5 sm:px-7 py-4 sm:py-5 overflow-hidden" style="background: linear-gradient(105deg, #1E40AF 0%, #2563EB 25%, #D97706 45%, #F59E0B 55%, #2563EB 75%, #1E40AF 100%);">
                     <!-- Decorative circles -->
                     <div class="absolute -top-10 -right-10 w-32 h-32 bg-white/5 rounded-full"></div>
                     <div class="absolute -bottom-16 -left-10 w-48 h-48 bg-white/5 rounded-full"></div>
                     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-20 bg-gradient-to-r from-transparent via-orange-400/20 to-transparent rotate-12 blur-xl"></div>
                     
                     <!-- Logos Row - Modern Design -->
-                    <div class="relative flex justify-center items-center gap-5 sm:gap-9 md:gap-12 lg:gap-16 mb-2.5 sm:mb-3 lg:mb-4">
+                    <div class="relative flex justify-center items-center gap-5 sm:gap-9 mb-2.5">
                         <!-- CCS Logo -->
                         <div class="logo-item group relative">
-                            <div class="relative p-2.5 sm:p-3.5 lg:p-4 bg-white/15 backdrop-blur-lg rounded-xl lg:rounded-2xl border border-white/20 shadow-lg hover:shadow-blue-500/30 hover:border-white/40 transition-all duration-500 hover:-translate-y-1 cursor-pointer">
-                                <img src="https://s6.imgcdn.dev/Ymu30w.png" alt="CCS Logo" class="relative h-11 sm:h-14 md:h-16 lg:h-20 w-auto drop-shadow-2xl group-hover:scale-110 transition-transform duration-500" loading="eager" fetchpriority="high" referrerpolicy="no-referrer">
+                            <div class="relative p-2.5 sm:p-3.5 bg-white/15 backdrop-blur-lg rounded-xl border border-white/20 shadow-lg hover:shadow-blue-500/30 hover:border-white/40 transition-all duration-500 hover:-translate-y-1 cursor-pointer">
+                                <img src="https://i.ibb.co/0px4GQgf/CCS.png" alt="CCS Logo" class="relative h-11 sm:h-14 w-auto drop-shadow-2xl group-hover:scale-110 transition-transform duration-500" loading="eager" fetchpriority="high" referrerpolicy="no-referrer">
                             </div>
                         </div>
                         
                         <!-- CSPC Logo -->
                         <div class="logo-item group relative">
-                            <div class="relative p-2.5 sm:p-3.5 lg:p-4 bg-white/15 backdrop-blur-lg rounded-xl lg:rounded-2xl border border-white/20 shadow-lg hover:shadow-indigo-500/30 hover:border-white/40 transition-all duration-500 hover:-translate-y-1 cursor-pointer">
-                                <img src="https://s6.imgcdn.dev/YmuVkB.png" alt="CSPC Logo" class="relative h-11 sm:h-14 md:h-16 lg:h-20 w-auto drop-shadow-2xl group-hover:scale-110 transition-transform duration-500" loading="eager" fetchpriority="high" referrerpolicy="no-referrer">
+                            <div class="relative p-2.5 sm:p-3.5 bg-white/15 backdrop-blur-lg rounded-xl border border-white/20 shadow-lg hover:shadow-indigo-500/30 hover:border-white/40 transition-all duration-500 hover:-translate-y-1 cursor-pointer">
+                                <img src="https://i.ibb.co/xSRYYbSS/Camarines-Sur-Polytechnic-Colleges-Logo-1.png" alt="CSPC Logo" class="relative h-11 sm:h-14 w-auto drop-shadow-2xl group-hover:scale-110 transition-transform duration-500" loading="eager" fetchpriority="high" referrerpolicy="no-referrer">
                             </div>
                         </div>
                         
                         <!-- PRODAXSYS Logo -->
                         <div class="logo-item group relative">
-                            <div class="relative p-2.5 sm:p-3.5 lg:p-4 bg-white/15 backdrop-blur-lg rounded-xl lg:rounded-2xl border border-white/20 shadow-lg hover:shadow-cyan-500/30 hover:border-white/40 transition-all duration-500 hover:-translate-y-1 cursor-pointer">
-                                <img src="https://s6.imgcdn.dev/Ymud4a.png" alt="PRODAXSYS Logo" class="relative h-11 sm:h-14 md:h-16 lg:h-20 w-auto drop-shadow-2xl group-hover:scale-110 transition-transform duration-500" loading="eager" fetchpriority="high" referrerpolicy="no-referrer">
+                            <div class="relative p-2.5 sm:p-3.5 bg-white/15 backdrop-blur-lg rounded-xl border border-white/20 shadow-lg hover:shadow-cyan-500/30 hover:border-white/40 transition-all duration-500 hover:-translate-y-1 cursor-pointer">
+                                <img src="https://iili.io/K2vC8c7.th.png" alt="PRODAXSYS Logo" class="relative h-11 sm:h-14 w-auto drop-shadow-2xl group-hover:scale-110 transition-transform duration-500" loading="eager" fetchpriority="high" referrerpolicy="no-referrer">
                             </div>
                         </div>
                     </div>
                     
                     <!-- Title -->
                     <div class="relative text-center">
-                        <h2 class="text-lg sm:text-xl md:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">About PRODAXSYS</h2>
-                        <p class="text-blue-100/80 text-[10px] sm:text-xs md:text-sm lg:text-base font-medium">Production and Auxiliary Services System</p>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">About PRODAXSYS</h2>
+                        <p class="text-blue-100/80 text-[10px] sm:text-xs font-medium">Production and Auxiliary Services System</p>
                     </div>
                 </div>
                 
                 <!-- Modal Body - Compact for no scroll -->
-                <div class="px-5 sm:px-9 md:px-10 lg:px-14 py-5 md:py-6 lg:py-8 bg-gradient-to-b from-gray-50 to-white">
+                <div class="px-5 sm:px-9 py-5 bg-gradient-to-b from-gray-50 to-white">
                     <!-- Project Description -->
-                    <div class="text-center mb-3 lg:mb-5 max-w-3xl mx-auto">
-                        <h3 class="text-primary font-bold text-sm sm:text-base md:text-lg lg:text-xl mb-1 lg:mb-2 px-2 leading-snug">Web-Based Management System for CSPC'S Production and Auxiliary Services with Inventory and Sales Tracking</h3>
-                        <p class="text-[10px] sm:text-xs md:text-sm lg:text-base font-semibold text-gray-500">
+                    <div class="text-center mb-3">
+                        <h3 class="text-primary font-bold text-sm sm:text-base mb-1 px-2 leading-snug">Web-Based Management System for CSPC'S Production and Auxiliary Services with Inventory and Sales Tracking</h3>
+                        <p class="text-[10px] sm:text-xs font-semibold text-gray-500">
                            Camarines Sur Polytechnic Colleges • College of Computer Studies
                         </p>
                     </div>
                     
                     <!-- Divider with icon -->
-                    <div class="flex items-center gap-3 my-3 lg:my-5 max-w-3xl mx-auto">
+                    <div class="flex items-center gap-3 my-3">
                         <div class="flex-1 h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
                         <div class="flex items-center gap-1 text-gray-400">
-                            <svg class="w-4 h-4 lg:w-5 lg:h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                 <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/>
                             </svg>
-                            <span class="text-[10px] lg:text-xs font-bold uppercase tracking-wider">Team</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider">Team</span>
                         </div>
                         <div class="flex-1 h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
                     </div>
                     
                     <!-- Development Team - Premium Cards Design -->
-                    <div class="grid grid-cols-3 gap-4 sm:gap-7 md:gap-8 lg:gap-10 max-w-5xl mx-auto">
+                    <div class="grid grid-cols-3 gap-4 sm:gap-7">
                         <!-- Project Head - Julian (Premium Card) -->
-                        <div class="team-card group relative rounded-xl lg:rounded-2xl p-3 sm:p-4 lg:p-5 shadow-lg hover:shadow-xl border border-orange-300/60 overflow-hidden" style="background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 40%, #FED7AA 70%, #FDBA74 100%);">
+                        <div class="team-card group relative rounded-xl p-3 sm:p-4 shadow-lg hover:shadow-xl border border-orange-300/60 overflow-hidden" style="background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 40%, #FED7AA 70%, #FDBA74 100%);">
                             <!-- Animated background glow -->
                             <div class="absolute inset-0 bg-gradient-to-br from-orange-400/20 via-amber-300/10 to-orange-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             <!-- Shimmer effect -->
@@ -2125,42 +2125,41 @@ log_message('info', '[MAIN-LAYOUT-AUTH] Setup detection delegated to JavaScript 
                             
                             <div class="relative">
                                 <!-- Photo Container - Premium -->
-                                <div class="relative mx-auto w-full aspect-[3/4] max-w-[175px] lg:max-w-[230px] rounded-xl overflow-hidden mb-2.5 sm:mb-3.5 lg:mb-5 shadow-lg">
+                                <div class="relative mx-auto w-full aspect-[3/4] max-w-[175px] rounded-xl overflow-hidden mb-2.5 sm:mb-3.5 shadow-lg">
                                     <!-- Photo frame glow -->
                                     <div class="absolute -inset-1 bg-gradient-to-br from-orange-400 via-orange-500 to-amber-500 rounded-xl blur-sm opacity-60"></div>
                                     <div class="relative h-full rounded-lg overflow-hidden ring-3 ring-white shadow-inner">
-                                        <img src="https://s6.imgcdn.dev/YmutqL.jpg" 
+                                        <img src="https://i.ibb.co/4ZPWVZKm/Julian-Paul-M-Padua.jpg" 
                                              alt="Julian Paul M. Padua" 
-                                             width="230" height="307"
                                              class="team-photo absolute inset-0 w-full h-full object-cover object-top"
                                              loading="eager"
                                              decoding="async"
                                              referrerpolicy="no-referrer"
-                                             onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Julian+Padua&background=F59E0B&color=fff&size=300'">
+                                             onerror="this.src='https://ui-avatars.com/api/?name=Julian+Padua&background=F59E0B&color=fff&size=200'">
                                         <!-- Badge -->
-                                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-orange-600 from-20% via-orange-500/90 via-60% to-transparent text-white text-[8px] sm:text-[11px] lg:text-sm font-bold py-1.5 sm:py-2 lg:py-2.5 text-center">
+                                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-orange-600 from-20% via-orange-500/90 via-60% to-transparent text-white text-[8px] sm:text-[11px] font-bold py-1.5 sm:py-2 text-center">
                                             <span class="drop-shadow-lg">Project Head</span>
                                         </div>
                                     </div>
                                 </div>
                                 <!-- Info -->
                                 <div class="text-center">
-                                    <h5 class="font-extrabold text-gray-800 text-xs sm:text-sm lg:text-base leading-tight drop-shadow-sm">Julian Paul M. Padua</h5>
-                                    <p class="text-[10px] sm:text-xs lg:text-sm text-orange-700 font-bold">BSIT - 4B</p>
-                                    <div class="flex items-center justify-center gap-2 lg:gap-3 mt-2 lg:mt-3">
+                                    <h5 class="font-extrabold text-gray-800 text-xs sm:text-sm leading-tight drop-shadow-sm">Julian Paul M. Padua</h5>
+                                    <p class="text-[10px] sm:text-xs text-orange-700 font-bold">BSIT - 4B</p>
+                                    <div class="flex items-center justify-center gap-2 mt-2">
                                         <!-- Facebook -->
                                         <a href="https://www.facebook.com/julianpaul.padua" target="_blank" rel="noopener noreferrer" 
-                                           class="group/icon relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 lg:w-11 lg:h-11 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 text-white hover:from-blue-600 hover:to-blue-700 transition-all duration-300 hover:scale-110 shadow-md hover:shadow-blue-500/50">
+                                           class="group/icon relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 text-white hover:from-blue-600 hover:to-blue-700 transition-all duration-300 hover:scale-110 shadow-md hover:shadow-blue-500/50">
                                             <div class="absolute inset-0 rounded-full bg-white/20 opacity-0 group-hover/icon:opacity-100 transition-opacity duration-300"></div>
-                                            <svg class="relative w-3.5 h-3.5 sm:w-4 sm:h-4 lg:w-5 lg:h-5" fill="currentColor" viewBox="0 0 24 24">
+                                            <svg class="relative w-3.5 h-3.5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 24 24">
                                                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                                             </svg>
                                         </a>
                                         <!-- Instagram -->
                                         <a href="https://www.instagram.com/juwlsssss/" target="_blank" rel="noopener noreferrer" 
-                                           class="group/icon relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 lg:w-11 lg:h-11 rounded-full bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 text-white hover:from-purple-600 hover:via-pink-600 hover:to-orange-500 transition-all duration-300 hover:scale-110 shadow-md hover:shadow-pink-500/50">
+                                           class="group/icon relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 text-white hover:from-purple-600 hover:via-pink-600 hover:to-orange-500 transition-all duration-300 hover:scale-110 shadow-md hover:shadow-pink-500/50">
                                             <div class="absolute inset-0 rounded-full bg-white/20 opacity-0 group-hover/icon:opacity-100 transition-opacity duration-300"></div>
-                                            <svg class="relative w-3.5 h-3.5 sm:w-4 sm:h-4 lg:w-5 lg:h-5" fill="currentColor" viewBox="0 0 24 24">
+                                            <svg class="relative w-3.5 h-3.5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 24 24">
                                                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                                             </svg>
                                         </a>
@@ -2170,7 +2169,7 @@ log_message('info', '[MAIN-LAYOUT-AUTH] Setup detection delegated to JavaScript 
                         </div>
                         
                         <!-- Developer - Jancee (Featured Premium Card) -->
-                        <div class="team-card featured-card group relative rounded-xl lg:rounded-2xl p-3 sm:p-4 lg:p-5 shadow-xl border-2 border-blue-400/70 overflow-hidden" style="background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 35%, #93C5FD 70%, #60A5FA 100%);">
+                        <div class="team-card featured-card group relative rounded-xl p-3 sm:p-4 shadow-xl border-2 border-blue-400/70 overflow-hidden" style="background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 35%, #93C5FD 70%, #60A5FA 100%);">
                             <!-- Animated background glow -->
                             <div class="absolute inset-0 bg-gradient-to-br from-blue-400/30 via-indigo-400/20 to-cyan-400/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             <!-- Premium shimmer effect -->
@@ -2183,41 +2182,39 @@ log_message('info', '[MAIN-LAYOUT-AUTH] Setup detection delegated to JavaScript 
                             
                             <div class="relative">
                                 <!-- Photo Container - Premium -->
-                                <div class="relative mx-auto w-full aspect-[3/4] max-w-[175px] lg:max-w-[230px] rounded-xl overflow-hidden mb-2.5 sm:mb-3.5 lg:mb-5 shadow-lg">
+                                <div class="relative mx-auto w-full aspect-[3/4] max-w-[175px] rounded-xl overflow-hidden mb-2.5 sm:mb-3.5 shadow-lg">
                                     <!-- Photo frame glow -->
                                     <div class="absolute -inset-1 bg-gradient-to-br from-blue-400 via-indigo-500 to-blue-600 rounded-xl blur-sm opacity-70"></div>
                                     <div class="relative h-full rounded-lg overflow-hidden ring-3 ring-white shadow-inner">
                                         <div class="absolute inset-0 shimmer-bg z-10 pointer-events-none"></div>
-                                        <img src="https://s6.imgcdn.dev/Ymu98q.jpg" 
+                                        <img src="https://i.ibb.co/hxJ03bn5/Jancee-Kenn-E-Abonita.jpg" 
                                              alt="Jancee Kenn E. Abonita" 
-                                             width="230" height="307"
                                              class="team-photo absolute inset-0 w-full h-full object-cover object-top"
                                              loading="eager"
                                              decoding="async"
                                              referrerpolicy="no-referrer"
-                                             onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Jancee+Abonita&background=3C50E0&color=fff&size=300'">
+                                             onerror="this.src='https://ui-avatars.com/api/?name=Jancee+Abonita&background=3C50E0&color=fff&size=200'">
                                         <!-- Badge -->
-                                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-blue-700 from-20% via-blue-600/90 via-60% to-transparent text-white text-[8px] sm:text-[11px] lg:text-sm font-bold py-1.5 sm:py-2 lg:py-2.5 text-center">
+                                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-blue-700 from-20% via-blue-600/90 via-60% to-transparent text-white text-[8px] sm:text-[11px] font-bold py-1.5 sm:py-2 text-center">
                                             <span class="drop-shadow-lg">System Developer</span>
                                         </div>
                                     </div>
                                 </div>
                                 <!-- Info -->
                                 <div class="text-center">
-                                    <h5 class="font-extrabold text-gray-800 text-xs sm:text-sm lg:text-base leading-tight drop-shadow-sm">Jancee Kenn E. Abonita</h5>
-                                    <p class="text-[10px] sm:text-xs lg:text-sm text-blue-700 font-bold">BSIT - 4B</p>
-                                    <div class="flex items-center justify-center gap-2 lg:gap-3 mt-2 lg:mt-3">
-                                       
-                                        <!-- Email -->
-                                        <a href="mailto:abonita.jancee@gmail.com" 
-                                           class="group/icon relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 lg:w-11 lg:h-11 rounded-full bg-gradient-to-br from-red-500 to-rose-600 text-white hover:from-red-600 hover:to-rose-700 transition-all duration-300 hover:scale-110 shadow-md hover:shadow-red-500/50">
+                                    <h5 class="font-extrabold text-gray-800 text-xs sm:text-sm leading-tight drop-shadow-sm">Jancee Kenn E. Abonita</h5>
+                                    <p class="text-[10px] sm:text-xs text-blue-700 font-bold">BSIT - 4B</p>
+                                    <div class="flex items-center justify-center gap-2 mt-2">
+                                        <!-- Facebook -->
+                                        <a href="https://www.facebook.com/theonlyjancee" target="_blank" rel="noopener noreferrer" 
+                                           class="group/icon relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 text-white hover:from-blue-600 hover:to-blue-700 transition-all duration-300 hover:scale-110 shadow-md hover:shadow-blue-500/50">
                                             <div class="absolute inset-0 rounded-full bg-white/20 opacity-0 group-hover/icon:opacity-100 transition-opacity duration-300"></div>
-                                            <svg class="relative w-3.5 h-3.5 sm:w-4 sm:h-4 lg:w-5 lg:h-5" fill="currentColor" viewBox="0 0 24 24">
+                                            <svg class="relative w-3.5 h-3.5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 24 24">
                                                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                                             </svg>
                                         </a>
                                         <!-- Instagram -->
-                                        <a href="http://instagram.com/heyitsjancee" target="_blank" rel="noopener noreferrer" 
+                                        <a href="http://instagram.com/theonlyjancee" target="_blank" rel="noopener noreferrer" 
                                            class="group/icon relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 text-white hover:from-purple-600 hover:via-pink-600 hover:to-orange-500 transition-all duration-300 hover:scale-110 shadow-md hover:shadow-pink-500/50">
                                             <div class="absolute inset-0 rounded-full bg-white/20 opacity-0 group-hover/icon:opacity-100 transition-opacity duration-300"></div>
                                             <svg class="relative w-3.5 h-3.5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -2238,7 +2235,7 @@ log_message('info', '[MAIN-LAYOUT-AUTH] Setup detection delegated to JavaScript 
                         </div>
                         
                         <!-- Project Co-Head - Kathleen (Premium Card) -->
-                        <div class="team-card group relative rounded-xl lg:rounded-2xl p-3 sm:p-4 lg:p-5 shadow-lg hover:shadow-xl border border-green-400/60 overflow-hidden" style="background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 35%, #86EFAC 70%, #4ADE80 100%);">
+                        <div class="team-card group relative rounded-xl p-3 sm:p-4 shadow-lg hover:shadow-xl border border-green-400/60 overflow-hidden" style="background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 35%, #86EFAC 70%, #4ADE80 100%);">
                             <!-- Animated background glow -->
                             <div class="absolute inset-0 bg-gradient-to-br from-green-400/20 via-emerald-300/10 to-green-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             <!-- Shimmer effect -->
@@ -2246,34 +2243,33 @@ log_message('info', '[MAIN-LAYOUT-AUTH] Setup detection delegated to JavaScript 
                             
                             <div class="relative">
                                 <!-- Photo Container - Premium -->
-                                <div class="relative mx-auto w-full aspect-[3/4] max-w-[175px] lg:max-w-[230px] rounded-xl overflow-hidden mb-2.5 sm:mb-3.5 lg:mb-5 shadow-lg">
+                                <div class="relative mx-auto w-full aspect-[3/4] max-w-[175px] rounded-xl overflow-hidden mb-2.5 sm:mb-3.5 shadow-lg">
                                     <!-- Photo frame glow -->
                                     <div class="absolute -inset-1 bg-gradient-to-br from-green-400 via-green-500 to-emerald-500 rounded-xl blur-sm opacity-60"></div>
                                     <div class="relative h-full rounded-lg overflow-hidden ring-3 ring-white shadow-inner">
-                                        <img src="https://s6.imgcdn.dev/Ymufvu.jpg" 
+                                        <img src="https://i.ibb.co/LX8P5Yzp/Kathleen-Hugo.jpg" 
                                              alt="Kathleen Tess Hugo" 
-                                             width="230" height="307"
                                              class="team-photo absolute inset-0 w-full h-full object-cover object-top"
                                              loading="eager"
                                              decoding="async"
                                              referrerpolicy="no-referrer"
-                                             onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Kathleen+Hugo&background=10B981&color=fff&size=300'">
+                                             onerror="this.src='https://ui-avatars.com/api/?name=Kathleen+Hugo&background=10B981&color=fff&size=200'">
                                         <!-- Badge -->
-                                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-green-600 from-20% via-green-500/90 via-60% to-transparent text-white text-[8px] sm:text-[11px] lg:text-sm font-bold py-1.5 sm:py-2 lg:py-2.5 text-center">
+                                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-green-600 from-20% via-green-500/90 via-60% to-transparent text-white text-[8px] sm:text-[11px] font-bold py-1.5 sm:py-2 text-center">
                                             <span class="drop-shadow-lg">Project Co-Head</span>
                                         </div>
                                     </div>
                                 </div>
                                 <!-- Info -->
                                 <div class="text-center">
-                                    <h5 class="font-extrabold text-gray-800 text-xs sm:text-sm lg:text-base leading-tight drop-shadow-sm">Kathleen Tess Hugo</h5>
-                                    <p class="text-[10px] sm:text-xs lg:text-sm text-green-700 font-bold">BSIT - 4A</p>
-                                    <div class="flex items-center justify-center gap-2 lg:gap-3 mt-2 lg:mt-3">
+                                    <h5 class="font-extrabold text-gray-800 text-xs sm:text-sm leading-tight drop-shadow-sm">Kathleen Tess Hugo</h5>
+                                    <p class="text-[10px] sm:text-xs text-green-700 font-bold">BSIT - 4A</p>
+                                    <div class="flex items-center justify-center gap-2 mt-2">
                                         <!-- Facebook -->
                                         <a href="https://www.facebook.com/kathleen.hugo13" target="_blank" rel="noopener noreferrer" 
-                                           class="group/icon relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 lg:w-11 lg:h-11 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 text-white hover:from-blue-600 hover:to-blue-700 transition-all duration-300 hover:scale-110 shadow-md hover:shadow-blue-500/50">
+                                           class="group/icon relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 text-white hover:from-blue-600 hover:to-blue-700 transition-all duration-300 hover:scale-110 shadow-md hover:shadow-blue-500/50">
                                             <div class="absolute inset-0 rounded-full bg-white/20 opacity-0 group-hover/icon:opacity-100 transition-opacity duration-300"></div>
-                                            <svg class="relative w-3.5 h-3.5 sm:w-4 sm:h-4 lg:w-5 lg:h-5" fill="currentColor" viewBox="0 0 24 24">
+                                            <svg class="relative w-3.5 h-3.5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 24 24">
                                                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                                             </svg>
                                         </a>
@@ -2285,17 +2281,17 @@ log_message('info', '[MAIN-LAYOUT-AUTH] Setup detection delegated to JavaScript 
                 </div>
                 
                 <!-- Modal Footer - Compact -->
-                <div class="relative bg-gray-50 px-4 sm:px-6 lg:px-10 py-2 lg:py-3.5 border-t border-gray-100">
+                <div class="relative bg-gray-50 px-4 sm:px-6 py-2 border-t border-gray-100">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
-                            <div class="w-2 h-2 lg:w-2.5 lg:h-2.5 rounded-full bg-green-500 animate-pulse"></div>
-                            <p class="text-[9px] sm:text-xs lg:text-sm text-gray-500 font-medium">&copy; <?= date('Y') ?> PRODAXSYS</p>
+                            <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                            <p class="text-[9px] sm:text-xs text-gray-500 font-medium">&copy; <?= date('Y') ?> PRODAXSYS</p>
                         </div>
                         <button type="button" 
                                 onclick="closeAboutModal()" 
-                                class="group inline-flex items-center gap-1.5 px-5 lg:px-7 py-2 lg:py-2.5 bg-gradient-to-r from-primary to-blue-600 text-white text-xs lg:text-sm font-semibold rounded-full hover:shadow-lg hover:scale-105 transition-all duration-300">
+                                class="group inline-flex items-center gap-1.5 px-5 py-2 bg-gradient-to-r from-primary to-blue-600 text-white text-xs font-semibold rounded-full hover:shadow-lg hover:scale-105 transition-all duration-300">
                             <span>Close</span>
-                            <svg class="w-3.5 h-3.5 lg:w-4 lg:h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                             </svg>
                         </button>
