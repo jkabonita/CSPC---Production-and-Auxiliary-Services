@@ -760,7 +760,6 @@ $routes->get('cashier', 'Cashier\Auth::login');
 $routes->get('cashier/login', 'Cashier\Auth::login');
 $routes->post('cashier/login', 'Cashier\Auth::attemptLogin');
 $routes->get('cashier/logout', 'Cashier\Auth::logout');
-$routes->get('cashier/test-auth', 'Cashier\TestAuth::testLogin'); // Test route
 
 // Cashier Dashboard & OR Number Entry Routes
 $routes->get('cashier/dashboard', 'Cashier\Dashboard::index');
