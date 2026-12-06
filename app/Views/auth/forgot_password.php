@@ -29,15 +29,15 @@
     <!-- Meta Tags -->
     <meta name="description" content="Reset your ProdAxSys password. Get secure access to your CSPC Campus Store account.">
     <meta name="keywords" content="CSPC, campus store, password reset, ProdAxSys, forgot password">
+    <link rel="icon" type="image/png" href="<?= base_url('images/branding/paxs-icon-32.png') ?>">
 </head>
 <body class="h-full">
     <div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
         <div class="sm:mx-auto sm:w-full sm:max-w-sm">
             <!-- Logo -->
-            <div class="mx-auto h-16 w-16 flex items-center justify-center rounded-2xl bg-red-600 shadow-lg">
-                <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                </svg>
+            <div class="flex justify-center mb-6">
+                <img src="<?= base_url('images/branding/paxs-logo.png') ?>" alt="PAXS — Production and Auxiliary Services"
+                     width="96" height="96" class="h-24 w-24 object-contain" fetchpriority="high">
             </div>
 
             <!-- Header -->
