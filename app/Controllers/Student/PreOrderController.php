@@ -35,7 +35,7 @@ class PreOrderController extends BaseController
                     'success' => false,
                     'message' => 'Please log in to access pre-orders',
                     'redirect' => '/student/login'
-                ]);
+                ])->setStatusCode(401);
             }
             
             // For regular requests, redirect

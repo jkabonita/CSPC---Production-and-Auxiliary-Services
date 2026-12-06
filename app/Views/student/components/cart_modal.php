@@ -285,7 +285,6 @@
 // Prevent duplicate script execution
 if (typeof window.cartModalLoaded === 'undefined') {
     window.cartModalLoaded = true;
-    console.log('🛒 [CART-MODAL] Initializing cart modal system...');
 
 // Enhanced Cart Management
 class CartManager {
@@ -295,178 +294,52 @@ class CartManager {
         this.isLoading = false;
         this.authConfig = null; // Store authentication configuration
         
-        console.log('🛒 [CART-MANAGER] CartManager constructor called');
         this.init();
     }
 
     init() {
-        console.log('🛒 [CART-MANAGER] Initializing CartManager');
-        this.loadCartItems();
         this.bindEvents();
     }
 
     /**
-     * Enhanced authentication check that waits for APP_CONFIG and uses multiple indicators
+     * Use server-rendered authentication, never browser storage or a stale body attribute
      */
     async checkAuthentication() {
-        console.log('🔐 [AUTH-CHECK] Starting authentication verification...');
-        
-        // Method 1: Wait for APP_CONFIG to be available (up to 3 seconds)
-        let appConfigChecks = 0;
-        const maxChecks = 30; // 30 * 100ms = 3 seconds max wait
-        
-        while (!window.APP_CONFIG && appConfigChecks < maxChecks) {
-            console.log(`🔄 [AUTH-CHECK] Waiting for APP_CONFIG... (${appConfigChecks + 1}/${maxChecks})`);
-            await new Promise(resolve => setTimeout(resolve, 100));
-            appConfigChecks++;
-        }
-        
-        // Method 2: Check APP_CONFIG if available
-        if (window.APP_CONFIG) {
-            console.log('🔐 [AUTH-CHECK] APP_CONFIG found:', window.APP_CONFIG);
-            if (window.APP_CONFIG.isStudent && window.APP_CONFIG.studentId) {
-                return {
-                    isAuthenticated: true,
-                    method: 'APP_CONFIG',
-                    studentId: window.APP_CONFIG.studentId,
-                    baseUrl: window.APP_CONFIG.baseUrl,
-                    csrfToken: window.APP_CONFIG.csrfToken
-                };
-            }
-        }
-        
-        // Method 3: Check for body data-student-id attribute (fallback)
-        const bodyStudentId = document.body.getAttribute('data-student-id');
-        if (bodyStudentId && bodyStudentId !== '0' && bodyStudentId !== '') {
-            console.log('🔐 [AUTH-CHECK] Found body student ID:', bodyStudentId);
-            
-            // Get base configuration
-            const baseUrl = window.APP_CONFIG?.baseUrl || window.location.origin;
-            const csrfToken = window.APP_CONFIG?.csrfToken || document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
-            
-            return {
-                isAuthenticated: true,
-                method: 'body-attribute',
-                studentId: parseInt(bodyStudentId),
-                baseUrl: baseUrl,
-                csrfToken: csrfToken
-            };
-        }
-        
-        // Method 4: Check sessionStorage for cart data (indicates recent authentication)
-        const storedCartCount = sessionStorage.getItem('cart_count');
-        const studentIdSession = sessionStorage.getItem('student_id');
-        if (storedCartCount && studentIdSession && studentIdSession !== '0') {
-            console.log('🔐 [AUTH-CHECK] Found session storage auth data');
-            
-            const baseUrl = window.APP_CONFIG?.baseUrl || window.location.origin;
-            const csrfToken = window.APP_CONFIG?.csrfToken || document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
-            
-            return {
-                isAuthenticated: true,
-                method: 'session-storage',
-                studentId: parseInt(studentIdSession),
-                baseUrl: baseUrl,
-                csrfToken: csrfToken
-            };
-        }
-        
-        console.log('🔐 [AUTH-CHECK] No valid authentication found');
-        return {
-            isAuthenticated: false,
-            method: 'none'
-        };
+        const config = window.APP_CONFIG || {};
+        return { isAuthenticated: config.isStudent === true && config.isAuthenticated === true,
+            studentId: config.studentId, baseUrl: config.baseUrl, csrfToken: config.csrfToken };
     }
 
     async loadCartItems() {
-        console.log('🛒 [CART-MODAL-DEBUG] loadCartItems() called');
-        
-        // Prevent multiple simultaneous loads
-        if (this.isLoading) {
-            console.log('🛒 [CART-MODAL-DEBUG] Already loading, skipping...');
-            return;
-        }
-        
+        if (this.isLoading) return;
         this.isLoading = true;
-        
-        // ENHANCED AUTH CHECK: Wait for APP_CONFIG if not available, then check multiple auth indicators
-        const authResult = await this.checkAuthentication();
-        console.log('🛒 [CART-MODAL-DEBUG] Authentication result:', authResult);
-        
-        if (!authResult.isAuthenticated) {
-            console.log('🛒 [CART-MODAL-DEBUG] User not authenticated, showing sign-in required message');
-            this.showSignInRequired();
-            this.isLoading = false;
-            return;
-        }
-        
-        // Store auth config for use in other methods
-        this.authConfig = authResult;
-
         try {
-            // COMPREHENSIVE URL FORMATION LOGGING FOR LOAD CART
-            console.log('%c🔍 [LOAD-CART-URL-DEBUG] Building load cart URL...', 'background: #333; color: #00FF00; font-size: 13px; font-weight: bold; padding: 3px;');
-            console.log('▸ authResult.baseUrl:', '"' + authResult.baseUrl + '"');
-            console.log('▸ baseUrl length:', authResult.baseUrl.length);
-            console.log('▸ baseUrl ends with slash:', authResult.baseUrl.endsWith('/'));
-            console.log('▸ baseUrl last 5 chars:', authResult.baseUrl.slice(-5));
-            
-            // FIX: Remove trailing slash from baseUrl before concatenating with path
-            const cleanBaseUrl = authResult.baseUrl.endsWith('/') ? authResult.baseUrl.slice(0, -1) : authResult.baseUrl;
-            const loadCartUrl = cleanBaseUrl + '/api/cart';
-            console.log('▸ Concatenated URL:', '"' + loadCartUrl + '"');
-            console.log('▸ URL contains //', loadCartUrl.includes('//') && !loadCartUrl.startsWith('http'));
-            
-            if (loadCartUrl.includes('//') && !loadCartUrl.startsWith('http')) {
-                const doubleSlashIndex = loadCartUrl.indexOf('//', loadCartUrl.indexOf('://') + 3);
-                if (doubleSlashIndex !== -1) {
-                    console.error('❌ [LOAD-CART-URL-DEBUG] DOUBLE SLASH DETECTED at index:', doubleSlashIndex);
-                    console.error('▸ Characters around double slash:', loadCartUrl.substring(doubleSlashIndex - 5, doubleSlashIndex + 10));
-                }
+            this.authConfig = await this.checkAuthentication();
+            if (!this.authConfig.isAuthenticated) {
+                this.items = []; this.subtotal = 0;
+                this.showSignInRequired(); window.updateCartBadge?.(0);
+                return;
             }
-            console.log('%c🔍 [LOAD-CART-URL-DEBUG-END]', 'background: #333; color: #00FF00; font-size: 13px; font-weight: bold; padding: 3px;');
-            
-            console.log('🛒 [CART-MODAL-DEBUG] Making API request to:', loadCartUrl);
-            
-            // Use existing /api/cart endpoint instead of /api/cart/items
-            const response = await fetch(cleanBaseUrl + '/api/cart', {
-                method: 'GET',
-                headers: {
-                    'X-Requested-With': 'XMLHttpRequest',
-                    'X-CSRF-TOKEN': authResult.csrfToken
-                },
-                cache: 'no-cache' // Ensure fresh data
+            const container = document.getElementById('cart-items-list');
+            container.setAttribute('aria-busy', 'true');
+            document.querySelector('#cart-modal .border-t.border-stroke').classList.add('hidden');
+            document.getElementById('cart-load-error')?.remove();
+            const loading = document.createElement('li'); loading.id = 'cart-loading'; loading.className = 'student-dialog-state'; loading.textContent = 'Loading your cart…';
+            container.querySelectorAll('li:not(#empty-cart-message):not(#signin-required-message)').forEach(el => el.remove());
+            document.getElementById('empty-cart-message').classList.add('hidden');
+            document.getElementById('signin-required-message').classList.add('hidden');
+            container.append(loading);
+            const response = await fetch(this.authConfig.baseUrl.replace(/\/$/, '') + '/api/cart', {
+                credentials: 'same-origin', headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, cache: 'no-store'
             });
-
-            console.log('🛒 [CART-MODAL-DEBUG] Response status:', response.status, response.ok);
-
-            if (!response.ok) {
-                // Handle HTTP error responses
-                let errorMessage = `HTTP ${response.status}: ${response.statusText}`;
-                try {
-                    const errorData = await response.json();
-                    if (errorData.message) {
-                        errorMessage = errorData.message;
-                    }
-                } catch (parseError) {
-                    // If JSON parsing fails, use the default HTTP error message
-                }
-                throw new Error(errorMessage);
+            if (response.status === 401) {
+                window.StudentShell.expireSession(); this.items = []; this.subtotal = 0;
+                this.showSignInRequired(); return;
             }
-
             const data = await response.json();
-            console.log('🛒 [CART-MODAL-DEBUG] Raw API response:', data);
-            
-            if (data.success) {
-                // Handle ApiResponse format where data might be nested
-                const cartData = data.data || data;
-                console.log('🛒 [CART-MODAL-DEBUG] Cart data after extraction:', cartData);
-                
-                // Map the cart items to the expected format
-                const rawItems = cartData.cart_items || cartData.items || [];
-                console.log('🛒 [CART-MODAL-DEBUG] Raw cart items:', rawItems);
-                
-                // Transform items to expected format
+            if (!response.ok || !data.success) throw new Error('Unable to load your cart.');
+            const cartData = data.data || data;
+            const rawItems = cartData.cart_items || cartData.items || [];
                 this.items = rawItems.map(item => {
                     // Calculate price using ABSOLUTE variation pricing logic
                     const basePrice = parseFloat(item.price || 0);
@@ -493,29 +366,23 @@ class CartManager {
                     };
                 });
                 
-                this.subtotal = parseFloat(cartData.total || 0);
-                
-                console.log('🛒 [CART-MODAL-DEBUG] Processed cart data:', {
-                    itemCount: this.items.length,
-                    subtotal: this.subtotal,
-                    items: this.items
-                });
-                
-                // Force UI update
-                this.renderCartItems();
-                this.updateCartSummary();
-            } else {
-                console.error('🛒 [CART-MODAL-DEBUG] API returned error:', data.message);
-                throw new Error(data.message || 'Failed to load cart items');
-            }
-        } catch (error) {
-            console.error('🚨 [CART-MODAL] Error loading cart:', error);
-            this.showEmptyCart();
-            if (window.Utils?.showToast) {
-                window.Utils.showToast('Error loading cart items: ' + error.message, 'error');
-            }
+            this.subtotal = parseFloat(cartData.total || 0);
+            this.renderCartItems();
+            window.updateCartBadge?.(cartData.cart_count ?? cartData.count ?? this.items.reduce((total, item) => total + item.quantity, 0));
+        } catch (_) {
+            const container = document.getElementById('cart-items-list');
+            container.querySelectorAll('li:not(#empty-cart-message):not(#signin-required-message)').forEach(el => el.remove());
+            document.getElementById('empty-cart-message').classList.add('hidden');
+            document.getElementById('signin-required-message').classList.add('hidden');
+            document.querySelector('#cart-modal .border-t.border-stroke').classList.add('hidden');
+            const error = document.createElement('li'); error.id = 'cart-load-error'; error.className = 'student-dialog-state'; error.setAttribute('role', 'status');
+            const text = document.createElement('p'); text.textContent = 'Your cart could not be loaded. Please try again.';
+            const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'student-action'; retry.textContent = 'Retry'; retry.onclick = () => this.loadCartItems();
+            error.append(text, retry); container.append(error);
         } finally {
             this.isLoading = false;
+            document.getElementById('cart-loading')?.remove();
+            document.getElementById('cart-items-list')?.removeAttribute('aria-busy');
         }
     }
 
@@ -523,7 +390,7 @@ class CartManager {
         const container = document.getElementById('cart-items-list');
         const emptyMessage = document.getElementById('empty-cart-message');
         const signInMessage = document.getElementById('signin-required-message');
-        const cartSummary = document.querySelector('.border-t.border-stroke');
+        const cartSummary = document.querySelector('#cart-modal .border-t.border-stroke');
         
         if (!container) return;
 
@@ -585,7 +452,6 @@ class CartManager {
         
         image.alt = item.name;
         image.onerror = function() {
-            console.log('🖼️ [CART-MODAL] Image error for:', this.src);
             // Fallback to the consistent placeholder
             if (this.src !== '<?= base_url("images/branding/paxs-logo.png") ?>') {
                 this.src = '<?= base_url("images/branding/paxs-logo.png") ?>';
@@ -604,7 +470,6 @@ class CartManager {
             try {
                 parsedVariations = JSON.parse(parsedVariations);
             } catch (e) {
-                console.error('🚨 [CART-MODAL] Failed to parse variations:', e);
                 parsedVariations = null;
             }
         }
@@ -627,14 +492,6 @@ class CartManager {
             variationsObject = parsedVariations;
         }
         
-        console.log('🎨 [CART-MODAL] Item variations:', {
-            cartItemId: item.id,
-            productId: item.product_id,
-            raw_variations: item.selected_variations,
-            parsed_variations: parsedVariations,
-            variations_object: variationsObject,
-            hasVariations: variationsObject && Object.keys(variationsObject).length > 0
-        });
         
         if (variationsObject && Object.keys(variationsObject).length > 0) {
             const variationsDiv = document.createElement('div');
@@ -751,7 +608,6 @@ class CartManager {
         const currentQuantity = parseInt(item.quantity);
         const maxStock = parseInt(item.stock || 0);
         
-        console.log('🔢 [CART-MODAL] Quantity blur event:', { newValue, currentQuantity, maxStock });
         
         // Reset visual feedback
         input.classList.remove('text-meta-1', 'bg-meta-1/10');
@@ -774,7 +630,6 @@ class CartManager {
         
         // If value actually changed, update cart
         if (newValue !== currentQuantity) {
-            console.log('🔢 [CART-MODAL] Updating quantity via input:', { from: currentQuantity, to: newValue });
             this.updateQuantity(item.id, newValue);
         }
     }
@@ -921,7 +776,6 @@ class CartManager {
                 });
             }
         } catch (error) {
-            console.error('🚨 [CART-MODAL] Error loading variation options:', error);
             // Fallback to showing current selections as static text
             container.innerHTML = '';
             Object.entries(selectedVariations).forEach(([variationId, variationData]) => {
@@ -965,7 +819,6 @@ class CartManager {
             });
             
             if (!response.ok) {
-                console.warn('⚠️ [CART-MODAL] Failed to fetch stock for cart item:', cartItemId);
                 return;
             }
             
@@ -974,7 +827,6 @@ class CartManager {
             if (data.success && data.available_stock !== undefined) {
                 const availableStock = parseInt(data.available_stock);
                 
-                console.log(`📦 [CART-MODAL] Real-time stock for item ${cartItemId}:`, availableStock);
                 
                 // Update the cart item's stock in our local data
                 const item = this.items.find(i => i.id == cartItemId);
@@ -1044,7 +896,6 @@ class CartManager {
                 }
             }
         } catch (error) {
-            console.error('🚨 [CART-MODAL] Error fetching real-time stock:', error);
         }
     }
 
@@ -1058,18 +909,9 @@ class CartManager {
         const priceAdjustment = parseFloat(selectedOption.dataset.priceAdjustment || 0);
         const stockAdjustment = parseInt(selectedOption.dataset.stockAdjustment || 0);
         
-        console.log('🎨 [CART-MODAL] Variation change requested:', { 
-            cartItemId, 
-            productId, 
-            variationName, 
-            oldValue: select.dataset.previousValue,
-            newValue: optionName,
-            stockAdjustment
-        });
         
         // STOCK VALIDATION: Check if target option is in stock before proceeding
         if (stockAdjustment <= 0) {
-            console.warn('⚠️ [CART-MODAL] Cannot switch to out-of-stock option:', optionName);
             
             // Revert selection
             const previousSelection = select.dataset.previousValue || select.value;
@@ -1121,7 +963,6 @@ class CartManager {
                 totalPriceAdjustment += parseFloat(opt.dataset.priceAdjustment || 0);
             });
             
-            console.log('🗑️ [CART-MODAL] Step 1/3: Deleting old cart item ID:', cartItemId);
             
             const authConfig = this.getAuthConfig();
             
@@ -1146,8 +987,6 @@ class CartManager {
                 throw new Error(deleteData.message || 'Delete operation failed');
             }
             
-            console.log('✅ [CART-MODAL] Step 1 complete: Old item deleted');
-            console.log('➕ [CART-MODAL] Step 2/3: Adding new item with variation:', selectedVariations);
             
             // Step 2: Add new item with updated variation
             const addResponse = await fetch(`${cleanVarBaseUrl}/api/cart`, {
@@ -1169,13 +1008,11 @@ class CartManager {
             
             // Handle 409 Conflict (item with this variation already exists in cart)
             if (addResponse.status === 409) {
-                console.warn('⚠️ [CART-MODAL] 409 Conflict: Item with this variation already exists');
                 
                 // Check if the target variation is actually in stock before merging
                 const targetOptionStock = parseInt(selectedOption.dataset.stockAdjustment || 0);
                 
                 if (targetOptionStock <= 0) {
-                    console.warn('⚠️ [CART-MODAL] Target variation is out of stock, cannot switch');
                     
                     await this.loadCartItems();
                     
@@ -1219,7 +1056,6 @@ class CartManager {
                     
                     // Check if merged quantity exceeds stock
                     if (newQuantity > maxStock) {
-                        console.warn(`⚠️ [CART-MODAL] Cannot merge: ${newQuantity} exceeds max stock ${maxStock}`);
                         
                         await this.loadCartItems();
                         
@@ -1234,7 +1070,6 @@ class CartManager {
                     }
                     
                     // Update the existing item's quantity
-                    console.log(`🔄 [CART-MODAL] Merging quantities: ${existingItem.quantity} + ${currentQuantity} = ${newQuantity}`);
                     
                     try {
                         const updateResponse = await fetch(`${cleanVarBaseUrl}/api/cart/update`, {
@@ -1266,7 +1101,6 @@ class CartManager {
                             throw new Error(updateData.message || 'Failed to merge quantities');
                         }
                     } catch (mergeError) {
-                        console.error('🚨 [CART-MODAL] Error merging quantities:', mergeError);
                         await this.loadCartItems();
                         
                         if (window.Utils?.showToast) {
@@ -1301,20 +1135,16 @@ class CartManager {
                 throw new Error(addData.message || 'Add operation failed');
             }
             
-            console.log('✅ [CART-MODAL] Step 2 complete: New item added');
-            console.log('🔄 [CART-MODAL] Step 3/3: Reloading cart to show updated data');
             
             // Step 3: Reload cart to get fresh data
             await this.loadCartItems();
             
-            console.log('✅ [CART-MODAL] Variation change completed successfully');
             
             if (window.Utils?.showToast) {
                 window.Utils.showToast(`${variationName} changed to ${optionName}`, 'success');
             }
             
         } catch (error) {
-            console.error('🚨 [CART-MODAL] Error changing variation:', error);
             
             // Revert dropdown to previous value
             select.value = previousSelection;
@@ -1326,7 +1156,6 @@ class CartManager {
             });
             
             // Reload cart to ensure UI shows correct current state
-            console.log('🔄 [CART-MODAL] Reloading cart after error to ensure sync');
             await this.loadCartItems();
             
             if (window.Utils?.showToast) {
@@ -1340,7 +1169,6 @@ class CartManager {
     }
 
     async updateQuantity(cartId, newQuantity) {
-        console.log('🔄 [CART-MODAL-DEBUG] updateQuantity called:', { cartId, newQuantity });
         
         if (newQuantity < 1) {
             this.removeItem(cartId);
@@ -1350,7 +1178,6 @@ class CartManager {
         // Find the item to update UI immediately
         const item = this.items.find(i => i.id == cartId);
         if (!item) {
-            console.error('🚨 [CART-MODAL] Item not found:', cartId);
             return;
         }
         
@@ -1400,22 +1227,15 @@ class CartManager {
         this.updateCartSummary();
         
         try {
-            console.log('🔄 [CART-MODAL-DEBUG] Updating cart item:', item.id, 'to quantity:', newQuantity);
             
             // Get auth config FIRST before using it in logging
             const authConfig = this.getAuthConfig();
             
             // COMPREHENSIVE URL FORMATION LOGGING FOR UPDATE QUANTITY
-            console.log('%c🔍 [UPDATE-QTY-URL-DEBUG] Building update cart URL...', 'background: #444; color: #FF00FF; font-size: 13px; font-weight: bold; padding: 3px;');
-            console.log('▸ authConfig.baseUrl:', '"' + authConfig.baseUrl + '"');
-            console.log('▸ baseUrl ends with slash:', authConfig.baseUrl.endsWith('/'));
             
             // FIX: Remove trailing slash from baseUrl before concatenating
             const cleanUpdateBaseUrl = authConfig.baseUrl.endsWith('/') ? authConfig.baseUrl.slice(0, -1) : authConfig.baseUrl;
             const updateCartUrl = cleanUpdateBaseUrl + '/api/cart/update';
-            console.log('▸ Concatenated URL:', '"' + updateCartUrl + '"');
-            console.log('▸ URL contains //', updateCartUrl.includes('//') && !updateCartUrl.startsWith('http'));
-            console.log('%c🔍 [UPDATE-QTY-URL-DEBUG-END]', 'background: #444; color: #FF00FF; font-size: 13px; font-weight: bold; padding: 3px;');
             
             const response = await fetch(cleanUpdateBaseUrl + '/api/cart/update', {
                 method: 'POST',
@@ -1430,7 +1250,6 @@ class CartManager {
                 })
             });
 
-            console.log('🔄 [CART-MODAL-DEBUG] Update response status:', response.status);
 
             if (!response.ok) {
                 // Handle HTTP error responses with proper JSON parsing
@@ -1447,7 +1266,6 @@ class CartManager {
             }
 
             const data = await response.json();
-            console.log('🔄 [CART-MODAL-DEBUG] Update response data:', data);
             
             if (data.success) {
                 // Update cart badge without reloading items
@@ -1462,7 +1280,6 @@ class CartManager {
                 throw new Error(data.message || 'Failed to update cart');
             }
         } catch (error) {
-            console.error('🚨 [CART-MODAL] Error updating quantity:', error);
             
             // Rollback UI changes on error
             const effectivePrice = item.adjusted_price || item.price;
@@ -1505,17 +1322,9 @@ class CartManager {
     }
 
     async removeItem(cartId) {
-        console.log('[CART-MODAL-DEBUG] removeItem called with cart ID:', cartId);
-        console.log('[CART-MODAL-DEBUG] Type of cartId:', typeof cartId);
-        console.log('[CART-MODAL-DEBUG] Current cart items:', this.items.map(i => ({ 
-            id: i.id, 
-            type: typeof i.id,
-            name: i.name 
-        })));
         
         // Validate cart ID
         if (!cartId || cartId === 'undefined' || cartId === 'null') {
-            console.error('[CART-MODAL] Error: Cart item ID is required or invalid:', cartId);
             if (window.Utils?.showToast) {
                 window.Utils.showToast('Cannot remove item: Invalid cart item ID', 'error');
             }
@@ -1530,20 +1339,12 @@ class CartManager {
         });
         
         if (!item) {
-            console.error('[CART-MODAL] Item not found in cart');
-            console.error('[CART-MODAL] Looking for cart ID:', cartId, '(type:', typeof cartId, ')');
-            console.error('[CART-MODAL] Available cart IDs:', this.items.map(i => i.id));
             if (window.Utils?.showToast) {
                 window.Utils.showToast('Item not found in cart', 'error');
             }
             return;
         }
         
-        console.log('[CART-MODAL-DEBUG] Found item to remove:', {
-            cart_id: item.id,
-            product_id: item.product_id,
-            name: item.name
-        });
         
         // Show confirmation modal instead of confirm() dialog
         this.showRemoveConfirmation(item);
@@ -1571,41 +1372,14 @@ class CartManager {
     }
     
     async executeRemoveItem(item) {
-        console.log('%c╔════════════════════════════════════════════════════════════════╗', 'color: #FF6B6B; font-weight: bold;');
-        console.log('%c║     🛒 CART REMOVE OPERATION STARTED                          ║', 'color: #FF6B6B; font-weight: bold;');
-        console.log('%c╚════════════════════════════════════════════════════════════════╝', 'color: #FF6B6B; font-weight: bold;');
-        console.log('');
-        
-        console.log('%c📦 [1/8] ITEM DETAILS:', 'color: #4ECDC4; font-weight: bold; font-size: 12px;');
-        console.log('   Cart ID:', item.id, '(type:', typeof item.id + ')');
-        console.log('   Product ID:', item.product_id);
-        console.log('   Name:', item.name);
-        console.log('   Price:', item.price);
-        console.log('   Quantity:', item.quantity);
-        console.log('');
+
         
         const authConfig = this.getAuthConfig();
-        console.log('%c🔐 [2/8] AUTH CONFIGURATION:', 'color: #95E1D3; font-weight: bold; font-size: 12px;');
-        console.log('   isAuthenticated:', authConfig.isAuthenticated);
-        console.log('   method:', authConfig.method);
-        console.log('   studentId:', authConfig.studentId);
-        console.log('   baseUrl:', authConfig.baseUrl);
-        console.log('   csrfToken:', authConfig.csrfToken ? '"' + authConfig.csrfToken + '" (length: ' + authConfig.csrfToken.length + ')' : '[EMPTY/MISSING]');
-        console.log('');
         
         // COMPREHENSIVE URL FORMATION LOGGING
-        console.log('%c🔍 [URL-DEBUG-START] Building remove URL...', 'background: #222; color: #FFD700; font-size: 14px; font-weight: bold; padding: 4px;');
-        console.log('▸ Raw authConfig.baseUrl:', '"' + authConfig.baseUrl + '"');
-        console.log('▸ baseUrl length:', authConfig.baseUrl.length);
-        console.log('▸ baseUrl ends with slash:', authConfig.baseUrl.endsWith('/'));
-        console.log('▸ baseUrl char codes:', [...authConfig.baseUrl].slice(-5).map(c => c + '(' + c.charCodeAt(0) + ')').join(' '));
-        console.log('▸ Item ID:', item.id);
-        console.log('▸ Item ID type:', typeof item.id);
         
         // Check APP_CONFIG source
         if (window.APP_CONFIG) {
-            console.log('▸ window.APP_CONFIG.baseUrl:', '"' + window.APP_CONFIG.baseUrl + '"');
-            console.log('▸ APP_CONFIG.baseUrl === authConfig.baseUrl:', window.APP_CONFIG.baseUrl === authConfig.baseUrl);
         }
         
         // Build URL components separately
@@ -1615,38 +1389,18 @@ class CartManager {
         const pathPart = '/api/cart/remove/';  // Changed from '/api/cart/' to use POST route
         const idPart = item.id;
         
-        console.log('▸ Base URL part:', '"' + baseUrlPart + '"');
-        console.log('▸ Path part:', '"' + pathPart + '"');
-        console.log('▸ ID part:', '"' + idPart + '"');
         
         // Check for trailing slash in base URL
         const hasTrailingSlash = baseUrlPart.endsWith('/');
-        console.log('▸ Base URL has trailing slash:', hasTrailingSlash);
         
         // Build URL with conditional slash removal
         let removeUrl;
         if (hasTrailingSlash) {
-            console.warn('⚠️ [URL-DEBUG] Base URL has trailing slash! Removing it...');
             removeUrl = `${baseUrlPart.slice(0, -1)}${pathPart}${idPart}`;
         } else {
             removeUrl = `${baseUrlPart}${pathPart}${idPart}`;
         }
         
-        console.log('▸ Final removeUrl:', '"' + removeUrl + '"');
-        console.log('▸ Final URL contains //', removeUrl.includes('//') && !removeUrl.startsWith('http'));
-        console.log('▸ Final URL analysis:', {
-            protocol: removeUrl.split('://')[0],
-            afterProtocol: removeUrl.split('://')[1],
-            hasDoubleSlashInPath: removeUrl.split('://')[1]?.includes('//')
-        });
-        console.log('%c🔍 [URL-DEBUG-END]', 'background: #222; color: #FFD700; font-size: 14px; font-weight: bold; padding: 4px;');
-        console.log('');
-        console.log('%c🌐 [3/8] REQUEST URL:', 'color: #F38181; font-weight: bold; font-size: 12px;');
-        console.log('   Full URL:', removeUrl);
-        console.log('   Protocol:', new URL(removeUrl).protocol);
-        console.log('   Host:', new URL(removeUrl).host);
-        console.log('   Pathname:', new URL(removeUrl).pathname);
-        console.log('');
         
         try {
             // Show loading state
@@ -1659,14 +1413,7 @@ class CartManager {
                 'X-CSRF-TOKEN': authConfig.csrfToken
             };
             
-            console.log('%c📨 [4/8] REQUEST HEADERS:', 'color: #AA96DA; font-weight: bold; font-size: 12px;');
-            console.log('   Content-Type:', requestHeaders['Content-Type']);
-            console.log('   X-Requested-With:', requestHeaders['X-Requested-With']);
-            console.log('   X-CSRF-TOKEN:', requestHeaders['X-CSRF-TOKEN'] ? '"' + requestHeaders['X-CSRF-TOKEN'] + '"' : '[EMPTY]');
-            console.log('');
             
-            console.log('%c🚀 [5/8] SENDING REQUEST...', 'color: #FCBAD3; font-weight: bold; font-size: 12px;');
-            console.log('   ✅ Using dedicated POST route /api/cart/remove/{id} (workaround for hosting blocking DELETE)');
             const requestStartTime = performance.now();
             
             // Use dedicated POST route since free hosting blocks DELETE HTTP method at server level
@@ -1676,89 +1423,31 @@ class CartManager {
             });
             
             const requestDuration = (performance.now() - requestStartTime).toFixed(2);
-            console.log('%c📡 [6/8] RESPONSE RECEIVED (', 'color: #FFFFD2; font-weight: bold; font-size: 12px;', requestDuration + 'ms )');
-            console.log('   Status Code:', response.status);
-            console.log('   Status Text:', response.statusText);
-            console.log('   OK:', response.ok);
-            console.log('   Type:', response.type);
-            console.log('   URL:', response.url);
-            console.log('   Redirected:', response.redirected);
-            console.log('');
-            
-            console.log('%c📋 [6.1/8] RESPONSE HEADERS:', 'color: #C7CEEA; font-weight: bold; font-size: 11px;');
+
             for (const [key, value] of response.headers.entries()) {
-                console.log('   ' + key + ':', value);
             }
-            console.log('');
             
             // Get raw response text first to check for HTML/CSRF issues
-            console.log('%c📄 [7/8] READING RESPONSE BODY...', 'color: #B5EAD7; font-weight: bold; font-size: 12px;');
             const responseText = await response.text();
-            console.log('   Response length:', responseText.length, 'characters');
-            console.log('   First 1000 chars:', responseText.substring(0, 1000));
-            console.log('   Starts with <:', responseText.trim().startsWith('<'));
-            console.log('   Contains <html>:', responseText.includes('<html>'));
-            console.log('   Contains DOCTYPE:', responseText.includes('DOCTYPE'));
-            console.log('');
             
             // Check if response is HTML (CSRF issue)
             if (responseText.trim().startsWith('<') || responseText.includes('<html>')) {
-                console.error('%c╔════════════════════════════════════════════════════════════════╗', 'color: #FF0000; font-weight: bold;');
-                console.error('%c║     ❌ CSRF PROTECTION DETECTED!                              ║', 'color: #FF0000; font-weight: bold;');
-                console.error('%c╚════════════════════════════════════════════════════════════════╝', 'color: #FF0000; font-weight: bold;');
-                console.error('');
-                console.error('%c🚨 [ERROR] Expected JSON but got HTML response', 'color: #FF0000; font-weight: bold;');
-                console.error('%c🚨 [ERROR] This means CSRF protection is STILL ACTIVE on the server', 'color: #FF0000; font-weight: bold;');
-                console.error('%c🚨 [ERROR] Server sent CSRF error page instead of JSON API response', 'color: #FF0000; font-weight: bold;');
-                console.error('');
-                console.error('%c📊 CSRF DIAGNOSTIC INFO:', 'color: #FFA500; font-weight: bold;');
-                console.error('   CSRF Token sent:', authConfig.csrfToken || '[EMPTY]');
-                console.error('   Token length:', authConfig.csrfToken ? authConfig.csrfToken.length : 0);
-                console.error('   Token source:', authConfig.method);
-                console.error('   APP_CONFIG.csrfToken:', window.APP_CONFIG?.csrfToken || '[NOT SET]');
-                console.error('   Meta csrf-token:', document.querySelector('meta[name="csrf-token"]')?.content || '[NOT FOUND]');
-                console.error('');
                 throw new Error('CSRF Protection Active: Server returned HTML instead of JSON');
             }
             
             // Try to parse JSON
-            console.log('%c🔍 [8/8] PARSING JSON RESPONSE...', 'color: #FFE5B4; font-weight: bold; font-size: 12px;');
             let data;
             try {
                 data = JSON.parse(responseText);
-                console.log('%c✅ [8.1] Valid JSON response parsed successfully!', 'color: #90EE90; font-weight: bold;');
-                console.log('   Response data:', data);
-                console.log('   success:', data.success);
-                console.log('   message:', data.message);
-                console.log('   cart_count:', data.cart_count);
             } catch (parseError) {
-                console.error('%c❌ [8.1] JSON PARSE ERROR!', 'color: #FF0000; font-weight: bold;');
-                console.error('   Error type:', parseError.constructor.name);
-                console.error('   Error message:', parseError.message);
-                console.error('   Response was NOT valid JSON');
-                console.error('   Response text:', responseText);
-                console.error('');
                 throw new Error('Invalid JSON response: ' + parseError.message);
             }
-            console.log('');
             
             if (!response.ok) {
-                console.error('%c❌ [ERROR] HTTP ERROR RESPONSE', 'color: #FF0000; font-weight: bold;');
-                console.error('   Status:', response.status, response.statusText);
-                console.error('   Message:', data.message || 'No message provided');
-                console.error('');
                 throw new Error(`HTTP ${response.status}: ${data.message || response.statusText}`);
             }
             
             if (data.success) {
-                console.log('%c╔════════════════════════════════════════════════════════════════╗', 'color: #00FF00; font-weight: bold;');
-                console.log('%c║     ✅ ITEM REMOVED SUCCESSFULLY!                             ║', 'color: #00FF00; font-weight: bold;');
-                console.log('%c╚════════════════════════════════════════════════════════════════╝', 'color: #00FF00; font-weight: bold;');
-                console.log('');
-                console.log('%c🎉 [SUCCESS] Server confirmed deletion', 'color: #00FF00; font-weight: bold;');
-                console.log('   Message:', data.message);
-                console.log('   New cart count:', data.cart_count);
-                console.log('');
                 
                 // Remove item from local array
                 this.items = this.items.filter(i => i.id != item.id);
@@ -1777,45 +1466,26 @@ class CartManager {
                     window.Utils.showToast(data.message || 'Item removed from cart', 'success');
                 }
                 
-                console.log('%c✅ [SUCCESS] UI updated successfully', 'color: #00FF00; font-weight: bold;');
-                console.log('');
             } else {
-                console.error('%c❌ [ERROR] Server returned success=false', 'color: #FF0000; font-weight: bold;');
-                console.error('   Message:', data.message);
-                console.error('');
                 throw new Error(data.message || 'Failed to remove item');
             }
             
         } catch (error) {
-            console.error('%c╔════════════════════════════════════════════════════════════════╗', 'color: #FF0000; font-weight: bold;');
-            console.error('%c║     🚨 REMOVE OPERATION FAILED!                               ║', 'color: #FF0000; font-weight: bold;');
-            console.error('%c╚════════════════════════════════════════════════════════════════╝', 'color: #FF0000; font-weight: bold;');
-            console.error('');
-            console.error('%c💥 [EXCEPTION CAUGHT]', 'color: #FF0000; font-weight: bold;');
-            console.error('   Error type:', error.constructor.name);
-            console.error('   Error message:', error.message);
-            console.error('   Stack trace:');
-            console.error(error.stack);
-            console.error('');
             
             if (window.Utils?.showToast) {
                 window.Utils.showToast('Error removing item: ' + error.message, 'error', 8000);
             }
         } finally {
             this.isLoading = false;
-            console.log('%c✅ [FINALLY] Remove operation completed', 'color: #888; font-style: italic;');
-            console.log('%c════════════════════════════════════════════════════════════════', 'color: #888;');
-            console.log('');
         }
     }
 
     showSignInRequired() {
-        console.log(' [CART-MODAL] Showing sign-in required message');
         
         const container = document.getElementById('cart-items-list');
         const emptyMessage = document.getElementById('empty-cart-message');
         const signInMessage = document.getElementById('signin-required-message');
-        const cartSummary = document.querySelector('.border-t.border-stroke');
+        const cartSummary = document.querySelector('#cart-modal .border-t.border-stroke');
         
         if (container && signInMessage) {
             // Clear all items except messages
@@ -1835,12 +1505,11 @@ class CartManager {
     }
 
     showEmptyCart() {
-        console.log('📭 [CART-MODAL] Showing empty cart message');
         
         const container = document.getElementById('cart-items-list');
         const emptyMessage = document.getElementById('empty-cart-message');
         const signInMessage = document.getElementById('signin-required-message');
-        const cartSummary = document.querySelector('.border-t.border-stroke');
+        const cartSummary = document.querySelector('#cart-modal .border-t.border-stroke');
         
         if (container && emptyMessage) {
             // Clear all items except messages
@@ -1877,39 +1546,20 @@ class CartManager {
     }
 
     bindEvents() {
-        // Refresh cart when modal opens
-        document.addEventListener('cart-modal-opened', () => {
-            console.log('🛒 [CART-MODAL] Modal opened, loading cart items');
-            this.loadCartItems();
-        });
-        
-        // Listen for cart updates from other parts of the app (like add to cart)
-        document.addEventListener('cartUpdated', (event) => {
-            console.log('🛒 [CART-MODAL] Cart updated event received:', event.detail);
-            
-            // Refresh cart items when items are added
-            if (event.detail.type === 'itemAdded') {
-                console.log('🛒 [CART-MODAL] Item added, refreshing cart modal');
-                this.loadCartItems();
-            }
-        });
-        
-        // Listen for storage changes for cross-tab synchronization
-        window.addEventListener('storage', (e) => {
-            if (e.key === 'cart_updated') {
-                console.log('🛒 [CART-MODAL] Storage cart update detected');
-                this.loadCartItems();
-            }
-        });
+        const refreshIfOpen = () => {
+            const modal = document.getElementById('cart-modal');
+            if (window.APP_CONFIG?.isStudent && !modal.classList.contains('hidden')) this.loadCartItems();
+        };
+        document.addEventListener('cartUpdated', refreshIfOpen);
+        document.addEventListener('cartItemAdded', refreshIfOpen);
+        window.addEventListener('storage', event => { if (event.key === 'cart_updated') refreshIfOpen(); });
     }
 }
 
 // Checkout function - exposed globally for onclick handlers
 window.proceedToCheckout = async function() {
-    console.log('💳 [CART-MODAL-DEBUG] proceedToCheckout called from cart');
     
     if (!window.APP_CONFIG?.isStudent) {
-        console.log('💳 [CART-MODAL-DEBUG] User not authenticated');
         if (window.Utils?.showToast) {
             window.Utils.showToast('Please log in to checkout', 'warning');
         }
@@ -1920,7 +1570,6 @@ window.proceedToCheckout = async function() {
     }
 
     try {
-        console.log('💳 [CART-MODAL-DEBUG] Checking cart items before checkout');
         
         // Check if there are items in cart
         if (!window.cartManager?.items || window.cartManager.items.length === 0) {
@@ -1932,7 +1581,6 @@ window.proceedToCheckout = async function() {
         
         // Check for selected items - use checkbox selection if available
         const selectedItems = window.getSelectedCartItems ? window.getSelectedCartItems() : [];
-        console.log('💳 [CART-MODAL-DEBUG] Selected cart items:', selectedItems);
         
         if (selectedItems.length === 0) {
             if (window.Utils?.showToast) {
@@ -1955,10 +1603,8 @@ window.proceedToCheckout = async function() {
             window.location.href = window.APP_CONFIG.baseUrl + '/student/checkout?source=cart' + selectedParam;
         }, 1000);
         
-        console.log('💳 [CART-MODAL-DEBUG] Redirecting to checkout page with selected items:', selectedItems);
         
     } catch (error) {
-        console.error('🚨 [CART-MODAL] Checkout error:', error);
         if (window.Utils?.showToast) {
             window.Utils.showToast('Error proceeding to checkout: ' + error.message, 'error');
         }
@@ -1968,48 +1614,19 @@ window.proceedToCheckout = async function() {
 // Initialize cart manager when DOM is ready and make it globally accessible
 window.CartManager = CartManager; // Make class globally accessible
 
-document.addEventListener('DOMContentLoaded', function() {
-    console.log('🛒 [CART-MODAL-INIT] DOM ready, initializing CartManager');
-    
-    // Initialize cart manager
+document.addEventListener('DOMContentLoaded', () => {
     window.cartManager = new CartManager();
-    console.log('✅ [CART-MODAL] Cart manager initialized with custom Tailwind colors');
-    
-    // Also listen for immediate add to cart events
-    document.addEventListener('cartUpdated', function(event) {
-        console.log('🛒 [CART-MODAL-LISTENER] Cart updated event received:', event.detail);
-        
-        if (event.detail.type === 'itemAdded' && window.cartManager) {
-            console.log('🛒 [CART-MODAL-LISTENER] Item added, refreshing cart immediately');
-            // Force refresh the cart modal data
-            window.cartManager.loadCartItems();
-        }
-    });
-    
-    // Listen for cart item added events specifically
-    document.addEventListener('cartItemAdded', function(event) {
-        console.log('🛒 [CART-MODAL-LISTENER] Cart item added event received:', event.detail);
-        
-        if (window.cartManager) {
-            console.log('🛒 [CART-MODAL-LISTENER] Refreshing cart modal for new item');
-            window.cartManager.loadCartItems();
-        }
-    });
 });
 
 // Global function to refresh cart modal
 window.refreshCartModal = function() {
-    console.log('🔄 [GLOBAL-CART-REFRESH] Refreshing cart modal globally');
     
     if (window.cartManager) {
-        console.log('🔄 [GLOBAL-CART-REFRESH] Cart manager found, loading items');
         window.cartManager.loadCartItems();
     } else {
-        console.error('🔄 [GLOBAL-CART-REFRESH] Cart manager not found!');
         
         // Try to initialize if not found
         if (window.CartManager) {
-            console.log('🔄 [GLOBAL-CART-REFRESH] Initializing cart manager');
             window.cartManager = new window.CartManager();
         }
     }
@@ -2017,7 +1634,6 @@ window.refreshCartModal = function() {
 
 // Global image error handler for cart items
 window.handleCartImageError = function(img) {
-    console.log('🖼️ [CART-MODAL] Image error handler called for:', img.src);
     
     // Use the consistent placeholder from ProductImage helper
     if (img.src !== '<?= base_url("images/branding/paxs-logo.png") ?>') {
@@ -2026,48 +1642,6 @@ window.handleCartImageError = function(img) {
     
     img.onerror = null; // Prevent infinite loop
 };
-
-// Enhanced toggle function with events and immediate refresh - exposed globally
-window.toggleCartModal = function() {
-    console.log('🛒 [CART-MODAL-TOGGLE] toggleCartModal() called');
-    
-    const modal = document.getElementById('cart-modal');
-    if (modal) {
-        const isHidden = modal.classList.contains('hidden');
-        console.log('🛒 [CART-MODAL-TOGGLE] Modal is currently hidden:', isHidden);
-        
-        modal.classList.toggle('hidden');
-        document.body.style.overflow = isHidden ? 'hidden' : 'auto';
-        
-        if (isHidden) {
-            console.log('🛒 [CART-MODAL-TOGGLE] Opening modal - triggering immediate refresh');
-            
-            // Force immediate cart refresh when opening modal
-            if (window.cartManager) {
-                console.log('🛒 [CART-MODAL-TOGGLE] Cart manager found, loading items immediately');
-                window.cartManager.loadCartItems();
-            } else {
-                console.error('🛒 [CART-MODAL-TOGGLE] Cart manager not found!');
-                
-                // Try to initialize cart manager if it doesn't exist
-                setTimeout(() => {
-                    if (window.CartManager) {
-                        console.log('🛒 [CART-MODAL-TOGGLE] Initializing new cart manager');
-                        window.cartManager = new window.CartManager();
-                        window.cartManager.loadCartItems();
-                    }
-                }, 100);
-            }
-            
-            // Also trigger the event for any other listeners
-            document.dispatchEvent(new CustomEvent('cart-modal-opened', {
-                detail: { timestamp: new Date().toISOString() }
-            }));
-        }
-    } else {
-        console.error('🛒 [CART-MODAL-TOGGLE] Cart modal element not found!');
-    }
-}
 
 // Global functions for remove item confirmation modal
 window.closeRemoveItemModal = function() {
@@ -2083,7 +1657,6 @@ window.confirmRemoveItem = async function() {
     const item = window.pendingRemoveItem;
     
     if (!item) {
-        console.error('[REMOVE-MODAL] No pending item to remove');
         return;
     }
     
@@ -2094,7 +1667,6 @@ window.confirmRemoveItem = async function() {
     if (window.cartManager) {
         await window.cartManager.executeRemoveItem(item);
     } else {
-        console.error('[REMOVE-MODAL] Cart manager not found');
         if (window.Utils?.showToast) {
             window.Utils.showToast('Error: Cart manager not initialized', 'error');
         }
@@ -2106,6 +1678,7 @@ document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
         const modal = document.getElementById('remove-item-modal');
         if (modal && !modal.classList.contains('hidden')) {
+            e.preventDefault();
             window.closeRemoveItemModal();
         }
     }
@@ -2120,7 +1693,6 @@ document.addEventListener('keydown', function(e) {
  * @param {boolean} selectAll - Whether to select or deselect all items
  */
 window.toggleSelectAllCartItems = function(selectAll) {
-    console.log('☑️ [CART-SELECT] Toggle select all:', selectAll);
     
     const checkboxes = document.querySelectorAll('.cart-item-checkbox');
     checkboxes.forEach(checkbox => {
@@ -2150,7 +1722,6 @@ window.toggleSelectAllCartItems = function(selectAll) {
  * @param {HTMLInputElement} checkbox - The checkbox element
  */
 window.updateCartItemSelection = function(checkbox) {
-    console.log('☑️ [CART-SELECT] Item selection changed:', checkbox.checked);
     
     // Update "Select All" checkbox state
     updateSelectAllCheckboxState();
@@ -2191,7 +1762,6 @@ function updateSelectAllCheckboxState() {
     // Optional: Add indeterminate state styling if some but not all are checked
     if (someChecked && !allChecked) {
         // Could add a visual indicator for partial selection
-        console.log('☑️ [CART-SELECT] Partial selection state');
     }
 }
 
@@ -2203,7 +1773,6 @@ function updateCartSelectionSummary() {
     const cartManager = window.cartManager;
     
     if (!cartManager || !cartManager.items) {
-        console.warn('☑️ [CART-SELECT] Cart manager or items not available');
         return;
     }
     
@@ -2229,7 +1798,6 @@ function updateCartSelectionSummary() {
         }
     });
     
-    console.log('☑️ [CART-SELECT] Selection summary:', { selectedCount, selectedSubtotal });
     
     // Update UI elements
     const subtotalElement = document.getElementById('cart-subtotal');
@@ -2268,7 +1836,6 @@ function updateCartSelectionSummary() {
         }
     });
     
-    console.log('☑️ [CART-SELECT] Selected cart item IDs:', window.cartSelectedItems);
 }
 
 /**
@@ -2283,7 +1850,6 @@ window.getSelectedCartItems = function() {
  * Initialize checkbox selection system after cart items are rendered
  */
 window.initializeCartCheckboxes = function() {
-    console.log('☑️ [CART-SELECT] Initializing checkbox selection system');
     
     const container = document.getElementById('cart-select-all-container');
     const checkboxes = document.querySelectorAll('.cart-item-checkbox');

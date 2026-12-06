@@ -137,26 +137,8 @@
 .home-footer span > span { color: #bd9b57; margin: 0 6px; }
 
 /* Keep the existing search, menus and modal controls, with room for the brand. */
-#main-navigation > div:first-child { max-width: 1344px; }
-#main-navigation .student-home-link { flex-shrink: 0; gap: 9px; }
-#main-navigation .student-home-link img { height: 42px; width: 42px; object-fit: contain; }
-#main-navigation .student-home-link::after { content: 'PAXS'; font-size: 17px; font-weight: 750; color: #172b4d; letter-spacing: -.04em; }
-#main-navigation .student-desktop-navigation { gap: 8px; margin-left: 20px; }
-#main-navigation .student-desktop-navigation > * { margin-left: 0; }
-#main-navigation .student-desktop-navigation > :is(a, button) { white-space: nowrap; padding-left: 12px; padding-right: 12px; font-size: 12px; }
-#main-navigation .student-desktop-navigation > a[href$='/student/dashboard'] { background: #eef2f7; color: #172b4d; }
-#main-navigation #desktop-search { width: 190px; font-size: 12px; background: #f8fafc; }
-#main-navigation :is(#desktop-search, #mobile-search-input) { min-height: 40px; }
-#main-navigation .modal-button { border: 0; border-radius: 8px; box-shadow: none; }
-#main-navigation .modal-badge.hidden { display: none; }
-@media (min-width: 1200px) {
-    #main-navigation .student-desktop-navigation { display: flex; }
-    #main-navigation .student-mobile-navigation { display: none; }
-}
+
 @media (max-width: 1199px) {
-    #main-navigation .student-desktop-navigation { display: none; }
-    #main-navigation .student-mobile-navigation { display: flex; }
-    #main-navigation #mobile-menu.show, #main-navigation #mobile-search.show { display: block !important; }
     .home-store-with-orders { grid-template-columns: minmax(0, 1fr) 270px; gap: 20px; }
     .home-store-with-orders .home-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .home-brand-art { width: 130px; }
@@ -228,12 +210,7 @@
     .home-cart-button { width: 38px; }
     .home-product-actions .home-product-details { text-align: center; width: 100%; }
 }
-@media (max-width: 600px) {
-    #main-navigation .student-home-link::after { display: none; }
-    #main-navigation .student-mobile-navigation > :is(button, div) { margin-right: 0; }
-    #main-navigation .student-mobile-navigation .modal-buttons-container { gap: 0; margin-left: 0; }
-    #main-navigation .student-mobile-navigation .modal-button { width: 40px; height: 40px; }
-}
+
 @media (max-width: 350px) {
     .home-product-grid, .home-store-with-orders .home-product-grid { grid-template-columns: 1fr; }
     .home-shortcut { padding: 12px 8px; }

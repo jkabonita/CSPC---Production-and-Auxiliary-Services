@@ -370,7 +370,7 @@ function populateVariationModal(product, variations) {
             productImageEl.src = productImage;
         } else {
             // Just a filename, construct the URL using the product-image route
-            productImageEl.src = `${window.APP_CONFIG.baseUrl}product-image/${productImage}`;
+            productImageEl.src = `${window.APP_CONFIG.baseUrl}/product-image/${productImage}`;
         }
         productImageEl.onerror = function() {
             console.warn('📷 [VARIATIONS] Image failed to load, using placeholder');
