@@ -1,0 +1,50 @@
+.student-messages { max-width: 1120px; margin: 0 auto; padding: 32px; }
+.messages-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.messages-eyebrow { color: #98732e; font-size: 10px; font-weight: 750; letter-spacing: .13em; margin: 0 0 8px; }
+.messages-heading h1 { color: #172b4d; font-size: 30px; font-weight: 750; letter-spacing: -.04em; margin: 0 0 7px; }
+.messages-heading > div > p:last-child { color: #6a788b; font-size: 13px; }
+.messages-heading > a { font-size: 12px; color: #52647c; white-space: nowrap; }
+.messages-panel { display: flex; flex-direction: column; height: min(720px, calc(100dvh - 245px)); min-height: 350px; border: 1px solid #dfe6ef; border-radius: 16px; background: #fff; box-shadow: 0 6px 24px #172b4d06; overflow: hidden; }
+.messages-support { display: flex; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px solid #e8edf3; flex-shrink: 0; }
+.messages-support img { width: 44px; height: 44px; object-fit: contain; border: 1px solid #e8edf3; border-radius: 12px; padding: 5px; }
+.messages-support h2 { color: #172b4d; font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+.messages-support p { font-size: 11px; color: #768397; }
+.messages-status { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #66758a; white-space: nowrap; }
+#statusDot { background: #9aa6b6; width: 6px; height: 6px; border-radius: 50%; }
+.messages-status.is-online { color: #347153; }
+.messages-status.is-online #statusDot { background: #43865f; }
+#messagesContainer { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 26px; background: #fafbfd; }
+.messages-empty { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px 0; }
+.messages-empty > span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: #f2ecdf; color: #a07b35; font-size: 22px; margin-bottom: 18px; }
+.messages-empty h3 { font-size: 18px; font-weight: 650; margin-bottom: 9px; color: #172b4d; }
+.messages-empty p { font-size: 12px; color: #758195; line-height: 1.8; }
+.message-item { display: flex; margin-bottom: 16px; }
+.student-message { justify-content: flex-end; }
+.message-bubble { max-width: min(80%, 610px); padding: 13px 17px; background: #fff; border: 1px solid #e4eaf2; border-radius: 13px 13px 13px 3px; color: #33445e; min-width: 100px; }
+.student-message .message-bubble { color: #fff; background: #213b60; border-color: #213b60; border-radius: 13px 13px 3px 13px; }
+.message-author { font-size: 10px; font-weight: 650; margin-bottom: 5px; opacity: .75; }
+.message-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.75; margin: 0; }
+.message-time { display: block; font-size: 9px; margin-top: 7px; opacity: .65; }
+.messages-typing { color: #748198; font-size: 11px; margin-top: 10px; }
+.messages-composer { padding: 18px 24px 13px; border-top: 1px solid #e8edf3; flex-shrink: 0; }
+.messages-composer form { display: flex; align-items: center; gap: 12px; }
+.messages-composer textarea { flex: 1; min-width: 0; resize: none; border: 1px solid #dfe6ef; background: #fafbfd; border-radius: 10px; padding: 11px 13px; font-size: 12px; line-height: 1.7; color: #24344b; }
+.messages-composer-note { display: flex; flex-wrap: wrap; gap: 5px 16px; justify-content: space-between; margin-top: 9px; color: #8190a2; font-size: 10px; }
+#messageFeedback.is-error { color: #aa4646; }
+@media (max-width: 600px) {
+ .student-messages { padding: 24px 14px 16px; }
+ .messages-heading { margin-bottom: 20px; align-items: flex-start; }
+ .messages-heading h1 { font-size: 26px; }
+ .messages-heading > a { font-size: 10px; max-width: 82px; white-space: normal; text-align: right; }
+ .messages-panel { height: calc(100dvh - 238px); min-height: 340px; border-radius: 12px; }
+ .messages-support { padding: 15px; gap: 9px; flex-wrap: wrap; }
+ .messages-support p { max-width: 150px; font-size: 10px; }
+ .messages-support img { width: 36px; height: 36px; }
+ .messages-status { font-size: 9px; }
+ #messagesContainer { padding: 18px 14px; }
+ .messages-composer { padding: 13px; }
+ .messages-composer form { gap: 8px; }
+ .messages-composer .student-action { padding: 12px; }
+ .messages-composer .student-action span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+ .message-bubble { max-width: 90%; }
+}
