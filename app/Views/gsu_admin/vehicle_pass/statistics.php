@@ -19,7 +19,7 @@
 
 <?= $this->section('content') ?>
 <!-- Page Header -->
-<div class="flex items-center justify-between mb-4">
+<div class="staff-page-heading flex items-center justify-between mb-4">
     <div>
         <h1 class="text-xl font-bold text-slate-900 flex items-center">
             <i class="fas fa-chart-bar text-gsu-blue mr-2"></i>
@@ -53,7 +53,7 @@
         <div class="w-12 h-12 bg-gradient-to-br from-gsu-blue to-blue-600 rounded-full flex items-center justify-center mx-auto mb-3">
             <i class="fas fa-clipboard-list text-white text-lg"></i>
         </div>
-        <div class="text-2xl font-bold text-gsu-blue mb-1"><?= $statistics['total_applications'] ?></div>
+        <div data-stat="total" class="text-2xl font-bold text-gsu-blue mb-1"><?= $statistics['total_applications'] ?></div>
         <div class="text-slate-600 text-xs font-medium">Total Applications</div>
     </div>
     
@@ -62,7 +62,7 @@
         <div class="w-12 h-12 bg-gradient-to-br from-amber-500 to-yellow-600 rounded-full flex items-center justify-center mx-auto mb-3">
             <i class="fas fa-clock text-white text-lg"></i>
         </div>
-        <div class="text-2xl font-bold text-amber-600 mb-1"><?= $statistics['pending'] ?></div>
+        <div data-stat="pending" class="text-2xl font-bold text-amber-600 mb-1"><?= $statistics['pending'] ?></div>
         <div class="text-slate-600 text-xs font-medium">Pending</div>
     </div>
     
@@ -71,7 +71,7 @@
         <div class="w-12 h-12 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-3">
             <i class="fas fa-search text-white text-lg"></i>
         </div>
-        <div class="text-2xl font-bold text-cyan-600 mb-1"><?= $statistics['under_review'] ?></div>
+        <div data-stat="under_review" class="text-2xl font-bold text-cyan-600 mb-1"><?= $statistics['under_review'] ?></div>
         <div class="text-slate-600 text-xs font-medium">Under Review</div>
     </div>
     
@@ -80,7 +80,7 @@
         <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-3">
             <i class="fas fa-check-circle text-white text-lg"></i>
         </div>
-        <div class="text-2xl font-bold text-emerald-600 mb-1"><?= $statistics['approved'] ?></div>
+        <div data-stat="approved" class="text-2xl font-bold text-emerald-600 mb-1"><?= $statistics['approved'] ?></div>
         <div class="text-slate-600 text-xs font-medium">Approved</div>
     </div>
     
@@ -89,7 +89,7 @@
         <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-3">
             <i class="fas fa-times-circle text-white text-lg"></i>
         </div>
-        <div class="text-2xl font-bold text-red-600 mb-1"><?= $statistics['rejected'] ?></div>
+        <div data-stat="rejected" class="text-2xl font-bold text-red-600 mb-1"><?= $statistics['rejected'] ?></div>
         <div class="text-slate-600 text-xs font-medium">Rejected</div>
     </div>
     
@@ -98,7 +98,7 @@
         <div class="w-12 h-12 bg-gradient-to-br from-slate-500 to-gray-600 rounded-full flex items-center justify-center mx-auto mb-3">
             <i class="fas fa-calendar-times text-white text-lg"></i>
         </div>
-        <div class="text-2xl font-bold text-slate-600 mb-1"><?= $statistics['expired'] ?></div>
+        <div data-stat="expired" class="text-2xl font-bold text-slate-600 mb-1"><?= $statistics['expired'] ?></div>
         <div class="text-slate-600 text-xs font-medium">Expired</div>
     </div>
 </div>
@@ -213,7 +213,7 @@ function loadChartJS() {
         
         // Try primary CDN
         const script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js';
+        script.src = <?= json_encode(base_url('assets/admin/vendors/chart.js/chart.umd.js')) ?>;
         script.async = true;
         
         script.onload = function() {
@@ -319,7 +319,7 @@ function initializeCharts() {
             },
             options: {
                 responsive: true,
-                maintainAspectRatio: true,
+                maintainAspectRatio: false,
                 aspectRatio: 2,
                 plugins: {
                     legend: {
@@ -344,7 +344,7 @@ function initializeCharts() {
     // Status Distribution Chart
     try {
         const statusCtx = document.getElementById('statusChart').getContext('2d');
-        new Chart(statusCtx, {
+        window.statusChart = new Chart(statusCtx, {
             type: 'doughnut',
             data: {
                 labels: ['Pending', 'Under Review', 'Approved', 'Rejected', 'Expired'],
@@ -369,7 +369,7 @@ function initializeCharts() {
             },
             options: {
                 responsive: true,
-                maintainAspectRatio: true,
+                maintainAspectRatio: false,
                 aspectRatio: 1,
                 plugins: {
                     legend: {
@@ -405,7 +405,7 @@ function initializeCharts() {
             },
             options: {
                 responsive: true,
-                maintainAspectRatio: true,
+                maintainAspectRatio: false,
                 aspectRatio: 1.5,
                 plugins: {
                     legend: {
@@ -507,10 +507,11 @@ function startStatisticsRealTimeUpdates() {
 }
 
 function updateStatisticsData() {
+    if (document.hidden || window.StaffShell?.isEditing() || updateStatisticsData.busy) return;
+    updateStatisticsData.busy = true;
     console.log('🔄 Fetching updated statistics...', new Date().toLocaleTimeString());
     
-    // Update last updated time
-    updateStatsLastUpdatedTime();
+
     
     fetch('<?= base_url('gsu/api/dashboard-stats') ?>', {
         method: 'GET',
@@ -530,6 +531,8 @@ function updateStatisticsData() {
         if (data.success && data.stats) {
             updateStatisticsCards(data.stats);
             updateStatsConnectionStatus(true);
+            updateStatsLastUpdatedTime();
+            if(window.statusChart){window.statusChart.data.datasets[0].data = [data.stats.pending,data.stats.under_review,data.stats.approved,data.stats.rejected,data.stats.expired];window.statusChart.update('none');}
             
             // If charts exist, update them with new data
             if (data.monthlyApplications) {
@@ -542,7 +545,7 @@ function updateStatisticsData() {
     .catch(error => {
         console.warn('⚠️ Statistics update failed:', error);
         updateStatsConnectionStatus(false, error.message);
-    });
+    }).finally(() => { updateStatisticsData.busy = false; });
 }
 
 function updateStatsConnectionStatus(isConnected, errorMessage = null) {
@@ -574,6 +577,7 @@ function updateStatsLastUpdatedTime() {
 }
 
 function updateStatisticsCards(stats) {
+    window.StaffShell?.updateCounts(stats);
     // Update the statistics cards with animation
     const updates = [
         { id: 'total', value: stats.total || stats.total_applications || 0 },
@@ -610,7 +614,8 @@ function updateChartsData(monthlyData) {
     // Update charts if they exist and have new data
     if (window.monthlyChart && monthlyData) {
         // Update monthly chart data
-        const applications = monthlyData.map(item => parseInt(item.count));
+        const applications = Array(12).fill(0);
+        monthlyData.filter(item => Number(item.year) === new Date().getFullYear()).forEach(item => applications[Number(item.month)-1] = Number(item.count));
         const approved = monthlyData.map(item => parseInt(item.approved_count));
         
         window.monthlyChart.data.datasets[0].data = applications;
@@ -622,10 +627,7 @@ function updateChartsData(monthlyData) {
     }
 }
 
-// Auto-reload fallback every 5 minutes
-setInterval(() => {
-    location.reload();
-}, 300000);
+// Keep filters, focus and open dialogs intact during long sessions.
 
 // Cleanup on page unload
 window.addEventListener('beforeunload', function() {
@@ -634,28 +636,5 @@ window.addEventListener('beforeunload', function() {
     }
 });
 
-// Initialize real-time notifications on statistics page
-document.addEventListener('DOMContentLoaded', function() {
-    console.log('📊 Statistics page loaded - initializing real-time updates');
-    
-    // Check if global notification functions are available
-    if (typeof initializeRealTimeNotifications === 'function') {
-        console.log('✅ Real-time notifications available on statistics page');
-    } else {
-        console.warn('⚠️ Real-time notifications not available - this may affect notification display');
-    }
-    
-    // Check if notification badge is present and accessible
-    const notificationBadge = document.getElementById('notification-count');
-    if (notificationBadge) {
-        console.log('✅ Notification badge found on statistics page:', notificationBadge.textContent);
-    } else {
-        console.warn('⚠️ Notification badge not found - notifications may not display properly');
-    }
-    
-    // Verify data is available
-    const vehiclePassStats = <?= json_encode($vehiclePassStats ?? []) ?>;
-    console.log('📊 Vehicle pass statistics data:', vehiclePassStats);
-});
 </script>
 <?= $this->endSection() ?>

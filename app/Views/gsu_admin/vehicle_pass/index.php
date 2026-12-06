@@ -5,7 +5,7 @@
 <?= $this->section('content') ?>
 <div class="p-6">
     <!-- Page Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
+    <div class="staff-page-heading flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
         <div>
             <h1 class="text-title-lg font-bold text-black mb-2">
                 <i class="fas fa-car text-primary mr-3"></i>Vehicle Pass Applications
@@ -599,7 +599,7 @@
 </div>
 
 <!-- Toast Notifications -->
-<div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
 <?= $this->endSection() ?>
 
 <?= $this->section('page_scripts') ?>
@@ -965,18 +965,20 @@ function startVehiclePassRealTimeUpdates() {
     // Start real-time polling every 10 seconds for vehicle pass page
     vehiclePassUpdateInterval = setInterval(function() {
         refreshVehiclePassData();
-    }, 10000);
+    }, 30000);
     
     console.log('✨ Vehicle Pass real-time updates started - checking every 10 seconds');
 }
 
 function refreshVehiclePassData() {
+    if (document.hidden || window.StaffShell?.isEditing() || refreshVehiclePassData.busy) return;
     // Skip refresh if user is actively searching to prevent search results from disappearing
     if (searchInProgress) {
         console.log('🔍 Skipping refresh - user is actively searching');
         return;
     }
     
+    refreshVehiclePassData.busy = true;
     const refreshIndicator = document.getElementById('vehicle-pass-refresh-indicator');
     const statusIndicator = document.getElementById('vehicle-pass-realtime-status');
     
@@ -1042,6 +1044,7 @@ function refreshVehiclePassData() {
         }
     })
     .finally(() => {
+        refreshVehiclePassData.busy = false;
         if (refreshIndicator) {
             refreshIndicator.classList.add('hidden');
         }
@@ -1332,6 +1335,7 @@ window.refreshVehiclePassTable = function() {
 
 // Global function for updating statistics cards (called by main layout)
 window.updateVehiclePassStatistics = function(stats) {
+    window.StaffShell?.updateCounts(stats);
     console.log('📊 Updating vehicle pass statistics...', stats);
     
     // Update statistics cards if they exist
@@ -1407,6 +1411,7 @@ window.addEventListener('beforeunload', function() {
 
 // Enhanced global function for updating statistics cards (replaces the old version)
 window.updateVehiclePassStatistics = function(stats) {
+    window.StaffShell?.updateCounts(stats);
     console.log('📊 Enhanced updating vehicle pass statistics...', stats);
     
     // Update statistics cards if they exist (using the enhanced version above)

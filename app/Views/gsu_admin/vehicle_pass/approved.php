@@ -45,7 +45,7 @@
 
 <!-- Compact Page Header -->
 <div class="mb-6 no-print">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+    <div class="staff-page-heading flex flex-col sm:flex-row sm:items-center sm:justify-between">
         <div>
             <h1 class="text-title-lg font-bold text-black flex items-center">
                 <span class="inline-flex items-center justify-center w-10 h-10 bg-meta-3/10 rounded-lg mr-3">
@@ -174,14 +174,14 @@
             <!-- Search -->
             <div class="relative">
                 <input type="text" 
-                       id="search-approved" 
+                       id="search-approved" aria-label="Search approved applications"
                        class="pl-8 pr-3 py-1.5 border border-stroke rounded-lg text-xs focus:ring-1 focus:ring-primary focus:border-primary w-full sm:w-48"
                        placeholder="Search..." />
                 <i class="fas fa-search absolute left-2.5 top-2.5 text-xs text-bodydark"></i>
             </div>
             
             <!-- Sticker Filter -->
-            <select id="filter-sticker" 
+            <select id="filter-sticker" aria-label="Sticker assignment"
                     class="px-2 py-1.5 border border-stroke rounded-lg text-xs focus:ring-1 focus:ring-primary bg-white">
                 <option value="">All Stickers</option>
                 <option value="assigned">With Sticker</option>
@@ -189,11 +189,11 @@
             </select>
             
             <!-- Date Filter -->
-            <select id="filter-date" 
+            <select id="filter-date" aria-label="Approval date"
                     class="px-2 py-1.5 border border-stroke rounded-lg text-xs focus:ring-1 focus:ring-primary bg-white">
                 <option value="">All Dates</option>
                 <option value="today">Today</option>
-                <option value="week">This Week</option>
+                <option value="week">Last 7 days</option>
                 <option value="month">This Month</option>
             </select>
             
@@ -272,7 +272,7 @@
                     </tr>
                 <?php else: ?>
                     <?php foreach ($applications as $app): ?>
-                        <tr class="hover:bg-gray-2 transition-colors group" data-app-id="<?= $app['id'] ?>" data-searchable="<?= esc(strtolower(($app['applicant_name'] ?? '') . ' ' . ($app['display_name'] ?? '') . ' ' . ($app['email'] ?? '') . ' ' . ($app['application_number'] ?? '') . ' ' . ($app['plate_number'] ?? '') . ' ' . ($app['sticker_number'] ?? '') . ' ' . ($app['vehicle_make'] ?? '') . ' ' . ($app['vehicle_model'] ?? ''))) ?>">
+                        <tr class="hover:bg-gray-2 transition-colors group" data-app-id="<?= $app['id'] ?>" data-approved-date="<?= !empty($app['approved_at']) ? date('Y-m-d', strtotime($app['approved_at'])) : '' ?>" data-has-sticker="<?= empty($app['sticker_number']) ? '0' : '1' ?>" data-searchable="<?= esc(strtolower(($app['applicant_name'] ?? '') . ' ' . ($app['display_name'] ?? '') . ' ' . ($app['email'] ?? '') . ' ' . ($app['application_number'] ?? '') . ' ' . ($app['plate_number'] ?? '') . ' ' . ($app['sticker_number'] ?? '') . ' ' . ($app['vehicle_make'] ?? '') . ' ' . ($app['vehicle_model'] ?? ''))) ?>">
                             <!-- Application Number -->
                             <td class="px-3 py-2.5">
                                 <div class="font-semibold text-primary"><?= esc($app['application_number'] ?? 'N/A') ?></div>
@@ -472,36 +472,18 @@ function filterApprovedApplications() {
             }
         }
         
-        // Sticker filter
         if (stickerFilter && shouldShow) {
-            const stickerText = row.textContent;
-            if (stickerFilter === 'assigned' && stickerText.includes('Not Assigned')) {
-                shouldShow = false;
-            } else if (stickerFilter === 'not_assigned' && !stickerText.includes('Not Assigned')) {
-                shouldShow = false;
-            }
+            shouldShow = stickerFilter === 'assigned' ? row.dataset.hasSticker === '1' : row.dataset.hasSticker === '0';
         }
-        
-        // Date filter
         if (dateFilter && shouldShow) {
-            const dateText = row.textContent;
-            const now = new Date();
-            
-            if (dateFilter === 'today') {
-                const today = now.toDateString();
-                if (!dateText.includes(today.split(' ')[1]) || !dateText.includes(today.split(' ')[2])) {
-                    shouldShow = false;
-                }
-            } else if (dateFilter === 'week') {
-                shouldShow = dateText.includes(now.getFullYear().toString());
-            } else if (dateFilter === 'month') {
-                const currentMonth = now.toLocaleDateString('en-US', { month: 'short' });
-                if (!dateText.includes(currentMonth)) {
-                    shouldShow = false;
-                }
-            }
+            const approved = row.dataset.approvedDate ? new Date(row.dataset.approvedDate + 'T00:00:00') : null;
+            const today = new Date();today.setHours(0,0,0,0);
+            if (!approved || Number.isNaN(approved.getTime())) shouldShow=false;
+            else if (dateFilter === 'today') shouldShow=approved.getTime() === today.getTime();
+            else if (dateFilter === 'week') { const start=new Date(today);start.setDate(today.getDate()-6);shouldShow=approved>=start && approved<=today; }
+            else if (dateFilter === 'month') shouldShow=approved.getMonth()===today.getMonth() && approved.getFullYear()===today.getFullYear();
         }
-        
+
         if (shouldShow) {
             row.style.display = '';
             visibleCount++;
@@ -510,6 +492,11 @@ function filterApprovedApplications() {
         }
     });
     
+    let empty = document.getElementById('approved-filter-empty');
+    if (visibleCount === 0 && rows.length) {
+        if (!empty) {empty=document.createElement('tr');empty.id='approved-filter-empty';const cell=document.createElement('td');cell.colSpan=7;cell.className='staff-empty';cell.textContent='No approved applications match these filters.';empty.append(cell);document.getElementById('approved-table-body').append(empty);}
+        empty.hidden=false;
+    } else if(empty) empty.hidden=true;
     // Update counts
     document.getElementById('showing-count').textContent = visibleCount;
     document.getElementById('showing-count-footer').textContent = visibleCount;
@@ -525,6 +512,8 @@ function clearFilters() {
 function initializeRealTimeUpdates() {
     // Refresh table data via AJAX (not full page reload)
     async function refreshApprovedData() {
+        if (document.hidden || window.StaffShell?.isEditing() || refreshApprovedData.busy) return;
+        refreshApprovedData.busy = true;
         console.log('🔄 Auto-refreshing approved applications data...');
         
         try {
@@ -549,12 +538,15 @@ function initializeRealTimeUpdates() {
                 const tableBody = document.getElementById('approved-table-body');
                 if (tableBody) {
                     tableBody.innerHTML = data.html;
+
                 }
                 
                 // Update statistics if provided
                 if (data.stats) {
                     updateStatistics(data.stats);
                 }
+                if(currentSort.column){const direction=currentSort.direction;currentSort.direction=direction==='asc'?'desc':'asc';sortTable(currentSort.column);}
+                filterApprovedApplications();
                 
                 console.log('✅ Table data refreshed successfully');
             }
@@ -573,6 +565,7 @@ function initializeRealTimeUpdates() {
         
         // Reset countdown
         countdown = 30;
+        refreshApprovedData.busy = false;
     }
     
     // Update statistics display
@@ -606,6 +599,7 @@ function initializeRealTimeUpdates() {
     
     // Countdown display
     function updateCountdown() {
+        if (document.hidden || window.StaffShell?.isEditing()) return;
         countdown--;
         const countdownElement = document.getElementById('countdown');
         if (countdownElement) {
@@ -613,7 +607,7 @@ function initializeRealTimeUpdates() {
         }
         
         if (countdown <= 0) {
-            refreshApprovedData();
+            countdown = 30;
         }
     }
     
@@ -625,6 +619,7 @@ function initializeRealTimeUpdates() {
     
     // Real-time access level monitoring - check every 30 seconds
     function checkAccessLevel() {
+        if (document.hidden) return;
         fetch(window.GSU_CONFIG.baseUrl + 'gsu/api/check-access-level', {
             method: 'GET',
             headers: {
@@ -636,7 +631,7 @@ function initializeRealTimeUpdates() {
         })
         .then(response => response.json())
         .then(data => {
-            if (data.success && data.access_level === 'full') {
+            if (data.success && data.access_level === 'full' && window.GSU_CONFIG.accessLevel === 'partial') {
                 console.log('🔄 Access level upgraded to full - redirecting to dashboard');
                 if (window.Utils && window.Utils.showToast) {
                     window.Utils.showToast('Your access has been upgraded to full! Redirecting to dashboard...', 'success', 3000);
@@ -668,6 +663,10 @@ function initializeRealTimeUpdates() {
 let currentSort = { column: null, direction: 'asc' };
 
 function initializeSorting() {
+    document.querySelectorAll('th[onclick]').forEach(header=>{
+        header.tabIndex=0;header.setAttribute('aria-sort','none');
+        header.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();header.click();}});
+    });
     console.log('🔄 Table sorting initialized');
 }
 
@@ -732,6 +731,9 @@ function sortTable(column) {
 }
 
 function updateSortIndicators(activeColumn) {
+    document.querySelectorAll('th[onclick]').forEach(header=>header.setAttribute('aria-sort','none'));
+    const selected=document.querySelector('th[onclick="sortTable(\''+activeColumn+'\')"]');
+    selected?.setAttribute('aria-sort',currentSort.direction==='asc'?'ascending':'descending');
     // Remove all existing sort indicators
     document.querySelectorAll('th i.fa-sort, th i.fa-sort-up, th i.fa-sort-down').forEach(icon => {
         icon.className = 'fas fa-sort ml-1 text-bodydark group-hover:text-primary text-xs';
@@ -764,7 +766,7 @@ function printTable() {
 
 // Print single pass
 function printSinglePass(appId) {
-    window.open(`${window.GSU_CONFIG.baseUrl}/gsu/vehicle-pass/view/${appId}`, '_blank');
+    window.open(`${window.GSU_CONFIG.baseUrl}gsu/vehicle-pass/view/${appId}`, '_blank');
 }
 
 // Export to PDF function

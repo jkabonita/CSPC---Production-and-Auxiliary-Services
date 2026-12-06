@@ -329,7 +329,7 @@ class VehiclePassController extends BaseController
             }
             
             $html .= '
-                <tr class="hover:bg-gray-2 transition-colors group" data-app-id="' . $app['id'] . '" data-searchable="' . esc(strtolower(($app['applicant_name'] ?? '') . ' ' . ($app['display_name'] ?? '') . ' ' . ($app['email'] ?? '') . ' ' . ($app['application_number'] ?? '') . ' ' . ($app['plate_number'] ?? '') . ' ' . ($app['sticker_number'] ?? '') . ' ' . ($app['vehicle_make'] ?? '') . ' ' . ($app['vehicle_model'] ?? ''))) . '">
+                <tr class="hover:bg-gray-2 transition-colors group" data-app-id="' . $app['id'] . '" data-approved-date="' . (!empty($app['approved_at']) ? date('Y-m-d', strtotime($app['approved_at'])) : '') . '" data-has-sticker="' . (empty($app['sticker_number']) ? '0' : '1') . '" data-searchable="' . esc(strtolower(($app['applicant_name'] ?? '') . ' ' . ($app['display_name'] ?? '') . ' ' . ($app['email'] ?? '') . ' ' . ($app['application_number'] ?? '') . ' ' . ($app['plate_number'] ?? '') . ' ' . ($app['sticker_number'] ?? '') . ' ' . ($app['vehicle_make'] ?? '') . ' ' . ($app['vehicle_model'] ?? ''))) . '">
                     <td class="px-3 py-2.5">
                         <div class="font-semibold text-primary">' . esc($app['application_number'] ?? 'N/A') . '</div>
                         <div class="text-xs text-bodydark md:hidden">' . esc($app['applicant_name'] ?? $app['display_name'] ?? 'N/A') . '</div>
