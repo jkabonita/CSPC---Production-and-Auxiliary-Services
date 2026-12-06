@@ -360,6 +360,7 @@
     
     <!-- Additional styles -->
     <?= $this->renderSection('styles') ?>
+    <link rel="icon" type="image/png" href="<?= base_url('images/branding/paxs-icon-32.png') ?>">
 </head>
 <body class="bg-gray-50 font-sans antialiased">
     <!-- Navigation -->

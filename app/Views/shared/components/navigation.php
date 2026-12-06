@@ -37,9 +37,7 @@ window.userAuthData = <?= json_encode($userAuthData) ?>;
             <!-- Brand -->
             <div class="flex items-center">
                 <a href="/" class="flex items-center text-white hover:text-primary-100 transition-colors duration-200">
-                    <div class="flex-shrink-0 p-2 bg-white bg-opacity-20 rounded-lg mr-3">
-                        <i class="fas fa-cube text-white text-lg"></i>
-                    </div>
+                    <img src="<?= base_url("images/branding/paxs-logo.png") ?>" alt="PAXS logo" width="40" height="40" style="width:40px;height:40px;object-fit:contain;flex-shrink:0" class="mr-3">
                     <span class="text-xl font-bold">ProdAxSys</span>
                 </a>
             </div>

@@ -23,6 +23,7 @@
     <meta name="keywords" content="CSPC, production, auxiliary services, online shopping, QR payment">
     
     <?= $this->renderSection('head') ?>
+    <link rel="icon" type="image/png" href="<?= base_url('images/branding/paxs-icon-32.png') ?>">
 </head>
 <body class="bg-gray-50 min-h-screen" <?php if(session()->get('student_logged_in')): ?>data-student-id="<?= session()->get('student_id') ?>"<?php endif; ?>>
     

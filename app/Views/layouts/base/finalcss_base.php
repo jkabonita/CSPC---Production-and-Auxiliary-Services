@@ -118,6 +118,7 @@
         // Initialize theme on load
         document.addEventListener('DOMContentLoaded', initializeTheme);
     </script>
+    <link rel="icon" type="image/png" href="<?= base_url('images/branding/paxs-icon-32.png') ?>">
 </head>
 <body <?= session()->get('student_logged_in') ? 'data-student-id="' . session()->get('student_id') . '"' : '' ?> class="bg-gray-50 font-sans antialiased">
     <!-- Modern Loading Indicator -->
