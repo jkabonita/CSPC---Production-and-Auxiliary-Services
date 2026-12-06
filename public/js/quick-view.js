@@ -80,11 +80,11 @@ function populateQuickViewContent(product) {
     // Product image
     const imageEl = document.getElementById('quick-view-main-image');
     if (imageEl) {
-        const imageUrl = product.image_url || product.image || 'https://iili.io/K2vC8c7.th.png';
+        const imageUrl = product.image_url || product.image || ((window.APP_CONFIG?.baseUrl || '').replace(/\/$/, '') + '/images/branding/paxs-logo.png');
         imageEl.src = imageUrl;
         imageEl.alt = product.name;
         imageEl.onerror = function() {
-            this.src = 'https://iili.io/K2vC8c7.th.png';
+            this.src = ((window.APP_CONFIG?.baseUrl || '').replace(/\/$/, '') + '/images/branding/paxs-logo.png');
             this.onerror = null;
         };
     }

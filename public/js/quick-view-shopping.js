@@ -581,7 +581,7 @@ function getQuickViewImageUrl(imageName) {
     
     if (!imageName || imageName === 'placeholder.png' || imageName === 'default-placeholder.png') {
         console.log('🖼️ [QUICK-VIEW-SHOPPING] Using placeholder image');
-        return 'https://iili.io/K2vC8c7.th.png';
+        return ((window.APP_CONFIG?.baseUrl || '').replace(/\/$/, '') + '/images/branding/paxs-logo.png');
     }
     
     const imageUrl = `${window.APP_CONFIG.baseUrl}/uploads/products/${imageName}`;
@@ -594,7 +594,7 @@ function getQuickViewImageUrl(imageName) {
  */
 function handleImageError(img) {
     console.log('🖼️ [QUICK-VIEW-SHOPPING] Image error for:', img.src);
-    img.src = 'https://iili.io/K2vC8c7.th.png';
+    img.src = ((window.APP_CONFIG?.baseUrl || '').replace(/\/$/, '') + '/images/branding/paxs-logo.png');
     img.onerror = null; // Prevent infinite loop
 }
 

@@ -125,7 +125,7 @@ class UnavailableProductsManager {
                         <!-- Product Info -->
                         <div class="flex items-center space-x-4">
                             <div class="w-16 h-16 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
-                                <img src="${productImage}" alt="${productName}" class="w-full h-full object-cover" onerror="this.src='https://iili.io/K2vC8c7.th.png'">
+                                <img src="${productImage}" alt="${productName}" class="w-full h-full object-cover" onerror="this.src=((window.APP_CONFIG?.baseUrl || '').replace(/\/$/, '') + '/images/branding/paxs-logo.png')">
                             </div>
                             <div class="flex-1">
                                 <h4 class="font-semibold text-gray-900">${productName}</h4>
