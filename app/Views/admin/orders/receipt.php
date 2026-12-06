@@ -73,8 +73,8 @@
     width: 90px;
     height: 90px;
     margin: 0 auto 20px;
-    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-    border-radius: 50%;
+    background: transparent;
+    border-radius: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -331,7 +331,7 @@
                     <!-- Header -->
                     <div class="receipt-header">
                         <div class="company-logo">
-                            <i class="fas fa-store"></i>
+                            <img src="<?= base_url("images/branding/paxs-logo.png") ?>" alt="PAXS logo" width="90" height="90" style="width:90px;height:90px;object-fit:contain">
                         </div>
                         <h1 style="margin: 0; color: #111827; font-size: 28px; font-weight: 700;">ProdAxSys</h1>
                         <p style="margin: 5px 0 0 0; color: #6b7280; font-size: 14px;">Product Ordering System</p>
