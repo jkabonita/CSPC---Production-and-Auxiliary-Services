@@ -1,39 +1,25 @@
 <?= $this->extend('layouts/student/main_layout') ?>
 
-<?= $this->section('title') ?>Vehicle Pass Applications - PRODAXSYS<?= $this->endSection() ?>
+<?= $this->section('title') ?>Vehicle passes · PAXS<?= $this->endSection() ?>
 
+<?= $this->section('styles') ?>
+<link rel="stylesheet" href="<?= base_url('assets/css/student-pages.css') . '?v=' . filemtime(FCPATH . 'assets/css/student-pages.css') ?>">
+<?= $this->endSection() ?>
 <?= $this->section('content') ?>
-<div class="max-w-280 mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <!-- Page Header -->
-    <div class="mb-8">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-            <div class="mb-4 sm:mb-0">
-                <h1 class="text-title-lg font-bold text-black mb-2">
-                    <i class="fas fa-car text-primary mr-3"></i>Vehicle Pass Applications
-                </h1>
-                <p class="text-bodydark">Apply for and manage your vehicle pass applications for CSPC campus.</p>
-            </div>
-            
-            <div class="flex flex-wrap gap-3">
-                <?php if ($canApply): ?>
-                    <a href="<?= base_url('student/vehicle-pass/create') ?>" 
-                       class="inline-flex items-center px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors duration-200 shadow-card">
-                        <i class="fas fa-plus mr-2"></i>
-                        New Application
-                    </a>
-                <?php endif; ?>
-                <button type="button" onclick="showParkingPolicyModal()" 
-                        class="inline-flex items-center px-4 py-2 bg-gray-2 text-bodydark font-medium rounded-lg hover:bg-stroke transition-colors duration-200">
-                    <i class="fas fa-file-alt mr-2"></i>
-                    Parking Policy
-                </button>
-            </div>
-        </div>
+<div class="portal-page student-vehicles">
+    <nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="<?= base_url('student/dashboard') ?>">Dashboard</a><span aria-hidden="true">/</span><span aria-current="page">Vehicle passes</span></nav>
+    <header class="page-heading"><div><span class="page-eyebrow">Campus access</span><h1>My vehicle passes</h1><p>Manage your applications, payment updates, and campus vehicle access.</p></div><div class="page-actions"><?php if ($canApply): ?><a href="<?= base_url('student/vehicle-pass/create') ?>" class="page-button"><i class="fas fa-plus" aria-hidden="true"></i> New application</a><?php endif; ?><button type="button" onclick="showParkingPolicyModal()" class="page-button secondary"><i class="fas fa-file-alt" aria-hidden="true"></i> Parking policy</button></div></header>
+    <div class="page-metrics" aria-label="Vehicle application summary">
+        <div class="page-metric highlight"><span>Active applications</span><strong><?= count($activeApplications ?? []) ?> / <?= (int) $maxApplications ?></strong><small>Current application limit</small></div>
+        <div class="page-metric"><span>Under processing</span><strong><?= count(array_filter($applications ?? [], static fn ($app) => in_array($app['status'], ['pending', 'under_review'], true))) ?></strong><small>Pending or under review</small></div>
+        <div class="page-metric"><span>Approved applications</span><strong><?= count(array_filter($applications ?? [], static fn ($app) => $app['status'] === 'approved')) ?></strong><small>Check details for next steps</small></div>
+        <div class="page-metric"><span>Application history</span><strong><?= count($applications ?? []) ?></strong><small>All submissions</small></div>
     </div>
+    <?php if (!$canApply): ?><aside class="catalog-banner"><i class="fas fa-info-circle" aria-hidden="true"></i><div><strong>Application limit reached</strong><p>You can have up to <?= (int) $maxApplications ?> active applications. Review your existing applications below.</p></div></aside><?php endif; ?>
 
     <!-- Alert Messages -->
     <?php if (session()->getFlashdata('success')): ?>
-        <div class="mb-6 p-4 bg-meta-3 text-white rounded-lg shadow-card">
+        <div data-page-alert role="status" class="mb-6 p-4 bg-meta-3 text-white rounded-lg shadow-card">
             <div class="flex items-center">
                 <i class="fas fa-check-circle mr-3"></i>
                 <span><?= esc(session()->getFlashdata('success')) ?></span>
@@ -42,7 +28,7 @@
     <?php endif; ?>
 
     <?php if (session()->getFlashdata('error')): ?>
-        <div class="mb-6 p-4 bg-meta-1 text-white rounded-lg shadow-card">
+        <div data-page-alert role="alert" class="mb-6 p-4 bg-meta-1 text-white rounded-lg shadow-card">
             <div class="flex items-center">
                 <i class="fas fa-exclamation-circle mr-3"></i>
                 <span><?= esc(session()->getFlashdata('error')) ?></span>
@@ -50,82 +36,10 @@
         </div>
     <?php endif; ?>
 
-    <!-- Current Active Applications Notice -->
-    <?php if (!empty($activeApplications)): ?>
-        <div class="mb-6 p-6 bg-white border-l-4 border-primary rounded-lg shadow-card">
-            <div class="flex items-start">
-                <div class="flex-shrink-0">
-                    <i class="fas fa-info-circle text-primary text-lg"></i>
-                </div>
-                <div class="ml-3 flex-1">
-                    <h3 class="text-lg font-semibold text-black mb-2">
-                        Active Applications (<?= count($activeApplications) ?>/<?= $maxApplications ?>)
-                    </h3>
-                    <p class="text-bodydark mb-3">
-                        You currently have <?= count($activeApplications) ?> active vehicle pass application(s). 
-                        <?php if (count($activeApplications) < $maxApplications): ?>
-                            You can submit <?= $maxApplications - count($activeApplications) ?> more application(s).
-                        <?php else: ?>
-                            You have reached the maximum limit. Please wait for processing or cancel an application to submit a new one.
-                        <?php endif; ?>
-                    </p>
-                    <div class="space-y-2">
-                        <?php foreach ($activeApplications as $app): ?>
-                            <div class="flex flex-wrap items-center gap-4 text-sm p-3 bg-gray-2 rounded-lg">
-                                <span class="text-bodydark">
-                                    <strong>Application #:</strong> <?= esc($app['application_number']) ?>
-                                </span>
-                                <span class="text-bodydark">
-                                    <strong>Vehicle:</strong> <?= esc($app['vehicle_make']) ?> <?= esc($app['vehicle_model']) ?> (<?= esc($app['plate_number']) ?>)
-                                </span>
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium
-                                    <?= match($app['status']) {
-                                        'pending' => 'bg-meta-6 text-black',
-                                        'under_review' => 'bg-meta-5 text-white',
-                                        'approved' => 'bg-meta-3 text-white',
-                                        default => 'bg-gray text-black'
-                                    } ?>">
-                                    <?= ucfirst(str_replace('_', ' ', $app['status'])) ?>
-                                </span>
-                                <?php if ($app['status'] === 'approved' && isset($app['approval_stage'])): ?>
-                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium
-                                        <?= match($app['approval_stage']) {
-                                            'gsu_approved' => 'bg-blue-100 text-blue-800',
-                                            'sticker_assigned' => 'bg-purple-100 text-purple-800',
-                                            'payment_completed' => 'bg-orange-100 text-orange-800',
-                                            'partially_approved' => 'bg-yellow-100 text-yellow-800',
-                                            'fully_approved' => 'bg-green-100 text-green-800',
-                                            default => 'bg-gray-100 text-gray-800'
-                                        } ?>">
-                                        <i class="fas fa-<?= match($app['approval_stage']) {
-                                            'gsu_approved' => 'building',
-                                            'sticker_assigned' => 'tag',
-                                            'payment_completed' => 'coins',
-                                            'partially_approved' => 'hourglass-half',
-                                            'fully_approved' => 'check-double',
-                                            default => 'question'
-                                        } ?> mr-1"></i>
-                                        <?= ucfirst(str_replace('_', ' ', $app['approval_stage'])) ?>
-                                    </span>
-                                <?php endif; ?>
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
-                                    <i class="fas fa-peso-sign mr-1"></i>₱<?= number_format($app['price'] ?? 0, 2) ?>
-                                </span>
-                                <span class="text-bodydark">
-                                    <strong>Submitted:</strong> <?= date('M j, Y', strtotime($app['created_at'])) ?>
-                                </span>
-                            </div>
-                        <?php endforeach; ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-    <?php endif; ?>
-
     <!-- Pending Consent Requests -->
     <?php 
     $pendingConsentRequests = array_filter($applications ?? [], function($app) {
-        return $app['edit_consent_status'] === 'pending';
+        return ($app['edit_consent_status'] ?? null) === 'pending';
     });
     ?>
     <?php if (!empty($pendingConsentRequests)): ?>
@@ -205,24 +119,7 @@
         </div>
     <?php endif; ?>
 
-    <!-- Application Guidelines -->
-    <div class="mb-8 p-6 bg-white rounded-lg shadow-card border border-stroke">
-        <h2 class="text-title-sm font-semibold text-black mb-4">
-            <i class="fas fa-list-check text-primary mr-2"></i>Application Requirements & Limits
-        </h2>
-        
-        <!-- Application Limit Notice -->
-        <div class="mb-6 p-4 bg-gradient-to-r from-primary/5 to-secondary/5 border border-primary/20 rounded-lg">
-            <div class="flex items-center mb-2">
-                <i class="fas fa-exclamation-circle text-primary mr-2"></i>
-                <h3 class="font-semibold text-black">Application Limits</h3>
-            </div>
-            <p class="text-bodydark text-sm">
-                <strong>Maximum <?= $maxApplications ?> vehicle passes per applicant.</strong> You can have up to 2 active applications (pending, under review, or approved) at any time. 
-                To submit a new application when at the limit, please cancel one of your existing applications.
-            </p>
-        </div>
-        
+    <details class="vehicle-requirements"><summary>Before you apply · Documents &amp; requirements</summary><div><p class="mb-4 text-bodydark">Prepare clear copies of the documents below. You can submit up to <?= (int) $maxApplications ?> active applications.</p>
         <div class="grid md:grid-cols-2 gap-6">
             <div>
                 <h3 class="font-semibold text-black mb-3">Required Documents:</h3>
@@ -265,13 +162,13 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div></details>
 
     <!-- Applications History -->
-    <div class="bg-white rounded-lg shadow-card border border-stroke">
-        <div class="p-6 border-b border-stroke">
+    <div class="page-panel">
+        <div class="page-panel-title">
             <h2 class="text-title-sm font-semibold text-black">
-                <i class="fas fa-history text-primary mr-2"></i>Application History
+                Application history
             </h2>
         </div>
         
@@ -294,12 +191,12 @@
             <?php else: ?>
                 <div class="space-y-4">
                     <?php foreach ($applications as $application): ?>
-                        <div class="border border-stroke rounded-lg p-4 hover:shadow-card transition-shadow duration-200">
+                        <div class="vehicle-application">
                             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
                                 <div class="flex-1">
                                     <div class="flex items-center mb-2">
                                         <h3 class="font-semibold text-black mr-3">
-                                            Application Number: <?= esc($application['application_number']) ?>
+                                            <?= esc($application['application_number']) ?>
                                         </h3>
                                         <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium
                                             <?= match($application['status']) {
@@ -788,7 +685,7 @@
 </form>
 
 <!-- Consent Review Modal -->
-<div id="consentReviewModal" class="fixed inset-0 z-[70] hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+<div id="consentReviewModal" class="fixed inset-0 z-[70] hidden overflow-y-auto" aria-labelledby="consent-review-title" role="dialog" aria-modal="true">
     <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
         <!-- Background overlay -->
         <div class="fixed inset-0 transition-opacity bg-gray-500 bg-opacity-75" aria-hidden="true" onclick="closeReviewModal()"></div>
@@ -801,7 +698,7 @@
                         <i class="fas fa-edit text-amber-600 text-xl"></i>
                     </div>
                     <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left flex-1">
-                        <h3 class="text-lg font-medium leading-6 text-gray-900" id="modal-title">
+                        <h3 class="text-lg font-medium leading-6 text-gray-900" id="consent-review-title">
                             Edit Consent Request
                         </h3>
                         <div class="mt-4">
@@ -853,7 +750,7 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('Vehicle Pass page loaded');
     
     // Auto-hide success/error messages after 5 seconds
-    const alerts = document.querySelectorAll('.bg-meta-3, .bg-meta-1');
+    const alerts = document.querySelectorAll('[data-page-alert]');
     alerts.forEach(alert => {
         setTimeout(() => {
             alert.style.transition = 'opacity 0.5s ease-out';
@@ -885,8 +782,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Close modals with Escape key
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') {
-            hideCancelModal();
-            hideParkingPolicyModal();
+            if (!document.getElementById('cancelModal').classList.contains('hidden')) hideCancelModal();
+            else if (!document.getElementById('parkingPolicyModal').classList.contains('hidden')) hideParkingPolicyModal();
         }
     });
 });
