@@ -57,15 +57,15 @@
     <!-- Meta Tags -->
     <meta name="description" content="Sign in to ProdAxSys - CSPC Campus Store. Access your student account securely with Google authentication.">
     <meta name="keywords" content="CSPC, campus store, student login, ProdAxSys">
+    <link rel="icon" type="image/png" href="<?= base_url('images/branding/paxs-icon-32.png') ?>">
 </head>
 <body class="h-full">
     <div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
         <div class="sm:mx-auto sm:w-full sm:max-w-sm">
             <!-- Logo -->
-            <div class="mx-auto h-16 w-16 flex items-center justify-center rounded-2xl bg-indigo-600 shadow-lg">
-                <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-                </svg>
+            <div class="flex justify-center mb-6">
+                <img src="<?= base_url('images/branding/paxs-logo.png') ?>" alt="PAXS — Production and Auxiliary Services"
+                     width="96" height="96" class="h-24 w-24 object-contain" fetchpriority="high">
             </div>
 
             <!-- Header -->
