@@ -1,484 +1,149 @@
 <?= $this->extend('layouts/student/main_layout') ?>
 <?php
-// Load required helpers
 helper('dynamic_url');
 helper('ProductImage');
-helper('photo');
+$isSignedIn = (bool) session()->get('student_logged_in');
+$studentName = trim((string) ($student['name'] ?? session()->get('student_name') ?? 'Student'));
+$firstName = explode(' ', $studentName)[0] ?: 'Student';
+$featuredActive = is_array($featuredActive ?? null) ? $featuredActive : [];
+$featuredInactive = is_array($featuredInactive ?? null) ? $featuredInactive : [];
+$arrow = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$icons = [
+    'shop' => '<path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    'orders' => '<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M9 11h6m-6 4h4"/>',
+    'vehicle' => '<path d="m5 10 2-6h10l2 6M3 10h18v8H3zM6 18v3m12-3v3M6 14h2m8 0h2"/>',
+];
 ?>
-
+<?= $this->section('title') ?>Student Dashboard | PAXS<?= $this->endSection() ?>
+<?= $this->section('styles') ?>
+<link rel="stylesheet" href="<?= base_url('assets/css/student-dashboard.css') ?>">
+<?= $this->endSection() ?>
 <?= $this->section('content') ?>
+<div class="student-home">
+    <header class="home-heading">
+        <div>
+            <p class="home-eyebrow">YOUR CAMPUS COMPANION</p>
+            <h1><?= $isSignedIn ? 'Welcome back, ' . esc($firstName) . '.' : 'Welcome to PAXS.' ?></h1>
+            <p>Everything you need for campus life, in one place.</p>
+        </div>
+        <span class="home-campus">CSPC <span aria-hidden="true">/</span> Production &amp; Auxiliary Services</span>
+    </header>
 
-<!-- Hero Section with Custom Colors -->
-<div class="relative overflow-hidden bg-white">
-    <div class="max-w-280 mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
-        <div class="text-center">
-            <!-- Main Heading -->
-            <h1 class="text-title-xxl sm:text-6xl font-bold text-black mb-6">
-                Welcome to
-                <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                    PRODAXSYS App Store
-                </span>
-            </h1>
-            
-            <!-- Subtitle -->
-            <p class="mt-3 text-bodydark text-lg max-w-2xl mx-auto">
-               The official store of CSPC - Production and Auxiliary Services. Explore our wide range of products and services tailored for students like you.
-            </p>
-            
-            <?php if (session()->get('student_logged_in')): ?>
-                <!-- Welcome Back Card -->
-                <div class="mt-10 max-w-md mx-auto">
-                    <div class="bg-white border border-stroke shadow-card rounded-xl p-6">
-                        <div class="flex items-center space-x-4">
-                            <?php 
-                            $dashboardPhotoUrl = getSessionPhotoSafe();
-                            ?>
-                            <img class="w-12 h-12 rounded-full ring-2 ring-primary object-cover" 
-                                 src="<?= $dashboardPhotoUrl ?>" 
-                                 alt="Avatar">
-                            <div class="text-left">
-                                <h3 class="font-semibold text-black">
-                                    Welcome back, <?= esc(session()->get('student_name')) ?>!
-                                </h3>
-                                <p class="text-sm text-bodydark">Ready to explore what's new?</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            <?php endif; ?>
-            
-            <!-- Action Buttons -->
-            <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="<?= base_url('/student/products') ?>" 
-                   class="inline-flex items-center justify-center px-8 py-4 bg-primary text-white font-semibold rounded-xl hover:bg-primary/90 transition-colors duration-200 shadow-4">
-                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m-.4-1H2m5.4 13a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0z"/>
-                    </svg>
-                    Start Shopping
-                </a>
-                
-                <?php if (session()->get('student_logged_in')): ?>
-                    <a href="<?= base_url('/student/orders') ?>" 
-                       class="inline-flex items-center justify-center px-8 py-4 bg-white text-black font-semibold rounded-xl border border-stroke hover:bg-gray-2 transition-colors duration-200 shadow-card">
-                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                        </svg>
-                        View Orders
-                    </a>
-                <?php endif; ?>
+    <div class="home-intro">
+        <section class="home-hero" aria-labelledby="home-hero-title">
+            <div class="home-hero-copy">
+                <span class="home-hero-label"><span aria-hidden="true"></span> THE OFFICIAL CAMPUS STORE</span>
+                <h2 id="home-hero-title">Campus essentials.<br><em>A little easier.</em></h2>
+                <p>Shop your essentials, keep up with orders, and access student services without the extra steps.</p>
+                <a class="home-button home-button-gold" href="<?= base_url('/student/products') ?>">Explore the store <?= $arrow ?></a>
             </div>
-        </div>
-    </div>
-</div>
+            <div class="home-brand-art" aria-hidden="true">
+                <div class="home-brand-orbit"></div>
+                <img src="<?= base_url('images/branding/paxs-logo.png') ?>" alt="" width="160" height="160">
+                <span>MADE FOR CAMPUS LIFE</span>
+            </div>
+        </section>
 
-<!-- Featured Products Section -->
-<div class="bg-white py-16">
-    <div class="max-w-280 mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- Section Header -->
-        <div class="text-center mb-12">
-            <h2 class="text-title-xl font-bold text-black">Featured Products</h2>
-            <p class="mt-4 text-bodydark">Discover our most popular items</p>
-        </div>
-        
-        <!-- Products Grid -->
-        <div id="featured-products">
-            <?php if ((!empty($featuredActive) && is_array($featuredActive)) || (!empty($featuredInactive) && is_array($featuredInactive))): ?>
-                <!-- Active (In Stock) -->
-                <?php if (!empty($featuredActive)): ?>
-                    <div class="mb-8">
-                        <h3 class="text-lg font-semibold mb-4">In Stock</h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                            <?php foreach ($featuredActive as $product): ?>
-                                <div class="group bg-white border border-stroke shadow-card rounded-xl overflow-hidden hover:shadow-6 transition-all duration-300">
-                                    <div class="relative aspect-w-1 aspect-h-1 bg-gray-2 overflow-hidden">
-                                        <img src="<?= getProductImageUrl($product['image'] ?? null) ?>" 
-                                             alt="<?= esc($product['name']) ?>"
-                                             class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                                             loading="lazy"
-                                             onerror="handleImageError(this)">
-
-                                        <div class="absolute top-3 right-3">
-                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-meta-3 text-white">In Stock</span>
-                                        </div>
-
-                                        <!-- View Details on image hover - Always redirects to product detail page -->
-                                        <a href="<?= base_url('/student/products/' . $product['id']) ?>" 
-                                           class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                            <span class="bg-white text-black px-4 py-2 rounded-lg font-medium hover:bg-gray-2 transition-colors duration-200">View Details</span>
-                                        </a>
-                                    </div>
-                                    <div class="p-6">
-                                        <div class="mb-4">
-                                            <h3 class="font-semibold text-black group-hover:text-primary transition-colors duration-200 line-clamp-2"><?= esc($product['name']) ?></h3>
-                                            <?php if (!empty($product['description'])): ?>
-                                                <p class="mt-2 text-sm text-bodydark line-clamp-2"><?= esc($product['description']) ?></p>
-                                            <?php endif; ?>
-                                        </div>
-
-                                        <div class="flex justify-between items-center mb-4">
-                                            <div>
-                                                <span class="text-title-sm font-bold text-black">₱<?= number_format($product['price'], 2) ?></span>
-                                            </div>
-                                            <div class="text-sm text-right">
-                                                <div class="font-bold text-meta-3"><?= $product['stock'] ?></div>
-                                                <div class="text-xs text-bodydark">in stock</div>
-                                            </div>
-                                        </div>
-
-                                        <!-- Action Buttons - matching products page -->
-                                        <div class="space-y-2">
-                                            <!-- Buy Now Button -->
-                                            <button type="button" 
-                                                    onclick="buyNow(<?= $product['id'] ?>)"
-                                                    class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-medium py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center">
-                                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                                                </svg>
-                                                Buy Now
-                                            </button>
-                                            
-                                            <!-- Add to Cart Button -->
-                                            <button type="button" 
-                                                    onclick="addToCart(<?= $product['id'] ?>)"
-                                                    class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-2.5 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center">
-                                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m-.4-1H2m5.4 13a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0z"/>
-                                                </svg>
-                                                Add to Cart
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-                <?php endif; ?>
-
-                <!-- Inactive (Out of Stock) -->
-                <?php if (!empty($featuredInactive)): ?>
-                    <div class="mb-8">
-                        <h3 class="text-lg font-semibold mb-4">Out of Stock</h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                            <?php foreach ($featuredInactive as $product): ?>
-                                <div class="bg-white border border-stroke shadow-card rounded-xl overflow-hidden opacity-70">
-                                    <div class="relative aspect-w-1 aspect-h-1 bg-gray-2 overflow-hidden">
-                                        <img src="<?= getProductImageUrl($product['image'] ?? null) ?>" 
-                                             alt="<?= esc($product['name']) ?>"
-                                             class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                                             loading="lazy"
-                                             onerror="handleImageError(this)">
-
-                                        <div class="absolute top-3 right-3">
-                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-meta-1 text-white">Out of Stock</span>
-                                        </div>
-
-                                        <!-- Direct navigation on image hover -->
-                                        <a href="<?= base_url('/student/products/' . $product['id']) ?>" 
-                                           class="absolute inset-0 bg-black bg-opacity-10 flex items-center justify-center">
-                                            <span class="bg-gray-300 text-gray-500 px-4 py-2 rounded-lg font-medium">Out of Stock</span>
-                                        </a>
-                                    </div>
-                                    <div class="p-6">
-                                        <div class="mb-4">
-                                            <h3 class="font-semibold text-black transition-colors duration-200 line-clamp-2"><?= esc($product['name']) ?></h3>
-                                            <?php if (!empty($product['description'])): ?>
-                                                <p class="mt-2 text-sm text-bodydark line-clamp-2"><?= esc($product['description']) ?></p>
-                                            <?php endif; ?>
-                                        </div>
-
-                                        <div class="flex justify-between items-center mb-4">
-                                            <div>
-                                                <span class="text-title-sm font-bold text-black">₱<?= number_format($product['price'], 2) ?></span>
-                                            </div>
-                                            <span class="text-xs text-meta-1 font-medium">Out of stock</span>
-                                        </div>
-
-                                        <div class="space-y-2">
-                                            <button type="button" onclick="addToPreOrder(<?= $product['id'] ?>)" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-medium py-3 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center">
-                                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5-5-5h5v-13z"/>
-                                                </svg>
-                                                Pre-Order
-                                            </button>
-                                            <a href="<?= base_url('/student/products/' . $product['id']) ?>" class="block w-full text-center border border-stroke text-black py-2 px-4 rounded-lg font-medium hover:bg-gray-2 transition-colors duration-200">View Details</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-                <?php endif; ?>
+        <section class="home-account" aria-labelledby="home-account-title">
+            <?php if ($isSignedIn): ?>
+                <div class="home-panel-heading"><h2 id="home-account-title">Your activity</h2><span class="home-small-label">AT A GLANCE</span></div>
+                <div class="home-metrics">
+                    <a href="<?= base_url('/student/orders') ?>"><strong id="total-orders"><?= (int) ($totalOrders ?? 0) ?></strong><span>Total orders</span></a>
+                    <a href="<?= base_url('/student/orders') ?>"><strong id="pending-orders"><?= (int) ($pendingOrders ?? 0) ?></strong><span><i class="home-dot home-dot-amber"></i>Pending</span></a>
+                    <a href="<?= base_url('/student/orders') ?>"><strong id="ready-orders"><?= (int) ($readyOrders ?? 0) ?></strong><span><i class="home-dot home-dot-green"></i>Ready for pickup</span></a>
+                    <button type="button" onclick="toggleCartModal()"><strong id="cart-items"><?= (int) ($cartCount ?? 0) ?></strong><span>Items in cart <?= $arrow ?></span></button>
+                </div>
+                <a class="home-account-link" href="<?= base_url('/student/orders') ?>">Keep track of your purchases <?= $arrow ?></a>
             <?php else: ?>
-                <!-- Empty State -->
-                <div class="col-span-full">
-                    <div class="text-center py-12">
-                        <div class="w-20 h-20 bg-gray-2 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <svg class="w-10 h-10 text-bodydark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m-.4-1H2m5.4 13a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0z"/>
-                            </svg>
-                        </div>
-                        
-                        <h3 class="text-title-sm font-semibold text-black mb-2">
-                            No products available
-                        </h3>
-                        <p class="text-sm text-bodydark">
-                            Check back later for new products!
-                        </p>
-                    </div>
-                </div>
+                <span class="home-guest-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><?= $icons['orders'] ?></svg></span>
+                <h2 id="home-account-title">A space of your own.</h2>
+                <p>Sign in to track your orders, save items to your cart, and manage your vehicle pass.</p>
+                <a class="home-button home-button-navy" href="<?= base_url('/login') ?>">Sign in to your account <?= $arrow ?></a>
+                <span class="home-guest-note">Just browsing? The store is open to explore.</span>
             <?php endif; ?>
-        </div>
-        
-        <!-- View All Button -->
-        <?php if (!empty($featuredProducts) && count($featuredProducts) >= 4): ?>
-            <div class="mt-12 text-center">
-                <a href="<?= base_url('/student/products') ?>" 
-                   class="inline-flex items-center px-8 py-4 bg-gray-2 text-black font-semibold rounded-xl border border-stroke hover:bg-stroke transition-colors duration-200">
-                    View All Products
-                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                    </svg>
-                </a>
+        </section>
+    </div>
+
+    <nav class="home-shortcuts" aria-label="Student services">
+        <?php foreach ([
+            ['shop', 'Shop products', 'Find your campus essentials', '/student/products'],
+            ['orders', 'My orders', 'Follow every order, from here', '/student/orders'],
+            ['vehicle', 'Vehicle pass', 'Apply or manage your application', '/student/vehicle-pass'],
+        ] as [$icon, $label, $description, $url]): ?>
+            <a href="<?= base_url($url) ?>" class="home-shortcut">
+                <span class="home-shortcut-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><?= $icons[$icon] ?></svg></span>
+                <span><strong><?= esc($label) ?></strong><small><?= esc($description) ?></small></span>
+                <?= $arrow ?>
+            </a>
+        <?php endforeach; ?>
+    </nav>
+
+    <div class="home-store-layout<?= $isSignedIn ? ' home-store-with-orders' : '' ?>">
+        <section class="home-products" aria-labelledby="home-products-title">
+            <div class="home-section-heading">
+                <div><p class="home-eyebrow">THE CAMPUS COLLECTION</p><h2 id="home-products-title">Featured products</h2></div>
+                <a class="home-text-link" href="<?= base_url('/student/products') ?>">View all <?= $arrow ?></a>
             </div>
+            <div id="featured-products">
+                <?php if ($featuredActive || $featuredInactive): ?>
+                    <?php foreach ([['products' => $featuredActive, 'inStock' => true], ['products' => $featuredInactive, 'inStock' => false]] as $group): ?>
+                        <?php if ($group['products']): ?>
+                            <?php if (!$group['inStock']): ?><h3 class="home-product-group">Currently out of stock <span>Save an item to your pre-orders</span></h3><?php endif; ?>
+                            <div class="home-product-grid">
+                                <?php foreach ($group['products'] as $product): ?>
+                                    <?= view('student/dashboard/product_card', ['product' => $product, 'inStock' => $group['inStock']]) ?>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <div class="home-empty home-empty-products">
+                        <span class="home-empty-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><?= $icons['shop'] ?></svg></span>
+                        <h3>The shelves are getting ready.</h3>
+                        <p>No featured products are available right now. Visit the store to check the full collection.</p>
+                        <a class="home-text-link" href="<?= base_url('/student/products') ?>">Browse the store <?= $arrow ?></a>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </section>
+
+        <?php if ($isSignedIn): ?>
+            <aside class="home-orders" aria-labelledby="home-orders-title">
+                <div class="home-section-heading"><div><p class="home-eyebrow">STAY IN THE LOOP</p><h2 id="home-orders-title">Recent orders</h2></div></div>
+                <div class="home-orders-panel">
+                    <?php if (!empty($recentOrders)): ?>
+                        <?php foreach (array_slice($recentOrders, 0, 3) as $order): ?>
+                            <?php
+                            $status = (string) ($order['status'] ?? 'pending');
+                            $statusClass = match ($status) {
+                                'completed', 'ready' => 'home-status-green',
+                                'pending' => 'home-status-amber',
+                                'cancelled' => 'home-status-red',
+                                default => 'home-status-neutral',
+                            };
+                            $createdAt = strtotime($order['created_at'] ?? '');
+                            ?>
+                            <a class="home-order" href="<?= base_url('/student/orders') ?>">
+                                <div class="home-order-top"><strong>#<?= esc($order['order_number']) ?></strong><span class="home-status <?= $statusClass ?>"><?= esc(ucfirst($status)) ?></span></div>
+                                <span class="home-order-date"><?= $createdAt ? date('M j, Y', $createdAt) : 'Order placed' ?> &middot; <?= (int) ($order['item_count'] ?? 0) ?> item<?= (int) ($order['item_count'] ?? 0) === 1 ? '' : 's' ?></span>
+                                <div class="home-order-bottom"><strong>₱<?= number_format((float) $order['total_amount'], 2) ?></strong><span>View orders <?= $arrow ?></span></div>
+                            </a>
+                        <?php endforeach; ?>
+                        <a class="home-all-orders" href="<?= base_url('/student/orders') ?>">All orders <?= $arrow ?></a>
+                    <?php else: ?>
+                        <div class="home-empty home-empty-orders">
+                            <span class="home-empty-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><?= $icons['orders'] ?></svg></span>
+                            <h3>Your first order starts here.</h3><p>Once you place an order, you can follow its progress in this space.</p>
+                            <a class="home-text-link" href="<?= base_url('/student/products') ?>">Find something you need <?= $arrow ?></a>
+                        </div>
+                    <?php endif; ?>
+                    <div class="home-spending"><span>Completed purchases</span><strong id="total-spent">₱<?= number_format((float) ($totalSpent ?? 0), 2) ?></strong></div>
+                </div>
+            </aside>
         <?php endif; ?>
     </div>
+    <footer class="home-footer"><span>PAXS <span aria-hidden="true">/</span> Production &amp; Auxiliary Services</span><span>Built around your campus day.</span></footer>
 </div>
-
-<!-- Recent Orders Section -->
-<?php if (session()->get('student_logged_in') && !empty($recentOrders)): ?>
-<div class="bg-gray-2/30 py-16 sm:py-20">
-    <div class="max-w-280 mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- Section Header -->
-        <div class="text-center mb-10 sm:mb-12">
-            <h2 class="text-title-xl2 sm:text-title-xxl font-bold text-black">Recent Orders</h2>
-            <p class="mt-3 text-base text-bodydark">Track your latest purchases</p>
-        </div>
-        
-        <!-- Orders List - Optimized Grid Layout -->
-        <div class="max-w-4xl mx-auto space-y-4">
-            <?php foreach (array_slice($recentOrders, 0, 3) as $order): ?>
-                <!-- Streamlined Order Card -->
-                <div class="bg-white border border-stroke/50 shadow-sm rounded-2xl p-5 sm:p-6 hover:shadow-lg transition-all duration-300 hover:border-primary/20">
-                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                        <!-- Left: Order Info -->
-                        <div class="flex items-center gap-4 flex-1 min-w-0">
-                            <div class="w-14 h-14 sm:w-16 sm:h-16 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                                <span class="text-base sm:text-lg font-bold text-primary">
-                                    #<?= substr($order['order_number'], -4) ?>
-                                </span>
-                            </div>
-                            
-                            <div class="min-w-0 flex-1">
-                                <h3 class="font-semibold text-base sm:text-lg text-black truncate">
-                                    Order #<?= esc($order['order_number']) ?>
-                                </h3>
-                                <p class="text-xs sm:text-sm text-bodydark mt-0.5">
-                                    <?= date('M j, Y g:i A', strtotime($order['created_at'])) ?>
-                                </p>
-                            </div>
-                        </div>
-                        
-                        <!-- Right: Status & Amount -->
-                        <div class="flex items-center justify-between sm:justify-end gap-4 sm:gap-6 flex-shrink-0">
-                            <!-- Status Badge -->
-                            <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold <?php
-                                switch($order['status']) {
-                                    case 'pending':
-                                        echo 'bg-meta-6/10 text-meta-6';
-                                        break;
-                                    case 'confirmed':
-                                    case 'ready':
-                                        echo 'bg-primary/10 text-primary';
-                                        break;
-                                    case 'completed':
-                                        echo 'bg-meta-3/10 text-meta-3';
-                                        break;
-                                    case 'cancelled':
-                                        echo 'bg-meta-1/10 text-meta-1';
-                                        break;
-                                    default:
-                                        echo 'bg-bodydark1/10 text-bodydark';
-                                }
-                            ?>">
-                                <span class="w-1.5 h-1.5 rounded-full mr-1.5 <?php
-                                    switch($order['status']) {
-                                        case 'pending':
-                                            echo 'bg-meta-6';
-                                            break;
-                                        case 'confirmed':
-                                        case 'ready':
-                                            echo 'bg-primary';
-                                            break;
-                                        case 'completed':
-                                            echo 'bg-meta-3';
-                                            break;
-                                        case 'cancelled':
-                                            echo 'bg-meta-1';
-                                            break;
-                                        default:
-                                            echo 'bg-bodydark';
-                                    }
-                                ?>"></span>
-                                <?= ucfirst($order['status']) ?>
-                            </span>
-                            
-                            <!-- Total Amount -->
-                            <div class="text-right">
-                                <p class="text-lg sm:text-xl font-bold text-black">
-                                    ₱<?= number_format($order['total_amount'], 2) ?>
-                                </p>
-                                <p class="text-xs sm:text-sm text-bodydark mt-0.5">
-                                    <?php if ($order['item_count'] > 0): ?>
-                                        <?= $order['item_count'] ?> item<?= $order['item_count'] > 1 ? 's' : '' ?>
-                                    <?php else: ?>
-                                        <span class="text-meta-1 italic">No items</span>
-                                    <?php endif; ?>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            <?php endforeach; ?>
-        </div>
-        
-        <!-- View All Orders Button -->
-        <div class="mt-10 sm:mt-12 text-center">
-            <a href="<?= base_url('/student/orders') ?>" 
-               class="inline-flex items-center justify-center px-8 py-3.5 bg-black text-white text-sm sm:text-base font-semibold rounded-xl hover:bg-black/90 shadow-sm hover:shadow-md transition-all duration-200">
-                View All Orders
-                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                </svg>
-            </a>
-        </div>
-    </div>
-</div>
-<?php endif; ?>
-
-<!-- Dashboard Stats Section (moved to bottom) -->
-<?php if (session()->get('student_logged_in')): ?>
-<div class="bg-gray py-16">
-    <div class="max-w-280 mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- Section Header -->
-        <div class="text-center mb-12">
-            <h2 class="text-title-xl font-bold text-black">Your Dashboard</h2>
-            <p class="mt-4 text-bodydark">Keep track of your activity and stay updated with your orders and favorites.</p>
-        </div>
-        
-        <!-- Stats Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            
-            <!-- Total Orders Card -->
-            <div class="bg-white border border-stroke shadow-card rounded-xl p-6 hover:shadow-6 transition-shadow duration-200">
-                <div class="flex items-center">
-                    <div class="flex-shrink-0">
-                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
-                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                            </svg>
-                        </div>
-                    </div>
-                    
-                    <div class="ml-4 flex-1">
-                        <p class="text-xs uppercase tracking-wide text-bodydark font-medium">Total Orders</p>
-                        <div class="mt-2 flex items-baseline">
-                            <h3 class="text-title-lg font-bold text-black" id="total-orders">
-                                <?= $totalOrders ?? 0 ?>
-                            </h3>
-                        </div>
-                        <p class="mt-1 text-xs text-primary font-medium">
-                            <?= $pendingOrders ?? 0 ?> pending
-                        </p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Cart Items Card -->
-            <div class="bg-white border border-stroke shadow-card rounded-xl p-6 hover:shadow-6 transition-shadow duration-200">
-                <div class="flex items-center">
-                    <div class="flex-shrink-0">
-                        <div class="w-12 h-12 bg-meta-3/10 rounded-xl flex items-center justify-center">
-                            <svg class="w-6 h-6 text-meta-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m-.4-1H2m5.4 13a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0z"/>
-                            </svg>
-                        </div>
-                    </div>
-                    
-                    <div class="ml-4 flex-1">
-                        <p class="text-xs uppercase tracking-wide text-bodydark font-medium">Cart Items</p>
-                        <div class="mt-2 flex items-baseline">
-                            <h3 class="text-title-lg font-bold text-black" id="cart-items">
-                                <?= $cartCount ?? 0 ?>
-                            </h3>
-                        </div>
-                        <a href="<?= base_url('/student/products') ?>" class="mt-1 text-xs text-meta-3 hover:text-meta-3/80 font-medium">
-                            Continue shopping →
-                        </a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Total Spent Card -->
-            <div class="bg-white border border-stroke shadow-card rounded-xl p-6 hover:shadow-6 transition-shadow duration-200">
-                <div class="flex items-center">
-                    <div class="flex-shrink-0">
-                        <div class="w-12 h-12 bg-meta-6/10 rounded-xl flex items-center justify-center">
-                            <svg class="w-6 h-6 text-meta-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
-                            </svg>
-                        </div>
-                    </div>
-                    
-                    <div class="ml-4 flex-1">
-                        <p class="text-xs uppercase tracking-wide text-bodydark font-medium">Total Spent</p>
-                        <div class="mt-2 flex items-baseline">
-                            <h3 class="text-title-lg font-bold text-black" id="total-spent">
-                                ₱<?= number_format($totalSpent ?? 0, 2) ?>
-                            </h3>
-                        </div>
-                        <p class="mt-1 text-xs text-meta-6 font-medium">
-                            This semester
-                        </p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Member Since Card -->
-            <div class="bg-white border border-stroke shadow-card rounded-xl p-6 hover:shadow-6 transition-shadow duration-200">
-                <div class="flex items-center">
-                    <div class="flex-shrink-0">
-                        <div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center">
-                            <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                            </svg>
-                        </div>
-                    </div>
-                    
-                    <div class="ml-4 flex-1">
-                        <p class="text-xs uppercase tracking-wide text-bodydark font-medium">Member Since</p>
-                        <div class="mt-2 flex items-baseline">
-                            <h3 class="text-lg font-bold text-black">
-                                <?= date('M Y', strtotime($memberSince ?? 'now')) ?>
-                            </h3>
-                        </div>
-                        <p class="mt-1 text-xs text-secondary font-medium">
-                            Valued customer ⭐
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<?php endif; ?>
-
-
-            
-          
-
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>

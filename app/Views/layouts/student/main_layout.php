@@ -365,6 +365,7 @@
             visibility: visible;
         }
     </style>
+    <?= $this->renderSection('styles') ?>
 </head>
 
 <?php 
@@ -448,7 +449,7 @@ log_message('info', '[MAIN-LAYOUT-AUTH] Setup detection delegated to JavaScript 
                 <!-- Logo and Brand -->
                 <div class="flex items-center">
                     <div class="flex-shrink-0">
-                        <a href="<?= base_url('/student/dashboard') ?>" class="flex items-center">
+                        <a href="<?= base_url('/student/dashboard') ?>" class="flex items-center student-home-link" aria-label="PAXS student dashboard">
                             <img class="h-8 w-auto" src="<?= base_url('images/branding/paxs-logo.png') ?>" alt="PAXS logo">
                         
                         </a>
@@ -457,7 +458,7 @@ log_message('info', '[MAIN-LAYOUT-AUTH] Setup detection delegated to JavaScript 
     
                 
                 <!-- Desktop Navigation -->
-                <div class="hidden md:flex md:items-center md:space-x-8">
+                <div class="hidden md:flex md:items-center md:space-x-8 student-desktop-navigation">
                     <!-- Search Bar -->
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -624,10 +625,11 @@ log_message('info', '[MAIN-LAYOUT-AUTH] Setup detection delegated to JavaScript 
                 </div>
 
                 <!-- Mobile menu button -->
-                <div class="flex items-center md:hidden">
+                <div class="flex items-center md:hidden student-mobile-navigation">
                     <!-- Mobile Search Button -->
                     <button type="button"
                             onclick="toggleMobileSearch()"
+                            aria-label="Search products"
                             class="p-2 text-black hover:text-primary transition-colors duration-200 mr-2">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -642,6 +644,7 @@ log_message('info', '[MAIN-LAYOUT-AUTH] Setup detection delegated to JavaScript 
                     <!-- Cart Icon for Mobile -->
                     <button type="button" 
                             onclick="toggleCartModal()"
+                            aria-label="View cart"
                             class="relative p-2 text-black hover:text-primary mr-2">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m-.4-1H2m5.4 13a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0z"/>
