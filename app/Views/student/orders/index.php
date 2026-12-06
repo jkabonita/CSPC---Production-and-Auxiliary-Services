@@ -1,265 +1,39 @@
 <?= $this->extend('layouts/student/main_layout') ?>
 
+<?= $this->section('title') ?>My orders · PAXS<?= $this->endSection() ?>
+<?= $this->section('styles') ?>
+<link rel="stylesheet" href="<?= base_url('assets/css/student-pages.css') . '?v=' . filemtime(FCPATH . 'assets/css/student-pages.css') ?>">
+<?= $this->endSection() ?>
 <?= $this->section('content') ?>
 
-<!-- Modern E-commerce Orders Header -->
-<div class="relative overflow-hidden bg-gradient-to-br from-white via-gray-50 to-blue-50 py-6 lg:py-8">
-    <div class="absolute inset-0 bg-gradient-to-r from-primary/5 to-secondary/5"></div>
-    <div class="relative max-w-280 mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Breadcrumb Navigation -->
-        <nav class="flex mb-3" aria-label="Breadcrumb">
-            <ol class="inline-flex items-center space-x-1 md:space-x-3">
-                <li class="inline-flex items-center">
-                    <a href="<?= base_url('student/dashboard') ?>" class="text-bodydark hover:text-primary transition-colors">
-                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
-                        </svg>
-                        Dashboard
-                    </a>
-                </li>
-                <li>
-                    <div class="flex items-center">
-                        <svg class="w-4 h-4 text-bodydark2" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
-                        </svg>
-                        <span class="ml-1 text-bodydark font-medium">My Orders</span>
-                    </div>
-                </li>
-            </ol>
-        </nav>
-        
-        <!-- Header Content -->
-        <div class="text-left">
-            <h1 class="text-2xl md:text-3xl font-bold text-black mb-2">
-                My
-                <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                    Orders
-                </span>
-            </h1>
-            <p class="text-bodydark text-sm max-w-2xl">
-                Track your purchases and review your order history
-            </p>
-        </div>
-        
-        <!-- Enhanced Quick Stats -->
-        <?php if (!empty($orders)): ?>
-            <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
-                <div class="bg-white/80 backdrop-blur-sm border border-stroke/50 rounded-xl p-4 text-center shadow-card hover:shadow-6 transition-all duration-300">
-                    <div class="text-xl font-bold text-black mb-0.5"><?= count($orders) ?></div>
-                    <div class="text-xs text-bodydark font-medium">Total Orders</div>
-                    <div class="w-6 h-0.5 bg-gradient-to-r from-primary to-secondary rounded-full mx-auto mt-1.5"></div>
-                </div>
-                <div class="bg-white/80 backdrop-blur-sm border border-stroke/50 rounded-xl p-4 text-center shadow-card hover:shadow-6 transition-all duration-300">
-                    <div class="text-xl font-bold text-meta-6 mb-0.5"><?= count(array_filter($orders, fn($o) => strtolower($o['status']) === 'pending')) ?></div>
-                    <div class="text-xs text-bodydark font-medium">Pending</div>
-                    <div class="w-6 h-0.5 bg-meta-6 rounded-full mx-auto mt-1.5"></div>
-                </div>
-                <div class="bg-white/80 backdrop-blur-sm border border-stroke/50 rounded-xl p-4 text-center shadow-card hover:shadow-6 transition-all duration-300">
-                    <div class="text-xl font-bold text-meta-3 mb-0.5"><?= count(array_filter($orders, fn($o) => strtolower($o['status']) === 'completed')) ?></div>
-                    <div class="text-xs text-bodydark font-medium">Completed</div>
-                    <div class="w-6 h-0.5 bg-meta-3 rounded-full mx-auto mt-1.5"></div>
-                </div>
-                <div class="bg-white/80 backdrop-blur-sm border border-stroke/50 rounded-xl p-4 text-center shadow-card hover:shadow-6 transition-all duration-300">
-                    <div class="text-xl font-bold text-black mb-0.5">₱<?= number_format($totalSpent ?? 0, 2) ?></div>
-                    <div class="text-xs text-bodydark font-medium">Total Spent</div>
-                    <div class="w-6 h-0.5 bg-gradient-to-r from-green-400 to-green-600 rounded-full mx-auto mt-1.5"></div>
-                </div>
-            </div>
-        <?php endif; ?>
+<?php
+$orders = $orders ?? [];
+$orderCounts = array_count_values(array_map(static fn ($order) => strtolower($order['status']), $orders));
+?>
+<div class="portal-page student-orders">
+    <nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="<?= base_url('student/dashboard') ?>">Dashboard</a><span aria-hidden="true">/</span><span aria-current="page">Orders</span></nav>
+    <header class="page-heading"><div><span class="page-eyebrow">Your purchases</span><h1>My orders</h1><p>From checkout to collection. Keep an eye on every order here.</p></div><a class="page-button secondary" href="<?= base_url('student/products') ?>"><i class="fas fa-shopping-bag" aria-hidden="true"></i> Browse products</a></header>
+    <div class="page-metrics" aria-label="Order summary">
+        <div class="page-metric"><span>Order history</span><strong><?= count($orders) ?></strong><small>Orders in this list</small></div>
+        <div class="page-metric highlight"><span>Ready for pickup</span><strong><?= $orderCounts['ready'] ?? 0 ?></strong><small>Ready to collect</small></div>
+        <div class="page-metric"><span>In progress</span><strong><?= ($orderCounts['pending'] ?? 0) + ($orderCounts['confirmed'] ?? 0) + ($orderCounts['awaiting_or'] ?? 0) ?></strong><small>Being processed</small></div>
+        <div class="page-metric"><span>Total spent</span><strong>₱<?= number_format($totalSpent ?? 0, 2) ?></strong><small>Your account purchases</small></div>
     </div>
-</div>
-
-<!-- Enhanced Orders Content -->
-<div class="max-w-280 px-4 py-4 sm:px-6 lg:px-8 lg:py-6 mx-auto">
-    
-    <!-- Lazada/Shopee Style Status Tabs -->
-    <div class="mb-4">
-        <div class="bg-white border border-stroke/50 rounded-2xl shadow-card overflow-hidden">
-            <div class="flex overflow-x-auto scrollbar-hide">
-                <button type="button" 
-                        onclick="openStatusModal('all')" 
-                        id="tab-all"
-                        class="status-tab flex-1 min-w-[100px] py-3 px-4 text-center font-semibold text-xs transition-all duration-200 border-b-2 border-primary bg-primary/5 text-primary">
-                    <div class="flex flex-col items-center gap-0.5">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                        </svg>
-                        <span>All</span>
-                        <span class="text-[10px] opacity-70"><?= count($orders) ?></span>
-                    </div>
-                </button>
-                
-                <button type="button" 
-                        onclick="openStatusModal('pending')" 
-                        id="tab-pending"
-                        class="status-tab flex-1 min-w-[100px] py-3 px-4 text-center font-semibold text-xs transition-all duration-200 border-b-2 border-transparent hover:bg-gray-2 text-bodydark">
-                    <div class="flex flex-col items-center gap-1">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                        <span>Pending</span>
-                        <span class="text-xs opacity-70"><?= count(array_filter($orders, fn($o) => strtolower($o['status']) === 'pending')) ?></span>
-                    </div>
-                </button>
-                
-                <button type="button" 
-                        onclick="openStatusModal('confirmed')" 
-                        id="tab-confirmed"
-                        class="status-tab flex-1 min-w-[120px] py-4 px-6 text-center font-semibold text-sm transition-all duration-200 border-b-3 border-transparent hover:bg-gray-2 text-bodydark">
-                    <div class="flex flex-col items-center gap-1">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                        <span>Confirmed</span>
-                        <span class="text-xs opacity-70"><?= count(array_filter($orders, fn($o) => strtolower($o['status']) === 'confirmed')) ?></span>
-                    </div>
-                </button>
-                
-                <button type="button" 
-                        onclick="openStatusModal('ready')" 
-                        id="tab-ready"
-                        class="status-tab flex-1 min-w-[120px] py-4 px-6 text-center font-semibold text-sm transition-all duration-200 border-b-3 border-transparent hover:bg-gray-2 text-bodydark">
-                    <div class="flex flex-col items-center gap-1">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
-                        </svg>
-                        <span>Ready</span>
-                        <span class="text-xs opacity-70"><?= count(array_filter($orders, fn($o) => strtolower($o['status']) === 'ready')) ?></span>
-                    </div>
-                </button>
-                
-                <button type="button" 
-                        onclick="openStatusModal('completed')" 
-                        id="tab-completed"
-                        class="status-tab flex-1 min-w-[120px] py-4 px-6 text-center font-semibold text-sm transition-all duration-200 border-b-3 border-transparent hover:bg-gray-2 text-bodydark">
-                    <div class="flex flex-col items-center gap-1">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
-                        </svg>
-                        <span>Completed</span>
-                        <span class="text-xs opacity-70"><?= count(array_filter($orders, fn($o) => strtolower($o['status']) === 'completed')) ?></span>
-                    </div>
-                </button>
-                
-                <button type="button" 
-                        onclick="openStatusModal('cancelled')" 
-                        id="tab-cancelled"
-                        class="status-tab flex-1 min-w-[120px] py-4 px-6 text-center font-semibold text-sm transition-all duration-200 border-b-3 border-transparent hover:bg-gray-2 text-bodydark">
-                    <div class="flex flex-col items-center gap-1">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                        <span>Cancelled</span>
-                        <span class="text-xs opacity-70"><?= count(array_filter($orders, fn($o) => strtolower($o['status']) === 'cancelled')) ?></span>
-                    </div>
-                </button>
-            </div>
+    <nav class="order-status-tabs" aria-label="Filter orders by status">
+    <?php foreach (['all' => 'All orders', 'pending' => 'Pending', 'confirmed' => 'Confirmed', 'awaiting_or' => 'Payment processing', 'ready' => 'Ready', 'completed' => 'Completed', 'cancelled' => 'Cancelled'] as $status => $label): ?>
+        <button type="button" class="status-tab" id="tab-<?= $status ?>" onclick="filterByTab('<?= $status ?>')" aria-pressed="<?= $status === 'all' ? 'true' : 'false' ?>"><?= $label ?><span><?= $status === 'all' ? count($orders) : ($orderCounts[$status] ?? 0) ?></span></button>
+    <?php endforeach; ?>
+    </nav>
+    <section class="page-panel order-filters" aria-label="Search and filter orders">
+        <div class="order-filter-fields">
+            <label class="page-field order-search-field" for="orders-search">Search your orders<input type="search" id="orders-search" placeholder="Order number or product name…" autocomplete="off"><button type="button" id="clear-search" class="hidden" aria-label="Clear order search">×</button></label>
+            <label class="page-field" for="status-filter">Status<select id="status-filter"><?php foreach (['all' => 'All orders', 'pending' => 'Pending', 'confirmed' => 'Confirmed', 'awaiting_or' => 'Payment processing', 'ready' => 'Ready for pickup', 'completed' => 'Completed', 'cancelled' => 'Cancelled'] as $status => $label): ?><option value="<?= $status ?>"><?= $label ?></option><?php endforeach; ?></select></label>
+            <label class="page-field" for="date-filter">Placed within<select id="date-filter"><option value="all">All time</option><option value="today">Today</option><option value="week">Last 7 days</option><option value="month">Last month</option><option value="year">Last year</option></select></label>
+            <label class="page-field" for="sort-filter">Sort by<select id="sort-filter"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="amount-high">Highest amount</option><option value="amount-low">Lowest amount</option><option value="status">Status</option></select></label>
         </div>
-    </div>
-    
-    <!-- Modern Search and Filter Controls -->
-    <div class="mb-4 bg-white border border-stroke/50 rounded-2xl shadow-card p-4">
-        <div class="flex flex-col xl:flex-row gap-4 justify-between items-start xl:items-center">
-            
-            <!-- Enhanced Real-time Search Input -->
-            <div class="relative flex-1 max-w-md">
-                <div class="absolute inset-y-0 left-0 flex items-center pointer-events-none z-20 pl-3">
-                    <svg class="w-4 h-4 text-bodydark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <circle cx="11" cy="11" r="8"/>
-                        <path d="m21 21-4.35-4.35"/>
-                    </svg>
-                </div>
-                <input type="text" 
-                       id="orders-search"
-                       class="py-2.5 pl-10 pr-9 block w-full border border-stroke rounded-xl text-sm bg-white text-black placeholder-bodydark focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200" 
-                       placeholder="Search by order number, status, or product..."
-                       autocomplete="off">
-                <div class="absolute inset-y-0 right-0 flex items-center pr-2.5 z-30">
-                    <button type="button" id="clear-search" class="p-1 rounded-md hover:bg-gray-100 active:bg-gray-200 transition-colors hidden">
-                        <svg class="w-4 h-4 text-bodydark2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-            
-            <!-- Enhanced Filter Controls -->
-            <div class="flex flex-wrap gap-3 items-center">
-                <!-- Status Filter -->
-                <div class="flex items-center gap-x-2">
-                    <label class="text-xs font-semibold text-black min-w-0 flex-shrink-0">Status:</label>
-                    <select id="status-filter" 
-                            class="py-2 px-3 pr-8 block border border-stroke rounded-xl text-xs bg-white text-black focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all min-w-0">
-                        <option value="all">All Orders</option>
-                        <option value="pending">🟡 Pending</option>
-                        <option value="confirmed">🔵 Confirmed</option>
-                        <option value="completed">🟢 Completed</option>
-                        <option value="cancelled">🔴 Cancelled</option>
-                    </select>
-                </div>
-                
-                <!-- Date Range Filter -->
-                <div class="flex items-center gap-x-2">
-                    <label class="text-xs font-semibold text-black min-w-0 flex-shrink-0">Period:</label>
-                    <select id="date-filter" 
-                            class="py-2 px-3 pr-8 block border border-stroke rounded-xl text-xs bg-white text-black focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all min-w-0">
-                        <option value="all">All Time</option>
-                        <option value="today">Today</option>
-                        <option value="week">This Week</option>
-                        <option value="month">This Month</option>
-                        <option value="year">This Year</option>
-                    </select>
-                </div>
-                
-                <!-- Sort Options -->
-                <div class="flex items-center gap-x-2">
-                    <label class="text-xs font-semibold text-black min-w-0 flex-shrink-0">Sort:</label>
-                    <select id="sort-filter" 
-                            class="py-2 px-3 pr-8 block border border-stroke rounded-xl text-xs bg-white text-black focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all min-w-0">
-                        <option value="newest">📅 Newest First</option>
-                        <option value="oldest">📅 Oldest First</option>
-                        <option value="amount-high">💰 Highest Amount</option>
-                        <option value="amount-low">💰 Lowest Amount</option>
-                        <option value="status">📊 By Status</option>
-                    </select>
-                </div>
-                
-                <!-- View Toggle -->
-                <div class="flex items-center bg-gray-2 rounded-lg p-0.5">
-                    <button type="button" id="grid-view-btn" onclick="setViewMode('grid')" class="p-1.5 rounded-md transition-all duration-200 bg-white shadow-sm">
-                        <svg class="w-3.5 h-3.5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <rect x="3" y="3" width="7" height="7"/>
-                            <rect x="14" y="3" width="7" height="7"/>
-                            <rect x="3" y="14" width="7" height="7"/>
-                            <rect x="14" y="14" width="7" height="7"/>
-                        </svg>
-                    </button>
-                    <button type="button" id="list-view-btn" onclick="setViewMode('list')" class="p-1.5 rounded-md transition-all duration-200 text-bodydark hover:bg-white/50">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <line x1="8" y1="6" x2="21" y2="6"/>
-                            <line x1="8" y1="12" x2="21" y2="12"/>
-                            <line x1="8" y1="18" x2="21" y2="18"/>
-                            <line x1="3" y1="6" x2="3.01" y2="6"/>
-                            <line x1="3" y1="12" x2="3.01" y2="12"/>
-                            <line x1="3" y1="18" x2="3.01" y2="18"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Active Filters Display -->
-        <div id="active-filters" class="mt-4 flex flex-wrap gap-2 hidden">
-            <span class="text-sm font-medium text-black mr-2">Active filters:</span>
-            <!-- Dynamic filter tags will be inserted here -->
-        </div>
-        
-        <!-- Search Results Counter -->
-        <div id="search-results" class="mt-4 text-sm text-bodydark hidden">
-            <!-- Results counter will be shown here -->
-        </div>
-    </div>
-    
+        <div id="active-filters" class="mt-4 flex flex-wrap gap-2 hidden"><span class="text-sm font-medium text-black mr-2">Active filters:</span></div>
+        <div id="search-results" class="mt-4 text-sm text-bodydark hidden" role="status" aria-live="polite"></div>
+    </section>
     <!-- Orders Container -->
     <div id="orders-container">
         <?php if (!empty($orders)): ?>
@@ -268,7 +42,7 @@
                 <?php foreach ($orders as $order): ?>
                     <div class="order-item bg-white border border-stroke/50 shadow-card rounded-xl p-4 hover:shadow-8 hover:border-primary/20 transition-all duration-300 group" 
                          data-status="<?= strtolower($order['status']) ?>" 
-                         data-search="<?= strtolower($order['order_number'] . ' ' . $order['status'] . ' ' . implode(' ', array_column($order['items'], 'product_name'))) ?>"
+                         data-search="<?= esc(strtolower($order['order_number'] . ' ' . $order['status'] . ' ' . implode(' ', array_column($order['items'], 'product_name'))), 'attr') ?>"
                          data-date="<?= date('Y-m-d', strtotime($order['created_at'])) ?>"
                          data-amount="<?= $order['total_amount'] ?>">
                         
@@ -309,47 +83,8 @@
                             </div>
                             
                             <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-                                <!-- Enhanced Status Badge -->
-                                <?php 
-                                $statusClass = '';
-                                switch(strtolower($order['status'])) {
-                                    case 'pending':
-                                        $statusClass = 'bg-gradient-to-r from-meta-6/10 to-meta-6/20 text-meta-6 border border-meta-6/30';
-                                        $dotClass = 'bg-meta-6 animate-pulse';
-                                        break;
-                                    case 'confirmed':
-                                        $statusClass = 'bg-gradient-to-r from-primary/10 to-primary/20 text-primary border border-primary/30';
-                                        $dotClass = 'bg-primary';
-                                        break;
-                                    case 'ready':
-                                        $statusClass = 'bg-gradient-to-r from-meta-5/10 to-meta-5/20 text-meta-5 border border-meta-5/30';
-                                        $dotClass = 'bg-meta-5 animate-pulse';
-                                        break;
-                                    case 'awaiting_or':
-                                        $statusClass = 'bg-gradient-to-r from-warning/10 to-warning/20 text-warning border border-warning/30';
-                                        $dotClass = 'bg-warning animate-pulse';
-                                        break;
-                                    case 'completed':
-                                        $statusClass = 'bg-gradient-to-r from-meta-3/10 to-meta-3/20 text-meta-3 border border-meta-3/30';
-                                        $dotClass = 'bg-meta-3';
-                                        break;
-                                    case 'cancelled':
-                                        $statusClass = 'bg-gradient-to-r from-meta-1/10 to-meta-1/20 text-meta-1 border border-meta-1/30';
-                                        $dotClass = 'bg-meta-1';
-                                        break;
-                                    default:
-                                        $statusClass = 'bg-gradient-to-r from-bodydark1/10 to-bodydark1/20 text-bodydark border border-bodydark1/30';
-                                        $dotClass = 'bg-bodydark';
-                                }
-                                
-                                // Format status display text
-                                $statusDisplay = $order['status'] === 'awaiting_or' ? 'Awaiting OR' : ucfirst($order['status']);
-                                ?>
-                                <span class="inline-flex items-center gap-x-1.5 py-1.5 px-3 rounded-full text-xs font-semibold <?= $statusClass ?>">
-                                    <span class="w-1.5 h-1.5 rounded-full <?= $dotClass ?>"></span>
-                                    <?= $statusDisplay ?>
-                                </span>
-                                
+                                <span class="order-badge"><?= esc(strtolower($order['status']) === 'awaiting_or' ? 'Payment processing' : ucfirst($order['status'])) ?></span>
+
                                 <!-- Enhanced Total Amount -->
                                 <div class="text-right">
                                     <p class="text-lg font-bold text-black mb-0.5">
@@ -573,7 +308,7 @@ let filteredOrders = [];
 let searchTimeout = null;
 const SEARCH_DELAY = 150; // ms
 const BASE_URL = '<?= base_url() ?>';
-const CSRF_TOKEN = '<?= csrf_token() ?>';
+const CSRF_TOKEN = '<?= csrf_hash() ?>';
 
 // Add custom styles for modal scrolling
 const style = document.createElement('style');
@@ -851,13 +586,14 @@ function applyAllFilters() {
     
     const orderItems = document.querySelectorAll('.order-item');
     const searchLower = searchTerm.toLowerCase();
+    document.querySelectorAll('.status-tab').forEach(tab => tab.setAttribute('aria-pressed', String(tab.id === 'tab-' + statusFilter)));
     const now = new Date();
     let visibleCount = 0;
     
     orderItems.forEach((order, index) => {
         const searchData = order.getAttribute('data-search') || '';
         const orderStatus = order.getAttribute('data-status');
-        const orderDate = new Date(order.getAttribute('data-date'));
+        const orderDate = new Date(order.getAttribute('data-date') + 'T00:00:00');
         
         // Search match
         const searchMatch = searchTerm === '' || searchData.includes(searchLower);
@@ -922,36 +658,13 @@ function performRealTimeSearch(searchTerm) {
 
 // Update search results counter
 function updateSearchResults(count, searchTerm) {
-    const resultsContainer = document.getElementById('search-results');
-    const noResultsContainer = document.getElementById('no-results');
-    const ordersContainer = document.getElementById('orders-list');
-    
-    if (searchTerm !== '') {
-        if (resultsContainer) {
-            resultsContainer.classList.remove('hidden');
-            resultsContainer.innerHTML = `
-                <div class="flex items-center gap-2">
-                    <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                    </svg>
-                    <span>Found <strong>${count}</strong> order${count !== 1 ? 's' : ''} matching "${searchTerm}"</span>
-                </div>
-            `;
-        }
-        
-        // Show/hide no results message
-        if (count === 0) {
-            if (noResultsContainer) noResultsContainer.classList.remove('hidden');
-            if (ordersContainer) ordersContainer.classList.add('hidden');
-        } else {
-            if (noResultsContainer) noResultsContainer.classList.add('hidden');
-            if (ordersContainer) ordersContainer.classList.remove('hidden');
-        }
-    } else {
-        if (resultsContainer) resultsContainer.classList.add('hidden');
-        if (noResultsContainer) noResultsContainer.classList.add('hidden');
-        if (ordersContainer) ordersContainer.classList.remove('hidden');
-    }
+    const results = document.getElementById('search-results');
+    const hasOrders = document.querySelectorAll('.order-item').length > 0;
+    const filtered = searchTerm !== '' || document.getElementById('status-filter').value !== 'all' || document.getElementById('date-filter').value !== 'all';
+    results.classList.toggle('hidden', !filtered);
+    results.textContent = count + (count === 1 ? ' order' : ' orders') + (searchTerm ? ' matching “' + searchTerm + '”' : ' found');
+    document.getElementById('no-results')?.classList.toggle('hidden', !hasOrders || count > 0);
+    document.getElementById('orders-list')?.classList.toggle('hidden', hasOrders && count === 0);
 }
 
 // Clear search function
@@ -1221,12 +934,14 @@ function filterByTab(status) {
     document.querySelectorAll('.status-tab').forEach(tab => {
         tab.classList.remove('border-primary', 'bg-primary/5', 'text-primary');
         tab.classList.add('border-transparent', 'text-bodydark');
+        tab.setAttribute('aria-pressed', 'false');
     });
     
     const activeTab = document.getElementById(`tab-${status}`);
     if (activeTab) {
         activeTab.classList.add('border-primary', 'bg-primary/5', 'text-primary');
         activeTab.classList.remove('border-transparent', 'text-bodydark');
+        activeTab.setAttribute('aria-pressed', 'true');
     }
     
     // Update status filter dropdown to match
@@ -1361,24 +1076,20 @@ function updateActiveFilters() {
     
     if (filters.length > 0) {
         activeFiltersContainer.classList.remove('hidden');
-        const filterTags = filters.map(filter => 
-            `<span class="inline-flex items-center gap-x-2 py-1.5 px-3 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">
-                ${filter.label}
-                <button type="button" onclick="removeFilter('${filter.type}')" class="hover:bg-primary/20 rounded-full p-0.5 transition-colors">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </span>`
-        ).join('');
-        
-        activeFiltersContainer.innerHTML = `
-            <span class="text-sm font-medium text-black mr-2">Active filters:</span>
-            ${filterTags}
-            <button type="button" onclick="clearAllFilters()" class="ml-2 text-xs text-bodydark hover:text-primary transition-colors font-medium">
-                Clear all
-            </button>
-        `;
+        activeFiltersContainer.replaceChildren();
+        for (const filter of filters) {
+            const tag = document.createElement('span');
+            tag.className = 'order-filter-tag';
+            tag.append(document.createTextNode(filter.label));
+            const remove = document.createElement('button');
+            remove.type = 'button'; remove.textContent = '×';
+            remove.setAttribute('aria-label', 'Remove ' + filter.type + ' filter');
+            remove.addEventListener('click', () => removeFilter(filter.type));
+            tag.append(remove); activeFiltersContainer.append(tag);
+        }
+        const clear = document.createElement('button'); clear.type = 'button'; clear.className = 'page-reset';
+        clear.textContent = 'Clear all'; clear.addEventListener('click', clearAllFilters);
+        activeFiltersContainer.append(clear);
     } else {
         activeFiltersContainer.classList.add('hidden');
     }
@@ -1421,62 +1132,14 @@ function removeFilter(type) {
 
 // Clear all filters
 function clearAllFilters() {
-    console.log('🗑️ [ORDERS] Clearing all filters');
-    
-    // Clear search input
-    const searchInput = document.getElementById('orders-search');
-    const clearButton = document.getElementById('clear-search');
-    const resultsContainer = document.getElementById('search-results');
-    const noResultsContainer = document.getElementById('no-results');
-    const ordersContainer = document.getElementById('orders-list');
-    
-    if (searchInput) {
-        searchInput.value = '';
-    }
-    
-    if (clearButton) {
-        clearButton.classList.add('hidden');
-    }
-    
-    if (resultsContainer) {
-        resultsContainer.classList.add('hidden');
-    }
-    
-    // Reset all filters
-    const statusFilter = document.getElementById('status-filter');
-    const dateFilter = document.getElementById('date-filter');
-    const sortFilter = document.getElementById('sort-filter');
-    
-    if (statusFilter) statusFilter.value = 'all';
-    if (dateFilter) dateFilter.value = 'all';
-    if (sortFilter) sortFilter.value = 'newest';
-    
-    // Show all orders
-    const orderItems = document.querySelectorAll('.order-item');
-    let visibleCount = 0;
-    
-    orderItems.forEach((order, index) => {
-        order.style.display = 'block';
-        visibleCount++;
-        
-        // Add smooth entrance animation
-        order.style.opacity = '0';
-        order.style.transform = 'translateY(20px)';
-        setTimeout(() => {
-            order.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
-            order.style.opacity = '1';
-            order.style.transform = 'translateY(0)';
-        }, index * 30);
-    });
-    
-    // Show orders container, hide no results
-    if (noResultsContainer) noResultsContainer.classList.add('hidden');
-    if (ordersContainer) ordersContainer.classList.remove('hidden');
-    
-    // Update UI
-    updateActiveFilters();
-    
-    console.log(`✅ [ORDERS] All filters cleared. Showing ${visibleCount} orders`);
+    clearTimeout(searchTimeout);
+    document.getElementById('orders-search').value = '';
+    document.getElementById('clear-search').classList.add('hidden');
+    document.getElementById('status-filter').value = 'all';
+    document.getElementById('date-filter').value = 'all';
+    document.getElementById('sort-filter').value = 'newest';
+    sortOrders('newest');
+    applyAllFilters();
 }
 
 // Order action functions
