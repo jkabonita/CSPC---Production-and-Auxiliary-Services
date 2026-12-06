@@ -598,7 +598,7 @@ function displayBuyNowSummary(product) {
     
         // FIXED: Use image_url (full URL from API) or construct proper URL via product-image route
     const productImageUrl = productData.image_url || 
-                           (productData.image ? `<?= base_url('product-image/') ?>${productData.image}` : 'https://iili.io/K2vC8c7.th.png');
+                           (productData.image ? `<?= base_url('product-image/') ?>${productData.image}` : '<?= base_url("images/branding/paxs-logo.png") ?>');
     
     itemsContainer.innerHTML = `
         <div class="p-4 bg-gradient-to-r from-gray-2 to-gray rounded-xl border border-stroke/30">
@@ -607,7 +607,7 @@ function displayBuyNowSummary(product) {
                     <img src="${productImageUrl}" 
                          alt="${escapeHtml(productData.name)}" 
                          class="w-full h-full object-cover"
-                         onerror="this.src='https://iili.io/K2vC8c7.th.png'">
+                         onerror="this.src='<?= base_url("images/branding/paxs-logo.png") ?>'">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
                 </div>
                 <div class="flex-1 min-w-0">
@@ -725,7 +725,7 @@ function displayCartSummary(cartData) {
         
                 // FIXED: Use image_url (full URL from API) or construct proper URL via product-image route
         const itemImageUrl = item.image_url || 
-                            (item.image ? `<?= base_url('product-image/') ?>${item.image}` : 'https://iili.io/K2vC8c7.th.png');
+                            (item.image ? `<?= base_url('product-image/') ?>${item.image}` : '<?= base_url("images/branding/paxs-logo.png") ?>');
         
         return `
             <div class="p-4 bg-gradient-to-r from-gray-2 to-gray rounded-xl border border-stroke/30">
@@ -734,7 +734,7 @@ function displayCartSummary(cartData) {
                         <img src="${itemImageUrl}" 
                              alt="${item.name}" 
                              class="w-full h-full object-cover"
-                             onerror="this.src='https://iili.io/K2vC8c7.th.png'">
+                             onerror="this.src='<?= base_url("images/branding/paxs-logo.png") ?>'">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
                     </div>
                     <div class="flex-1 min-w-0">

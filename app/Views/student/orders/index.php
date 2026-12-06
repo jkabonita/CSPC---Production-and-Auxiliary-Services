@@ -377,7 +377,7 @@
                                                      src="<?= getProductImageUrl($item['product_image'] ?? $item['image'] ?? null, true) ?>" 
                                                      alt="<?= esc($item['product_name']) ?>"
                                                      loading="lazy"
-                                                     onerror="this.src='https://iili.io/K2vC8c7.th.png'">
+                                                     onerror="this.src='<?= base_url("images/branding/paxs-logo.png") ?>'">
                                                 <div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
                                             </div>
                                         </div>

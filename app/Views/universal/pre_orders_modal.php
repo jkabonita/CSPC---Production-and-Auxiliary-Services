@@ -63,7 +63,7 @@ helper('ProductImage');
                                             <img src="<?= getProductImageUrl($item['image']) ?>" 
                                                  alt="<?= esc($item['product_name']) ?>"
                                                  class="w-12 h-12 rounded-lg object-cover"
-                                                 onerror="this.src='https://iili.io/K2vC8c7.th.png'">
+                                                 onerror="this.src='<?= base_url("images/branding/paxs-logo.png") ?>'">
                                             <div>
                                                 <h5 class="font-medium text-gray-900"><?= esc($item['product_name']) ?></h5>
                                                 <div class="flex items-center space-x-2 mt-1">
@@ -138,7 +138,7 @@ helper('ProductImage');
                                 <img src="<?= getProductImageUrl($item['image']) ?>" 
                                      alt="<?= esc($item['product_name']) ?>"
                                      class="w-12 h-12 rounded-lg object-cover"
-                                     onerror="this.src='https://iili.io/K2vC8c7.th.png'">
+                                     onerror="this.src='<?= base_url("images/branding/paxs-logo.png") ?>'">
                             </div>
 
                             <!-- Product Info -->
