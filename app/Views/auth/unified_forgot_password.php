@@ -29,15 +29,15 @@
             backdrop-filter: blur(10px);
         }
     </style>
+    <link rel="icon" type="image/png" href="<?= base_url('images/branding/paxs-icon-32.png') ?>">
 </head>
 <body class="h-full">
     <div class="min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8">
         <div class="sm:mx-auto sm:w-full sm:max-w-md">
             <!-- Logo -->
             <div class="flex justify-center mb-6">
-                <div class="bg-gradient-to-br from-amber-500 to-orange-600 rounded-full p-4 shadow-2xl">
-                    <i class="fas fa-key text-white text-3xl"></i>
-                </div>
+                <img src="<?= base_url('images/branding/paxs-logo.png') ?>" alt="PAXS — Production and Auxiliary Services"
+                     width="96" height="96" class="h-24 w-24 object-contain" fetchpriority="high">
             </div>
             
             <h2 class="text-center text-3xl font-bold tracking-tight text-gray-900">
