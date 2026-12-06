@@ -26,5 +26,7 @@ class Optimize
      *
      * @see https://codeigniter.com/user_guide/concepts/autoloader.html#file-locator-caching
      */
-    public bool $locatorCacheEnabled = true;
+    // The locator cache stores absolute paths and breaks when this project is moved.
+    // Keep discovery portable across local checkouts and deployments.
+    public bool $locatorCacheEnabled = false;
 }
