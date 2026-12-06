@@ -1,5 +1,8 @@
 // Loaded only by the isolated PHP fixture with ?mock=1. Never sends application requests.
 window.__fixtureRequests = [];
+window.__fixtureErrors = [];
+window.addEventListener('error', event => window.__fixtureErrors.push(event.message));
+window.addEventListener('unhandledrejection', event => window.__fixtureErrors.push(String(event.reason)));
 window.fetch = async (input, options = {}) => {
     const path = new URL(String(input), location.href).pathname;
     window.__fixtureRequests.push({ path, method: options.method || 'GET' });

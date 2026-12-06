@@ -38,3 +38,37 @@ Send tests replace fetch in the browser and cannot message actual support staff.
 
 Close the browser with `agent-browser --session student-check close` and stop the
 isolated PHP server when finished.
+
+## Student shopping and account pages
+
+The same isolated renderer supports `?page=products&mock=1`, `?page=orders&mock=1`,
+`?page=vehicle-pass&mock=1`, and `?page=profile&mock=1`. All identities, orders, and
+applications are fictional. `state=empty` and `state=escaping` exercise empty and
+untrusted text states. These routes render views without invoking application
+controllers, so expiration checks cannot update actual vehicle passes.
+
+Run interactions from any mocked fixture page:
+
+```powershell
+Get-Content tests/regression/student_pages.browser.js -Raw |
+ npx --yes --package agent-browser agent-browser --session student-check eval --stdin
+```
+
+Run responsive checks one page at a time to fit the browser command timeout:
+
+```powershell
+foreach ($page in @('products', 'orders', 'vehicle-pass', 'profile')) {
+    $script = "window.__studentLayoutPage = '$page';" +
+        (Get-Content tests/regression/student_pages_layout.browser.js -Raw)
+    $script | npx --yes --package agent-browser agent-browser --session student-check eval --stdin
+}
+```
+
+This checks 28 page/viewport combinations and eight empty/escaping states. Interaction
+coverage includes status/search/reset/sort behavior, text-safe filter summaries,
+profile keyboard tabs, editable fields, optional office ID guidance, vehicle policy
+and cancellation dialogs, persistent status badges, empty-cart footer visibility,
+product option actions, catalog request counts, availability-preserving pagination,
+and retry behavior. Browser mocks handle actions; no actual orders or profiles are
+changed. Re-run the existing portal and dashboard checks when shared cart assets
+change. Compile styles with `npm run build:student-css` after editing views.
