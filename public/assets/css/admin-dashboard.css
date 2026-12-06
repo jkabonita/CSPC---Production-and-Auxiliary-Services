@@ -1,0 +1,29 @@
+#admin-dashboard .dashboard-welcome { position: relative; display: flex; justify-content: space-between; overflow: hidden; background: #e8efff; min-height: 290px; }
+#admin-dashboard .dashboard-welcome-copy { position: relative; z-index: 1; padding: 28px; max-width: 100%; }
+#admin-dashboard .dashboard-eyebrow { margin-bottom: 14px; color: #4b5797; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+#admin-dashboard .dashboard-welcome h2 { margin-bottom: 12px; font-size: clamp(20px, 2vw, 27px); line-height: 1.35; color: #233667; overflow-wrap: anywhere; }
+#admin-dashboard .dashboard-welcome-copy > p:not(.dashboard-eyebrow) { color: #526080; line-height: 1.6; font-size: 13px; max-width: 300px; }
+#admin-dashboard .dashboard-welcome-art { position: absolute; width: 145px; right: -5px; bottom: -5px; opacity: .18; pointer-events: none; }
+#admin-dashboard .dashboard-clock { display: flex; align-items: center; gap: 9px; margin-top: 22px; color: #233667; font-size: 20px; }
+#admin-dashboard .dashboard-clock > span:last-child { color: #667395; font-size: 12px; }
+#admin-dashboard .dashboard-chart { position: relative; width: 100%; }
+#admin-dashboard .dashboard-revenue-chart { height: 300px; }
+#admin-dashboard .dashboard-status-chart { height: 250px; max-width: 340px; margin: 0 auto; }
+#admin-dashboard .dashboard-feedback { padding: 18px; margin: 10px 0; border-radius: 8px; background: #f5f7ff; color: #556480; text-align: center; line-height: 1.6; }
+#admin-dashboard [hidden] { display: none !important; }
+#admin-dashboard .dashboard-activity-icon { display: flex; align-items: center; justify-content: center; flex: 0 0 32px; width: 32px; height: 32px; margin-right: 12px; border-radius: 50%; }
+#admin-dashboard .dashboard-activity-copy { min-width: 0; overflow-wrap: anywhere; }
+#admin-dashboard .dashboard-order-link { padding: 0; border: 0; background: none; color: #4b49ac; font: inherit; font-weight: 600; text-align: left; text-decoration: underline; cursor: pointer; }
+#admin-dashboard button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+#admin-dashboard .card-body > .d-flex { gap: 10px; flex-wrap: wrap; }
+#admin-dashboard .dropdown-item.active { background: #4b49ac; color: #fff; }
+#admin-dashboard .btn-lg { min-height: 56px; height: 100%; }
+#admin-dashboard .btn-lg.d-flex { flex-direction: row !important; }
+#admin-dashboard .table-responsive { overscroll-behavior-x: contain; }
+@media (max-width: 767px) {
+    #admin-dashboard .dashboard-welcome { min-height: 230px; }
+    #admin-dashboard .dashboard-welcome-copy { padding: 22px; }
+    #admin-dashboard .dashboard-welcome h2 { font-size: 22px; }
+    #admin-dashboard .dashboard-revenue-chart { height: 230px; }
+    #admin-dashboard .card-body > .d-flex > .d-flex.gap-2 { flex-direction: row !important; }
+}

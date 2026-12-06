@@ -3,21 +3,7 @@
 <?= $this->section('page_title') ?>Dashboard<?= $this->endSection() ?>
 
 <?= $this->section('page_styles') ?>
-<style>
-/* Clickable row styles for recent orders */
-.clickable-row {
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.clickable-row:hover {
-    background-color: rgba(0, 123, 255, 0.08) !important;
-}
-
-#recent-orders-table tbody tr.clickable-row:hover td {
-    background-color: transparent;
-}
-</style>
+<link rel="stylesheet" href="<?= base_url('assets/css/admin-dashboard.css') ?>">
 <?= $this->endSection() ?>
 
 <?= $this->section('breadcrumb') ?>
@@ -26,31 +12,19 @@
 
 <?= $this->section('content') ?>
 
+<div id="admin-dashboard" data-dashboard-url="<?= base_url('admin/dashboard') ?>">
+<p id="dashboard-stats-feedback" class="alert alert-warning" role="status" hidden></p>
 <!-- Welcome Section -->
 <div class="row">
     <div class="col-md-6 grid-margin stretch-card">
-        <div class="card tale-bg">
-            <div class="card-people mt-auto">
-                <img src="<?= base_url('assets/admin/skydash/images/dashboard/people.svg') ?>?v=<?= time() ?>" 
-                     alt="people" 
-                     style="max-width: 100%; height: auto;"
-                     onerror="this.onerror=null; this.src='<?= base_url('assets/admin/skydash/images/dashboard/people.png') ?>?v=<?= time() ?>'; console.log('SVG failed, trying PNG');"
-                     onload="console.log('Dashboard people image loaded successfully');">
-                <div class="weather-info">
-                    <div class="d-flex">
-                        <div>
-                            <h2 class="mb-0 font-weight-normal">
-                                <i class="icon-grid me-2"></i>
-                                <span id="current-time"><?= date('H:i') ?></span>
-                            </h2>
-                        </div>
-                        <div class="ms-2">
-                            <h4 class="location font-weight-normal">Welcome, <?= esc(session('admin_name') ?? 'Administrator') ?>!</h4>
-                            <h6 class="font-weight-normal">ProdAXsys Admin Panel</h6>
-                        </div>
-                    </div>
-                </div>
+        <div class="card dashboard-welcome">
+            <div class="dashboard-welcome-copy">
+                <p class="dashboard-eyebrow">PRODAXSYS ADMIN PANEL</p>
+                <h2>Welcome, <?= esc(session('admin_name') ?? 'Administrator') ?>!</h2>
+                <p>Manage campus orders, inventory, and vehicle passes.</p>
+                <div class="dashboard-clock"><i class="icon-clock" aria-hidden="true"></i><span id="current-time"><?= date('H:i') ?></span><span>Today</span></div>
             </div>
+            <img src="<?= base_url('assets/admin/skydash/images/dashboard/people.svg') ?>" alt="" class="dashboard-welcome-art">
         </div>
     </div>
     
@@ -61,7 +35,7 @@
                     <div class="card-body">
                         <p class="mb-4">Today's Orders</p>
                         <p class="fs-30 mb-2" id="todays-orders"><?= number_format($stats['todays_orders'] ?? 0) ?></p>
-                        <p><?= ($stats['orders_growth'] ?? 0) >= 0 ? '+' : '' ?><?= abs($stats['orders_growth'] ?? 0) ?>% (vs yesterday)</p>
+                        <p><span id="orders-growth"><?= $stats['orders_growth'] === null ? 'No previous-day baseline' : sprintf('%+.1f%% vs yesterday', $stats['orders_growth']) ?></span></p>
                     </div>
                 </div>
             </div>
@@ -69,8 +43,8 @@
                 <div class="card card-dark-blue">
                     <div class="card-body">
                         <p class="mb-4">Total Revenue</p>
-                        <p class="fs-30 mb-2">₱<?= $stats['total_revenue_formatted'] ?? '0.00' ?></p>
-                        <p><?= ($stats['revenue_growth'] ?? 0) >= 0 ? '+' : '' ?><?= abs($stats['revenue_growth'] ?? 0) ?>% (30 days)</p>
+                        <p class="fs-30 mb-2" id="total-revenue">₱<?= $stats['total_revenue_formatted'] ?? '0.00' ?></p>
+                        <p><span id="revenue-growth"><?= $stats['revenue_growth'] === null ? 'No prior 30-day baseline' : sprintf('%+.1f%% vs prior 30 days', $stats['revenue_growth']) ?></span></p>
                     </div>
                 </div>
             </div>
@@ -80,17 +54,17 @@
                 <div class="card card-light-blue">
                     <div class="card-body">
                         <p class="mb-4">Vehicle Passes</p>
-                        <p class="fs-30 mb-2"><?= number_format($stats['total_vehicle_passes'] ?? 0) ?></p>
-                        <p><?= number_format($stats['pending_vehicle_passes'] ?? 0) ?> pending review</p>
+                        <p class="fs-30 mb-2" id="total-vehicle-passes"><?= number_format($stats['total_vehicle_passes'] ?? 0) ?></p>
+                        <p><span id="pending-vehicle-passes"><?= number_format($stats['pending_vehicle_passes'] ?? 0) ?></span> pending review</p>
                     </div>
                 </div>
             </div>
             <div class="col-md-6 stretch-card transparent">
                 <div class="card card-light-danger">
                     <div class="card-body">
-                        <p class="mb-4">Active Students</p>
-                        <p class="fs-30 mb-2"><?= number_format($stats['total_students'] ?? 0) ?></p>
-                        <p><?= number_format($stats['new_students_month'] ?? 0) ?> new this month</p>
+                        <p class="mb-4">Registered Students</p>
+                        <p class="fs-30 mb-2" id="total-students"><?= number_format($stats['total_students'] ?? 0) ?></p>
+                        <p><span id="new-students"><?= number_format($stats['new_students_month'] ?? 0) ?></span> new in the last 30 days</p>
                     </div>
                 </div>
             </div>
@@ -115,18 +89,14 @@
                         <a href="<?= base_url('admin/orders?status=pending') ?>" class="btn btn-warning btn-lg w-100 d-flex align-items-center justify-content-center gap-2">
                             <i class="icon-bag"></i>
                             <span>Pending Orders</span>
-                            <?php if (($stats['pending_orders'] ?? 0) > 0): ?>
-                                <span class="badge badge-light"><?= $stats['pending_orders'] ?></span>
-                            <?php endif; ?>
+                            <span id="pending-orders-badge" class="badge badge-light" <?= ($stats['pending_orders'] ?? 0) > 0 ? '' : 'hidden' ?>><?= (int) ($stats['pending_orders'] ?? 0) ?></span>
                         </a>
                     </div>
                     <div class="col-md-3 mb-3">
                         <a href="<?= base_url('admin/vehicle_pass?status=pending') ?>" class="btn btn-info btn-lg w-100 d-flex align-items-center justify-content-center gap-2">
                             <i class="fa fa-car"></i>
                             <span>Vehicle Pass Review</span>
-                            <?php if (($stats['pending_vehicle_passes'] ?? 0) > 0): ?>
-                                <span class="badge badge-light"><?= $stats['pending_vehicle_passes'] ?></span>
-                            <?php endif; ?>
+                            <span id="pending-passes-badge" class="badge badge-light" <?= ($stats['pending_vehicle_passes'] ?? 0) > 0 ? '' : 'hidden' ?>><?= (int) ($stats['pending_vehicle_passes'] ?? 0) ?></span>
                         </a>
                     </div>
                     <div class="col-md-3 mb-3">
@@ -150,7 +120,7 @@
                     <p class="card-title">Revenue Overview</p>
                     <div class="dropdown">
                         <button class="btn btn-sm btn-light dropdown-toggle" type="button" id="revenueFilterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="mdi mdi-filter"></i> Filter
+                            <i class="mdi mdi-filter" aria-hidden="true"></i> <span id="revenue-period-label">Last 7 Days</span>
                         </button>
                         <ul class="dropdown-menu" aria-labelledby="revenueFilterDropdown">
                             <li><a class="dropdown-item" href="javascript:void(0);" onclick="updateChart('7days'); return false;">Last 7 Days</a></li>
@@ -160,8 +130,8 @@
                     </div>
                 </div>
                 <p class="font-weight-500">Track your revenue performance and growth trends over time.</p>
-                <div id="sales-chart-legend" class="chartjs-legend mt-4 mb-2"></div>
-                <canvas id="sales-chart" style="height: 400px;"></canvas>
+                <p id="revenue-chart-feedback" class="dashboard-feedback" role="status">Loading revenue...</p>
+                <div class="dashboard-chart dashboard-revenue-chart"><canvas id="sales-chart" role="img" aria-label="Revenue over the selected period"></canvas></div>
             </div>
         </div>
     </div>
@@ -173,9 +143,8 @@
         <div class="card">
             <div class="card-body">
                 <h4 class="card-title">Order Status Distribution</h4>
-                <div class="d-flex justify-content-center">
-                    <canvas id="order-status-chart" style="height: 300px;"></canvas>
-                </div>
+                <p id="order-chart-feedback" class="dashboard-feedback" role="status">Loading order status...</p>
+                <div class="dashboard-chart dashboard-status-chart"><canvas id="order-status-chart" role="img" aria-label="Order counts by status"></canvas></div>
                 <div id="order-status-legend" class="mt-3">
                     <!-- Legend will be populated by JavaScript -->
                 </div>
@@ -188,11 +157,11 @@
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <h4 class="card-title mb-0">Recent Activity</h4>
-                    <button class="btn btn-sm btn-primary" onclick="refreshActivity()">
-                        <i class="icon-refresh"></i>
+                    <button id="refresh-activity" class="btn btn-sm btn-primary" onclick="refreshActivity()" aria-label="Refresh recent activity">
+                        <i class="icon-reload"></i>
                     </button>
                 </div>
-                <div id="recent-activity" style="max-height: 350px; overflow-y: auto;">
+                <div id="recent-activity" aria-live="polite" style="max-height: 350px; overflow-y: auto;">
                     <!-- Activity items will be loaded via AJAX -->
                     <div class="text-center py-4">
                         <div class="spinner-border spinner-border-sm text-primary" role="status">
@@ -214,8 +183,8 @@
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <h4 class="card-title mb-0">Recent Orders</h4>
                     <div class="d-flex gap-2">
-                        <button class="btn btn-sm btn-light" onclick="refreshOrders()">
-                            <i class="icon-refresh"></i> Refresh
+                        <button id="refresh-orders" class="btn btn-sm btn-light" onclick="refreshOrders()">
+                            <i class="icon-reload"></i> Refresh
                         </button>
                         <a href="<?= base_url('admin/orders') ?>" class="btn btn-sm btn-primary">
                             <i class="icon-eye"></i> View All
@@ -252,6 +221,8 @@
     </div>
 </div>
 
+</div>
+
 <!-- Order Detail Modal -->
 <div class="modal fade" id="orderDetailModal" tabindex="-1">
     <div class="modal-dialog modal-xl">
@@ -280,315 +251,9 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('page_scripts') ?>
+<script src="<?= base_url('js/admin-dashboard.js') ?>"></script>
 <script>
 // Dashboard Charts and Functionality
-let salesChart = null;
-let orderStatusChart = null;
-
-// Initialize Dashboard
-document.addEventListener('DOMContentLoaded', function() {
-    console.log('🎨 Skydash Dashboard Initialization Started');
-    
-    // Wait for Chart.js to be available
-    function waitForChart() {
-        if (typeof Chart !== 'undefined') {
-            console.log('✅ Chart.js is ready');
-            // Initialize charts
-            initializeSalesChart();
-            initializeOrderStatusChart();
-        } else {
-            console.log('⏳ Waiting for Chart.js...');
-            setTimeout(waitForChart, 100);
-        }
-    }
-    
-    waitForChart();
-    
-    // Load data
-    loadRecentOrders();
-    loadRecentActivity();
-    
-    // Update time every minute
-    updateCurrentTime();
-    setInterval(updateCurrentTime, 60000);
-    
-    // Auto-refresh data every 5 minutes
-    setInterval(() => {
-        loadRecentOrders();
-        loadRecentActivity();
-        updateDashboardStats();
-    }, 300000);
-    
-    console.log('✅ Skydash Dashboard initialized successfully');
-});
-
-// Initialize Sales Chart
-function initializeSalesChart(period = '7days') {
-    // Check if Chart.js is available
-    if (typeof Chart === 'undefined') {
-        console.error('Chart.js is not loaded');
-        return;
-    }
-    
-    const canvas = document.getElementById('sales-chart');
-    if (!canvas) {
-        console.error('Sales chart canvas not found');
-        return;
-    }
-    
-    const ctx = canvas.getContext('2d');
-    
-    fetch(`<?= base_url('admin/dashboard/revenueData') ?>?period=${period}`)
-        .then(response => response.json())
-        .then(data => {
-            if (salesChart) salesChart.destroy();
-            
-            salesChart = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: data.dates || [],
-                    datasets: [{
-                        label: 'Revenue (PHP)',
-                        data: data.revenues || [],
-                        borderColor: '#3f51b5',
-                        backgroundColor: 'rgba(63, 81, 181, 0.1)',
-                        borderWidth: 3,
-                        fill: true,
-                        tension: 0.4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false }
-                    },
-                    scales: {
-                        x: {
-                            grid: { display: false }
-                        },
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                callback: function(value) {
-                                    return '₱' + value.toLocaleString();
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        })
-        .catch(error => console.error('Failed to load revenue data:', error));
-}
-
-// Initialize Order Status Chart
-function initializeOrderStatusChart() {
-    // Check if Chart.js is available
-    if (typeof Chart === 'undefined') {
-        console.error('Chart.js is not loaded');
-        return;
-    }
-    
-    const canvas = document.getElementById('order-status-chart');
-    if (!canvas) {
-        console.error('Order status chart canvas not found');
-        return;
-    }
-    
-    const ctx = canvas.getContext('2d');
-    
-    fetch('<?= base_url('admin/dashboard/orderStatusData') ?>')
-        .then(response => response.json())
-        .then(data => {
-            if (orderStatusChart) orderStatusChart.destroy();
-            
-            orderStatusChart = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: data.labels || [],
-                    datasets: [{
-                        data: data.data || [],
-                        backgroundColor: [
-                            '#f39c12',
-                            '#3498db', 
-                            '#9b59b6',
-                            '#27ae60',
-                            '#e74c3c'
-                        ]
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false }
-                    }
-                }
-            });
-            
-            // Update legend
-            updateOrderStatusLegend(data);
-        })
-        .catch(error => console.error('Failed to load order status data:', error));
-}
-
-function updateOrderStatusLegend(data) {
-    const legendContainer = document.getElementById('order-status-legend');
-    if (!data.labels) return;
-    
-    const colors = ['#f39c12', '#3498db', '#9b59b6', '#27ae60', '#e74c3c'];
-    
-    legendContainer.innerHTML = data.labels.map((label, index) => `
-        <div class="d-flex justify-content-between align-items-center mb-2">
-            <div class="d-flex align-items-center">
-                <div class="me-2" style="width: 12px; height: 12px; background-color: ${colors[index]}; border-radius: 50%;"></div>
-                <span class="text-muted">${label}</span>
-            </div>
-            <strong>${data.data[index] || 0}</strong>
-        </div>
-    `).join('');
-}
-
-// Load Recent Orders
-function loadRecentOrders() {
-    fetch('<?= base_url('admin/dashboard/recent-orders-data') ?>')
-        .then(response => response.json())
-        .then(data => {
-            const tbody = document.getElementById('recent-orders-tbody');
-            
-            if (data.success && data.orders && data.orders.length > 0) {
-                tbody.innerHTML = data.orders.map(order => `
-                    <tr class="clickable-row" data-order-id="${order.id}" onclick="viewOrder(${order.id})" style="cursor: pointer;">
-                        <td>
-                            <strong class="text-primary">#${order.order_number || order.id}</strong>
-                        </td>
-                        <td>
-                            <div>
-                                <div class="font-weight-medium">${order.student_name || 'Unknown'}</div>
-                                <small class="text-muted">${order.student_number || ''}</small>
-                            </div>
-                        </td>
-                        <td>
-                            <strong>₱${order.total_amount || '0.00'}</strong>
-                        </td>
-                        <td>
-                            <span class="badge badge-${getStatusColor(order.status)}">${order.status || 'Unknown'}</span>
-                        </td>
-                        <td>
-                            <small class="text-muted">${order.created_at ? new Date(order.created_at).toLocaleDateString() : 'Unknown'}</small>
-                        </td>
-                    </tr>
-                `).join('');
-            } else {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="5" class="text-center py-4">
-                            <i class="icon-inbox text-muted" style="font-size: 2rem;"></i>
-                            <p class="text-muted mt-2">No recent orders found</p>
-                        </td>
-                    </tr>
-                `;
-            }
-        })
-        .catch(error => {
-            console.error('Failed to load recent orders:', error);
-            document.getElementById('recent-orders-tbody').innerHTML = `
-                <tr>
-                    <td colspan="5" class="text-center py-4 text-danger">
-                        <i class="icon-alert-circle" style="font-size: 2rem;"></i>
-                        <p class="mt-2">Failed to load orders</p>
-                    </td>
-                </tr>
-            `;
-        });
-}
-
-// Load Recent Activity
-function loadRecentActivity() {
-    fetch('<?= base_url('admin/dashboard/recent-activity') ?>')
-        .then(response => response.json())
-        .then(data => {
-            const container = document.getElementById('recent-activity');
-            
-            if (data.success && data.activities && data.activities.length > 0) {
-                container.innerHTML = data.activities.map(activity => `
-                    <div class="d-flex align-items-start mb-3 pb-3 border-bottom">
-                        <div class="me-3">
-                            <div class="icon-sm bg-${activity.type || 'primary'} text-white rounded-circle d-flex align-items-center justify-content-center">
-                                <i class="${activity.icon || 'icon-activity'}"></i>
-                            </div>
-                        </div>
-                        <div class="flex-grow-1">
-                            <h6 class="mb-1">${activity.title}</h6>
-                            <p class="text-muted small mb-1">${activity.description}</p>
-                            <small class="text-muted">${activity.time}</small>
-                        </div>
-                    </div>
-                `).join('');
-            } else {
-                container.innerHTML = `
-                    <div class="text-center py-4">
-                        <i class="icon-clock text-muted" style="font-size: 2rem;"></i>
-                        <p class="text-muted mt-2">No recent activity</p>
-                    </div>
-                `;
-            }
-        })
-        .catch(error => {
-            console.error('Failed to load recent activity:', error);
-            document.getElementById('recent-activity').innerHTML = `
-                <div class="text-center py-4 text-danger">
-                    <i class="icon-alert-circle" style="font-size: 2rem;"></i>
-                    <p class="mt-2">Failed to load activity</p>
-                </div>
-            `;
-        });
-}
-
-// Helper Functions
-function getStatusColor(status) {
-    const colors = {
-        'pending': 'warning',
-        'confirmed': 'info',
-        'ready': 'primary',
-        'completed': 'success',
-        'cancelled': 'danger'
-    };
-    return colors[status] || 'secondary';
-}
-
-function updateCurrentTime() {
-    const now = new Date();
-    document.getElementById('current-time').textContent = now.toLocaleTimeString('en-US', {
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-    });
-}
-
-function updateChart(period) {
-    console.log('🔄 Updating revenue chart for period:', period);
-    
-    // Show loading state
-    const canvas = document.getElementById('sales-chart');
-    if (canvas) {
-        const ctx = canvas.getContext('2d');
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
-    
-    // Update chart with new period
-    initializeSalesChart(period);
-}
-
-function refreshOrders() {
-    loadRecentOrders();
-}
-
-function refreshActivity() {
-    loadRecentActivity();
-}
-
 function viewOrder(orderId) {
     const modal = new bootstrap.Modal(document.getElementById('orderDetailModal'));
     const content = $('#order-detail-content');
@@ -768,26 +433,6 @@ function deleteOrderFromModal(orderId, orderNumber) {
         console.error('Delete order error:', error);
         alert('Failed to delete order: ' + error.message);
     });
-}
-
-function updateDashboardStats() {
-    fetch('<?= base_url('admin/dashboard/quick-stats') ?>')
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                // Update counts dynamically
-                const todaysOrders = document.getElementById('todays-orders');
-                if (todaysOrders) todaysOrders.textContent = data.todays_orders || 0;
-                
-                // Update notification badge
-                const notificationCount = document.getElementById('notification-count');
-                if (notificationCount) {
-                    notificationCount.textContent = data.pending_orders || '';
-                    notificationCount.style.display = (data.pending_orders > 0) ? 'block' : 'none';
-                }
-            }
-        })
-        .catch(error => console.warn('Failed to update dashboard stats:', error));
 }
 
 console.log('✅ Skydash Dashboard scripts loaded successfully');
