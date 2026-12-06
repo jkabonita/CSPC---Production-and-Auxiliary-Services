@@ -8,7 +8,7 @@
     <title><?= $this->renderSection('page_title') ?: 'GSU Admin - Vehicle Pass Management' ?></title>
     
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>">
+    <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico?v=paxs-20261207') ?>">
     
     <!-- App Configuration for JavaScript -->
     <script>
@@ -432,7 +432,7 @@
                     <!-- Logo -->
                     <div class="flex items-center space-x-3">
                         <a href="<?= base_url('gsu/dashboard') ?>" class="flex items-center space-x-3">
-                            <img src="https://iili.io/K2vC8c7.th.png" 
+                            <img src="<?= base_url("images/branding/paxs-logo.png") ?>" 
                                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" 
                                  alt="ProdAXsys" class="h-10 w-auto object-contain" />
                             <div class="hidden h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-gsu-blue to-gsu-accent shadow-lg">
@@ -693,9 +693,7 @@
         <!-- Mobile Sidebar Header -->
         <div class="flex items-center justify-between h-16 px-6 bg-gradient-to-r from-gsu-blue to-gsu-dark border-b border-slate-200">
             <div class="flex items-center space-x-3">
-                <div class="w-8 h-8 bg-gsu-gold rounded-xl flex items-center justify-center">
-                    <i class="fas fa-shield-alt text-white text-sm"></i>
-                </div>
+                <img src="<?= base_url("images/branding/paxs-logo.png") ?>" alt="PAXS logo" width="32" height="32" class="w-8 h-8 object-contain">
                 <div class="text-white">
                     <h2 class="font-bold text-sm">CSPC GSU</h2>
                     <p class="text-xs opacity-90">Admin Panel</p>
