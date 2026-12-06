@@ -1,0 +1,200 @@
+/* Self-hosted Tesseract LSTM + PDF.js. Document contents stay in this browser. */
+(function () {
+    'use strict';
+    const assets = new URL('../vendor/local-ocr/', document.currentScript.src).href;
+    let libraryPromise, workerPromise, pdfPromise;
+    let queue = Promise.resolve();
+    let progress = () => {};
+
+    function loadLibrary() {
+        if (!libraryPromise) libraryPromise = new Promise((resolve, reject) => {
+            if (window.Tesseract) return resolve(window.Tesseract);
+            const script = document.createElement('script');
+            script.src = assets + 'tesseract.js/tesseract.min.js';
+            script.onload = () => resolve(window.Tesseract);
+            script.onerror = () => { libraryPromise = null; reject(new Error('The local scan engine could not load. You can still enter the details manually.')); };
+            document.head.appendChild(script);
+        });
+        return libraryPromise;
+    }
+
+    async function worker() {
+        if (!workerPromise) workerPromise = (async () => {
+            const Tesseract = await loadLibrary();
+            return Tesseract.createWorker('eng', 1, {
+                workerPath: assets + 'tesseract.js/worker.min.js',
+                corePath: assets + 'tesseract.js-core',
+                langPath: assets.replace(/\/$/, ''),
+                gzip: true,
+                logger: message => {
+                    const percent = Math.round((message.progress || 0) * 100);
+                    progress(message.status === 'recognizing text' ? 'Reading document… ' + percent + '%' : 'Preparing local scan engine…');
+                },
+            });
+        })().catch(error => { workerPromise = null; throw error; });
+        return workerPromise;
+    }
+
+    async function pdfLibrary() {
+        if (!pdfPromise) pdfPromise = import(assets + 'pdfjs-dist/pdf.mjs').then(pdf => {
+            pdf.GlobalWorkerOptions.workerSrc = assets + 'pdfjs-dist/pdf.worker.mjs';
+            return pdf;
+        }).catch(error => { pdfPromise = null; throw error; });
+        return pdfPromise;
+    }
+
+    async function imageCanvas(file, type) {
+        let bitmap;
+        try { bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+        catch (_) {
+            bitmap = await new Promise((resolve, reject) => {
+                const image = new Image(), url = URL.createObjectURL(file);
+                image.onload = () => { URL.revokeObjectURL(url); resolve(image); };
+                image.onerror = () => { URL.revokeObjectURL(url); reject(new Error('This image cannot be read. Try a JPG or PNG, or enter the details manually.')); };
+                image.src = url;
+            });
+        }
+        let source = bitmap;
+        // Normalize a sideways license before resizing, so letter edges are sampled once.
+        if (type === 'license' && bitmap.height > bitmap.width * 1.1) {
+            source = document.createElement('canvas');
+            source.width = bitmap.height; source.height = bitmap.width;
+            const rotated = source.getContext('2d');
+            rotated.translate(0, source.height); rotated.rotate(-Math.PI / 2); rotated.drawImage(bitmap, 0, 0);
+        }
+        const width = source.width, height = source.height;
+        const scale = Math.min(2, 2400 / width, 3200 / height, Math.sqrt(7500000 / (width * height)));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(width * scale); canvas.height = Math.round(height * scale);
+        const context = canvas.getContext('2d', { willReadFrequently: true });
+        context.fillStyle = '#fff'; context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(source, 0, 0, canvas.width, canvas.height);
+        bitmap.close?.();
+        return canvas;
+    }
+
+    function enhance(source, rotation = 0) {
+        const canvas = document.createElement('canvas');
+        const sideways = rotation % 180 !== 0;
+        canvas.width = sideways ? source.height : source.width;
+        canvas.height = sideways ? source.width : source.height;
+        const context = canvas.getContext('2d', { willReadFrequently: true });
+        context.translate(canvas.width / 2, canvas.height / 2); context.rotate(rotation * Math.PI / 180);
+        context.drawImage(source, -source.width / 2, -source.height / 2);
+        const image = context.getImageData(0, 0, canvas.width, canvas.height), pixels = image.data;
+        const histogram = new Uint32Array(256);
+        for (let i = 0; i < pixels.length; i += 4) {
+            const gray = Math.round(0.299 * pixels[i] + 0.587 * pixels[i + 1] + 0.114 * pixels[i + 2]);
+            pixels[i] = gray; histogram[gray]++;
+        }
+        const count = pixels.length / 4;
+        let low = 0, high = 255, sum = 0;
+        while (low < 254 && (sum += histogram[low]) < count * 0.015) low++;
+        sum = 0;
+        while (high > low + 1 && (sum += histogram[high]) < count * 0.015) high--;
+        // Stretch contrast without discarding faint type or stamping over text.
+        for (let i = 0; i < pixels.length; i += 4) {
+            const gray = Math.max(0, Math.min(255, (pixels[i] - low) * 255 / Math.max(40, high - low)));
+            pixels[i] = pixels[i + 1] = pixels[i + 2] = gray; pixels[i + 3] = 255;
+        }
+        context.putImageData(image, 0, 0);
+        return canvas;
+    }
+
+    const primary = { license: ['name', 'dob', 'expiry', 'license_number', 'address'], cr: ['plate_number', 'year_model', 'make', 'series'] };
+    const score = result => primary[result.documentType].filter(key => result.fields[key]).length * 100 + (result.confidence || 0);
+
+    async function readCanvas(canvas, type, isCancelled) {
+        const engine = await worker();
+        const results = [];
+        const sidewaysLicense = type === 'license' && canvas.height > canvas.width * 1.1;
+        const passes = sidewaysLicense
+            ? [{ psm: '11', rotation: 270 }, { psm: '11', rotation: 90 }, { psm: '6', rotation: 270 }]
+            : [{ psm: '11', rotation: 0, original: true }, { psm: '6', rotation: 0 }];
+        for (let index = 0; index < passes.length; index++) {
+            if (isCancelled()) throw new DOMException('Scan cancelled', 'AbortError');
+            const pass = passes[index];
+            progress('Scanning ' + (type === 'cr' ? 'registration' : 'license') + ' · pass ' + (index + 1));
+            await engine.setParameters({ tessedit_pageseg_mode: pass.psm, preserve_interword_spaces: '1', user_defined_dpi: '300' });
+            const input = pass.original ? canvas : enhance(canvas, pass.rotation);
+            const { data } = await engine.recognize(input, { rotateAuto: true }, { text: true, tsv: true });
+            if (isCancelled()) throw new DOMException('Scan cancelled', 'AbortError');
+            const parsed = LTODocumentParser.parse(data, type);
+            results.push({ ...parsed, confidence: Math.round(data.confidence || 0), text: data.text || '', source: 'local-ocr' });
+            if (results.at(-1).recognized && primary[type].every(key => parsed.fields[key])) break;
+            // Retry sideways/upside-down photos only if both upright passes miss the document.
+            if (index === 1 && !sidewaysLicense && !results.some(result => result.recognized)) {
+                for (const rotation of [90, 180, 270]) passes.push({ psm: '11', rotation });
+            }
+        }
+        return results.sort((a, b) => score(b) - score(a))[0];
+    }
+
+    function pdfText(items, viewport) {
+        const lines = ['level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext'];
+        let number = 0;
+        for (const item of items) {
+            if (!item.str.trim()) continue;
+            const point = viewport.convertToViewportPoint(item.transform[4], item.transform[5]);
+            const height = Math.max(10, item.height * viewport.scale);
+            const words = item.str.trim().split(/\s+/);
+            let x = point[0];
+            for (const word of words) {
+                const width = Math.max(1, item.width * viewport.scale * word.length / item.str.length);
+                lines.push([5, 1, 1, 1, 1, ++number, x, point[1] - height, width, height, 100, word].join('\t'));
+                x += width + item.width * viewport.scale / Math.max(1, item.str.length);
+            }
+        }
+        return lines.join('\n');
+    }
+
+    async function scan(file, type, onProgress, isCancelled) {
+        progress = onProgress;
+        if (isCancelled()) throw new DOMException('Scan cancelled', 'AbortError');
+        if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
+            progress('Opening PDF locally…');
+            const pdf = await pdfLibrary();
+            const task = pdf.getDocument({
+                data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false,
+                standardFontDataUrl: assets + 'pdfjs-dist/standard_fonts/',
+                wasmUrl: assets + 'pdfjs-dist/wasm/',
+            });
+            const document = await task.promise;
+            let best;
+            try {
+                for (let number = 1; number <= document.numPages; number++) {
+                    if (isCancelled()) throw new DOMException('Scan cancelled', 'AbortError');
+                    progress('Reading PDF page ' + number + ' of ' + document.numPages + '…');
+                    const page = await document.getPage(number);
+                    const viewport = page.getViewport({ scale: Math.min(3, 2400 / page.getViewport({ scale: 1 }).width) });
+                    const content = await page.getTextContent();
+                    const tsv = pdfText(content.items, viewport);
+                    const text = LTODocumentParser.rowsFromTSV(tsv).map(row => row.text).join('\n');
+                    let result = { ...LTODocumentParser.parse({ text, tsv }, type), source: 'pdf-text', confidence: null, text };
+                    if (!primary[type].every(key => result.fields[key])) {
+                        const canvas = window.document.createElement('canvas');
+                        canvas.width = viewport.width; canvas.height = viewport.height;
+                        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+                        const recognized = await readCanvas(canvas, type, isCancelled);
+                        if (score(recognized) > score(result)) result = recognized;
+                    }
+                    if (!best || score(result) > score(best)) best = result;
+                    page.cleanup();
+                    if (best.recognized && primary[type].every(key => best.fields[key])) break;
+                }
+                return best;
+            } finally { await document.destroy(); }
+        }
+        return readCanvas(await imageCanvas(file, type), type, isCancelled);
+    }
+
+    window.LocalDocumentOCR = {
+        scan(file, type, onProgress = () => {}, isCancelled = () => false) {
+            // One reusable worker, with a queue so ID/CR uploads cannot mix responses.
+            const job = queue.then(() => scan(file, type, onProgress, isCancelled));
+            queue = job.catch(() => {});
+            return job;
+        },
+    };
+    window.addEventListener('pagehide', () => { workerPromise?.then(engine => engine.terminate()).catch(() => {}); });
+})();
