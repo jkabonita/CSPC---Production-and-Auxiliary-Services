@@ -26,3 +26,7 @@ Thumbs.db
 # PHPUnit
 phpunit.xml
 /build/
+
+# Generated account photo cache
+writable/profile_photos/*
+!writable/profile_photos/index.html
