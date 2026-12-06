@@ -101,8 +101,15 @@
         return canvas;
     }
 
-    const primary = { license: ['name', 'dob', 'expiry', 'license_number', 'address'], cr: ['plate_number', 'year_model', 'make', 'series'] };
-    const score = result => primary[result.documentType].filter(key => result.fields[key]).length * 100 + (result.confidence || 0);
+    const primary = { license: ['name', 'dob', 'expiry', 'license_number', 'address'], cr: ['plate_number', 'year_model', 'make', 'series'], school_id: ['student_id_number'] };
+    const score = result => primary[result.documentType].filter(key => result.fields[key]).length * 100 + (result.labelled ? 100 : 0) + (result.confidence || 0);
+
+    function centerCard(source) {
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(source.width * 0.8); canvas.height = Math.round(source.height * 0.8);
+        canvas.getContext('2d').drawImage(source, source.width * 0.1, source.height * 0.1, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
+        return canvas;
+    }
 
     async function readCanvas(canvas, type, isCancelled) {
         const engine = await worker();
@@ -110,20 +117,22 @@
         const sidewaysLicense = type === 'license' && canvas.height > canvas.width * 1.1;
         const passes = sidewaysLicense
             ? [{ psm: '11', rotation: 270 }, { psm: '11', rotation: 90 }, { psm: '6', rotation: 270 }]
-            : [{ psm: '11', rotation: 0, original: true }, { psm: '6', rotation: 0 }];
+            : type === 'school_id'
+                ? [{ psm: '11', rotation: 0, original: true }, { psm: '11', rotation: 0 }, { psm: '11', rotation: 0, crop: true }]
+                : [{ psm: '11', rotation: 0, original: true }, { psm: '6', rotation: 0 }];
         for (let index = 0; index < passes.length; index++) {
             if (isCancelled()) throw new DOMException('Scan cancelled', 'AbortError');
             const pass = passes[index];
-            progress('Scanning ' + (type === 'cr' ? 'registration' : 'license') + ' · pass ' + (index + 1));
+            progress('Scanning ' + (type === 'school_id' ? 'school ID' : type === 'cr' ? 'registration' : 'license') + ' · pass ' + (index + 1));
             await engine.setParameters({ tessedit_pageseg_mode: pass.psm, preserve_interword_spaces: '1', user_defined_dpi: '300' });
-            const input = pass.original ? canvas : enhance(canvas, pass.rotation);
+            const input = pass.original ? canvas : enhance(pass.crop ? centerCard(canvas) : canvas, pass.rotation);
             const { data } = await engine.recognize(input, { rotateAuto: true }, { text: true, tsv: true });
             if (isCancelled()) throw new DOMException('Scan cancelled', 'AbortError');
-            const parsed = LTODocumentParser.parse(data, type);
+            const parsed = type === 'school_id' ? CSPCIdParser.parse(data) : LTODocumentParser.parse(data, type);
             results.push({ ...parsed, confidence: Math.round(data.confidence || 0), text: data.text || '', source: 'local-ocr' });
-            if (results.at(-1).recognized && primary[type].every(key => parsed.fields[key])) break;
+            if (results.at(-1).recognized && primary[type].every(key => parsed.fields[key]) && (type !== 'school_id' || parsed.labelled)) break;
             // Retry sideways/upside-down photos only if both upright passes miss the document.
-            if (index === 1 && !sidewaysLicense && !results.some(result => result.recognized)) {
+            if (index === (type === 'school_id' ? 2 : 1) && !sidewaysLicense && !results.some(result => result.recognized)) {
                 for (const rotation of [90, 180, 270]) passes.push({ psm: '11', rotation });
             }
         }
