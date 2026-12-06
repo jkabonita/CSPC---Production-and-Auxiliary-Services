@@ -983,7 +983,7 @@ class Products extends BaseController
 
     private function generateProductDetailsHtml($product)
     {
-        $fallbackImage = 'https://iili.io/K2vC8c7.th.png';
+        $fallbackImage = base_url('images/branding/paxs-logo.png');
         $productImage = $product['image'] ? base_url('uploads/products/' . $product['image']) : $fallbackImage;
         
         $html = '<div class="row">';

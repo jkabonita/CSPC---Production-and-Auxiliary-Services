@@ -21,9 +21,9 @@ if (!function_exists('getProductImageUrl')) {
     {
         // Enhanced fallback system with consistent placeholder
         $placeholders = [
-            'primary' => 'https://iili.io/K2vC8c7.th.png',
-            'local' => 'https://iili.io/K2vC8c7.th.png',
-            'generic' => 'https://iili.io/K2vC8c7.th.png'
+            'primary' => base_url('images/branding/paxs-logo.png'),
+            'local' => base_url('images/branding/paxs-logo.png'),
+            'generic' => base_url('images/branding/paxs-logo.png')
         ];
         
         // Handle different input types
@@ -128,7 +128,7 @@ if (!function_exists('getProductImagePath')) {
         
         // Ensure image is a string before processing
         if (!is_string($image)) {
-            return 'https://iili.io/K2vC8c7.th.png';
+            return base_url('images/branding/paxs-logo.png');
         }
         
         // Primary path is now uploads directory
@@ -153,7 +153,7 @@ if (!function_exists('getProductImagePath')) {
         }
         
         // Return placeholder if no image found
-        return 'https://iili.io/K2vC8c7.th.png';
+        return base_url('images/branding/paxs-logo.png');
     }
 }
 
@@ -192,7 +192,7 @@ if (!function_exists('getAdminPhotoUrl')) {
     function getAdminPhotoUrl($photo = null, $checkExists = true)
     {
         // Default placeholder for admin photos
-        $placeholder = 'https://iili.io/K2vC8c7.th.png';
+        $placeholder = base_url('images/branding/paxs-logo.png');
         
         // If no photo provided, return placeholder
         if (empty($photo) || !is_string($photo)) {
@@ -239,7 +239,7 @@ if (!function_exists('getUserPhotoUrl')) {
     function getUserPhotoUrl($photo = null, $userId = null, $checkExists = true)
     {
         // Default placeholder for user photos
-        $placeholder = 'https://iili.io/K2vC8c7.th.png';
+        $placeholder = base_url('images/branding/paxs-logo.png');
         
         // If no photo provided, return placeholder
         if (empty($photo) || !is_string($photo)) {

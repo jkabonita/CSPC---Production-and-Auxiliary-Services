@@ -120,7 +120,7 @@ class ProductController extends BaseController
                 }
                 
                 // Get image URL safely
-                $imageUrl = 'https://iili.io/K2vC8c7.th.png'; // Default placeholder
+                $imageUrl = base_url('images/branding/paxs-logo.png'); // Default placeholder
                 if (function_exists('getProductImageUrl')) {
                     $imageUrl = getProductImageUrl($product['image'] ?? null);
                 } elseif (!empty($product['image'])) {
