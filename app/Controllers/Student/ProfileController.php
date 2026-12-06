@@ -67,108 +67,51 @@ class ProfileController extends BaseController
      */
     public function checkSetupStatus()
     {
+        $studentId = session()->get('student_id');
+        if (!$studentId) {
+            return $this->response->setStatusCode(401)->setJSON(['success' => false, 'message' => 'Please sign in again.']);
+        }
         try {
-            $studentId = session()->get('student_id');
-            
-            if (!$studentId) {
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Unauthorized'
-                ]);
+            $auth = $this->studentAuthModel->find($studentId);
+            if (!$auth) {
+                return $this->response->setStatusCode(401)->setJSON(['success' => false, 'message' => 'Account not found.']);
             }
-            
-            log_message('info', '🔍 [STUDENT ID SETUP] === COMPREHENSIVE SESSION & DB DEBUG ===');
-            log_message('info', '🔍 [STUDENT ID SETUP] Student ID from session: ' . ($studentId ?: 'NULL'));
-            
-            $studentAuth = $this->studentAuthModel->find($studentId);
-            $studentProfile = $this->studentProfileModel->findByStudentId($studentId);
-            
-            log_message('info', '🔍 [STUDENT ID SETUP] Database student_auth found: ' . ($studentAuth ? 'YES' : 'NO'));
-            if ($studentAuth) {
-                log_message('info', '🔍 [STUDENT ID SETUP] DB auth email: [' . $studentAuth['email'] . ']');
-                log_message('info', '🔍 [STUDENT ID SETUP] DB auth ID: ' . $studentAuth['id']);
+            return $this->response->setJSON(\App\Services\StudentIdSetup::status(
+                $auth, $this->studentProfileModel->findByStudentId($studentId)
+            ));
+        } catch (\Throwable $e) {
+            log_message('error', 'Student ID setup status failed: {error}', ['error' => $e->getMessage()]);
+            return $this->response->setStatusCode(500)->setJSON(['success' => false, 'message' => 'Unable to check ID submission. Please try again.']);
+        }
+    }
+
+    /** Persist the student's choice without manufacturing an ID or verification. */
+    public function deferStudentId()
+    {
+        $studentId = session()->get('student_id');
+        if (!$studentId) {
+            return $this->response->setStatusCode(401)->setJSON(['success' => false, 'message' => 'Please sign in again.']);
+        }
+        try {
+            $auth = $this->studentAuthModel->find($studentId);
+            if (!$auth || !$this->isStudentEmail($auth['email'])) {
+                return $this->response->setStatusCode(403)->setJSON(['success' => false, 'message' => 'School ID submission is for CSPC student accounts.']);
             }
-            
-            // ✅ CRITICAL FIX: Get email from SESSION not database
-            // Session email is the source of truth set during login
-            $sessionEmail = session()->get('student_email');
-            log_message('info', '🔍 [STUDENT ID SETUP] Session email: [' . ($sessionEmail ?: 'NULL') . ']');
-            log_message('info', '🔍 [STUDENT ID SETUP] Session vs DB email match: ' . ($sessionEmail === ($studentAuth['email'] ?? null) ? 'YES' : 'NO'));
-            
-            // Use session email for validation (source of truth)
-            $userEmail = $sessionEmail ?: ($studentAuth['email'] ?? null);
-            if (!$userEmail) {
-                log_message('error', '❌ [STUDENT ID SETUP] No email found in session or database!');
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Session error - please log in again.'
-                ]);
+            $profile = $this->studentProfileModel->findByStudentId($studentId);
+            if (empty($profile['student_id_number']) && empty($profile['student_id_office_pending_at'])) {
+                $data = ['student_id_office_pending_at' => date('Y-m-d H:i:s')];
+                $saved = $profile
+                    ? $this->studentProfileModel->update($profile['id'], $data)
+                    : $this->studentProfileModel->createProfile((int) $studentId, $data + ['name' => session()->get('student_name') ?: 'Student']);
+                if (!$saved) throw new \RuntimeException('Office choice was not saved.');
             }
-            
-            log_message('info', '🔍 [STUDENT ID SETUP] Student auth found: ' . ($studentAuth ? 'YES' : 'NO'));
-            log_message('info', '🔍 [STUDENT ID SETUP] Student profile found: ' . ($studentProfile ? 'YES' : 'NO'));
-            if ($studentProfile) {
-                log_message('info', '🔍 [STUDENT ID SETUP] Current profile data: ' . json_encode([
-                    'student_id_number' => $studentProfile['student_id_number'] ?? 'NULL',
-                    'student_id_card_image' => $studentProfile['student_id_card_image'] ?? 'NULL',
-                    'student_id_card_uploaded_at' => $studentProfile['student_id_card_uploaded_at'] ?? 'NULL'
-                ]));
-            }
-            
-            if (!$studentAuth) {
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Student not found'
-                ]);
-            }
-            
-            $setupRequired = [];
-            
-            // Check if password is missing or empty
-            if (empty($studentAuth['password'])) {
-                $setupRequired[] = 'password';
-            }
-            
-            // Check if student ID is missing or empty - ONLY for @my.cspc.edu.ph emails (students)
-            // UPDATE: Student ID setup is ONLY required for @my.cspc.edu.ph (students)
-            // @cspc.edu.ph = employees (no Student ID required)
-            // Other emails = visitors (no Student ID required)
-            
-            // ✅ CRITICAL FIX: Use SESSION email (source of truth) for validation
-            log_message('info', '🔍 [CRITICAL DEBUG] About to validate email: [' . ($userEmail ?? 'NULL_VALUE') . ']');
-            log_message('info', '🔍 [CRITICAL DEBUG] Email length: ' . (isset($userEmail) ? strlen($userEmail) : 'NULL'));
-            log_message('info', '🔍 [CRITICAL DEBUG] Last 16 chars: [' . (isset($userEmail) && strlen($userEmail) >= 16 ? substr($userEmail, -16) : 'TOO_SHORT') . ']');
-            
-            $isStudentEmail = $this->isStudentEmail($userEmail); // Use $userEmail from session, not $studentAuth['email']
-            $userType = $this->getUserType($userEmail); // Use $userEmail from session, not $studentAuth['email']
-            
-            log_message('info', 'Email check: ' . $userEmail . ' (source: ' . ($sessionEmail ? 'SESSION' : 'DATABASE') . ') -> Type: ' . $userType . ', Student email: ' . ($isStudentEmail ? 'YES' : 'NO'));
-            
-            // Student ID setup is ONLY required for @my.cspc.edu.ph emails (verified students)
-            if ($isStudentEmail && (!$studentProfile || empty($studentProfile['student_id_number']))) {
-                $setupRequired[] = 'student_id';
-            }
-            
-            log_message('info', 'Setup status check for student ' . $studentId . ' (Type: ' . $userType . '): ' . json_encode($setupRequired));
-            
-            return $this->response->setJSON([
-                'success' => true,
-                'setup_required' => $setupRequired,
-                'student_status' => [
-                    'has_password' => !empty($studentAuth['password']),
-                    'has_student_id' => $studentProfile && !empty($studentProfile['student_id_number']),
-                    'is_student_email' => $isStudentEmail,
-                    'user_type' => $userType,
-                    'profile_complete' => empty($setupRequired)
-                ]
-            ]);
-            
-        } catch (\Exception $e) {
-            log_message('error', 'Setup status check error: ' . $e->getMessage());
-            return $this->response->setJSON([
-                'success' => false,
-                'message' => 'Error checking setup status: ' . $e->getMessage()
-            ]);
+            session()->set('needs_student_id_setup', false);
+            return $this->response->setJSON(\App\Services\StudentIdSetup::status(
+                $auth, $this->studentProfileModel->findByStudentId($studentId)
+            ) + ['message' => 'You can continue. Present your school ID at the CSPC – Production and Auxiliary Services office.']);
+        } catch (\Throwable $e) {
+            log_message('error', 'Student ID office deferral failed: {error}', ['error' => $e->getMessage()]);
+            return $this->response->setStatusCode(500)->setJSON(['success' => false, 'message' => 'Your office choice could not be saved. Please try again.']);
         }
     }
 
@@ -280,425 +223,63 @@ class ProfileController extends BaseController
      */
     public function setupStudentId()
     {
-        // COMPREHENSIVE DEBUGGING - Log everything to writable/logs
-        log_message('info', '🚀 [STUDENT ID SETUP] === STARTING SETUP PROCESS ===');
-        log_message('info', '🚀 [STUDENT ID SETUP] Request method: ' . $this->request->getMethod());
-        log_message('info', '🚀 [STUDENT ID SETUP] Content-Type: ' . $this->request->getHeaderLine('Content-Type'));
-        log_message('info', '🚀 [STUDENT ID SETUP] Request URI: ' . $this->request->getUri());
-        
+        $studentId = session()->get('student_id');
+        if (!$studentId) {
+            return $this->response->setStatusCode(401)->setJSON(['success' => false, 'message' => 'Please sign in again.']);
+        }
+        $imagePath = null;
         try {
-            $studentId = session()->get('student_id');
-            log_message('info', '🔍 [STUDENT ID SETUP] Session student_id: ' . ($studentId ?: 'NULL'));
-            
-            if (!$studentId) {
-                log_message('error', '❌ [STUDENT ID SETUP] No student_id in session - unauthorized');
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Unauthorized'
-                ]);
+            $auth = $this->studentAuthModel->find($studentId);
+            if (!$auth || !$this->isStudentEmail($auth['email'])) {
+                return $this->response->setStatusCode(403)->setJSON(['success' => false, 'message' => 'School ID submission is for CSPC student accounts.']);
             }
-            
-            $studentAuth = $this->studentAuthModel->find($studentId);
-            $studentProfile = $this->studentProfileModel->findByStudentId($studentId);
-            
-            // ✅ DEBUG: Comprehensive email validation debugging
-            // CRITICAL FIX: Use SESSION email as source of truth (set during login)
-            $sessionEmail = session()->get('student_email');
-            $dbEmail = $studentAuth['email'];
-            
-            log_message('info', '🔍 [STUDENT ID SETUP] === EMAIL SOURCE COMPARISON ===');
-            log_message('info', '🔍 [STUDENT ID SETUP] Session email: [' . ($sessionEmail ?: 'NULL') . ']');
-            log_message('info', '🔍 [STUDENT ID SETUP] Database email: [' . $dbEmail . ']');
-            log_message('info', '🔍 [STUDENT ID SETUP] Emails match: ' . ($sessionEmail === $dbEmail ? 'YES' : 'NO'));
-            
-            // Use session email (source of truth from login)
-            $userEmail = $sessionEmail ?: $dbEmail;
-            $isStudent = $this->isStudentEmail($userEmail);
-            
-            log_message('info', '🔍 [STUDENT ID SETUP] === EMAIL VALIDATION DEBUG ===');
-            log_message('info', '🔍 [STUDENT ID SETUP] Email being validated: [' . $userEmail . ']');
-            log_message('info', '🔍 [STUDENT ID SETUP] Email source: ' . ($sessionEmail ? 'SESSION' : 'DATABASE'));
-            log_message('info', '🔍 [STUDENT ID SETUP] Email length: ' . strlen($userEmail));
-            log_message('info', '🔍 [STUDENT ID SETUP] Trimmed & lowercase: [' . strtolower(trim($userEmail)) . ']');
-            log_message('info', '🔍 [STUDENT ID SETUP] Last 17 chars: [' . substr(strtolower(trim($userEmail)), -17) . ']');
-            log_message('info', '🔍 [STUDENT ID SETUP] Expected: [@my.cspc.edu.ph]');
-            log_message('info', '🔍 [STUDENT ID SETUP] isStudentEmail() result: ' . ($isStudent ? 'TRUE' : 'FALSE'));
-            
-            // Only @my.cspc.edu.ph emails should be able to set up Student ID
-            if (!$isStudent) {
-                log_message('error', '❌ [STUDENT ID SETUP] Email validation FAILED - blocking setup');
-                log_message('error', '❌ [STUDENT ID SETUP] This should NEVER happen for jaabonita@my.cspc.edu.ph!');
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Student ID setup is not required for your account type. Only CSPC students (@my.cspc.edu.ph) need to verify their Student ID.',
-                    'debug' => [
-                        'email' => $userEmail,
-                        'email_length' => strlen($userEmail),
-                        'last_17_chars' => substr(strtolower(trim($userEmail)), -17),
-                        'expected' => '@my.cspc.edu.ph',
-                        'is_student_email' => $isStudent
-                    ]
-                ]);
+            $profile = $this->studentProfileModel->findByStudentId($studentId);
+            if (!empty($profile['student_id_number']) && !empty($profile['student_id_card_image'])) {
+                return $this->response->setStatusCode(409)->setJSON(['success' => false, 'message' => 'Your ID is already submitted. Contact the office for changes.']);
             }
-            
-            log_message('info', '✅ [STUDENT ID SETUP] CSPC student email verified: ' . $userEmail);
-            
-            // Allow student ID setup if:
-            // 1. No student ID exists, OR
-            // 2. Student ID exists but no image has been uploaded yet
-            $hasStudentId = $studentProfile && !empty($studentProfile['student_id_number']);
-            $hasImage = $studentProfile && !empty($studentProfile['student_id_card_image']);
-            
-            log_message('info', '🔍 [STUDENT ID SETUP] Guard clause check:');
-            log_message('info', '🔍 [STUDENT ID SETUP] - Has student ID: ' . ($hasStudentId ? 'YES' : 'NO'));
-            log_message('info', '🔍 [STUDENT ID SETUP] - Has image: ' . ($hasImage ? 'YES' : 'NO'));
-            log_message('info', '🔍 [STUDENT ID SETUP] - Should block: ' . ($hasStudentId && $hasImage ? 'YES' : 'NO'));
-            
-            if ($hasStudentId && $hasImage) {
-                log_message('info', '❌ [STUDENT ID SETUP] Setup already complete - blocking');
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Student ID setup is already complete with uploaded image.'
-                ]);
+            $multipart = str_contains($this->request->getHeaderLine('Content-Type'), 'multipart/form-data');
+            $data = $multipart ? $this->request->getPost() : $this->request->getJSON(true);
+            $number = trim((string) ($data['student_id_number'] ?? ''));
+            if (!preg_match('/^[0-9]{9}$/D', $number)) {
+                return $this->response->setStatusCode(422)->setJSON(['success' => false, 'message' => 'Enter the nine-digit student number printed beside SN on your CSPC ID.']);
             }
-            
-            log_message('info', '✅ [STUDENT ID SETUP] Guard clause passed - proceeding with setup');
-            
-            // Check if it's a multipart form (with image) or JSON
-            $isMultipart = strpos($this->request->getHeaderLine('Content-Type'), 'multipart/form-data') !== false;
-            log_message('info', '📝 [STUDENT ID SETUP] Request type: ' . ($isMultipart ? 'MULTIPART' : 'JSON'));
-            
-            // Get student ID number from form or use existing one
-            if ($isMultipart) {
-                log_message('info', '📝 [STUDENT ID SETUP] Processing multipart form data');
-                // Handle file upload
-                $studentIdNumber = $this->request->getPost('student_id_number');
-                $studentName = $this->request->getPost('student_name');
-                $verificationMethod = $this->request->getPost('verification_method') ?? 'manual';
-                $tempFileName = $this->request->getPost('temp_file');
-                
-                log_message('info', '📝 [STUDENT ID SETUP] POST data:');
-                log_message('info', '📝 [STUDENT ID SETUP] - student_id_number: ' . ($studentIdNumber ?: 'NULL'));
-                log_message('info', '📝 [STUDENT ID SETUP] - student_name: ' . ($studentName ?: 'NULL'));
-                log_message('info', '📝 [STUDENT ID SETUP] - verification_method: ' . $verificationMethod);
-                log_message('info', '📝 [STUDENT ID SETUP] - temp_file: ' . ($tempFileName ?: 'NULL'));
-                
-                // Debug: Log all POST data
-                $allPostData = $this->request->getPost();
-                log_message('info', '📝 [STUDENT ID SETUP] All POST data: ' . json_encode($allPostData));
-                
-                // If no student_id_number in form but profile exists, use existing one
-                if (empty($studentIdNumber) && $studentProfile && !empty($studentProfile['student_id_number'])) {
-                    $studentIdNumber = $studentProfile['student_id_number'];
-                    log_message('info', '🔄 [STUDENT ID SETUP] Using existing student_id_number from profile: ' . $studentIdNumber);
-                }
-            } else {
-                log_message('info', '📝 [STUDENT ID SETUP] Processing JSON request');
-                // Handle JSON request
-                $rawBody = $this->request->getBody();
-                log_message('info', '📝 [STUDENT ID SETUP] Raw request body: ' . $rawBody);
-                
-                $data = json_decode($rawBody, true);
-                if (json_last_error() !== JSON_ERROR_NONE) {
-                    log_message('error', '❌ [STUDENT ID SETUP] JSON decode error: ' . json_last_error_msg());
-                }
-                
-                $studentIdNumber = $data['student_id_number'] ?? null;
-                $studentName = $data['student_name'] ?? null;
-                $verificationMethod = $data['verification_method'] ?? 'manual';
-                
-                log_message('info', '📝 [STUDENT ID SETUP] JSON data:');
-                log_message('info', '📝 [STUDENT ID SETUP] - student_id_number: ' . ($studentIdNumber ?: 'NULL'));
-                log_message('info', '📝 [STUDENT ID SETUP] - student_name: ' . ($studentName ?: 'NULL'));
-                log_message('info', '📝 [STUDENT ID SETUP] - verification_method: ' . $verificationMethod);
-                
-                // If no student_id_number in JSON but profile exists, use existing one
-                if (empty($studentIdNumber) && $studentProfile && !empty($studentProfile['student_id_number'])) {
-                    $studentIdNumber = $studentProfile['student_id_number'];
-                    log_message('info', '🔄 [STUDENT ID SETUP] Using existing student_id_number from profile: ' . $studentIdNumber);
-                }
+            $existing = $this->studentProfileModel->findByStudentIdNumber($number);
+            if ($existing && (int) $existing['student_id'] !== (int) $studentId) {
+                return $this->response->setStatusCode(409)->setJSON(['success' => false, 'is_duplicate' => true, 'message' => 'This student number is already registered. You can choose the office option for assistance.']);
             }
-            
-            if (empty($studentIdNumber)) {
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Student ID Number is required.'
-                ]);
-            }
-            
-            // Alphanumeric validation (3-50 characters)
-            if (!preg_match('/^[A-Za-z0-9]{3,50}$/', $studentIdNumber)) {
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Student ID must be alphanumeric (3-50 characters).'
-                ]);
-            }
-            
-            // Check for duplicate student ID (skip if we're updating the same student's profile)
-            $existingStudent = $this->studentProfileModel->findByStudentIdNumber($studentIdNumber);
-            if ($existingStudent && (!$studentProfile || $existingStudent['student_id'] !== $studentId)) {
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'This Student ID is already registered in the system. Please visit the PAXS office to resolve this issue.',
-                    'is_duplicate' => true
-                ]);
-            }
-            
-            // Handle student ID card image upload
-            $studentIdCardPath = null;
-            log_message('info', '📷 [STUDENT ID SETUP] === IMAGE PROCESSING START ===');
-            
-            if ($isMultipart) {
-                log_message('info', '📷 [STUDENT ID SETUP] Processing multipart image upload for student ID: ' . $studentId);
-                
-                // Check if there's a temp file from OCR processing
-                $tempFileName = $this->request->getPost('temp_file');
-                log_message('info', '📷 [STUDENT ID SETUP] Temp file reference from POST: ' . ($tempFileName ?: 'NULL'));
-                
-                if ($tempFileName) {
-                    // Move temp file to permanent storage
-                    $tempFilePath = WRITEPATH . 'uploads/temp/ocr/' . $tempFileName;
-                    log_message('info', '📷 [STUDENT ID SETUP] Looking for temp file at: ' . $tempFilePath);
-                    log_message('info', '📷 [STUDENT ID SETUP] Temp file exists: ' . (file_exists($tempFilePath) ? 'YES' : 'NO'));
-                    
-                    if (file_exists($tempFilePath)) {
-                        log_message('info', '📷 [STUDENT ID SETUP] Temp file found - processing permanent move');
-                        
-                        // Create permanent upload directory in public folder
-                        $uploadDir = FCPATH . 'uploads/student_id_cards/';
-                        if (!is_dir($uploadDir)) {
-                            mkdir($uploadDir, 0755, true);
-                            log_message('info', '📷 [STUDENT ID SETUP] Created upload directory: ' . $uploadDir);
-                        } else {
-                            log_message('info', '📷 [STUDENT ID SETUP] Upload directory already exists: ' . $uploadDir);
-                        }
-                        
-                        // Generate permanent filename
-                        $permanentName = 'student_id_' . $studentId . '_' . time() . '.' . pathinfo($tempFileName, PATHINFO_EXTENSION);
-                        $permanentPath = $uploadDir . $permanentName;
-                        
-                        log_message('info', '📷 [STUDENT ID SETUP] Attempting to move:');
-                        log_message('info', '📷 [STUDENT ID SETUP] FROM: ' . $tempFilePath);
-                        log_message('info', '📷 [STUDENT ID SETUP] TO: ' . $permanentPath);
-                        
-                        // Check temp file size before move
-                        $tempFileSize = filesize($tempFilePath);
-                        log_message('info', '📷 [STUDENT ID SETUP] Temp file size: ' . $tempFileSize . ' bytes');
-                        
-                        // Move from temp to permanent location
-                        if (rename($tempFilePath, $permanentPath)) {
-                            $studentIdCardPath = 'student_id_cards/' . $permanentName;
-                            $finalFileSize = filesize($permanentPath);
-                            log_message('info', '✅ [STUDENT ID SETUP] SUCCESS: File moved to permanent storage');
-                            log_message('info', '✅ [STUDENT ID SETUP] Final path: ' . $studentIdCardPath);
-                            log_message('info', '✅ [STUDENT ID SETUP] Final file size: ' . $finalFileSize . ' bytes');
-                        } else {
-                            log_message('error', '❌ [STUDENT ID SETUP] FAILED: Could not move temp file to permanent storage');
-                            log_message('error', '❌ [STUDENT ID SETUP] Source exists: ' . (file_exists($tempFilePath) ? 'YES' : 'NO'));
-                            log_message('error', '❌ [STUDENT ID SETUP] Destination dir writable: ' . (is_writable($uploadDir) ? 'YES' : 'NO'));
-                            log_message('error', '❌ [STUDENT ID SETUP] Source readable: ' . (is_readable($tempFilePath) ? 'YES' : 'NO'));
-                        }
-                    } else {
-                        log_message('warning', '⚠️ [STUDENT ID SETUP] Temp file not found at expected location');
-                        log_message('warning', '⚠️ [STUDENT ID SETUP] Expected: ' . $tempFilePath);
-                        
-                        // List temp directory contents for debugging
-                        $tempDir = WRITEPATH . 'uploads/temp/ocr/';
-                        if (is_dir($tempDir)) {
-                            $tempFiles = scandir($tempDir);
-                            log_message('info', '📝 [STUDENT ID SETUP] Temp dir contents: ' . json_encode(array_filter($tempFiles, function($f) { return $f !== '.' && $f !== '..'; })));
-                        } else {
-                            log_message('warning', '⚠️ [STUDENT ID SETUP] Temp directory does not exist: ' . $tempDir);
-                        }
-                    }
-                } else {
-                    log_message('info', '📝 [STUDENT ID SETUP] No temp_file reference in POST data - checking direct upload');
-                }
-                
-                // Also handle direct file upload (fallback)
-                $file = $this->request->getFile('student_id_image');
-                log_message('info', '📷 [STUDENT ID SETUP] Direct file upload check:');
-                log_message('info', '📷 [STUDENT ID SETUP] - File object exists: ' . ($file ? 'YES' : 'NO'));
-                
-                if ($file) {
-                    log_message('info', '📷 [STUDENT ID SETUP] - File is valid: ' . ($file->isValid() ? 'YES' : 'NO'));
-                    log_message('info', '📷 [STUDENT ID SETUP] - File has moved: ' . ($file->hasMoved() ? 'YES' : 'NO'));
-                    log_message('info', '📷 [STUDENT ID SETUP] - File name: ' . $file->getName());
-                    log_message('info', '📷 [STUDENT ID SETUP] - File size: ' . $file->getSize() . ' bytes');
-                    log_message('info', '📷 [STUDENT ID SETUP] - File mime: ' . $file->getMimeType());
-                }
-                
-                if (!$studentIdCardPath && $file && $file->isValid() && !$file->hasMoved()) {
-                    log_message('info', '📷 [STUDENT ID SETUP] Processing direct file upload as fallback');
-                    
-                    // Validate file
-                    $validationRules = [
-                        'student_id_image' => [
-                            'uploaded[student_id_image]',
-                            'is_image[student_id_image]',
-                            'mime_in[student_id_image,image/jpg,image/jpeg,image/png]',
-                            'max_size[student_id_image,5120]' // 5MB max
-                        ]
-                    ];
-                    
-                    if (!$this->validate($validationRules)) {
-                        $errors = $this->validator->getErrors();
-                        log_message('error', '❌ [STUDENT ID SETUP] Direct file upload validation failed: ' . json_encode($errors));
-                        return $this->response->setJSON([
-                            'success' => false,
-                            'message' => 'Invalid student ID card image.',
-                            'errors' => $errors
-                        ]);
-                    }
-                    
-                    log_message('info', '✅ [STUDENT ID SETUP] Direct file upload validation passed');
-                    
-                    // Create upload directory if not exists in public folder
-                    $uploadDir = FCPATH . 'uploads/student_id_cards/';
-                    if (!is_dir($uploadDir)) {
-                        mkdir($uploadDir, 0755, true);
-                        log_message('info', '📷 [STUDENT ID SETUP] Created upload directory: ' . $uploadDir);
-                    }
-                    
-                    // Generate unique filename
-                    $newName = 'student_id_' . $studentId . '_' . time() . '.' . $file->getExtension();
-                    log_message('info', '📷 [STUDENT ID SETUP] Generated filename: ' . $newName);
-                    
-                    // Move file
-                    if ($file->move($uploadDir, $newName)) {
-                        $studentIdCardPath = 'student_id_cards/' . $newName;
-                        log_message('info', '✅ [STUDENT ID SETUP] Direct file upload successful: ' . $studentIdCardPath);
-                    } else {
-                        log_message('error', '❌ [STUDENT ID SETUP] Direct file upload failed');
-                        log_message('error', '❌ [STUDENT ID SETUP] Upload error: ' . $file->getErrorString());
-                    }
-                }
-            }
-            
-            log_message('info', '📷 [STUDENT ID SETUP] === IMAGE PROCESSING END ===');
-            log_message('info', '📷 [STUDENT ID SETUP] Final image path: ' . ($studentIdCardPath ?: 'NULL'));
-            
-            // Prepare profile data
-            log_message('info', '💾 [STUDENT ID SETUP] === DATABASE UPDATE START ===');
+            // OCR is an input aid. Never accept claimed verification or a client-supplied temp path.
+            $method = in_array($data['verification_method'] ?? '', ['ocr_upload', 'ocr_camera'], true) ? $data['verification_method'] : 'manual';
             $profileData = [
-                'student_id_number' => $studentIdNumber,
-                'student_id_verification_method' => $verificationMethod
+                'student_id_number' => $number,
+                'student_id_verification_method' => $method,
+                'student_id_office_pending_at' => null,
             ];
-            
-            log_message('info', '💾 [STUDENT ID SETUP] Base profile data: ' . json_encode($profileData));
-            
-            // Add student name if provided from OCR
-            if (!empty($studentName)) {
-                $profileData['name'] = $studentName;
-                log_message('info', '💾 [STUDENT ID SETUP] Added student name: ' . $studentName);
-            }
-            
-            // Add student ID card image path if uploaded
-            if ($studentIdCardPath) {
-                $profileData['student_id_card_image'] = $studentIdCardPath;
+            $file = $multipart ? $this->request->getFile('student_id_image') : null;
+            if ($file && $file->getError() !== UPLOAD_ERR_NO_FILE) {
+                if (!$this->validate(['student_id_image' => 'uploaded[student_id_image]|is_image[student_id_image]|mime_in[student_id_image,image/jpeg,image/png]|max_size[student_id_image,5120]'])) {
+                    return $this->response->setStatusCode(422)->setJSON(['success' => false, 'message' => 'Use a JPG or PNG school ID photo under 5 MB.']);
+                }
+                $directory = FCPATH . 'uploads/student_id_cards/';
+                if (!is_dir($directory)) mkdir($directory, 0755, true);
+                $filename = $file->getRandomName();
+                $file->move($directory, $filename);
+                $imagePath = $directory . $filename;
+                $profileData['student_id_card_image'] = 'student_id_cards/' . $filename;
                 $profileData['student_id_card_uploaded_at'] = date('Y-m-d H:i:s');
-                log_message('info', '✅ [STUDENT ID SETUP] Added image data to profile:');
-                log_message('info', '✅ [STUDENT ID SETUP] - student_id_card_image: ' . $studentIdCardPath);
-                log_message('info', '✅ [STUDENT ID SETUP] - student_id_card_uploaded_at: ' . $profileData['student_id_card_uploaded_at']);
-            } else {
-                log_message('warning', '⚠️ [STUDENT ID SETUP] No image path available - database will not have image reference');
             }
-            
-            log_message('info', '💾 [STUDENT ID SETUP] Final profile data for database: ' . json_encode($profileData));
-            
-            // Update or create profile
-            if ($studentProfile) {
-                log_message('info', '💾 [STUDENT ID SETUP] Updating existing profile ID: ' . $studentProfile['id']);
-                $updated = $this->studentProfileModel->update($studentProfile['id'], $profileData);
-                log_message('info', '💾 [STUDENT ID SETUP] Update result: ' . ($updated ? 'SUCCESS' : 'FAILED'));
-            } else {
-                log_message('info', '💾 [STUDENT ID SETUP] Creating new profile for student_id: ' . $studentId);
-                // Create new profile
-                $profileData['student_id'] = $studentId;
-                if (!isset($profileData['name'])) {
-                    $profileData['name'] = session()->get('student_name') ?: 'Student';
-                    log_message('info', '💾 [STUDENT ID SETUP] Added fallback name: ' . $profileData['name']);
-                }
-                log_message('info', '💾 [STUDENT ID SETUP] Complete profile data for creation: ' . json_encode($profileData));
-                $updated = $this->studentProfileModel->createProfile($studentId, $profileData);
-                log_message('info', '💾 [STUDENT ID SETUP] Creation result: ' . ($updated ? 'SUCCESS' : 'FAILED'));
-            }
-            
-            if ($updated) {
-                log_message('info', '✅ [STUDENT ID SETUP] === DATABASE UPDATE SUCCESS ===');
-                
-                // Clean up any remaining temp files for this student
-                $this->cleanupTempOCRFiles($studentId);
-                log_message('info', '🧹 [STUDENT ID SETUP] Cleaned up temp OCR files');
-                
-                // Update session data
-                $sessionData = [
-                    'student_id_number' => $studentIdNumber
-                ];
-                if (!empty($studentName)) {
-                    $sessionData['student_name'] = $studentName;
-                }
-                session()->set($sessionData);
-                log_message('info', '📋 [STUDENT ID SETUP] Updated session data: ' . json_encode($sessionData));
-                
-                // Final verification - check database
-                $updatedProfile = $this->studentProfileModel->findByStudentId($studentId);
-                if ($updatedProfile) {
-                    log_message('info', '🔍 [STUDENT ID SETUP] Database verification - profile after update:');
-                    log_message('info', '🔍 [STUDENT ID SETUP] - student_id_number: ' . ($updatedProfile['student_id_number'] ?? 'NULL'));
-                    log_message('info', '🔍 [STUDENT ID SETUP] - student_id_card_image: ' . ($updatedProfile['student_id_card_image'] ?? 'NULL'));
-                    log_message('info', '🔍 [STUDENT ID SETUP] - student_id_card_uploaded_at: ' . ($updatedProfile['student_id_card_uploaded_at'] ?? 'NULL'));
-                    log_message('info', '🔍 [STUDENT ID SETUP] - verification_method: ' . ($updatedProfile['student_id_verification_method'] ?? 'NULL'));
-                } else {
-                    log_message('error', '❌ [STUDENT ID SETUP] CRITICAL: Profile not found after supposed successful update!');
-                }
-                
-                log_message('info', '✅ [STUDENT ID SETUP] Student ID setup completed for student ID: ' . $studentId . ' (' . $verificationMethod . ')');
-                log_message('info', '✅ [STUDENT ID SETUP] Database updated with student_id_card_image: ' . ($studentIdCardPath ?: 'NULL'));
-                log_message('info', '✅ [STUDENT ID SETUP] student_id_card_uploaded_at: ' . ($profileData['student_id_card_uploaded_at'] ?? 'NOT SET'));
-                log_message('info', '✅ [STUDENT ID SETUP] === SETUP PROCESS COMPLETE - SUCCESS ===');
-                
-                return $this->response->setJSON([
-                    'success' => true,
-                    'message' => 'Student ID verified successfully! 🎉'
-                ]);
-            } else {
-                log_message('error', '❌ [STUDENT ID SETUP] === DATABASE UPDATE FAILED ===');
-                log_message('error', '❌ [STUDENT ID SETUP] Database operation returned false');
-                log_message('error', '❌ [STUDENT ID SETUP] Profile data that failed: ' . json_encode($profileData));
-                
-                // Remove uploaded file if database update failed
-                if ($studentIdCardPath) {
-                    $fullImagePath = WRITEPATH . 'uploads/' . $studentIdCardPath;
-                    if (file_exists($fullImagePath)) {
-                        @unlink($fullImagePath);
-                        log_message('info', '🧹 [STUDENT ID SETUP] Removed uploaded file due to database failure: ' . $fullImagePath);
-                    }
-                }
-                
-                log_message('error', '❌ [STUDENT ID SETUP] === SETUP PROCESS COMPLETE - FAILED ===');
-                
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Failed to setup Student ID. Please try again.'
-                ]);
-            }
-            
-        } catch (\Exception $e) {
-            log_message('error', '❌ [STUDENT ID SETUP] === EXCEPTION CAUGHT ===');
-            log_message('error', '❌ [STUDENT ID SETUP] Exception message: ' . $e->getMessage());
-            log_message('error', '❌ [STUDENT ID SETUP] Exception file: ' . $e->getFile());
-            log_message('error', '❌ [STUDENT ID SETUP] Exception line: ' . $e->getLine());
-            log_message('error', '❌ [STUDENT ID SETUP] Stack trace: ' . $e->getTraceAsString());
-            log_message('error', '❌ [STUDENT ID SETUP] === SETUP PROCESS COMPLETE - EXCEPTION ===');
-            
-            return $this->response->setJSON([
-                'success' => false,
-                'message' => 'Error setting up Student ID: ' . $e->getMessage()
-            ]);
+            $saved = $profile
+                ? $this->studentProfileModel->update($profile['id'], $profileData)
+                : $this->studentProfileModel->createProfile((int) $studentId, $profileData + ['name' => session()->get('student_name') ?: 'Student']);
+            if (!$saved) throw new \RuntimeException('ID submission was not saved.');
+            session()->set(['student_id_number' => $number, 'needs_student_id_setup' => false]);
+            return $this->response->setJSON(['success' => true, 'message' => 'Student ID details submitted. OCR does not verify enrollment or identity.']);
+        } catch (\Throwable $e) {
+            if ($imagePath && is_file($imagePath)) unlink($imagePath);
+            log_message('error', 'Student ID submission failed: {error}', ['error' => $e->getMessage()]);
+            return $this->response->setStatusCode(500)->setJSON(['success' => false, 'message' => 'Your ID details could not be saved. Please try again.']);
         }
     }
-    
+
     /**
      * Check if student ID number is available (not already taken)
      */
@@ -1259,6 +840,7 @@ class ProfileController extends BaseController
                 // Student ID card fields (ADDED)
                 'student_id_card_image' => $studentProfile['student_id_card_image'],
                 'student_id_card_uploaded_at' => $studentProfile['student_id_card_uploaded_at'],
+                'student_id_office_pending_at' => $studentProfile['student_id_office_pending_at'] ?? null,
                 'student_id_verification_method' => $studentProfile['student_id_verification_method']
             ]);
         } else {
@@ -1423,29 +1005,14 @@ class ProfileController extends BaseController
             $isCspcEmail = $this->isCspcEmail($studentAuth['email']);
             log_message('info', '[ProfileController] Email check: ' . $studentAuth['email'] . ' -> CSPC: ' . ($isCspcEmail ? 'YES' : 'NO'));
             
-            // Validate Student ID only for CSPC email users
-            if ($isCspcEmail) {
-                if (empty($json['student_id_number'])) {
-                    return $this->response->setJSON([
-                        'success' => false,
-                        'message' => 'Student ID Number is required for CSPC email addresses.'
-                    ]);
+            // Deferring an ID must not block edits to unrelated profile fields.
+            if ($isCspcEmail && !empty($json['student_id_number'])) {
+                if (!preg_match('/^[0-9]{9}$/D', $json['student_id_number'])) {
+                    return $this->response->setJSON(['success' => false, 'message' => 'Student ID must be exactly 9 digits.']);
                 }
-                
-                if (!preg_match('/^[0-9]{9}$/', $json['student_id_number'])) {
-                    return $this->response->setJSON([
-                        'success' => false,
-                        'message' => 'Student ID must be exactly 9 digits.'
-                    ]);
-                }
-                
-                // Check for duplicate student ID (excluding current user)
                 $existingStudent = $this->studentProfileModel->findByStudentIdNumber($json['student_id_number']);
-                if ($existingStudent && $existingStudent['student_id'] != $studentId) {
-                    return $this->response->setJSON([
-                        'success' => false,
-                        'message' => 'This Student ID is already registered by another user. Please contact PAXS office.'
-                    ]);
+                if ($existingStudent && (int) $existingStudent['student_id'] !== (int) $studentId) {
+                    return $this->response->setJSON(['success' => false, 'message' => 'This Student ID is already registered by another user. Please contact the office.']);
                 }
             }
 
@@ -1461,9 +1028,6 @@ class ProfileController extends BaseController
             // Only include student_id_number if provided (for CSPC users) or if user already has one
             if (!empty($json['student_id_number'])) {
                 $profileData['student_id_number'] = $json['student_id_number'];
-            } elseif ($isCspcEmail) {
-                // This case should not happen due to validation above, but just in case
-                $profileData['student_id_number'] = null;
             }
             
             // Handle date conversion from MM/DD/YYYY to Y-m-d

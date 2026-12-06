@@ -61,28 +61,14 @@ class StudentAuthFilter implements FilterInterface
             $studentId = $studentSession['id'] ?? null;
             
             if ($studentId) {
-                $studentModel = new \App\Models\StudentModel();
+                $studentModel = model(\App\Models\StudentModel::class);
                 $student = $studentModel->find($studentId);
                 
                 if ($student) {
-                    $setupRequired = [];
-                    
-                    // Check if password is missing
-                    if (empty($student['password'])) {
-                        $setupRequired[] = 'password';
-                    }
-                    
-                    // Student ID setup is ONLY required for @my.cspc.edu.ph emails (students)
-                    // @cspc.edu.ph = employees (no Student ID required)
-                    // Other emails = visitors (no Student ID required)
-                    $isStudentEmail = $this->isStudentEmail($student['email']);
+                    // Use the same persisted onboarding state as the setup API.
+                    $setupRequired = \App\Services\StudentIdSetup::status($student, $student)['setup_required'];
                     $userType = $this->getUserType($student['email']);
-                    log_message('info', 'AuthFilter email check: ' . $student['email'] . ' -> Type: ' . $userType);
-                    
-                    if ($isStudentEmail && empty($student['student_id_number'])) {
-                        $setupRequired[] = 'student_id';
-                    }
-                    
+
                     // If setup is required, redirect with setup parameters
                     if (!empty($setupRequired)) {
                         $setupParam = implode(',', $setupRequired);

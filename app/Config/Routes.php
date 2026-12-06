@@ -1364,6 +1364,7 @@ $routes->group('api/profile', ['namespace' => 'App\Controllers\Student', 'filter
     $routes->post('update', 'ProfileController::updateProfile');
     $routes->post('setup-password', 'ProfileController::setupPassword');
     $routes->post('setup-student-id', 'ProfileController::setupStudentId');
+    $routes->post('defer-student-id', 'ProfileController::deferStudentId');
     $routes->get('export', 'ProfileController::exportData');
     $routes->post('clear-activity', 'ProfileController::clearActivity');
     $routes->delete('delete', 'ProfileController::deleteAccount');

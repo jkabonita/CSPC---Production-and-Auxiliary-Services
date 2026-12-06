@@ -576,7 +576,7 @@ class Auth extends BaseController
             'has_password' => !empty($student['password']),
             'needs_password_setup' => empty($student['password']),
             // Student ID setup status (only required for @my.cspc.edu.ph emails)
-            'needs_student_id_setup' => empty($student['student_id_number']) && $this->isStudentEmail($student['email'])
+            'needs_student_id_setup' => empty($student['student_id_number']) && empty($student['student_id_office_pending_at']) && $this->isStudentEmail($student['email'])
         ];
         
         // Set student session using SessionManager
@@ -1307,7 +1307,7 @@ class Auth extends BaseController
             'has_password' => !empty($student['password']),
             'needs_password_setup' => empty($student['password']),
             // Student ID setup status (only required for @my.cspc.edu.ph emails)
-            'needs_student_id_setup' => empty($student['student_id_number']) && $this->isStudentEmail($student['email'])
+            'needs_student_id_setup' => empty($student['student_id_number']) && empty($student['student_id_office_pending_at']) && $this->isStudentEmail($student['email'])
         ];
         
         // Set student session using SessionManager
@@ -1385,7 +1385,7 @@ class Auth extends BaseController
             'has_password' => !empty($student['password']),
             'needs_password_setup' => empty($student['password']),
             // Student ID setup status (only required for @my.cspc.edu.ph emails)
-            'needs_student_id_setup' => empty($student['student_id_number']) && $this->isStudentEmail($student['email'])
+            'needs_student_id_setup' => empty($student['student_id_number']) && empty($student['student_id_office_pending_at']) && $this->isStudentEmail($student['email'])
         ];
         
         // Set student session using SessionManager
@@ -1720,7 +1720,7 @@ class Auth extends BaseController
                 'has_password' => !empty($student['password']),
                 'needs_password_setup' => empty($student['password']),
                 // Student ID setup status (only required for @my.cspc.edu.ph emails)
-                'needs_student_id_setup' => empty($student['student_id_number']) && $this->isStudentEmail($student['email'])
+                'needs_student_id_setup' => empty($student['student_id_number']) && empty($student['student_id_office_pending_at']) && $this->isStudentEmail($student['email'])
             ];
         
             // Set student session using SessionManager (this handles conflicts automatically)
@@ -1762,7 +1762,7 @@ class Auth extends BaseController
             // Student ID setup is ONLY required for @my.cspc.edu.ph emails (students)
             // @cspc.edu.ph = employees (no Student ID required)
             // Other emails = visitors (no Student ID required)
-            if (empty($student['student_id_number']) && $this->isStudentEmail($student['email'])) {
+            if (empty($student['student_id_number']) && empty($student['student_id_office_pending_at']) && $this->isStudentEmail($student['email'])) {
                 $setupRequired[] = 'student_id';
             }
             
