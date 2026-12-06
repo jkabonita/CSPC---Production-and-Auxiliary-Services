@@ -1,0 +1,10 @@
+{
+  "name": "paxs-student-assets",
+  "private": true,
+  "scripts": {
+    "build:student-css": "tailwindcss -c tailwind.student.config.cjs -i resources/css/student.css -o public/assets/css/student-utilities.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

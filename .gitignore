@@ -33,3 +33,6 @@ writable/profile_photos/*
 
 # Local nested checkout of this same repository
 /PRODAXSYS/CSPC---Production-and-Auxiliary-Services/
+
+# Local frontend build dependencies
+/node_modules/
