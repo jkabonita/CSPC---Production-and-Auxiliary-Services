@@ -36,6 +36,7 @@
         }
         
         .header {
+            position: relative;
             background: #0056b3;
             color: #fff;
             padding: 12px 15px;
@@ -228,6 +229,7 @@
         
         <!-- Header -->
         <div class="header">
+            <img src="data:image/png;base64,<?= base64_encode(file_get_contents(FCPATH . 'images/branding/paxs-icon-192.png')) ?>" alt="PAXS logo" width="40" height="40" style="position:absolute;left:15px;top:12px;width:40px;height:40px">
             <h1>PRODAXSYS - CSPC</h1>
             <p>Camarines Sur Polytechnic Colleges</p>
             <p>Production and Auxiliary Services</p>

@@ -168,7 +168,7 @@
         <!-- Compact Header -->
         <div class="compact-section">
             <div class="print-header gradient-header text-white compact-padding rounded text-center">
-                <i class="fas fa-university text-2xl"></i>
+                <img src="<?= base_url('images/branding/paxs-logo.png') ?>" alt="PAXS logo" width="40" height="40" style="display:block;width:40px;height:40px;object-fit:contain;margin:0 auto 4px">
                 <h1 class="header-text mb-1">PRODAXSYS - CSPC</h1>
                 <p class="small-text opacity-90 mb-2">Camarines Sur Polytechnic Colleges</p>
                 <div class="bg-white bg-opacity-20 rounded compact-padding">
