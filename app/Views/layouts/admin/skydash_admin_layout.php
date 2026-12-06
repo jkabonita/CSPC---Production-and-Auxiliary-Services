@@ -21,7 +21,7 @@
     </script>
     
     <!-- Favicon -->
-    <link rel="shortcut icon" href="<?= base_url('favicon.ico') ?>" />
+    <link rel="shortcut icon" href="<?= base_url('favicon.ico?v=paxs-20261207') ?>" />
     
     <!-- Core CSS - Simplified Structure -->
     <link rel="stylesheet" href="<?= base_url('assets/admin/skydash/vendors/feather/feather.css') ?>">
@@ -955,7 +955,7 @@
             <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
                 <a class="navbar-brand brand-logo me-5" href="<?= base_url('admin/dashboard') ?>">
                     <div class="d-flex align-items-center">
-                        <img src="https://iili.io/K2vC8c7.th.png" 
+                        <img src="<?= base_url("images/branding/paxs-logo.png") ?>" 
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" 
                              class="me-2" alt="ProdAXsys" style="height: 40px; width: auto; max-width: 120px; object-fit: contain;" />
                         <div class="d-none align-items-center justify-content-center bg-primary text-white rounded" style="height: 40px; width: 40px; font-weight: bold; font-size: 14px;">
@@ -966,7 +966,7 @@
                 </a>
                 <a class="navbar-brand brand-logo-mini" href="<?= base_url('admin/dashboard') ?>">
                     <div class="d-flex align-items-center">
-                        <img src="https://iili.io/K2vC8c7.th.png" 
+                        <img src="<?= base_url("images/branding/paxs-logo.png") ?>" 
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" 
                              alt="ProdAXsys" style="height: 30px; width: auto; object-fit: contain;" />
                         <div class="d-none align-items-center justify-content-center bg-primary text-white rounded" style="height: 30px; width: 30px; font-weight: bold; font-size: 12px;">
@@ -998,7 +998,7 @@
                     <!-- Profile Dropdown -->
                     <li class="nav-item nav-profile dropdown">
                         <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" id="profileDropdown">
-                            <img src="https://iili.io/K2vC8c7.th.png" alt="profile" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;" />
+                            <img src="<?= base_url("images/branding/paxs-logo.png") ?>" alt="profile" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;" />
                         </a>
                         <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
                             <div class="dropdown-header">

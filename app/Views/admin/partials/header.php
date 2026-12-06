@@ -9,7 +9,7 @@
 <aside id="sidebar" class="hs-overlay [--auto-close:lg] hs-overlay-open:translate-x-0 -translate-x-full transition-all duration-300 transform fixed top-0 start-0 bottom-0 z-[60] w-64 bg-white border-e border-gray-200 pt-7 pb-10 overflow-y-auto lg:block lg:translate-x-0 lg:end-auto lg:bottom-0">
     <div class="px-6">
         <a class="flex-none text-xl font-semibold text-gray-800" href="<?= base_url('admin/dashboard') ?>">
-            <img class="h-8 w-auto" src="<?= base_url('placeholder.png') ?>" alt="ProdAxsys Logo">
+            <img class="h-8 w-auto" src="<?= base_url('images/branding/paxs-logo.png') ?>" alt="PAXS logo">
         </a>
     </div>
 

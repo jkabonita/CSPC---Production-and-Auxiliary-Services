@@ -7,10 +7,10 @@
         </div>
         <div>
             <a class="navbar-brand brand-logo" href="<?= base_url('admin/dashboard') ?>">
-                <img src="<?= base_url('adminUI/assets/images/logo.svg') ?>" alt="ProdAxSys" class="admin-logo" />
+                <img src="<?= base_url('images/branding/paxs-logo.png') ?>" alt="PAXS logo" class="admin-logo" width="40" height="40" style="width:40px;height:40px;object-fit:contain" />
             </a>
             <a class="navbar-brand brand-logo-mini" href="<?= base_url('admin/dashboard') ?>">
-                <img src="<?= base_url('adminUI/assets/images/logo-mini.svg') ?>" alt="ProdAxSys" />
+                <img src="<?= base_url('images/branding/paxs-logo.png') ?>" alt="PAXS logo" width="32" height="32" style="width:32px;height:32px;object-fit:contain" />
             </a>
         </div>
     </div>

@@ -9,7 +9,7 @@
             </svg>
          </button>
         <a href="<?= base_url() ?>/admin/dashboard" class="flex ml-2 md:mr-24">
-          <img src="<?= base_url() ?>/assets/images/logo.svg" class="h-8 mr-3" alt="PRODAXSYS Logo" />
+          <img src="<?= base_url("images/branding/paxs-logo.png") ?>" class="h-8 mr-3" alt="PRODAXSYS Logo" />
           <span class="self-center text-xl font-semibold sm:text-2xl whitespace-nowrap dark:text-white">PRODAXSYS</span>
         </a>
         <form action="#" method="GET" class="hidden lg:block lg:pl-3.5">
