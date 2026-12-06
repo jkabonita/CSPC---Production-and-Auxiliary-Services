@@ -687,7 +687,7 @@ function renderProductsGrid(products) {
     
     let html = '';
     products.forEach(product => {
-        const fallbackImage = 'https://iili.io/K2vC8c7.th.png';
+        const fallbackImage = '<?= base_url("images/branding/paxs-logo.png") ?>';
         // Build the proper image URL using the uploads path
         let productImage = fallbackImage;
         if (product.image) {

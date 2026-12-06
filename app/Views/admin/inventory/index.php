@@ -2332,7 +2332,7 @@ function displayInventoryTable() {
                           '<span class="badge bg-success">In Stock</span>';
         
         // Use the proper image URL from server or fallback
-        const imageUrl = item.image_url || 'https://iili.io/K2vC8c7.th.png';
+        const imageUrl = item.image_url || '<?= base_url("images/branding/paxs-logo.png") ?>';
         
         // Escape single quotes in product name for onclick handlers
         const escapedName = (item.name || 'Unnamed Product').replace(/'/g, "\\'").replace(/"/g, '&quot;');
@@ -3693,8 +3693,8 @@ function loadProductImagesForView(product) {
             }
             
             if (allImages.length === 0) {
-                mainImage.src = 'https://iili.io/K2vC8c7.th.png';
-                mainImage.onerror = function() { this.src = 'https://iili.io/K2vC8c7.th.png'; };
+                mainImage.src = '<?= base_url("images/branding/paxs-logo.png") ?>';
+                mainImage.onerror = function() { this.src = '<?= base_url("images/branding/paxs-logo.png") ?>'; };
                 noImagesState.style.display = 'block';
                 thumbnailsSection.style.display = 'none';
                 return;
@@ -3702,7 +3702,7 @@ function loadProductImagesForView(product) {
             
             // Set main image with error handling
             mainImage.src = allImages[0];
-            mainImage.onerror = function() { this.src = 'https://iili.io/K2vC8c7.th.png'; };
+            mainImage.onerror = function() { this.src = '<?= base_url("images/branding/paxs-logo.png") ?>'; };
             
             // Show thumbnails
             noImagesState.style.display = 'none';
@@ -3739,7 +3739,7 @@ function setMainImage(imageUrl) {
     const mainImage = document.getElementById('view-main-image');
     if (mainImage) {
         mainImage.src = imageUrl;
-        mainImage.onerror = function() { this.src = 'https://iili.io/K2vC8c7.th.png'; };
+        mainImage.onerror = function() { this.src = '<?= base_url("images/branding/paxs-logo.png") ?>'; };
     }
 }
 
@@ -4383,9 +4383,9 @@ function openStockModal(productId, stockData = null) {
                 document.getElementById('stock-product-sku').textContent = product.sku ? `SKU: ${product.sku}` : 'SKU: -';
                 
                 // Set product image
-                const imageUrl = product.image ? `<?= base_url('product-image/') ?>${product.image}` : 'https://iili.io/K2vC8c7.th.png';
+                const imageUrl = product.image ? `<?= base_url('product-image/') ?>${product.image}` : '<?= base_url("images/branding/paxs-logo.png") ?>';
                 document.getElementById('stock-product-image').src = imageUrl;
-                document.getElementById('stock-product-image').onerror = function() { this.src = 'https://iili.io/K2vC8c7.th.png'; };
+                document.getElementById('stock-product-image').onerror = function() { this.src = '<?= base_url("images/branding/paxs-logo.png") ?>'; };
                 
                 // Check if product has variations
                 checkProductVariationsForStock(product.id, product.stock || 0);
@@ -4828,7 +4828,7 @@ function showModalAlert(type, message) {
 // Product Image Error Handling (matching your existing system)
 function handleImageError(img) {
     console.log('🖼️ [INVENTORY] Image error:', img.src);
-    img.src = 'https://iili.io/K2vC8c7.th.png';
+    img.src = '<?= base_url("images/branding/paxs-logo.png") ?>';
     img.onerror = null;
 }
 
@@ -6006,8 +6006,8 @@ window.clearVariationForm = clearVariationForm;
 
 // Image error handling
 window.handleImageError = function(img) {
-    if (img.src !== 'https://iili.io/K2vC8c7.th.png') {
-        img.src = 'https://iili.io/K2vC8c7.th.png';
+    if (img.src !== '<?= base_url("images/branding/paxs-logo.png") ?>') {
+        img.src = '<?= base_url("images/branding/paxs-logo.png") ?>';
     }
 };
 
