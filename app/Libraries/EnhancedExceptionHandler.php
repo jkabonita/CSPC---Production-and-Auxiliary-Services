@@ -3,19 +3,30 @@
 namespace App\Libraries;
 
 use CodeIgniter\Debug\ExceptionHandler;
+use CodeIgniter\Debug\ExceptionHandlerInterface;
+use CodeIgniter\HTTP\RequestInterface;
+use CodeIgniter\HTTP\ResponseInterface;
+use Config\Exceptions;
 use Throwable;
 
 /**
  * Enhanced Exception Handler for Better Terminal Logging
  * 
- * This handler extends CodeIgniter's default exception handler to provide:
+ * This handler delegates rendering to CodeIgniter's default handler and provides:
  * - Detailed terminal output for all exceptions
  * - Enhanced logging of hidden errors
  * - Stack trace logging for debugging
  * - Separation of concerns (terminal vs log file)
  */
-class EnhancedExceptionHandler extends ExceptionHandler
+class EnhancedExceptionHandler implements ExceptionHandlerInterface
 {
+    private ExceptionHandler $handler;
+
+    public function __construct(Exceptions $config)
+    {
+        $this->handler = new ExceptionHandler($config);
+    }
+
     /**
      * Handles uncaught exceptions with enhanced logging
      *
@@ -24,8 +35,10 @@ class EnhancedExceptionHandler extends ExceptionHandler
      */
     public function handle(
         Throwable $exception,
-        string $type = 'Exception',
-        string $level = 'error'
+        RequestInterface $request,
+        ResponseInterface $response,
+        int $statusCode,
+        int $exitCode,
     ): void {
         // Log detailed exception information to terminal
         $this->logToTerminal($exception);
@@ -33,8 +46,7 @@ class EnhancedExceptionHandler extends ExceptionHandler
         // Log to file with full details
         $this->logToFile($exception);
         
-        // Call parent handler for default behavior
-        parent::handle($exception, $type, $level);
+        $this->handler->handle($exception, $request, $response, $statusCode, $exitCode);
     }
     
     /**
@@ -88,7 +100,9 @@ class EnhancedExceptionHandler extends ExceptionHandler
         $output .= str_repeat('█', 80) . "\n\n";
         
         // Write to STDERR for terminal visibility
-        fwrite(STDERR, $output);
+        if (defined('STDERR') && is_resource(STDERR)) {
+            fwrite(STDERR, $output);
+        }
     }
     
     /**

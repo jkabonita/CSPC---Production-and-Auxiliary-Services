@@ -103,8 +103,8 @@ Events::on('pre_system', static function () {
     set_exception_handler(static function ($exception) {
         log_exception($exception);
         
-        // Let CodeIgniter handle the exception display
-        throw $exception;
+        // Delegate directly: rethrowing inside PHP's exception handler is fatal.
+        service('exceptions')->exceptionHandler($exception);
     });
     
     // Log PHP errors

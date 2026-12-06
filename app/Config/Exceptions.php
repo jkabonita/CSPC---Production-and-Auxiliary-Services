@@ -5,6 +5,7 @@ namespace Config;
 use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Debug\ExceptionHandler;
 use CodeIgniter\Debug\ExceptionHandlerInterface;
+use Throwable;
 
 /**
  * Setup how the exception handler works.
@@ -82,12 +83,20 @@ class Exceptions extends BaseConfig
      * --------------------------------------------------------------------------
      * Exception Handler
      * --------------------------------------------------------------------------
-     * This is the class that will handle exceptions.
-     * Using enhanced handler for better terminal logging in development.
-     *
-     * @var class-string<ExceptionHandlerInterface>
+     * Select the framework handler, with extra terminal logging in development.
      */
-    public $handler = ENVIRONMENT === 'development' 
-        ? \App\Libraries\EnhancedExceptionHandler::class 
-        : ExceptionHandler::class;
+    public function handler(int $statusCode, Throwable $exception): ExceptionHandlerInterface
+    {
+        $config = clone $this;
+
+        // With zend.exception_ignore_args enabled, PHP omits trace arguments.
+        // There is nothing to mask, and CI 4.6's masker assumes 'args' exists.
+        if (filter_var(ini_get('zend.exception_ignore_args'), FILTER_VALIDATE_BOOL)) {
+            $config->sensitiveDataInTrace = [];
+        }
+
+        return ENVIRONMENT === 'development'
+            ? new \App\Libraries\EnhancedExceptionHandler($config)
+            : new ExceptionHandler($config);
+    }
 }
