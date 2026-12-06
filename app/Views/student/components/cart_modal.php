@@ -580,15 +580,15 @@ class CartManager {
             const baseUrl = this.authConfig?.baseUrl || window.APP_CONFIG?.baseUrl || window.location.origin;
             image.src = `${baseUrl}/assets/images/products/${item.image}`;
         } else {
-            image.src = 'https://iili.io/K2vC8c7.th.png';
+            image.src = '<?= base_url("images/branding/paxs-logo.png") ?>';
         }
         
         image.alt = item.name;
         image.onerror = function() {
             console.log('🖼️ [CART-MODAL] Image error for:', this.src);
             // Fallback to the consistent placeholder
-            if (this.src !== 'https://iili.io/K2vC8c7.th.png') {
-                this.src = 'https://iili.io/K2vC8c7.th.png';
+            if (this.src !== '<?= base_url("images/branding/paxs-logo.png") ?>') {
+                this.src = '<?= base_url("images/branding/paxs-logo.png") ?>';
             }
             this.onerror = null; // Prevent infinite loop
         };
@@ -2020,8 +2020,8 @@ window.handleCartImageError = function(img) {
     console.log('🖼️ [CART-MODAL] Image error handler called for:', img.src);
     
     // Use the consistent placeholder from ProductImage helper
-    if (img.src !== 'https://iili.io/K2vC8c7.th.png') {
-        img.src = 'https://iili.io/K2vC8c7.th.png';
+    if (img.src !== '<?= base_url("images/branding/paxs-logo.png") ?>') {
+        img.src = '<?= base_url("images/branding/paxs-logo.png") ?>';
     }
     
     img.onerror = null; // Prevent infinite loop

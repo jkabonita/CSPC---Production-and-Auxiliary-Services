@@ -374,10 +374,10 @@ function populateVariationModal(product, variations) {
         }
         productImageEl.onerror = function() {
             console.warn('📷 [VARIATIONS] Image failed to load, using placeholder');
-            this.src = 'https://iili.io/K2vC8c7.th.png';
+            this.src = '<?= base_url("images/branding/paxs-logo.png") ?>';
         };
     } else {
-        productImageEl.src = 'https://iili.io/K2vC8c7.th.png';
+        productImageEl.src = '<?= base_url("images/branding/paxs-logo.png") ?>';
     }
     console.log('📷 [VARIATIONS] Product image set to:', productImageEl.src);
     
