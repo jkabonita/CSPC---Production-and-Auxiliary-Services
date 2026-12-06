@@ -37,7 +37,7 @@ class IDCameraCapture {
                     
                     <!-- ID Border Guide Overlay (85.6mm × 53.98mm ratio = 1.586:1) -->
                     <div class="absolute inset-0 flex items-center justify-center pointer-events-none p-8">
-                        <div class="border-4 border-green-500 rounded-lg shadow-2xl" style="width: 90%; max-width: 500px; aspect-ratio: 1.586; background: rgba(255,255,255,0.05);">
+                        <div id="id-guide-frame" class="border-4 border-green-500 rounded-lg shadow-2xl" style="width: 90%; max-width: 500px; aspect-ratio: 1.586; background: rgba(255,255,255,0.05);">
                             <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black bg-opacity-75 text-white px-4 py-1 rounded-full text-sm whitespace-nowrap">
                                 <i class="fas fa-id-card mr-2"></i>Fit your Driver's License inside the frame
                             </div>
@@ -171,14 +171,8 @@ class IDCameraCapture {
 
     capturePhoto() {
         const video = document.getElementById('camera-video');
-        const canvas = document.createElement('canvas');
-        
-        // Set canvas size to match video
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-        
-        const context = canvas.getContext('2d');
-        context.drawImage(video, 0, 0);
+        const canvas = DocumentCameraCrop.capture(video, document.getElementById('id-guide-frame'));
+        if (!canvas) return;
 
         // Show flash effect
         const flash = document.getElementById('capture-flash');

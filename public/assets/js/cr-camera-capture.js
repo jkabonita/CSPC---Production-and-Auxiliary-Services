@@ -128,6 +128,7 @@ class CRCameraCapture {
         `;
 
         document.body.appendChild(modal);
+        this.setOrientation(this.orientation);
 
         // Initialize camera
         try {
@@ -145,6 +146,13 @@ class CRCameraCapture {
         const cornerGuides = document.getElementById('cr-corner-guides');
         const landscapeBtn = document.getElementById('cr-orientation-landscape');
         const portraitBtn = document.getElementById('cr-orientation-portrait');
+        const video = document.getElementById('cr-camera-video');
+        const ratio = orientation === 'landscape' ? 1.414 : 0.707;
+        const width = Math.min(550, video.clientWidth * 0.85, video.clientHeight * 0.82 * ratio);
+        for (const guide of [guideFrame, cornerGuides]) {
+            guide.style.width = width + 'px';
+            guide.style.height = width / ratio + 'px';
+        }
 
         if (orientation === 'landscape') {
             // Landscape: wider than tall (A4/Letter ratio)
@@ -247,14 +255,8 @@ class CRCameraCapture {
 
     capturePhoto() {
         const video = document.getElementById('cr-camera-video');
-        const canvas = document.createElement('canvas');
-        
-        // Set canvas size to match video for high quality
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-        
-        const context = canvas.getContext('2d');
-        context.drawImage(video, 0, 0);
+        const canvas = DocumentCameraCrop.capture(video, document.getElementById('cr-guide-frame'));
+        if (!canvas) return;
 
         // Show flash effect
         const flash = document.getElementById('cr-capture-flash');

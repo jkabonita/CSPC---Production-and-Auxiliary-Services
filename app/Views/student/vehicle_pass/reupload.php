@@ -1744,6 +1744,7 @@ processIDScanFile = async function(file) {
 </script>
 
 <!-- ID Camera Capture Script -->
+<script src="<?= base_url('assets/js/document-camera-crop.js') ?>"></script>
 <script src="<?= base_url('assets/js/id-camera-capture.js') ?>"></script>
 
 <!-- CR Camera Capture Script -->
