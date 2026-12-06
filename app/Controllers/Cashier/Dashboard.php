@@ -57,6 +57,7 @@ class Dashboard extends BaseController
             'cashier' => $this->getCashierInfo(),
             'stats' => $this->getAllTransactionStats(),
             'transactions' => $this->getAllProductTransactions($status, $date, $search),
+            'vehiclePasses' => $this->getAllVehiclePasses($status === 'awaiting_or' ? 'pending' : $status, $date, $search, 50),
             'currentType' => $type,
             'currentStatus' => $status,
             'currentDate' => $date,
@@ -203,7 +204,8 @@ class Dashboard extends BaseController
             'title' => 'Payment Status Monitoring',
             'cashier' => $this->getCashierInfo(),
             'orders' => $this->getOrdersByPaymentStatus($status, $search),
-            'currentStatus' => $status
+            'currentStatus' => $status,
+            'currentSearch' => $search
         ];
 
         return view('cashier/payment_status/index', $data);
@@ -494,6 +496,7 @@ class Dashboard extends BaseController
                 o.order_number,
                 o.total_amount,
                 o.status,
+                o.or_number,
                 o.created_at,
                 o.payment_method,
                 sa.id as student_id,
@@ -536,6 +539,7 @@ class Dashboard extends BaseController
                 o.order_number,
                 o.total_amount,
                 o.status,
+                o.or_number,
                 o.created_at,
                 o.payment_method,
                 sa.id as student_id,
@@ -1210,16 +1214,17 @@ class Dashboard extends BaseController
             sp.name as student_name,
             sp.student_id_number as cspc_id,
             sa.email as student_email,
-            GROUP_CONCAT(CONCAT(oi.quantity, "x ", p.name) SEPARATOR ", ") as products
-        ');
-        $builder->join('order_items oi', 'oi.order_id = o.id', 'left');
-        $builder->join('products p', 'p.id = oi.product_id', 'left');
+            (SELECT GROUP_CONCAT(CONCAT(oi.quantity, "x ", p.name) SEPARATOR ", ")
+             FROM order_items oi
+             LEFT JOIN products p ON p.id = oi.product_id
+             WHERE oi.order_id = o.id) as products
+        ', false);
         $builder->join('student_profiles sp', 'sp.student_id = o.student_id', 'left');
         $builder->join('students_auth sa', 'sa.id = o.student_id', 'left');
         
         // Only get orders that have been scanned but don't have OR number yet
         $builder->where('o.qr_scanned', 1);
-        $builder->where('o.or_number IS NULL');
+        $builder->groupStart()->where('o.or_number IS NULL')->orWhere('o.or_number', '')->groupEnd();
         $builder->whereIn('o.status', ['ready', 'awaiting_or']);
         
         if (!empty($search)) {
@@ -1230,7 +1235,6 @@ class Dashboard extends BaseController
             $builder->groupEnd();
         }
         
-        $builder->groupBy('o.id');
         $builder->orderBy('o.qr_scanned_at', 'DESC');
         
         return $builder->get()->getResultArray();
@@ -1271,13 +1275,13 @@ class Dashboard extends BaseController
         // Only get vehicle passes that are approved and have sticker assigned but don't have OR number yet
         $builder->where('vp.status', 'approved');
         $builder->where('vp.approval_stage', 'sticker_assigned'); // Sticker assigned by admin, awaiting payment
-        $builder->where('vp.or_number IS NULL');
+        $builder->groupStart()->where('vp.or_number IS NULL')->orWhere('vp.or_number', '')->groupEnd();
         
         if (!empty($search)) {
             $builder->groupStart();
             $builder->like('vp.application_number', $search);
-            $builder->like('sp.name', $search);
-            $builder->like('vp.plate_number', $search);
+            $builder->orLike('sp.name', $search);
+            $builder->orLike('vp.plate_number', $search);
             $builder->groupEnd();
         }
         
@@ -1995,9 +1999,9 @@ class Dashboard extends BaseController
 
         if ($status !== 'all') {
             if ($status === 'paid') {
-                $whereClause .= " AND vp.or_number IS NOT NULL";
+                $whereClause .= " AND vp.or_number IS NOT NULL AND vp.or_number <> ''";
             } elseif ($status === 'pending') {
-                $whereClause .= " AND vp.or_number IS NULL AND vp.status = 'approved'";
+                $whereClause .= " AND (vp.or_number IS NULL OR vp.or_number = '') AND vp.status = 'approved'";
             } else {
                 $whereClause .= " AND vp.status = ?";
                 $params[] = $status;
