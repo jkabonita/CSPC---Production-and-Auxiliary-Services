@@ -393,7 +393,7 @@ helper('ProductImage');
                                      alt="<?= esc($product['name']) ?>"
                                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                      loading="lazy"
-                                     onerror="this.src='https://iili.io/K2vC8c7.th.png'">
+                                     onerror="this.src='<?= base_url("images/branding/paxs-logo.png") ?>'">
                                 
                                 <!-- Stock Indicator -->
                                 <?php if ($product['stock'] <= 0): ?>
@@ -655,7 +655,7 @@ window.clearAllFilters = clearAllFilters;
 // Product Image Error Handling
 function handleImageError(img) {
     console.log('🖼️ [PRODUCTS] Image error:', img.src);
-    img.src = 'https://iili.io/K2vC8c7.th.png';
+    img.src = '<?= base_url("images/branding/paxs-logo.png") ?>';
     img.onerror = null;
 }
 window.handleImageError = handleImageError;

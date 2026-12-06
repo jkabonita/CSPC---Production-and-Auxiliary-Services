@@ -1231,7 +1231,7 @@ const ImageGallery = {
     
     handleThumbnailError(img) {
         console.log('🖼️ [IMAGE-GALLERY] Thumbnail error:', img.src);
-        img.src = 'https://iili.io/K2vC8c7.th.png';
+        img.src = '<?= base_url("images/branding/paxs-logo.png") ?>';
         img.onerror = null;
     },
     
@@ -1279,7 +1279,7 @@ if (typeof selectedVariations !== 'undefined' && selectedVariations._availableSt
 // Product Image Error Handling
 function handleImageError(img) {
     console.log('🖼️ [PRODUCT-DETAIL] Image error:', img.src);
-    img.src = 'https://iili.io/K2vC8c7.th.png';
+    img.src = '<?= base_url("images/branding/paxs-logo.png") ?>';
     img.onerror = null;
 }
 
