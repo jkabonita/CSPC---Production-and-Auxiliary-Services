@@ -32,6 +32,12 @@ class StudentDashboardPreviewBoot extends \CodeIgniter\Boot
 }
 StudentDashboardPreviewBoot::initialize($paths);
 config('App')->baseURL = 'http://127.0.0.1:8099/';
+// Deterministic CSRF fields for rendering only; no real session is created.
+\Config\Services::injectMock('security', new class {
+    public function getHash(): string { return 'preview-only-token'; }
+    public function getTokenName(): string { return 'csrf_preview'; }
+    public function getHeaderName(): string { return 'X-CSRF-TOKEN'; }
+});
 // Supply view data in memory. Do not create authenticated cookies or DB sessions.
 \Config\Services::injectMock('session', new class {
     private array $data = [];
@@ -43,6 +49,14 @@ config('App')->baseURL = 'http://127.0.0.1:8099/';
     public function has(string $key): bool { return isset($this->data[$key]); }
     public function getFlashdata(?string $key = null): mixed { return null; }
 });
+function previewRender(string $view, array $data): void {
+    $html = view($view, $data);
+    if (isset($_GET['mock'])) {
+        $mock = file_get_contents(__DIR__ . '/student_portal_mock.js');
+        $html = str_replace('<head>', '<head><script>' . $mock . '</script>', $html);
+    }
+    echo $html;
+}
 $state = $_GET['state'] ?? 'populated';
 $name = $state === 'escaping' ? '<img src=x onerror=alert(1)> Student' : 'Alex Student';
 session()->set([
@@ -52,6 +66,14 @@ session()->set([
     'student_email' => 'preview@example.test',
     'cart_count' => 3,
 ]);
+
+if (($_GET['page'] ?? '') === 'messages') {
+    previewRender('student/messages/index', ['messages' => $state === 'empty' ? [] : [
+        ['id' => 1, 'sender_type' => 'student', 'message' => 'Hello! Can I check on my campus shirt order?', 'created_at' => '2026-12-07 09:00:00'],
+        ['id' => 2, 'sender_type' => 'admin', 'message' => 'Hi Alex! Please share your order number and we will check it for you.', 'created_at' => '2026-12-07 09:01:00'],
+    ]]);
+    return;
+}
 
 $products = [];
 foreach (['CSPC Campus Shirt', 'Student Notebook', 'Campus Tote Bag', 'University Lanyard', 'CSPC Polo Shirt', 'Campus Essentials Kit'] as $i => $label) {
@@ -64,7 +86,7 @@ foreach (['CSPC Campus Shirt', 'Student Notebook', 'Campus Tote Bag', 'Universit
         'image' => null,
     ];
 }
-echo view('student/dashboard/index', [
+previewRender('student/dashboard/index', [
     'student' => ['name' => $name],
     'featuredActive' => $state === 'empty' ? [] : $products,
     'featuredInactive' => $state === 'empty' ? [] : [array_merge($products[0], ['id' => 900010, 'name' => 'Campus Jacket', 'stock' => 0])],

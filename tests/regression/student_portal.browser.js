@@ -1,0 +1,85 @@
+// Run via agent-browser eval --stdin on the isolated preview /?mock=1.
+(async () => {
+    if (!window.__fixtureRequests) throw new Error('Use the isolated preview with ?mock=1.');
+    const checks = [], check = (ok, label) => { if (!ok) throw new Error(label); checks.push(label); };
+    const config = { ...window.APP_CONFIG }, fetch = window.fetch;
+    const response = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+    const tick = () => new Promise(resolve => setTimeout(resolve, 10));
+    try {
+        check(window.__fixtureRequests.filter(r => r.path === '/api/cart').length === 0, 'Cart does not request private data during startup');
+        check(window.__fixtureRequests.filter(r => r.path === '/api/messages/unread-count').length === 1, 'Desktop and mobile headers share one unread-count request');
+        check(document.querySelectorAll('script[src*="student-shell.js"]').length === 1 && !document.querySelector('script[src*="universal-modals.js"], script[src*="cart.js"], script[src*="cdn.tailwindcss.com"]'), 'Shared scripts load once and student utilities are precompiled');
+        const allIds = [...document.querySelectorAll('[id]')].map(el => el.id);
+        check(allIds.length === new Set(allIds).size, 'Shared page has no duplicate element IDs');
+        sessionStorage.setItem('student_id', '999'); sessionStorage.setItem('cart_count', '8');
+        window.APP_CONFIG.isStudent = window.APP_CONFIG.isAuthenticated = false;
+        let calls = 0; window.fetch = async () => { calls++; return response({ success: true }); };
+        window.toggleCartModal(); await tick();
+        check(calls === 0 && !document.getElementById('signin-required-message').classList.contains('hidden'), 'Stale browser storage cannot authorize cart requests');
+        check(!document.querySelector('.student-toast'), 'Guest cart opens without an error toast');
+        window.toggleCartModal(); Object.assign(window.APP_CONFIG, config);
+        window.fetch = async () => { calls++; await tick(); return response({ success: true, data: { cart_items: [], total: 0 } }); };
+        calls = 0; window.toggleCartModal(); await tick(); await tick();
+        check(calls === 1 && !document.getElementById('empty-cart-message').classList.contains('hidden'), 'Opening an authenticated cart loads exactly once');
+        window.toggleCartModal();
+        window.fetch = async () => response({ success: false, message: 'Please log in to view cart' }, 401);
+        window.toggleCartModal(); await tick();
+        check(!window.APP_CONFIG.isStudent && !document.querySelector('.student-toast') && !document.getElementById('signin-required-message').classList.contains('hidden'), 'Expired cart sessions show sign-in state without a failure toast');
+        check(!sessionStorage.getItem('student_id'), 'Expired authentication clears stale cart storage');
+        window.toggleCartModal(); Object.assign(window.APP_CONFIG, config);
+        window.fetch = async () => response({ success: false }, 503);
+        window.toggleCartModal(); await tick();
+        check(document.getElementById('cart-load-error') && document.getElementById('empty-cart-message').classList.contains('hidden'), 'Cart network failure offers retry instead of a false empty state');
+        window.fetch = async () => response({ success: true, data: { cart_items: [{ id: 21, product_id: 900000, name: 'Fixture shirt', price: 250, quantity: 2, stock: 10 }], total: 500 } });
+        document.querySelector('#cart-load-error button').click(); await tick();
+        check(window.cartManager.items.length === 1 && !document.querySelector('#cart-modal .border-t.border-stroke').classList.contains('hidden'), 'Cart retry restores items and checkout summary');
+        window.toggleCartModal();
+        const opener = [...document.querySelectorAll('.notification-btn')].find(el => el.getClientRects().length); opener.focus();
+        window.fetch = async () => response({ success: true, notifications: [], total_unread: 0 });
+        await window.openNotificationModal();
+        const notification = document.querySelector('#student-notifications .student-dialog');
+        check(notification.getBoundingClientRect().width > 270 && notification.getBoundingClientRect().width <= 560, 'Empty notification dialog keeps a usable bounded width');
+        check(document.getElementById('student-notifications').contains(document.activeElement) && document.body.style.overflow === 'hidden', 'Dialog focuses inside and locks background scrolling');
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        check(document.getElementById('student-notifications').classList.contains('hidden') && document.activeElement === opener && document.body.style.overflow !== 'hidden', 'Escape restores the trigger focus and page scrolling');
+        window.fetch = async () => response({ success: true, notifications: [{ id: 1, title: '<img src=x onerror=alert(1)>', message: '<script>bad</script>', is_read: 0, action_url: 'javascript:alert(1)' }], total_unread: 1 });
+        await window.openNotificationModal();
+        check(!notification.querySelector('img, script, a') && notification.textContent.includes('<img'), 'Notification content is text and unsafe action links are omitted');
+        const focusables = [...notification.querySelectorAll('button,a')].filter(el => el.getClientRects().length); focusables.at(-1).focus();
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }));
+        check(document.activeElement === focusables[0], 'Dialog keyboard focus wraps within the panel');
+        window.closeNotificationModal();
+        let resolve; window.fetch = () => new Promise(done => { resolve = done; });
+        const pending = window.openNotificationModal(); window.closeNotificationModal();
+        resolve(response({ success: true, notifications: [], total_unread: 0 })); await pending;
+        check(document.getElementById('student-notifications').classList.contains('hidden'), 'Late responses do not reopen a closed dialog');
+        window.fetch = async () => response({ success: true, pre_order_items: [], available_items: [], pre_orders_count: 0 });
+        await window.openPreOrdersModal();
+        check(document.querySelector('#student-preorders .student-dialog').getBoundingClientRect().width <= 560 && document.querySelector('#student-preorders a.student-action').pathname === '/student/products', 'Empty pre-orders have bounded sizing and a working browse link');
+        window.closePreOrdersModal();
+        let limit = '', variationCall;
+        const variation = window.openVariationModal;
+        window.openVariationModal = (...args) => { variationCall = args; };
+        window.fetch = async url => {
+            limit = String(url);
+            return response({ success: true, pre_order_items: [{ product_id: 11, product_name: 'Restocked shirt', price: 350 }], available_items: [{ product_id: 11 }], pre_orders_count: 21 });
+        };
+        try {
+            await window.openPreOrdersModal();
+            const more = document.querySelector('#student-preorders footer button');
+            check(more?.textContent === 'Load more', 'Long pre-order lists offer pagination within the dialog');
+            more.click(); await tick();
+            check(limit.includes('limit=40'), 'Loading more expands the list without navigating to a missing page');
+            document.querySelector('#student-preorders .student-preorder-actions button').click();
+            check(variationCall?.[0] === 11 && variationCall?.[1] === 'cart' && document.getElementById('student-preorders').classList.contains('hidden'), 'Restocked pre-orders select variations before adding to cart');
+        } finally { window.openVariationModal = variation; }
+        window.fetch = async () => response({ success: false }, 500);
+        await window.openPreOrdersModal();
+        check(document.querySelector('#student-preorders .student-dialog-body').textContent.includes('Try again'), 'Dialog failures include an inline retry action');
+        window.closePreOrdersModal();
+        window.StudentShell.badge('[data-notification-count], .preorder-count-badge', 0);
+        check([...document.querySelectorAll('[data-notification-count], .preorder-count-badge')].every(el => getComputedStyle(el).display === 'none'), 'Zero badges are hidden on both headers');
+        check(document.documentElement.scrollWidth <= innerWidth, 'Page has no horizontal overflow at the current viewport');
+        return JSON.stringify({ passed: checks.length, checks });
+    } finally { window.StudentDialogs.close(); window.fetch = fetch; Object.assign(window.APP_CONFIG, config); sessionStorage.removeItem('student_id'); sessionStorage.removeItem('cart_count'); }
+})();
