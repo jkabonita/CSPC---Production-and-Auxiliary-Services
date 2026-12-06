@@ -122,6 +122,7 @@
         try {
             const result = await request('/api/profile/check-setup-status');
             window.studentSetupRequired = result.setup_required || [];
+            window.updateSchoolIdReminder?.(result.student_status?.student_id_office_pending === true);
             if (window.studentSetupRequired.includes('password')) window.showPasswordSetupModal();
             else if (window.studentSetupRequired.includes('student_id')) window.showStudentIdSetupModal();
         } catch (_) { /* Setup is retried on the next navigation. */ }

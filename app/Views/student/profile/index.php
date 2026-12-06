@@ -14,6 +14,7 @@ function isCspcEmail($email) {
 // Check if current user has CSPC email
 $isCurrentUserCspc = isCspcEmail(session()->get('student_email'));
 $hasStudentId = !empty($studentProfile['student_id_number']);
+$officeIdPending = !$hasStudentId && !empty($studentProfile['student_id_office_pending_at']);
 
 // Get proper photo URL using the helper
 $profilePhotoUrl = getStudentPhotoSafe($studentProfile);
@@ -72,13 +73,13 @@ $profilePhotoUrl = getStudentPhotoSafe($studentProfile);
                                 <?php if ($hasStudentId): ?>
                                     <div class="bg-meta-3/10 px-4 py-2 rounded-xl">
                                         <span class="text-sm font-medium text-meta-3">
-                                    ✓ Verified Student
+                                    ID details submitted
                                 </span>
                                 </div>
                                 <?php else: ?>
                                     <div class="bg-meta-1/10 px-4 py-2 rounded-xl">
                                     <span class="text-sm font-medium text-meta-1">
-                            ⚠️ ID Required
+                            <?= $officeIdPending ? 'ID pending at office' : 'ID not yet submitted' ?>
                             </span>
                             </div>
                                 <?php endif; ?>
@@ -123,9 +124,9 @@ $profilePhotoUrl = getStudentPhotoSafe($studentProfile);
                     </div>
                     <div class="flex-1">
                         <div class="flex items-center justify-between mb-2">
-                            <h3 class="text-lg font-semibold text-black">Verified Student ID Card</h3>
+                            <h3 class="text-lg font-semibold text-black">Submitted Student ID Card</h3>
                             <span class="px-3 py-1 text-xs font-semibold bg-meta-3 text-white rounded-full">
-                                ✓ Verified via <?= ucfirst(str_replace('_', ' ', $studentProfile['student_id_verification_method'] ?? 'OCR')) ?>
+                                Submitted <?= !empty($studentProfile['student_id_card_uploaded_at']) ? esc(date('M d, Y', strtotime($studentProfile['student_id_card_uploaded_at']))) : '' ?>
                             </span>
                         </div>
                         <p class="text-sm text-bodydark mb-4">
@@ -181,15 +182,14 @@ $profilePhotoUrl = getStudentPhotoSafe($studentProfile);
                         </div>
                     </div>
                     <div class="flex-1">
-                        <h3 class="text-lg font-semibold text-meta-1 mb-2">Student ID Required</h3>
+                        <h3 class="text-lg font-semibold text-meta-1 mb-2"><?= $officeIdPending ? 'Provide your ID at the office' : 'Add your school ID when ready' ?></h3>
                         <p class="text-meta-1/80 mb-4">
-                            Your Student ID number is required to access all features of PRODAXSYS. 
-                            Please update your profile with your official CSPC Student ID number to continue using the system.
+                            You can continue using the portal. Bring your school ID to the CSPC – Production and Auxiliary Services office, or scan and submit it online.
                         </p>
                         <div class="flex flex-wrap gap-3">
-                            <button onclick="switchTab('personal')" 
+                            <button onclick="showStudentIdSetupModal()"
                                     class="px-4 py-2 bg-meta-1 text-white font-medium rounded-lg hover:bg-meta-1/90 transition-colors duration-200">
-                                Update Profile Now
+                                Scan or submit ID online
                             </button>
                             <button onclick="showStudentIDHelp()" 
                                     class="px-4 py-2 bg-white border border-meta-1 text-meta-1 font-medium rounded-lg hover:bg-meta-1/5 transition-colors duration-200">
@@ -358,24 +358,24 @@ $profilePhotoUrl = getStudentPhotoSafe($studentProfile);
                                     <label for="student_id_number" class="block text-sm font-medium text-black mb-2">
                                         Student ID Number
                                         <?php if (!$hasStudentId): ?>
-                                            <span class="text-meta-1 font-medium">*Required</span>
+                                            <span class="text-bodydark font-medium">Optional for now</span>
                                         <?php else: ?>
-                                            <span class="text-meta-3 font-medium">✓ Verified</span>
+                                            <span class="text-meta-3 font-medium">Submitted</span>
                                         <?php endif; ?>
                                     </label>
                                     <input type="text" 
                                            id="student_id_number" 
                                            name="student_id_number" 
                                            value="<?= esc($studentProfile['student_id_number'] ?? '') ?>"
-                                           placeholder="e.g., 221001064 or ABC123"
-                                           maxlength="50"
+                                           placeholder="9-digit number beside SN"
+                                           maxlength="9" inputmode="numeric"
                                            <?= $hasStudentId ? 'readonly' : '' ?>
                                            class="w-full px-4 py-3 border <?= !$hasStudentId ? ($hasStudentId ? 'border-stroke' : 'border-meta-1') : 'border-meta-3' ?> rounded-xl <?= $hasStudentId ? 'bg-gray text-bodydark cursor-not-allowed' : 'bg-white text-black' ?> placeholder-bodydark focus:border-primary focus:ring-primary transition-all duration-200 <?= !$hasStudentId ? 'ring-2 ring-meta-1/20' : '' ?>">
                                     <?php if (!$hasStudentId): ?>
-                                        <p class="text-xs text-bodydark mt-1">Can contain letters and numbers (max 50 characters)</p>
-                                        <p class="text-xs text-meta-1 mt-1 font-medium">⚠️ This field is required to access all PRODAXSYS features</p>
+                                        <p class="text-xs text-bodydark mt-1">Enter the nine digits printed beside SN on your school ID.</p>
+                                        <p class="text-xs text-meta-1 mt-1 font-medium">You may leave this blank and present your school ID at the CSPC – Production and Auxiliary Services office.</p>
                                     <?php else: ?>
-                                        <p class="text-xs text-meta-3 mt-1">✓ Student ID verified and cannot be changed. Contact PAXS office for changes.</p>
+                                        <p class="text-xs text-meta-3 mt-1">Student number submitted. Contact the office for corrections.</p>
                                     <?php endif; ?>
                                 </div>
                                 <?php else: ?>

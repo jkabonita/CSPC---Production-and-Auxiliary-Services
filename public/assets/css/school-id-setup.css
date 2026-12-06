@@ -1,0 +1,27 @@
+.school-id-overlay{position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.6);backdrop-filter:blur(4px)}
+.school-id-overlay.hidden,.school-id-dialog .hidden{display:none}
+.school-id-dialog{width:min(100%,640px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#182238;border-radius:20px;box-shadow:0 24px 80px #0004;font-size:14px;line-height:1.55}
+.school-id-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid #e2e8f0;gap:16px;flex-shrink:0}
+.school-id-eyebrow{font-size:10px;font-weight:800;letter-spacing:.12em;color:#64748b;margin:0 0 4px}
+.school-id-header h2{font-size:24px;font-weight:750;line-height:1.2;margin:0}
+.school-id-close{width:36px;height:36px;border-radius:10px;font-size:28px;flex-shrink:0;background:#f1f5f9;color:#475569}
+.school-id-body{padding:20px 24px;overflow:auto;min-height:0}
+.school-id-body>p:first-child{margin:0 0 16px;color:#475569}
+.school-id-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.school-id-primary,.school-id-secondary,.school-id-upload{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:650;cursor:pointer;line-height:1.35;text-align:center}
+.school-id-primary,.school-id-upload{background:#132c57;color:#fff;border:1px solid #132c57}
+.school-id-secondary{background:#fff;color:#183052;border:1px solid #cbd5e1}
+.school-id-dialog button:disabled{opacity:.6;cursor:wait}
+.school-id-dialog button:focus-visible,.school-id-upload:focus-within{outline:3px solid #f5b642;outline-offset:3px}
+.school-id-hint{font-size:12px;color:#64748b;margin:8px 0 12px}
+.school-id-preview{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:12px;margin:12px 0}
+.school-id-preview img{width:80px;height:105px;object-fit:contain;background:#e2e8f0;border-radius:6px}
+#school-id-video{width:100%;max-height:240px;object-fit:contain;background:#0f172a;border-radius:12px}
+.school-id-scan-status{font-size:12px;color:#475569;margin:12px 0}
+.school-id-label{display:block;font-weight:700;margin:16px 0 8px}.school-id-label span{display:block;font-weight:400;font-size:12px;color:#64748b}
+#setup-student-id{width:100%;height:48px;padding:10px 14px;border:1px solid #94a3b8;border-radius:10px;background:#fff;font-size:18px;color:#182238;letter-spacing:.06em}
+#setup-student-id:focus{outline:2px solid #1e4d8a;outline-offset:2px}
+.school-id-error{background:#fff1f2;color:#9f1239;padding:10px;border-radius:8px;margin:12px 0}
+.school-id-footer{flex-shrink:0;background:#f8fafc;border-top:1px solid #e2e8f0;padding:16px 24px;display:grid;gap:10px}.school-id-footer p{font-size:12px;color:#64748b;margin:3px 0 0}
+.school-id-reminder{max-width:1120px;margin:16px auto;padding:14px 18px;border:1px solid #d7e1ee;border-radius:12px;background:#f1f6fc;color:#183052;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:16px}.school-id-reminder.hidden{display:none}.school-id-reminder button{flex-shrink:0;text-decoration:underline;font-weight:650}
+@media(max-width:480px){.school-id-overlay{padding:8px}.school-id-dialog{max-height:calc(100dvh - 16px);border-radius:16px}.school-id-header,.school-id-body{padding:16px}.school-id-header h2{font-size:22px}.school-id-footer{padding:12px 16px}.school-id-actions>*{flex:1}.school-id-reminder{margin:12px;align-items:flex-start;flex-direction:column;gap:8px}}

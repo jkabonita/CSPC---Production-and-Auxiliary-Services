@@ -397,6 +397,10 @@ helper('photo');
 
     <!-- Main Content -->
     <main class="min-h-screen bg-gray pt-0">
+        <div id="school-id-office-reminder" class="school-id-reminder hidden" role="status">
+            <span>School ID pending: present it at the CSPC – Production and Auxiliary Services office, or submit it online.</span>
+            <button id="school-id-resume" type="button">Submit ID online</button>
+        </div>
         <?= $this->renderSection('content') ?>
     </main>
 
