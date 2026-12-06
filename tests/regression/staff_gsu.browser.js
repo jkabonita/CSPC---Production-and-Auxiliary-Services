@@ -130,6 +130,14 @@
       !doc.getElementById("resubmissionSection").classList.contains("hidden"),
       "Under-review action retains document resubmission controls",
     );
+    doc.dispatchEvent(
+      new win.KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    check(
+      modal.classList.contains("hidden") && !win.__staffFixtureErrors.length,
+      "Escape closes review without touching conditionally absent dialogs",
+    );
     win.closeStatusModal();
     let printed = "";
     const originalOpen = win.open,

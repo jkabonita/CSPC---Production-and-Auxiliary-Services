@@ -86,6 +86,12 @@
           "Escape closes logout dialog",
         );
       }
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      check(
+        !win.__staffFixtureErrors?.length,
+        "No errors after navigation and dialog keyboard interactions: " +
+          win.__staffFixtureErrors,
+      );
       results.push({
         page,
         width: win.innerWidth,

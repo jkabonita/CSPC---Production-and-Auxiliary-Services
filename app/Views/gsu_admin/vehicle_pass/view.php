@@ -1471,15 +1471,7 @@ document.getElementById('statusUpdateForm').addEventListener('submit', function(
     Utils.showToast('<?= addslashes(session()->getFlashdata('error')) ?>', 'error');
 <?php endif; ?>
 
-// Close modals with Escape key
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-        closeDocumentModal();
-        closeStatusModal();
-        closeConsentModal();
-        closeEditStickerModal();
-    }
-});
+// The shared staff runtime closes the active dialog and restores focus.
 
 /**
  * Show consent reason modal
@@ -1507,7 +1499,7 @@ function showConsentReasonModal(applicationId) {
  * Close consent modal
  */
 function closeConsentModal() {
-    document.getElementById('consentReasonModal').classList.add('hidden');
+    document.getElementById('consentReasonModal')?.classList.add('hidden');
 }
 
 /**
@@ -1671,8 +1663,8 @@ function showRejectProofModal(applicationId) {
 }
 
 function closeRejectProofModal() {
-    document.getElementById('rejectProofModal').classList.add('hidden');
-    document.getElementById('rejectProofForm').reset();
+    document.getElementById('rejectProofModal')?.classList.add('hidden');
+    document.getElementById('rejectProofForm')?.reset();
 }
 
 // Approve sticker proof
@@ -1828,13 +1820,6 @@ document.getElementById('rejectProofForm').addEventListener('submit', async func
     }
 });
 
-// Close modal on escape key
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-        closeRejectProofModal();
-    }
-});
-
 // Close modal on outside click
 document.getElementById('rejectProofModal').addEventListener('click', function(e) {
     if (e.target === this) {
@@ -1892,8 +1877,9 @@ function showEditStickerModal(applicationId, currentSticker) {
  * Close edit sticker modal
  */
 function closeEditStickerModal() {
-    document.getElementById('editStickerModal').classList.add('hidden');
-    document.getElementById('newStickerNumber').value = '';
+    document.getElementById('editStickerModal')?.classList.add('hidden');
+    const stickerInput = document.getElementById('newStickerNumber');
+    if(stickerInput) stickerInput.value = '';
 }
 
 /**
