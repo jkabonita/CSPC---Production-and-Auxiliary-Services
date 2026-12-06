@@ -20,97 +20,23 @@ $officeIdPending = !$hasStudentId && !empty($studentProfile['student_id_office_p
 $profilePhotoUrl = getStudentPhotoSafe($studentProfile);
 ?>
 
+<?= $this->section('title') ?>My profile · PAXS<?= $this->endSection() ?>
+<?= $this->section('styles') ?>
+<link rel="stylesheet" href="<?= base_url('assets/css/student-pages.css') . '?v=' . filemtime(FCPATH . 'assets/css/student-pages.css') ?>">
+<?= $this->endSection() ?>
 <?= $this->section('content') ?>
 
-<!-- Enhanced Profile Header with Custom Colors -->
-<div class="relative overflow-hidden bg-white py-16 lg:py-20">
-    <div class="max-w-280 mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10">
-            <h1 class="text-title-xxl font-bold text-black sm:text-6xl mb-4">
-                My
-                <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                    Profile
-                </span>
-            </h1>
-            <p class="text-bodydark text-lg max-w-2xl mx-auto">
-                Manage your account settings and personal information
-            </p>
-        </div>
-        
-        <!-- Enhanced Profile Card -->
-        <div class="max-w-4xl mx-auto">
-            <div class="bg-white border border-stroke shadow-card rounded-xl p-8">
-                <div class="flex flex-col sm:flex-row items-center space-y-6 sm:space-y-0 sm:space-x-8">
-                    
-                    <!-- Profile Photo -->
-                    <div class="relative">
-                        <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-6 ring-2 ring-primary/20">
-                            <img src="<?= $profilePhotoUrl ?>" 
-                                 alt="Profile Photo" 
-                                 class="w-full h-full object-cover" 
-                                 id="profile-photo">
-                        </div>
-
-                    </div>
-                    
-                    <!-- Profile Info -->
-                    <div class="flex-1 text-center sm:text-left">
-                        <h2 class="text-title-xl font-bold text-black mb-2">
-                            <?= esc(session()->get('student_name')) ?>
-                        </h2>
-                        <p class="text-lg text-bodydark mb-4">
-                            <?= esc(session()->get('student_email')) ?>
-                        </p>
-                        
-                        <!-- Profile Stats -->
-                        <div class="flex flex-wrap justify-center sm:justify-start gap-4">
-                        <div class="bg-primary/10 px-4 py-2 rounded-xl">
-                                <span class="text-sm font-medium text-primary">
-                                    Member since <?= date('M Y', strtotime($studentProfile['created_at'] ?? 'now')) ?>
-                                </span>
-                            </div>
-                            <?php if ($isCurrentUserCspc): ?>
-                                <?php if ($hasStudentId): ?>
-                                    <div class="bg-meta-3/10 px-4 py-2 rounded-xl">
-                                        <span class="text-sm font-medium text-meta-3">
-                                    ID details submitted
-                                </span>
-                                </div>
-                                <?php else: ?>
-                                    <div class="bg-meta-1/10 px-4 py-2 rounded-xl">
-                                    <span class="text-sm font-medium text-meta-1">
-                            <?= $officeIdPending ? 'ID pending at office' : 'ID not yet submitted' ?>
-                            </span>
-                            </div>
-                                <?php endif; ?>
-                            <?php else: ?>
-                                <div class="bg-meta-5/10 px-4 py-2 rounded-xl">
-                                    <span class="text-sm font-medium text-meta-5">
-                                        ℹ️ Non-CSPC User
-                                    </span>
-                                </div>
-                            <?php endif; ?>
-                        <div class="bg-meta-3/10 px-4 py-2 rounded-xl">
-                        <span class="text-sm font-medium text-meta-3">
-                        <?= $profileStats['total_orders'] ?? 0 ?> Orders
-                        </span>
-                        </div>
-                        <div class="bg-secondary/10 px-4 py-2 rounded-xl">
-                        <span class="text-sm font-medium text-secondary">
-                        ₱<?= number_format($profileStats['total_spent'] ?? 0, 2) ?> Spent
-                        </span>
-                                        </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
+<div class="portal-page student-profile">
+    <nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="<?= base_url('student/dashboard') ?>">Dashboard</a><span aria-hidden="true">/</span><span aria-current="page">Profile</span></nav>
+    <header class="page-heading"><div><span class="page-eyebrow">Your account</span><h1>My profile</h1><p>A little about you. Keep your details current and your account secure.</p></div><a href="#personal-info-form" class="page-button secondary" onclick="switchTab('personal')"><i class="fas fa-pen" aria-hidden="true"></i> Edit personal details</a></header>
+    <section class="profile-identity" aria-label="Account overview">
+        <img src="<?= esc($profilePhotoUrl, 'attr') ?>" alt="Your profile photo" id="profile-photo">
+        <div class="profile-identity-info"><h2><?= esc(session()->get('student_name')) ?></h2><p><?= esc(session()->get('student_email')) ?></p><span class="page-status"><?php if ($isCurrentUserCspc): ?><?= $hasStudentId ? 'School ID details submitted' : ($officeIdPending ? 'School ID pending at office' : 'School ID not yet submitted') ?><?php else: ?>Portal member<?php endif; ?></span></div>
+        <div class="profile-identity-stats"><div><strong><?= (int) ($profileStats['total_orders'] ?? 0) ?></strong><span>Orders placed</span></div><div><strong>₱<?= number_format($profileStats['total_spent'] ?? 0, 2) ?></strong><span>Total spent</span></div></div>
+    </section>
 <!-- Student ID Card Section (if verified) -->
 <?php if ($isCurrentUserCspc && $hasStudentId && !empty($studentProfile['student_id_card_image'])): ?>
-<div class="bg-white border-t border-stroke py-8">
+<div class="profile-id-card">
     <div class="max-w-280 mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-4xl mx-auto">
             <div class="bg-gradient-to-r from-primary/5 to-secondary/5 border border-primary/20 rounded-xl p-6">
@@ -166,13 +92,13 @@ $profilePhotoUrl = getStudentPhotoSafe($studentProfile);
 <?php endif; ?>
 
 <!-- Enhanced Profile Content -->
-<div class="bg-gray py-16">
+<div class="profile-content">
     <div class="max-w-280 mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Student ID Enforcement Alert (CSPC emails only) -->
         <?php if ($isCurrentUserCspc && !$hasStudentId): ?>
         <div class="max-w-4xl mx-auto mb-8">
-            <div class="bg-meta-1/10 border border-meta-1/20 rounded-xl p-6">
+            <div class="profile-id-reminder rounded-xl p-6">
                 <div class="flex items-start space-x-4">
                     <div class="flex-shrink-0">
                         <div class="w-12 h-12 bg-meta-1 rounded-xl flex items-center justify-center">
@@ -229,7 +155,7 @@ $profilePhotoUrl = getStudentPhotoSafe($studentProfile);
         
         <?php if ($completionPercentage < 100): ?>
         <div class="max-w-4xl mx-auto mb-8">
-            <div class="bg-white border border-stroke shadow-card rounded-xl p-6">
+            <div class="profile-completion bg-white border border-stroke rounded-xl p-6">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-lg font-semibold text-black">Profile Completion</h3>
                     <span class="text-sm font-medium text-bodydark"><?= $completionPercentage ?>% Complete</span>
@@ -238,7 +164,7 @@ $profilePhotoUrl = getStudentPhotoSafe($studentProfile);
                     <div class="bg-primary h-2 rounded-full transition-all duration-300" style="width: <?= $completionPercentage ?>%"></div>
                 </div>
                 <p class="text-sm text-bodydark mb-3">
-                    Complete your profile to unlock all features and improve your PRODAXSYS experience.
+                    Keep your contact and school details up to date. Your school ID can also be provided at the office.
                 </p>
                 <div class="flex flex-wrap gap-2">
                     <?php foreach ($completionFields as $field => $label): ?>
@@ -254,21 +180,21 @@ $profilePhotoUrl = getStudentPhotoSafe($studentProfile);
         <?php endif; ?>
         
         <!-- Tab Navigation -->
-        <div class="max-w-4xl mx-auto mb-10">
-            <div class="border-b border-stroke">
-                <nav class="-mb-px flex space-x-8">
+        <div class="profile-tabs">
+            <div>
+                <nav aria-label="Profile sections" role="tablist">
                     <button onclick="switchTab('personal')" 
-                            id="tab-personal"
+                            id="tab-personal" role="tab" aria-controls="content-personal" aria-selected="true" tabindex="0"
                             class="tab-button py-4 px-1 border-b-2 border-primary font-medium text-sm text-primary">
                         Personal Information
                     </button>
                     <button onclick="switchTab('security')" 
-                            id="tab-security"
+                            id="tab-security" role="tab" aria-controls="content-security" aria-selected="false" tabindex="-1"
                             class="tab-button py-4 px-1 border-b-2 border-transparent font-medium text-sm text-bodydark hover:text-black hover:border-stroke transition-colors">
                         Security & Privacy
                     </button>
                     <button onclick="switchTab('activity')" 
-                            id="tab-activity"
+                            id="tab-activity" role="tab" aria-controls="content-activity" aria-selected="false" tabindex="-1"
                             class="tab-button py-4 px-1 border-b-2 border-transparent font-medium text-sm text-bodydark hover:text-black hover:border-stroke transition-colors">
                         Activity
                     </button>
@@ -280,7 +206,7 @@ $profilePhotoUrl = getStudentPhotoSafe($studentProfile);
         <div class="max-w-4xl mx-auto">
             
             <!-- Personal Information Tab -->
-            <div id="content-personal" class="tab-content">
+            <div id="content-personal" role="tabpanel" aria-labelledby="tab-personal" class="tab-content">
                 <div class="bg-white border border-stroke shadow-card rounded-xl">
                     <div class="p-8">
                         <h3 class="text-title-lg font-bold text-black mb-6">Personal Information</h3>
@@ -469,7 +395,7 @@ $profilePhotoUrl = getStudentPhotoSafe($studentProfile);
             </div>
             
             <!-- Security Tab -->
-            <div id="content-security" class="tab-content hidden">
+            <div id="content-security" role="tabpanel" aria-labelledby="tab-security" class="tab-content hidden">
                 <div class="space-y-6">
                     
                     <!-- Account Security -->
@@ -610,7 +536,7 @@ $profilePhotoUrl = getStudentPhotoSafe($studentProfile);
             </div>
             
             <!-- Activity Tab -->
-            <div id="content-activity" class="tab-content hidden">
+            <div id="content-activity" role="tabpanel" aria-labelledby="tab-activity" class="tab-content hidden">
                 <div class="space-y-6">
                     
                     <!-- Activity Overview -->
@@ -684,6 +610,8 @@ $profilePhotoUrl = getStudentPhotoSafe($studentProfile);
             </div>
         </div>
     </div>
+</div>
+
 </div>
 
 <!-- Student ID Help Modal -->
@@ -796,11 +724,15 @@ function switchTab(tabName) {
     document.querySelectorAll('.tab-button').forEach(button => {
         button.classList.remove('border-primary', 'text-primary');
         button.classList.add('border-transparent', 'text-bodydark');
+        button.setAttribute('aria-selected', 'false');
+        button.tabIndex = -1;
     });
     document.getElementById(`content-${tabName}`).classList.remove('hidden');
     const activeTab = document.getElementById(`tab-${tabName}`);
     activeTab.classList.add('border-primary', 'text-primary');
     activeTab.classList.remove('border-transparent', 'text-bodydark');
+    activeTab.setAttribute('aria-selected', 'true');
+    activeTab.tabIndex = 0;
     
     // Handle security tab activation
     if (tabName === 'security') {
@@ -813,6 +745,20 @@ function switchTab(tabName) {
         stopSessionMonitoring();
     }
 }
+
+document.addEventListener('keydown', event => {
+    if (!event.target.matches('.profile-tabs [role="tab"]')) return;
+    const tabs = [...document.querySelectorAll('.profile-tabs [role="tab"]')];
+    let index = tabs.indexOf(event.target);
+    if (event.key === 'ArrowRight') index = (index + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') index = (index + tabs.length - 1) % tabs.length;
+    else if (event.key === 'Home') index = 0;
+    else if (event.key === 'End') index = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    tabs[index].click();
+    tabs[index].focus();
+});
 
 // Modal functions
 function changeProfilePhoto() {
