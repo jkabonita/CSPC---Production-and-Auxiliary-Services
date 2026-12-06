@@ -61,7 +61,7 @@ $state = $_GET['state'] ?? 'populated';
 $name = $state === 'escaping' ? '<img src=x onerror=alert(1)> Student' : 'Alex Student';
 session()->set([
     'student_logged_in' => $state !== 'guest',
-    'student_id' => $state === 'guest' ? null : 0,
+    'student_id' => $state === 'guest' ? null : (isset($_GET['mock'], $_GET['setup']) ? 51 : 0),
     'student_name' => $name,
     'student_email' => 'preview@example.test',
     'cart_count' => 3,

@@ -1,0 +1,84 @@
+// Run only on the isolated student_dashboard_preview.php fixture with ?mock=1.
+(async () => {
+    if (!window.__fixtureRequests) throw new Error('Use the isolated preview with ?mock=1.');
+    const checks = [], check = (ok, label) => { if (!ok) throw new Error(label); checks.push(label); };
+    const byId = id => document.getElementById(id), root = byId('student-id-setup-modal'), input = byId('setup-student-id');
+    const previous = { fetch: window.fetch, ocr: window.LocalDocumentOCR, parser: window.CSPCIdParser };
+    const response = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+    const tick = () => new Promise(resolve => setTimeout(resolve, 30));
+    const until = async predicate => { for (let i = 0; i < 100 && !predicate(); i++) await tick(); check(predicate(), 'Asynchronous operation completed'); };
+    const submit = () => byId('student-id-setup-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    const type = number => { input.value = number; input.dispatchEvent(new Event('input')); };
+    const choose = file => { const list = new DataTransfer(); list.items.add(file); byId('student-id-upload').files = list.files; byId('student-id-upload').dispatchEvent(new Event('change')); };
+    try {
+        check(!window.LocalDocumentOCR && !document.querySelector('script[src*="tesseract.min.js"]'), 'School OCR downloads lazily when scanning starts');
+        window.showStudentIdSetupModal();
+        check(!root.classList.contains('hidden') && input.type === 'text' && !input.readOnly, 'Visible editable student number requires no scan');
+        check(byId('school-id-office-btn').getClientRects().length && !byId('school-id-office-btn').disabled, 'Office option is visible before upload');
+        check(root.contains(document.activeElement) && document.body.style.overflow === 'hidden', 'School dialog manages focus and background scroll');
+        let requests = [];
+        window.fetch = async (url, options) => { requests.push({ url, options }); return response({ success: true }); };
+        type('ABC'); submit(); await tick();
+        check(!requests.length && !byId('school-id-error').classList.contains('hidden'), 'Malformed number never submits');
+        type('261009876'); submit(); await tick();
+        check(root.classList.contains('hidden') && requests.length === 1 && requests[0].options.body.get('student_id_number') === '261009876' && requests[0].options.body.get('verification_method') === 'manual', 'Manual student number saves without an OCR dependency');
+        check(document.body.style.overflow !== 'hidden', 'Successful submission releases scrolling');
+        window.showStudentIdSetupModal(); type('261009876');
+        window.fetch = async () => response({ success: false, message: 'Duplicate fixture number. Choose the office option.' }, 409);
+        submit(); await tick();
+        check(!root.classList.contains('hidden') && input.value === '261009876' && byId('school-id-error').textContent.includes('Duplicate') && !byId('school-id-office-btn').disabled, 'Duplicate errors preserve editable input and the office alternative');
+        byId('school-id-office-btn').click(); await tick();
+        check(!root.classList.contains('hidden') && !byId('school-id-error').classList.contains('hidden') && byId('school-id-office-reminder').classList.contains('hidden'), 'Failed deferral never claims the choice was saved');
+        window.studentSetupRequired = ['password', 'student_id'];
+        window.fetch = async (url, options) => { requests.push({ url, options }); return response({ success: true, student_status: { student_id_office_pending: true } }); };
+        byId('school-id-office-btn').click(); await tick();
+        check(root.classList.contains('hidden') && !byId('school-id-office-reminder').classList.contains('hidden') && window.studentSetupRequired.join() === 'password', 'Office choice dismisses only ID setup and displays a pending reminder');
+        check(requests.at(-1).url.endsWith('/api/profile/defer-student-id') && JSON.parse(requests.at(-1).options.body).student_id_number === undefined, 'Deferral sends no fabricated student number');
+        byId('school-id-resume').click();
+        check(!root.classList.contains('hidden') && input.value === '', 'Pending reminder resumes online submission with a clean form');
+        const canvas = document.createElement('canvas'); canvas.width = 100; canvas.height = 160;
+        canvas.getContext('2d').fillRect(0, 0, 100, 160);
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        const file = new File([blob], 'fictional-school-id.png', { type: 'image/png' });
+        window.CSPCIdParser = {}; let scans = 0, finishScan;
+        window.LocalDocumentOCR = { scan: async (_, type, progress) => { scans++; check(type === 'school_id', 'School photo uses the CSPC parser'); progress('Fixture scan'); return { fields: { student_id_number: '261009877' } }; } };
+        choose(file); await until(() => input.value === '261009877');
+        check(!input.readOnly && !byId('school-id-preview').classList.contains('hidden'), 'Scan autofills an editable number and shows the selected photo');
+        window.LocalDocumentOCR.scan = () => new Promise(resolve => { finishScan = resolve; });
+        choose(file); await until(() => !!finishScan);
+        check(input.value === '', 'Replacing a photo clears the previous card number');
+        type('261009878'); finishScan({ fields: { student_id_number: '261009877' } }); await tick();
+        check(input.value === '261009878', 'Late OCR cannot overwrite a manual correction');
+        window.fetch = async (_, options) => { requests.push({ options }); return response({ success: true }); };
+        submit(); await tick();
+        check(requests.at(-1).options.body.get('verification_method') === 'manual' && requests.at(-1).options.body.get('student_id_image') instanceof File, 'Corrected number and selected image are submitted together as manual entry');
+        window.showStudentIdSetupModal(); finishScan = null; choose(file); await until(() => !!finishScan);
+        window.fetch = async () => response({ success: true, student_status: { student_id_office_pending: true } });
+        byId('school-id-office-btn').click(); await tick(); finishScan({ fields: { student_id_number: '261009877' } }); await tick();
+        check(root.classList.contains('hidden') && input.value === '', 'Office deferral during scanning discards late OCR');
+        window.showStudentIdSetupModal();
+        choose(new File(['bad'], 'not-an-image.txt', { type: 'text/plain' })); await tick();
+        check(byId('school-id-error').textContent.includes('JPG or PNG'), 'Unsupported uploads show a useful error without locking the form');
+        window.hideStudentIdSetupModal();
+        const media = navigator.mediaDevices, originalCamera = media.getUserMedia.bind(media);
+        try {
+            let acquired = canvas.captureStream(1);
+            media.getUserMedia = async () => acquired;
+            window.showStudentIdSetupModal(); root.querySelector('[data-school-id="camera"]').click(); await tick();
+            check(byId('school-id-video').srcObject === acquired, 'Camera preview starts from user action');
+            window.hideStudentIdSetupModal();
+            check(acquired.getVideoTracks().every(track => track.readyState === 'ended'), 'Closing the dialog stops every camera track');
+            let resolveCamera; media.getUserMedia = () => new Promise(resolve => { resolveCamera = resolve; });
+            acquired = canvas.captureStream(1); window.showStudentIdSetupModal(); root.querySelector('[data-school-id="camera"]').click();
+            window.hideStudentIdSetupModal(); resolveCamera(acquired); await tick();
+            check(acquired.getVideoTracks().every(track => track.readyState === 'ended') && root.classList.contains('hidden'), 'Delayed camera permission cannot reopen or leak a stream');
+        } finally { media.getUserMedia = originalCamera; }
+        window.showStudentIdSetupModal();
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+        check(root.classList.contains('hidden') && document.body.style.overflow !== 'hidden', 'Escape closes school ID submission without a forced lock');
+        return { passed: checks.length, checks };
+    } finally {
+        window.fetch = previous.fetch; window.LocalDocumentOCR = previous.ocr; window.CSPCIdParser = previous.parser;
+        window.hideStudentIdSetupModal();
+    }
+})();

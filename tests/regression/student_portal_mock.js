@@ -4,6 +4,10 @@ window.fetch = async (input, options = {}) => {
     const path = new URL(String(input), location.href).pathname;
     window.__fixtureRequests.push({ path, method: options.method || 'GET' });
     let data = { success: true, count: 0, pre_orders_count: 0 };
+    if (path === '/api/profile/check-setup-status') {
+        const office = new URLSearchParams(location.search).get('setup') === 'office';
+        data = { success: true, setup_required: office ? [] : ['student_id'], student_status: { student_id_office_pending: office, has_student_id: false } };
+    }
     if (path === '/api/cart') data = { success: true, data: { cart_items: [], total: 0 } };
     if (path === '/student/pre-orders/items') data = { success: true, pre_order_items: [], available_items: [], pre_orders_count: 0 };
     if (path === '/api/universal-notifications/') data = { success: true, notifications: [], total_unread: 0 };
