@@ -10,6 +10,7 @@
     
     <!-- PrelineUI JavaScript -->
     <script src="<?= base_url('node_modules/preline/dist/preline.js') ?>"></script>
+    <link rel="icon" type="image/png" href="<?= base_url('images/branding/paxs-icon-32.png') ?>">
 </head>
 <body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center p-4">
     <?= $this->renderSection('content') ?>

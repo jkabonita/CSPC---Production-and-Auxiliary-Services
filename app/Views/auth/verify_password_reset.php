@@ -134,6 +134,7 @@
             box-shadow: none;
         }
     </style>
+    <link rel="icon" type="image/png" href="<?= base_url('images/branding/paxs-icon-32.png') ?>">
 </head>
 <body class="min-h-screen purple-gradient-subtle flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 space-y-6">

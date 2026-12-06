@@ -66,7 +66,7 @@
     </style>
     
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="<?= base_url() ?>/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="<?= base_url("favicon.ico?v=paxs-20261207") ?>">
     
     <!-- Additional Styles -->
     <?= $this->renderSection('styles') ?>
@@ -90,7 +90,7 @@
         <!-- Auth Header -->
         <header class="auth-header">
             <div class="auth-brand">
-                <img src="<?= base_url() ?>/assets/images/placeholders/logo.svg" alt="PRODAXSYS" class="brand-logo">
+                <img src="<?= base_url("images/branding/paxs-logo.png") ?>" alt="PRODAXSYS" class="brand-logo">
                 <div class="brand-info">
                     <h1 class="brand-title">PRODAXSYS</h1>
                     <p class="brand-subtitle">Product Access System</p>
@@ -294,7 +294,7 @@
         .brand-logo {
             width: 48px;
             height: 48px;
-            filter: brightness(0) invert(1);
+            object-fit: contain;
         }
 
         .brand-info {
