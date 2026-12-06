@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Receipt - Order #<?= $order['order_number'] ?></title>
+    <title>Receipt - Order #<?= esc($order['order_number']) ?></title>
     
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="<?= base_url('assets/css/staff-utilities.css') ?>">
     
     <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -133,8 +133,8 @@
             max-width: 7.5in;
             margin: 0 auto;
             height: auto;
-            max-height: 10in; /* Ensure it fits in one page */
-            overflow: hidden;
+            min-height: 0;
+            overflow: visible;
         }
         
         .two-column {
@@ -142,6 +142,15 @@
             grid-template-columns: 1fr 1fr;
             gap: 20px;
             align-items: start;
+        }
+        @media screen and (max-width: 640px) {
+            body { padding: 16px !important; }
+            .no-print { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+            .no-print > * { margin-left:0 !important; }
+            .two-column { grid-template-columns: 1fr; gap:12px; }
+            .receipt-container { overflow-wrap:anywhere; }
+            table { font-size:11px; }
+            th, td { padding:6px !important; }
         }
     </style>
 </head>
@@ -156,10 +165,7 @@
                 class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-all duration-200">
             <i class="fas fa-download mr-2"></i>Download PDF
         </button>
-        <button onclick="window.close()" 
-                class="bg-gray-600 text-white px-6 py-2 rounded-lg hover:bg-gray-700 transition-all duration-200">
-            <i class="fas fa-times mr-2"></i>Close
-        </button>
+        <a href="<?= base_url('cashier/dashboard') ?>" class="bg-gray-600 text-white px-6 py-2 rounded-lg hover:bg-gray-700">Back to overview</a>
     </div>
 
     <!-- Receipt Container - Single Page Layout -->
@@ -172,7 +178,7 @@
                 <h1 class="header-text mb-1">PRODAXSYS - CSPC</h1>
                 <p class="small-text opacity-90 mb-2">Camarines Sur Polytechnic Colleges</p>
                 <div class="bg-white bg-opacity-20 rounded compact-padding">
-                    <p class="medium-text font-bold">OFFICIAL RECEIPT #<?= $order['order_number'] ?></p>
+                    <p class="medium-text font-bold">OFFICIAL RECEIPT #<?= esc($order['order_number']) ?></p>
                 </div>
             </div>
         </div>
@@ -347,10 +353,10 @@
     <script>
         // Initialize print preview data
         window.receiptData = {
-            order: <?= json_encode($order) ?>,
-            orderItems: <?= json_encode($orderItems) ?>,
-            studentInfo: <?= json_encode($studentInfo ?? []) ?>,
-            cashier: <?= json_encode($cashier ?? []) ?>
+            order: <?= json_encode($order, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>,
+            orderItems: <?= json_encode($orderItems, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>,
+            studentInfo: <?= json_encode($studentInfo ?? [], JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>,
+            cashier: <?= json_encode($cashier ?? [], JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>
         };
         
         // Function to get receipt data for preview
@@ -375,24 +381,6 @@
                 setTimeout(() => {
                     window.print();
                 }, 500);
-            }
-        });
-        
-        window.addEventListener('afterprint', function() {
-            setTimeout(function() {
-                if (confirm('✅ Printing done. Close window?')) {
-                    window.close();
-                }
-            }, 800);
-        });
-        
-        document.addEventListener('keydown', function(e) {
-            if (e.ctrlKey && e.key === 'p') {
-                e.preventDefault();
-                window.print();
-            }
-            if (e.key === 'Escape') {
-                window.close();
             }
         });
         
