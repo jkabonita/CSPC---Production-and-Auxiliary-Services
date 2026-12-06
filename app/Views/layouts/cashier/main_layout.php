@@ -45,7 +45,8 @@
         height: 40px;
         border-radius: 8px;
         background: rgba(255, 255, 255, 0.1);
-        padding: 8px;
+        padding: 0;
+        object-fit: contain;
     }
     
     .cashier-brand-text h1 {
@@ -364,7 +365,7 @@
                 <div class="flex items-center justify-between">
                     <!-- Brand -->
                     <div class="cashier-brand">
-                        <img src="<?= base_url('assets/images/logo.svg') ?>" alt="PRODAXSYS">
+                        <img src="<?= base_url('images/branding/paxs-logo.png') ?>" alt="PRODAXSYS">
                         <div class="cashier-brand-text">
                             <h1>PRODAXSYS</h1>
                             <p>Cashier Panel</p>

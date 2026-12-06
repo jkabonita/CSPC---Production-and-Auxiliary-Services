@@ -175,6 +175,7 @@
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
         }
     </style>
+    <link rel="icon" type="image/png" href="<?= base_url('images/branding/paxs-icon-32.png') ?>">
 </head>
 <body class="font-inter bg-gray antialiased min-h-screen" x-data="cashierDashboard()">
     <!-- Navigation Header - Same styling pattern as Student View -->
@@ -184,7 +185,7 @@
                 <div class="flex items-center space-x-4">
                     <div class="flex items-center">
                         <a href="<?= base_url('cashier/dashboard') ?>" class="flex items-center">
-                            <img class="h-8 w-auto" src="https://iili.io/K2vC8c7.th.png" alt="PRODAXSYS">
+                            <img class="h-8 w-auto" src="<?= base_url("images/branding/paxs-logo.png") ?>" alt="PRODAXSYS">
                         </a>
                         <div class="ml-3">
                             <h1 class="text-lg font-bold text-black">PRODAXSYS</h1>
