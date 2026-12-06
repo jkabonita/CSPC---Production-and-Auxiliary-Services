@@ -67,7 +67,6 @@ class UnifiedAuth extends BaseController
         log_message('info', '[UNIFIED-AUTH] ========= LOGIN ATTEMPT STARTED =========');
         log_message('info', '[UNIFIED-AUTH] Login attempt from IP: ' . $this->request->getIPAddress());
         log_message('info', '[UNIFIED-AUTH] Request method: ' . $this->request->getMethod());
-        log_message('info', '[UNIFIED-AUTH] Form data received: ' . json_encode($this->request->getPost()));
         
         $validation = \Config\Services::validation();
         $validation->setRules([
@@ -88,7 +87,6 @@ class UnifiedAuth extends BaseController
         $rememberMe = $this->request->getPost('remember_me');
         
         log_message('info', '[UNIFIED-AUTH] Processing login for username: ' . $username);
-        log_message('info', '[UNIFIED-AUTH] Password length: ' . strlen($password));
 
         try {
             // Step 1: Try to find user in cashiers table first (by username OR email)
