@@ -63,7 +63,7 @@
                                     
                                     <?php if ($msg['sender_type'] === 'admin'): ?>
                                         <!-- Admin Photo (ProdAxsys logo) -->
-                                        <img src="https://iili.io/K2vC8c7.th.png" alt="Admin" class="message-avatar ms-2" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2740%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 fill=%27%234B49AC%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27white%27 font-size=%2718%27 font-weight=%27bold%27%3EA%3C/text%3E%3C/svg%3E'">
+                                        <img src="<?= base_url("images/branding/paxs-logo.png") ?>" alt="Admin" class="message-avatar ms-2" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2740%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 fill=%27%234B49AC%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27white%27 font-size=%2718%27 font-weight=%27bold%27%3EA%3C/text%3E%3C/svg%3E'">
                                     <?php endif; ?>
                                 </div>
                             <?php endforeach; ?>
@@ -408,7 +408,7 @@ function stopTyping() {
 function appendMessage(msg, senderType) {
     const isAdmin = senderType === 'admin';
     const studentPhoto = '<?= getStudentPhotoSafe($student) ?>';
-    const adminPhoto = 'https://iili.io/K2vC8c7.th.png';
+    const adminPhoto = '<?= base_url("images/branding/paxs-logo.png") ?>';
     const adminPhotoFallback = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2740%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 fill=%27%234B49AC%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27white%27 font-size=%2718%27 font-weight=%27bold%27%3EA%3C/text%3E%3C/svg%3E';
     
     const messageHtml = `

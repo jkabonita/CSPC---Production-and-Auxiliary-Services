@@ -46,7 +46,7 @@
                     <div class="message-item mb-3 sm:mb-4 <?= $msg['sender_type'] === 'student' ? 'student-message' : 'admin-message' ?>">
                         <?php if ($msg['sender_type'] === 'admin'): ?>
                             <!-- Admin Photo -->
-                            <img src="https://iili.io/K2vC8c7.th.png" 
+                            <img src="<?= base_url("images/branding/paxs-logo.png") ?>" 
                                  alt="Admin" 
                                  class="message-avatar me-2 sm:me-3 flex-shrink-0" 
                                  onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2740%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 fill=%27%234B49AC%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27white%27 font-size=%2718%27 font-weight=%27bold%27%3EA%3C/text%3E%3C/svg%3E'">
@@ -71,7 +71,7 @@
             
             <!-- Typing Indicator - Enhanced -->
             <div id="typingIndicator" class="typing-indicator mb-3 sm:mb-4" style="display: none;">
-                <img src="https://iili.io/K2vC8c7.th.png" 
+                <img src="<?= base_url("images/branding/paxs-logo.png") ?>" 
                      alt="Admin" 
                      class="message-avatar me-2 sm:me-3 flex-shrink-0" 
                      onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2740%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 fill=%27%234B49AC%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 fill=%27white%27 font-size=%2718%27 font-weight=%27bold%27%3EA%3C/text%3E%3C/svg%3E'">
@@ -535,7 +535,7 @@ function appendMessage(msg, senderType) {
     
     const isStudent = senderType === 'student';
     const studentPhoto = "<?= getSessionPhotoSafe() ?>";
-    const adminPhoto = "https://iili.io/K2vC8c7.th.png";
+    const adminPhoto = "<?= base_url("images/branding/paxs-logo.png") ?>";
     const adminPhotoFallback = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%234B49AC'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='18' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E";
     
     const messageDiv = document.createElement('div');
