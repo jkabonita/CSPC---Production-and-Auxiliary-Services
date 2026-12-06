@@ -7,10 +7,10 @@
         <!-- Cart Panel - Wider for better content display -->
         <div class="fixed inset-y-0 right-0 max-w-full flex">
             <div class="w-screen max-w-lg transform transition ease-in-out duration-300">
-                <div class="h-full flex flex-col bg-white shadow-card">
+                <div class="cart-drawer h-full flex flex-col bg-white shadow-card">
                     
                     <!-- Cart Header - Optimized -->
-                    <div class="px-5 sm:px-6 py-5 border-b border-stroke bg-gray-2/30">
+                    <div class="cart-drawer-header px-5 sm:px-6 py-5 border-b border-stroke bg-gray-2/30">
                         <div class="flex items-start justify-between">
                             <h2 class="text-xl font-bold text-black flex items-center gap-2.5" id="slide-over-title">
                                 <svg class="h-7 w-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -51,7 +51,7 @@
                     </div>
 
                     <!-- Cart Items Container - Optimized -->
-                    <div class="flex-1 overflow-y-auto px-5 sm:px-6 py-4">
+                    <div class="cart-drawer-body flex-1 overflow-y-auto px-5 sm:px-6 py-4">
                         <div class="flow-root">
                             <ul id="cart-items-list" role="list" class="divide-y divide-stroke">
                                 <!-- Cart items will be loaded here dynamically -->
@@ -63,7 +63,7 @@
                                             </svg>
                                         </div>
                                         <h3 class="text-lg font-semibold text-black mb-2">Your cart is empty</h3>
-                                        <p class="text-sm text-bodydark mb-6">Start shopping to add items to your cart!</p>
+                                        <p class="text-sm text-bodydark mb-6">Find your next campus essential. Your selected items will appear here.</p>
                                         <button onclick="toggleCartModal(); window.location.href='<?= base_url('/student/products') ?>'" 
                                                 class="bg-primary text-white hover:bg-primary/90 px-8 py-3 rounded-lg text-sm font-medium transition-colors duration-200 shadow-sm">
                                             Continue Shopping
@@ -99,7 +99,7 @@
                     </div>
 
                     <!-- Cart Footer - Optimized -->
-                    <div class="border-t border-stroke px-5 sm:px-6 py-5 bg-white">
+                    <div id="cart-summary" class="hidden border-t border-stroke px-5 sm:px-6 py-5 bg-white">
                         <!-- Cart Summary - Optimized with Selected Items Info -->
                         <div class="bg-gray-2/50 rounded-xl px-5 py-4 mb-4">
                             <div class="flex justify-between items-center mb-2">
@@ -111,7 +111,7 @@
                                 <span class="text-2xl font-bold text-primary" id="cart-subtotal">₱0.00</span>
                             </div>
                         </div>
-                        <p class="text-xs text-bodydark mb-5 text-center">Shipping and taxes calculated at pickup</p>
+                        <p class="text-xs text-bodydark mb-5 text-center">Review your selected items before checkout.</p>
                         
                         <!-- Action Buttons - Optimized -->
                         <div class="space-y-3">
@@ -137,7 +137,7 @@
                                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                                 </svg>
-                                Secure checkout powered by PRODAXSYS
+                                CSPC · Production and Auxiliary Services
                             </p>
                         </div>
                     </div>
@@ -322,7 +322,8 @@ class CartManager {
             }
             const container = document.getElementById('cart-items-list');
             container.setAttribute('aria-busy', 'true');
-            document.querySelector('#cart-modal .border-t.border-stroke').classList.add('hidden');
+            document.getElementById('cart-summary').classList.add('hidden');
+            document.getElementById('cart-select-all-container').classList.add('hidden');
             document.getElementById('cart-load-error')?.remove();
             const loading = document.createElement('li'); loading.id = 'cart-loading'; loading.className = 'student-dialog-state'; loading.textContent = 'Loading your cart…';
             container.querySelectorAll('li:not(#empty-cart-message):not(#signin-required-message)').forEach(el => el.remove());
@@ -374,7 +375,7 @@ class CartManager {
             container.querySelectorAll('li:not(#empty-cart-message):not(#signin-required-message)').forEach(el => el.remove());
             document.getElementById('empty-cart-message').classList.add('hidden');
             document.getElementById('signin-required-message').classList.add('hidden');
-            document.querySelector('#cart-modal .border-t.border-stroke').classList.add('hidden');
+            document.getElementById('cart-summary').classList.add('hidden');
             const error = document.createElement('li'); error.id = 'cart-load-error'; error.className = 'student-dialog-state'; error.setAttribute('role', 'status');
             const text = document.createElement('p'); text.textContent = 'Your cart could not be loaded. Please try again.';
             const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'student-action'; retry.textContent = 'Retry'; retry.onclick = () => this.loadCartItems();
@@ -390,9 +391,10 @@ class CartManager {
         const container = document.getElementById('cart-items-list');
         const emptyMessage = document.getElementById('empty-cart-message');
         const signInMessage = document.getElementById('signin-required-message');
-        const cartSummary = document.querySelector('#cart-modal .border-t.border-stroke');
+        const cartSummary = document.getElementById('cart-summary');
         
         if (!container) return;
+        document.getElementById('cart-modal').dataset.cartState = this.items.length ? 'populated' : 'empty';
 
         // Clear existing items (except messages)
         const existingItems = container.querySelectorAll('li:not(#empty-cart-message):not(#signin-required-message)');
@@ -1481,11 +1483,12 @@ class CartManager {
     }
 
     showSignInRequired() {
+        document.getElementById('cart-modal').dataset.cartState = 'guest';
         
         const container = document.getElementById('cart-items-list');
         const emptyMessage = document.getElementById('empty-cart-message');
         const signInMessage = document.getElementById('signin-required-message');
-        const cartSummary = document.querySelector('#cart-modal .border-t.border-stroke');
+        const cartSummary = document.getElementById('cart-summary');
         
         if (container && signInMessage) {
             // Clear all items except messages
@@ -1502,14 +1505,16 @@ class CartManager {
 
         this.subtotal = 0;
         this.items = [];
+        window.initializeCartCheckboxes?.();
     }
 
     showEmptyCart() {
+        document.getElementById('cart-modal').dataset.cartState = 'empty';
         
         const container = document.getElementById('cart-items-list');
         const emptyMessage = document.getElementById('empty-cart-message');
         const signInMessage = document.getElementById('signin-required-message');
-        const cartSummary = document.querySelector('#cart-modal .border-t.border-stroke');
+        const cartSummary = document.getElementById('cart-summary');
         
         if (container && emptyMessage) {
             // Clear all items except messages
@@ -1520,13 +1525,14 @@ class CartManager {
             emptyMessage.classList.remove('hidden');
             if (signInMessage) signInMessage.classList.add('hidden');
             
-            // Show cart summary for authenticated users (even with empty cart)
-            if (cartSummary) cartSummary.classList.remove('hidden');
+            // Checkout becomes available when the cart has items.
+            if (cartSummary) cartSummary.classList.add('hidden');
         }
 
         this.subtotal = 0;
         this.updateCartSummary();
         this.updateCheckoutButton();
+        window.initializeCartCheckboxes?.();
     }
 
     updateCartSummary() {

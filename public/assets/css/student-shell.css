@@ -98,3 +98,31 @@
 @media (prefers-reduced-motion: reduce) {
     .student-portal *, .student-portal *::before, .student-portal *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Cart drawer: one clear empty-state action and a summary only for filled carts. */
+#cart-modal .cart-drawer { height: 100dvh; }
+#cart-modal .cart-drawer-header { padding: 23px 24px; background: #fff; flex-shrink: 0; }
+#cart-modal #slide-over-title { color: #172b4d; font-size: 19px; letter-spacing: -.025em; }
+#cart-modal #slide-over-title svg { color: #a07c39; width: 24px; height: 24px; }
+#cart-modal .cart-drawer-header button { width: 40px; height: 40px; display: grid; place-items: center; background: #f1f4f8; border-radius: 10px; }
+#cart-modal .cart-drawer-body { padding: 20px 24px; min-height: 0; overscroll-behavior: contain; }
+#cart-modal[data-cart-state='empty'] .cart-drawer-body,
+#cart-modal[data-cart-state='guest'] .cart-drawer-body { display: grid; place-items: center; }
+#cart-modal[data-cart-state='empty'] .cart-drawer-body > div,
+#cart-modal[data-cart-state='guest'] .cart-drawer-body > div { width: 100%; }
+#cart-modal #empty-cart-message > div { padding: 40px 10px 80px; }
+#cart-modal #empty-cart-message .rounded-full { background: #f5f0e6; border-radius: 22px; width: 80px; height: 80px; }
+#cart-modal #empty-cart-message svg { color: #9c7935; width: 36px; height: 36px; }
+#cart-modal #empty-cart-message h3 { font-size: 22px; font-weight: 650; color: #172b4d; letter-spacing: -.03em; }
+#cart-modal #empty-cart-message p { max-width: 290px; margin: 12px auto 26px; color: #65748a; line-height: 1.85; font-size: 13px; }
+#cart-modal #empty-cart-message button { background: #172b4d; min-height: 45px; border-radius: 9px; font-size: 12px; }
+#cart-modal #cart-summary { padding: 20px 24px; flex-shrink: 0; background: #fafbfd; }
+#cart-modal #cart-summary > div:first-child { padding: 0; background: transparent; }
+#cart-modal #cart-subtotal { color: #172b4d; font-size: 24px; font-variant-numeric: tabular-nums; }
+#cart-modal #checkout-btn { background: #172b4d; font-size: 13px; min-height: 45px; }
+#cart-modal #cart-summary > .space-y-3 > button:last-child { background: white; border: 1px solid #dbe2ec; color: #344d6f; font-size: 12px; }
+#cart-modal .cart-item-image { object-fit: contain; background: #f3f5f8; }
+#cart-select-all:focus-visible + div { outline: 3px solid #b58a3b; outline-offset: 3px; }
+#cart-select-all:checked + div svg { opacity: 1; }
+@media (max-height: 650px) { #cart-modal #empty-cart-message > div { padding: 24px 10px; } #cart-modal #cart-summary { padding: 12px 20px; } #cart-modal #cart-summary > .mt-4 { display: none; } }
+@media (max-width: 480px) { #cart-modal .cart-drawer-header, #cart-modal .cart-drawer-body, #cart-modal #cart-summary { padding-left: 18px; padding-right: 18px; } }
