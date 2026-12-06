@@ -25,6 +25,11 @@ class Dashboard extends BaseController
         $this->sessionManager = new SessionManager();
     }
 
+    public function analytics()
+    {
+        return redirect()->to(base_url('gsu/vehicle-pass/statistics'));
+    }
+
     public function index()
     {
         // Check authentication using SessionManager
