@@ -72,7 +72,7 @@ class Dashboard extends BaseController
         }
 
         return view('student/dashboard/index', array_merge([
-            'title'      => 'Student Dashboard - PRODAXSYS',
+            'title'      => 'Student Dashboard - PAXS',
             'isSignedIn' => $isSignedIn,
             'student'    => $student
         ], $dashboardData));
@@ -240,6 +240,10 @@ class Dashboard extends BaseController
             // Get recent orders
             $recentOrders = $this->getRecentOrdersWithDetails($studentId, 5);
 
+            $cartCount = \Config\Database::connect()->table('shopping_cart')
+                ->where('student_id', $studentId)
+                ->countAllResults();
+
             return $this->response->setJSON([
                 'success' => true,
                 'data' => [
@@ -248,6 +252,7 @@ class Dashboard extends BaseController
                     'readyOrders' => $orderStats['ready'],
                     'completedOrders' => $orderStats['completed'],
                     'totalSpent' => $orderStats['total_spent'],
+                    'cartCount' => $cartCount,
                     'recentOrders' => $recentOrders
                 ]
             ]);

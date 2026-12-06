@@ -294,8 +294,8 @@ async function refreshDashboardStats() {
         if (response.ok) {
             const data = await response.json();
             
-            if (data.success && data.stats) {
-                const stats = data.stats;
+            if (data.success && data.data) {
+                const stats = data.data;
                 
                 // Update stats elements
                 const totalOrdersElement = document.getElementById('total-orders');
@@ -303,13 +303,17 @@ async function refreshDashboardStats() {
                 const totalSpentElement = document.getElementById('total-spent');
                 
                 if (totalOrdersElement) {
-                    totalOrdersElement.textContent = stats.total_orders || 0;
+                    totalOrdersElement.textContent = stats.totalOrders ?? 0;
                 }
                 if (cartItemsElement) {
-                    cartItemsElement.textContent = stats.cart_count || 0;
+                    cartItemsElement.textContent = stats.cartCount ?? 0;
                 }
+                const pendingOrdersElement = document.getElementById('pending-orders');
+                const readyOrdersElement = document.getElementById('ready-orders');
+                if (pendingOrdersElement) pendingOrdersElement.textContent = stats.pendingOrders ?? 0;
+                if (readyOrdersElement) readyOrdersElement.textContent = stats.readyOrders ?? 0;
                 if (totalSpentElement) {
-                    totalSpentElement.textContent = '₱' + parseFloat(stats.total_spent || 0).toLocaleString('en-PH', {
+                    totalSpentElement.textContent = '₱' + Number(stats.totalSpent ?? 0).toLocaleString('en-PH', {
                         minimumFractionDigits: 2,
                         maximumFractionDigits: 2
                     });
@@ -323,7 +327,7 @@ async function refreshDashboardStats() {
 }
 
 // Buy Now function - Direct checkout
-async function buyNow(productId, quantity = 1) {
+async function buyNow(productId, quantity = 1, button = null) {
     console.log('🔥 [DASHBOARD] Buy now for product:', productId);
     
     // Check authentication
@@ -366,7 +370,6 @@ async function buyNow(productId, quantity = 1) {
     }
     
     // Continue with normal buy now if no variations
-    const button = event?.target.closest('button');
     let originalContent = '';
     
     try {
