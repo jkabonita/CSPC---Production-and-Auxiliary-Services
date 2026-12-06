@@ -30,3 +30,6 @@ phpunit.xml
 # Generated account photo cache
 writable/profile_photos/*
 !writable/profile_photos/index.html
+
+# Local nested checkout of this same repository
+/PRODAXSYS/CSPC---Production-and-Auxiliary-Services/
