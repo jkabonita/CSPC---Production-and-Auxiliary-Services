@@ -84,11 +84,8 @@ class Dashboard extends AdminBaseController
             WHERE status IN ('completed', 'ready')
         ")->getRow()->actual_revenue ?? 0;
         
-        // Get tracked total revenue from system_stats table
-        $trackedRevenue = $this->orderModel->getSystemTotalRevenue();
-        
-        // Use tracked revenue if available, otherwise fall back to calculated
-        $totalRevenue = $trackedRevenue > 0 ? $trackedRevenue : $actualRevenue;
+        // Use the same eligible order statuses as the revenue chart and profit totals.
+        $totalRevenue = $actualRevenue;
 
         // Get profit analytics from completed orders using formula: Profit = Selling Price - Cost
         $profitStats = $db->query("
@@ -181,6 +178,20 @@ class Dashboard extends AdminBaseController
             WHERE DATE(created_at) = CURDATE()
         ")->getRow()->count ?? 0;
 
+        // Match the comparison periods printed on the dashboard cards.
+        $comparison = $db->query("
+            SELECT
+                COALESCE(SUM(CASE WHEN created_at >= CURDATE() AND status IN ('completed', 'ready') THEN total_amount ELSE 0 END), 0) AS todays_revenue,
+                COUNT(CASE WHEN created_at >= CURDATE() - INTERVAL 1 DAY AND created_at < CURDATE() THEN 1 END) AS yesterday_orders,
+                COALESCE(SUM(CASE WHEN created_at >= CURDATE() - INTERVAL 29 DAY AND status IN ('completed', 'ready') THEN total_amount ELSE 0 END), 0) AS current_revenue,
+                COALESCE(SUM(CASE WHEN created_at >= CURDATE() - INTERVAL 59 DAY AND created_at < CURDATE() - INTERVAL 29 DAY AND status IN ('completed', 'ready') THEN total_amount ELSE 0 END), 0) AS previous_revenue
+            FROM orders
+            WHERE created_at >= CURDATE() - INTERVAL 59 DAY
+                AND created_at < CURDATE() + INTERVAL 1 DAY
+        ")->getRow();
+        $ordersGrowth = $this->percentageChange($todaysOrders, $comparison->yesterday_orders);
+        $revenueGrowth = $this->percentageChange($comparison->current_revenue, $comparison->previous_revenue);
+
         // Calculate monthly new students
         $newStudentsMonth = $db->query("
             SELECT COUNT(*) as count 
@@ -190,7 +201,7 @@ class Dashboard extends AdminBaseController
 
         return [
             'total_orders' => (int)$orderStats->total_orders,
-            'total_revenue' => floatval($totalRevenue), // Use tracked revenue from system_stats
+            'total_revenue' => floatval($totalRevenue),
             'total_revenue_formatted' => number_format($totalRevenue, 2),
             'total_products' => (int)$productStats->total_products,
             'total_students' => (int)$studentStats->total_students,
@@ -206,8 +217,9 @@ class Dashboard extends AdminBaseController
             'active_products' => (int)$productStats->active_products,
             // Today's data
             'todays_orders' => (int)$todaysOrders,
-            'orders_growth' => round($growthRate, 1),
-            'revenue_growth' => round($growthRate, 1), // Can be calculated separately if needed
+            'todays_revenue' => (float)$comparison->todays_revenue,
+            'orders_growth' => $ordersGrowth,
+            'revenue_growth' => $revenueGrowth,
             // Vehicle Pass Statistics
             'total_vehicle_passes' => (int)$vehiclePassStats->total_vehicle_passes,
             'pending_vehicle_passes' => (int)$vehiclePassStats->pending_vehicle_passes,
@@ -232,6 +244,15 @@ class Dashboard extends AdminBaseController
             'formatted_inventory_cost' => number_format($inventoryStats->inventory_cost_value ?? 0, 2),
             'formatted_inventory_value' => number_format($inventoryStats->inventory_sales_value ?? 0, 2)
         ];
+    }
+
+    /** A zero baseline has no meaningful percentage comparison. */
+    private function percentageChange($current, $previous): ?float
+    {
+        if ((float) $previous === 0.0) {
+            return (float) $current === 0.0 ? 0.0 : null;
+        }
+        return round(((float) $current - (float) $previous) / (float) $previous * 100, 1);
     }
 
     /**
@@ -421,7 +442,8 @@ class Dashboard extends AdminBaseController
             $db = \Config\Database::connect();
             
             // Get period from query parameter, default to 7 days
-            $period = $this->request->getGet('period') ?? '7days';
+            $period = $this->request->getGet('period');
+            $period = in_array($period, ['7days', '30days', '90days'], true) ? $period : '7days';
             
             // Define period intervals
             $intervals = [
@@ -439,6 +461,7 @@ class Dashboard extends AdminBaseController
                     SUM(total_amount) as revenue
                 FROM orders 
                 WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL ? DAY)
+                AND created_at < CURDATE() + INTERVAL 1 DAY
                 AND status IN ('completed', 'ready')
                 GROUP BY DATE(created_at)
                 ORDER BY date ASC
@@ -549,43 +572,21 @@ class Dashboard extends AdminBaseController
             return $this->response->setJSON(['success' => false, 'message' => 'Unauthorized']);
         }
 
-        $db = \Config\Database::connect();
-        
-        // Today's orders
-        $todayOrders = $db->query("
-            SELECT COUNT(*) as count 
-            FROM orders 
-            WHERE DATE(created_at) = CURDATE()
-        ")->getRow()->count ?? 0;
-        
-        // Today's revenue (only completed/ready orders)
-        $todayRevenue = $db->query("
-            SELECT COALESCE(SUM(total_amount), 0) as revenue 
-            FROM orders 
-            WHERE DATE(created_at) = CURDATE()
-            AND status IN ('completed', 'ready')
-        ")->getRow()->revenue ?? 0;
-        
-        // Current pending orders
-        $pendingOrders = $db->query("
-            SELECT COUNT(*) as count 
-            FROM orders 
-            WHERE status = 'pending'
-        ")->getRow()->count ?? 0;
-        
-        // Low stock alerts
-        $lowStockCount = $db->query("
-            SELECT COUNT(*) as count 
-            FROM products 
-            WHERE stock <= 5 AND status = 'active'
-        ")->getRow()->count ?? 0;
-        
+        $stats = $this->getDashboardStats();
         return $this->response->setJSON([
             'success' => true,
-            'today_orders' => (int)$todayOrders,
-            'todays_revenue' => (float)$todayRevenue,
-            'pending_orders' => (int)$pendingOrders,
-            'low_stock' => (int)$lowStockCount,
+            'todays_orders' => $stats['todays_orders'],
+            'today_orders' => $stats['todays_orders'], // Compatibility with existing consumers.
+            'todays_revenue' => $stats['todays_revenue'],
+            'total_revenue' => $stats['total_revenue'],
+            'orders_growth' => $stats['orders_growth'],
+            'revenue_growth' => $stats['revenue_growth'],
+            'total_vehicle_passes' => $stats['total_vehicle_passes'],
+            'pending_vehicle_passes' => $stats['pending_vehicle_passes'],
+            'total_students' => $stats['total_students'],
+            'new_students_month' => $stats['new_students_month'],
+            'pending_orders' => $stats['pending_orders'],
+            'low_stock' => $stats['low_stock_count'],
             'timestamp' => date('H:i:s')
         ]);
     }
@@ -1267,7 +1268,9 @@ class Dashboard extends AdminBaseController
                 'type' => 'success',
                 'icon' => 'icon-user-plus',
                 'title' => 'New Student Registration',
-                'description' => "{$student['name']} ({$student['student_id_number']}) registered",
+                'description' => ($student['name'] ?: 'New student')
+                    . (!empty($student['student_id_number']) ? " ({$student['student_id_number']})" : '')
+                    . ' registered',
                 'time' => $this->timeAgo($student['created_at']),
                 'timestamp' => $student['created_at']
             ];
