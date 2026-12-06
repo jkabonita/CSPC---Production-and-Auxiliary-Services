@@ -82,11 +82,7 @@ $navItems = [
             <!-- Brand Logo -->
             <div class="flex items-center">
                 <a href="<?= base_url('student/dashboard') ?>" class="flex items-center space-x-3 group">
-                    <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-4m-5 0H3m2 0h4m5 0v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5m11 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v12"></path>
-                        </svg>
-                    </div>
+                    <img src="<?= base_url("images/branding/paxs-logo.png") ?>" alt="PAXS logo" width="40" height="40" style="width:40px;height:40px;object-fit:contain;flex-shrink:0">
                     <div class="hidden sm:block">
                         <h1 class="text-xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent">
                             PRODAXSYS

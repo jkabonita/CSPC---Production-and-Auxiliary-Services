@@ -56,7 +56,7 @@ $navItems = [
     <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
         <!-- Brand Logo Section -->
         <a href="<?= base_url('/') ?>" class="flex items-center space-x-3 rtl:space-x-reverse">
-            <img src="<?= base_url('assets/images/logo.svg') ?>" class="h-8" alt="PRODAXSYS Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <img src="<?= base_url('images/branding/paxs-logo.png') ?>" class="h-8" alt="PRODAXSYS Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
             <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center" style="display: none;">
                 <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
