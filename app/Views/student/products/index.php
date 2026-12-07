@@ -167,12 +167,7 @@ $catalogUrl = static function (array $overrides = []) use ($currentSearch, $curr
 };
 ?>
 <div class="portal-page student-catalog">
-    <nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="<?= base_url('student/dashboard') ?>">Dashboard</a><span aria-hidden="true">/</span><span aria-current="page">Products</span></nav>
-    <header class="page-heading">
-        <div><span class="page-eyebrow">The campus shop</span><h1>Made for your campus day.</h1><p>Discover school essentials, official merchandise, and everyday favorites.</p></div>
-        <div class="page-actions"><button type="button" class="page-button" onclick="toggleCartModal()"><i class="fas fa-shopping-bag" aria-hidden="true"></i> View cart <span id="header-cart-badge" class="<?= (session()->get('cart_count') ?? 0) > 0 ? '' : 'hidden' ?>"><?= (int) (session()->get('cart_count') ?? 0) ?></span></button></div>
-    </header>
-    <aside class="catalog-banner"><i class="fas fa-store" aria-hidden="true"></i><div><strong>Your campus essentials, in one place</strong><p>Choose your items online and check your order for payment and collection updates.</p></div></aside>
+    <h1 class="sr-only">Products</h1>
     <form id="catalog-filter-form" class="page-panel catalog-filters" action="<?= base_url('student/products') ?>" method="get" role="search">
         <div class="catalog-filter-fields">
             <label class="page-field" for="product-search">Find something you need<input type="search" id="product-search" name="search" data-products-search="true" placeholder="Search shirts, supplies, and more…" value="<?= esc($currentSearch ?? '', 'attr') ?>" autocomplete="off"></label>
