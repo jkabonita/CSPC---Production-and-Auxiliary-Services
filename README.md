@@ -54,9 +54,9 @@ Abonita, J. K. E., Hugo, K. T. I., & Padua, J. P. M. (2025). *Web-based manageme
 
 **Institutional source:** CSPC Learning Resources and Development Unit, CSPC Library catalog. The thesis is held at the Main Library, Undergraduate Thesis Section, under call number **UTH BSIT A154w 2025**. Extent: **237 leaves**. Catalog record: **33022**.
 
-The catalog credits **Jancee Kenn E. Abonita**, **Kathleen Tess I. Hugo**, and **Julian Paul M. Padua** as authors. Its abstract describes centralized campus ordering, inventory and sales records, vehicle-pass applications, payment processing, and reporting developed using Agile Scrum. Thesis-reported black-box evaluation scores are 0.97 for functionality, 0.88 for performance, and 0.89 for security (classified as low risk in the abstract).
+**Thesis author:** Jancee Kenn E. Abonita, listed first and under the CSPC Library catalog's **By** entry. **Additional authors:** Kathleen Tess I. Hugo and Julian Paul M. Padua. Its abstract describes centralized campus ordering, inventory and sales records, vehicle-pass applications, payment processing, and reporting developed using Agile Scrum. Thesis-reported black-box evaluation scores are 0.97 for functionality, 0.88 for performance, and 0.89 for security (classified as low risk in the abstract).
 
-[CSPC Library catalog record](https://library.cspc.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=33022) · [MARC metadata](https://library.cspc.edu.ph/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=33022) · [ISBD citation](https://library.cspc.edu.ph/cgi-bin/koha/opac-ISBDdetail.pl?biblionumber=33022)
+[Thesis Record (CSPC Library)](https://library.cspc.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=33022) · [MARC metadata](https://library.cspc.edu.ph/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=33022) · [ISBD citation](https://library.cspc.edu.ph/cgi-bin/koha/opac-ISBDdetail.pl?biblionumber=33022)
 
 [Read the PRODAXSYS portfolio case study and academic reference](https://jancee.vercel.app/projects/prodaxsys#academic-reference). Catalog views reviewed December 10, 2026.
 
