@@ -1,17 +1,20 @@
-# ProdAxSys - Production and Auxiliary Services Management System
+# PRODAXSYS | CSPC Production and Auxiliary Services Management System
 
 **Version:** 4.x  
 **PHP Version:** 8.1+  
 **Framework:** CodeIgniter 4  
 **Deployment:** Docker Ready  
 
-A comprehensive web-based management system for Camarines Sur Polytechnic Colleges (CSPC) Production and Auxiliary Services. The system manages product orders, vehicle pass applications, user authentication, notifications, and reporting.
+PRODAXSYS is a CodeIgniter 4, PHP, JavaScript, and MySQL web application for Camarines Sur Polytechnic Colleges (CSPC) Production and Auxiliary Services. It connects campus product orders, inventory and sales tracking, cashier records, QR vehicle-pass applications, OCR-assisted document review, notifications, and reporting.
+
+[Project case study by Jancee Kenn Escuro Abonita](https://jancee.vercel.app/projects/prodaxsys) · [CSPC Library thesis record](https://library.cspc.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=33022)
 
 ---
 
 ## Table of Contents
 
 - [Overview](#overview)
+- [Academic Source and Library Citation](#academic-source-and-library-citation)
 - [System Architecture](#system-architecture)
 - [Features](#features)
 - [User Roles](#user-roles)
@@ -42,6 +45,20 @@ ProdAxSys (Production and Auxiliary Services System) is a full-stack web applica
 - **Multi-Role Dashboard** - Separate interfaces for Students, Admins, GSU Admins, and Cashiers
 - **Real-time Notifications** - In-app and email notifications for all system events
 - **QR Code Integration** - Secure QR codes for order pickup and vehicle pass verification
+
+---
+
+## Academic Source and Library Citation
+
+Abonita, J. K. E., Hugo, K. T. I., & Padua, J. P. M. (2025). *Web-based management system for CSPC's production and auxiliary services with inventory and sales tracking* [Unpublished undergraduate thesis, BS Information Technology, Camarines Sur Polytechnic Colleges].
+
+**Institutional source:** CSPC Learning Resources and Development Unit, CSPC Library catalog. The thesis is held at the Main Library, Undergraduate Thesis Section, under call number **UTH BSIT A154w 2025**. Extent: **237 leaves**. Catalog record: **33022**.
+
+The catalog credits **Jancee Kenn E. Abonita**, **Kathleen Tess I. Hugo**, and **Julian Paul M. Padua** as authors. Its abstract describes centralized campus ordering, inventory and sales records, vehicle-pass applications, payment processing, and reporting developed using Agile Scrum. Thesis-reported black-box evaluation scores are 0.97 for functionality, 0.88 for performance, and 0.89 for security (classified as low risk in the abstract).
+
+[CSPC Library catalog record](https://library.cspc.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=33022) · [MARC metadata](https://library.cspc.edu.ph/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=33022) · [ISBD citation](https://library.cspc.edu.ph/cgi-bin/koha/opac-ISBDdetail.pl?biblionumber=33022)
+
+[Read the PRODAXSYS portfolio case study and academic reference](https://jancee.vercel.app/projects/prodaxsys#academic-reference). Catalog views reviewed December 10, 2026.
 
 ---
 
