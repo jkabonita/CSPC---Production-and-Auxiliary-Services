@@ -240,16 +240,19 @@
 
         // OPTIMIZED: Initialize Firebase immediately
         const firebaseConfig = {
-            apiKey: "AIzaSyClv9XxgB8awbPJxFBxccyxOcBKrnGws8Y",
-            authDomain: "prodaxsys.firebaseapp.com",
-            projectId: "prodaxsys",
-            storageBucket: "prodaxsys.firebasestorage.app",
-            messagingSenderId: "577663245324",
-            appId: "1:577663245324:web:5e5ca1f877963bc4e2a229",
-            measurementId: "G-KVRHL22ZKG"
+            apiKey: <?= json_encode((string) env('FIREBASE_API_KEY', ''), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+            authDomain: <?= json_encode((string) env('FIREBASE_AUTH_DOMAIN', ''), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+            projectId: <?= json_encode((string) env('FIREBASE_PROJECT_ID', ''), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+            storageBucket: <?= json_encode((string) env('FIREBASE_STORAGE_BUCKET', ''), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+            messagingSenderId: <?= json_encode((string) env('FIREBASE_MESSAGING_SENDER_ID', ''), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+            appId: <?= json_encode((string) env('FIREBASE_APP_ID', ''), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+            measurementId: <?= json_encode((string) env('FIREBASE_MEASUREMENT_ID', ''), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>
         };
 
         try {
+            if (!firebaseConfig.apiKey || !firebaseConfig.authDomain || !firebaseConfig.projectId) {
+                throw new Error('Google sign-in is not configured.');
+            }
             logPerformance('firebaseInitStart');
             
             // Initialize Firebase

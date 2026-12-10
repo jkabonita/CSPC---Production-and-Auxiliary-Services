@@ -857,3 +857,7 @@ For support and queries:
 ---
 
 *Built with CodeIgniter 4 for Camarines Sur Polytechnic Colleges*
+
+## Firebase configuration
+
+Provision the FIREBASE_* values from `.env.example` in the untracked deployment environment. Google sign-in requires these settings. Firebase web configuration remains visible to browsers; restrict its API key to the required APIs and authorized application origins. Keep service-account keys and server API credentials private. Rotate credentials previously committed to Git, including the historical OpenAI key; deleting source text does not revoke a key.

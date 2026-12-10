@@ -36,3 +36,8 @@ writable/profile_photos/*
 
 # Local frontend build dependencies
 /node_modules/
+
+# Environment variants are local; keep credential-free deployment templates.
+.env.*
+!.env.example
+!.env.docker
