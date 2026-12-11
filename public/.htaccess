@@ -1,3 +1,4 @@
+DirectoryIndex index.php
 # Disable directory browsing
 Options All -Indexes
 
@@ -47,7 +48,7 @@ Options All -Indexes
     # Send requests to index.php
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^(.*)$ index.php/$1 [L]
+    RewriteRule ^ index.php [L,QSA]
 
     # Ensure Authorization header is passed along
     RewriteCond %{HTTP:Authorization} .
