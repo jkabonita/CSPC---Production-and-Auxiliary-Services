@@ -1207,14 +1207,34 @@ class ProfileController extends BaseController
             $studentId = session()->get('student_id');
             
             if (!$studentId) {
-                return $this->response->setJSON([
+                return $this->response->setStatusCode(401)->setJSON([
                     'success' => false,
                     'message' => 'Unauthorized'
                 ]);
             }
 
-            $googlePhoto = session()->get('google_photo');
-            $googleId = session()->get('google_id');
+            $background = (json_decode($this->request->getBody(), true)['background'] ?? false) === true;
+            $pendingKey = 'google_photo_sync_' . $studentId;
+            if ($background && !session()->get($pendingKey)) {
+                return $this->response->setJSON(['success' => true]);
+            }
+
+            // Session photo URLs are display fallbacks; use the saved Google source.
+            $auth = $this->studentAuthModel->find($studentId);
+            $studentProfile = $this->studentProfileModel->findByStudentId($studentId);
+            $studentName = session()->get('student_name') ?: 'Student';
+            $googlePhoto = $studentProfile['google_photo'] ?? null;
+            $googleId = $auth['google_id'] ?? null;
+
+            if ($background) {
+                session()->remove($pendingKey);
+                // Photo I/O must not hold up setup, cart, or navigation requests.
+                session()->close();
+                if (!empty($studentProfile['photo']) && !str_starts_with($studentProfile['photo'], 'google_')
+                    && is_file(WRITEPATH . 'profile_photos/' . $studentProfile['photo'])) {
+                    return $this->response->setJSON(['success' => true]);
+                }
+            }
             
             if (!$googlePhoto || !$googleId) {
                 return $this->response->setJSON([
@@ -1227,16 +1247,21 @@ class ProfileController extends BaseController
             $filename = $this->imageService->cacheGooglePhoto($googlePhoto, $googleId);
             
             if ($filename) {
-                // Get current student profile data to remove old photo
-                $studentProfile = $this->studentProfileModel->findByStudentId($studentId);
-                
-                // Remove old photo if exists (but not Google synced ones, keep for backup)
-                if ($studentProfile && $studentProfile['photo'] && !str_contains($studentProfile['photo'], 'google_')) {
-                    $this->imageService->deleteFile($studentProfile['photo'], 'profile_photos');
-                }
-
                 // Update student profile record
-                if ($studentProfile) {
+                if ($background && $studentProfile) {
+                    // A student may upload a photo while this download is in flight.
+                    // Only replace the exact profile photo that was read above.
+                    $builder = $this->studentProfileModel->builder();
+                    $updated = $builder->where('id', $studentProfile['id'])
+                        ->where('photo', $studentProfile['photo'])->update([
+                            'photo' => $filename,
+                            'google_photo_synced' => 1,
+                            'updated_at' => date('Y-m-d H:i:s')
+                        ]);
+                    if ($updated && $this->studentProfileModel->db->affectedRows() === 0) {
+                        return $this->response->setJSON(['success' => true]);
+                    }
+                } elseif ($studentProfile) {
                     $updated = $this->studentProfileModel->update($studentProfile['id'], [
                         'photo' => $filename,
                         'google_photo_synced' => 1,
@@ -1245,28 +1270,32 @@ class ProfileController extends BaseController
                 } else {
                     // Create new profile with Google photo
                     $updated = $this->studentProfileModel->createProfile($studentId, [
-                        'name' => session()->get('student_name') ?: 'Student',
+                        'name' => $studentName,
                         'photo' => $filename,
                         'google_photo_synced' => 1
                     ]);
                 }
 
                 if ($updated) {
-                    // Update session data
-                    session()->set([
-                        'student_photo' => $filename,
-                        'student_photo_url' => base_url('profile-photo/' . $filename)
-                    ]);
+                    // A background request has released its session lock. The next
+                    // page reads the saved photo through getSessionPhotoSafe().
+                    if (!$background) {
+                        session()->set([
+                            'student_photo' => $filename,
+                            'student_photo_url' => base_url('profile-photo/' . $filename)
+                        ]);
+                    }
+                    if (!$background && !empty($studentProfile['photo'])
+                        && !str_starts_with($studentProfile['photo'], 'google_')) {
+                        $this->imageService->deleteFile($studentProfile['photo'], 'profile_photos');
+                    }
 
                     return $this->response->setJSON([
                         'success' => true,
                         'message' => 'Google photo synced successfully',
-                        'photo_url' => base_url('profile-photo/' . $filename)
+                        'photo_url' => base_url('profile-photo/' . $filename) . '?v=' . time()
                     ]);
                 } else {
-                    // Remove uploaded file if database update failed
-                    $this->imageService->deleteFile($filename, 'profile_photos');
-                    
                     return $this->response->setJSON([
                         'success' => false,
                         'message' => 'Failed to update database'

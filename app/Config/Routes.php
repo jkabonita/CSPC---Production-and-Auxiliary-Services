@@ -1361,6 +1361,7 @@ $routes->group('api/student', ['namespace' => 'App\Controllers\Student'], functi
 // Profile API Routes
 $routes->group('api/profile', ['namespace' => 'App\Controllers\Student', 'filter' => 'studentAuth'], function ($routes) {
     $routes->get('check-setup-status', 'ProfileController::checkSetupStatus');
+    $routes->post('sync-google-photo', 'ProfileController::syncGooglePhoto');
     $routes->post('update', 'ProfileController::updateProfile');
     $routes->post('setup-password', 'ProfileController::setupPassword');
     $routes->post('setup-student-id', 'ProfileController::setupStudentId');

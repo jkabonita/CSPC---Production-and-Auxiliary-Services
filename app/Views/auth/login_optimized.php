@@ -327,7 +327,7 @@
                 logPerformance('googleAuthComplete');
                 perfText.textContent = 'Verifying credentials...';
                 
-                const idToken = await user.getIdToken(true);
+                const idToken = await user.getIdToken();
                 
                 // OPTIMIZED: Minimal data sent to backend for faster processing
                 const authData = {
@@ -391,13 +391,9 @@
                         const redirectUrl = new URL(data.redirect || '<?= dynamic_site_url("dashboard") ?>');
                         redirectUrl.searchParams.set('setup', data.setup_required.join(','));
                         
-                        setTimeout(() => {
-                            window.location.href = redirectUrl.toString();
-                        }, 800); // Faster redirect
+                        window.location.assign(redirectUrl.toString());
                     } else {
-                        setTimeout(() => {
-                            window.location.href = data.redirect || '<?= dynamic_site_url("dashboard") ?>';
-                        }, 800); // Faster redirect
+                        window.location.assign(data.redirect || '<?= dynamic_site_url("dashboard") ?>');
                     }
                     
                     // Log final performance

@@ -53,6 +53,21 @@
     };
     if (!config.isStudent) expireSession();
 
+    if (config.isStudent && config.syncGooglePhoto) {
+        const syncPhoto = async () => {
+            try {
+                const result = await post('/api/profile/sync-google-photo', { background: true });
+                if (result.photo_url) document.querySelectorAll('[data-student-photo]').forEach(img => { img.src = result.photo_url; });
+            } catch (_) { /* Keep the current avatar; retry at the next sign-in. */ }
+        };
+        const schedulePhoto = () => {
+            if ('requestIdleCallback' in window) window.requestIdleCallback(syncPhoto, { timeout: 2000 });
+            else setTimeout(syncPhoto, 0);
+        };
+        if (document.readyState === 'complete') schedulePhoto();
+        else window.addEventListener('load', schedulePhoto, { once: true });
+    }
+
     let active = null;
     const focusables = root => [...root.querySelectorAll('button, a[href], input, textarea, select, [tabindex]')].filter(el => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length);
     window.StudentDialogs = {

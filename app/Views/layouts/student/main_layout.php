@@ -10,6 +10,7 @@ $studentConfig = [
     'userId' => $studentSignedIn ? (int) session()->get('student_id') : null,
     'userType' => $studentSignedIn ? 'student' : 'guest',
     'cartCount' => $studentSignedIn ? (int) (session()->get('cart_count') ?? 0) : 0,
+    'syncGooglePhoto' => $studentSignedIn && (bool) session()->get('google_photo_sync_' . session()->get('student_id')),
     'isAdmin' => false, 'isCashier' => false, 'isGSU' => false,
     'brandLogo' => base_url('images/branding/paxs-logo.png'),
 ];
@@ -159,7 +160,7 @@ helper('photo');
                                 $fallbackAvatar32 = generateAvatar($userName, $userEmail, 32);
                                 ?>
                                 <div class="relative w-8 h-8 overflow-hidden rounded-full border-2 border-gray-2 hover:border-primary transition-colors duration-200">
-                                    <img class="w-full h-full object-cover" 
+                                    <img data-student-photo class="w-full h-full object-cover"
                                          src="<?= $userPhotoUrl ?>" 
                                          alt="<?= esc($userName) ?>"
                                          onerror="this.src='<?= $fallbackAvatar32 ?>'">
@@ -195,7 +196,7 @@ helper('photo');
                                         $fallbackAvatar40 = generateAvatar($userName, $userEmail, 40);
                                         ?>
                                         <div class="relative w-10 h-10 overflow-hidden rounded-full border-2 border-primary/20">
-                                            <img class="w-full h-full object-cover" 
+                                            <img data-student-photo class="w-full h-full object-cover"
                                                  src="<?= $userPhotoUrl ?>" 
                                                  alt="<?= esc($userName) ?>"
                                                  onerror="this.src='<?= $fallbackAvatar40 ?>'">
@@ -349,7 +350,7 @@ helper('photo');
                         <div class="flex items-center px-3 py-2">
                             <!-- Mobile Profile Image -->
                             <div class="relative w-8 h-8 overflow-hidden rounded-full border-2 border-gray-2 mr-3">
-                                <img class="w-full h-full object-cover" 
+                                <img data-student-photo class="w-full h-full object-cover"
                                      src="<?= $userPhotoUrl ?>" 
                                      alt="<?= esc($userName) ?>"
                                      onerror="this.src='<?= $fallbackAvatar32 ?>'">
