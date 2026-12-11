@@ -1485,7 +1485,11 @@ class Auth extends BaseController
                 $data->displayName = $identity->name ?? explode('@', $identity->email)[0];
                 $data->photoURL = $identity->picture ?? null;
             } catch (\Throwable $e) {
-                log_message('warning', '[GOOGLE-AUTH] Identity verification failed.');
+                // Log the verifier failure, never the bearer token or request data.
+                log_message('error', '[GOOGLE-AUTH] Identity verification failed: {type}: {reason}', [
+                    'type' => get_class($e),
+                    'reason' => preg_replace('/[\r\n]+/', ' ', substr($e->getMessage(), 0, 300)),
+                ]);
                 return $this->response->setStatusCode(401)->setJSON([
                     'success' => false, 'message' => 'Google sign-in could not be verified. Please sign in again.',
                 ]);

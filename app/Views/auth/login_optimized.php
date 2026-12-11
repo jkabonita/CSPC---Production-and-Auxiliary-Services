@@ -360,18 +360,19 @@
                 
                 logPerformance('backendResponseReceived');
                 
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                
                 const responseText = await response.text();
                 let data;
                 
                 try {
                     data = JSON.parse(responseText);
                 } catch (parseError) {
-                    console.error('JSON parse error:', parseError);
-                    throw new Error('Invalid JSON response from server');
+                    throw new Error(response.ok
+                        ? 'The server returned an unexpected response. Please try again.'
+                        : 'Google sign-in is temporarily unavailable. Please try again shortly.');
+                }
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Google sign-in could not be completed. Please try again.');
                 }
                 
                 logPerformance('authComplete');
