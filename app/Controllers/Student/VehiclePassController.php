@@ -5,6 +5,7 @@ namespace App\Controllers\Student;
 use App\Controllers\BaseController;
 use App\Models\VehiclePassModel;
 use App\Services\VehiclePassDocumentStorage;
+use App\Services\VehiclePassResubmission;
 use App\Models\StudentModel;
 use App\Services\OCRService;
 use App\Services\DocumentMatchingService;
@@ -2258,15 +2259,11 @@ class VehiclePassController extends BaseController
                 ->with('info', 'This application does not require document resubmission');
         }
 
-        // Parse required documents JSON
-        $requiredDocuments = [];
-        if (!empty($application['reupload_required_documents'])) {
-            $requiredDocuments = json_decode($application['reupload_required_documents'], true) ?? [];
-        }
-
-        // If no specific documents are required, allow all documents to be uploaded
-        if (empty($requiredDocuments)) {
-            $requiredDocuments = ['or_document', 'cr_document', 'id_document', 'student_id_scan'];
+        try {
+            $requiredDocuments = VehiclePassResubmission::requiredDocuments($application);
+        } catch (\Throwable $e) {
+            log_message('error', '[REUPLOAD] Invalid request for application {id}: {error}', ['id' => $applicationId, 'error' => $e->getMessage()]);
+            return redirect()->to(base_url('student/vehicle-pass/view/' . $applicationId))->with('error', 'Please ask GSU to review the document request.');
         }
 
         $data = [
@@ -2274,6 +2271,7 @@ class VehiclePassController extends BaseController
             'application' => $application,
             'requiredDocuments' => $requiredDocuments,
             'reuploadReason' => $application['reupload_reason'] ?? '',
+            'documentAvailability' => (new VehiclePassDocumentStorage())->availability($application),
         ];
 
         return view('student/vehicle_pass/reupload', $data);
@@ -2285,235 +2283,28 @@ class VehiclePassController extends BaseController
      */
     public function processReupload($applicationId)
     {
-        $authCheck = $this->checkAuth();
-        if ($authCheck) return $authCheck;
-
-        $studentId = $this->session->get('student_id');
-        
-        // Get application
+        if (!$this->session->get('student_logged_in') || !$this->session->get('student_id')) {
+            return $this->response->setStatusCode(401)->setJSON(['success' => false, 'message' => 'Your session has expired. Please sign in again.']);
+        }
+        if ($this->request->getMethod() !== 'POST') {
+            return $this->response->setStatusCode(405)->setJSON(['success' => false, 'message' => 'Use the document resubmission form.']);
+        }
         $application = $this->vehiclePassModel->find($applicationId);
-        
-        if (!$application || $application['student_id'] != $studentId) {
-            return $this->response->setJSON([
-                'success' => false,
-                'message' => 'Application not found or unauthorized'
-            ])->setStatusCode(403);
+        if (!$application || $application['student_id'] != $this->session->get('student_id')) {
+            return $this->response->setStatusCode(403)->setJSON(['success' => false, 'message' => 'Application not found or unauthorized.']);
         }
-
-        // Check if resubmission is required
-        if (!$application['requires_resubmission']) {
-            return $this->response->setJSON([
-                'success' => false,
-                'message' => 'This application does not require document resubmission'
-            ])->setStatusCode(400);
+        if (empty($application['requires_resubmission'])) {
+            return $this->response->setStatusCode(400)->setJSON(['success' => false, 'message' => 'This application does not require document resubmission.']);
         }
-
-        // Parse required documents
-        $requiredDocuments = [];
-        if (!empty($application['reupload_required_documents'])) {
-            $requiredDocuments = json_decode($application['reupload_required_documents'], true) ?? [];
-        }
-
-        // If empty, accept all documents
-        if (empty($requiredDocuments)) {
-            $requiredDocuments = ['or_document', 'cr_document', 'id_document', 'student_id_scan'];
-        }
-
-        // Handle file uploads - only for required documents
-        $uploadedFiles = [];
-        $updateData = [];
-        $uploadDir = WRITEPATH . 'uploads/vehicle_pass_documents/';
-
-        // Ensure upload directory exists
-        if (!is_dir($uploadDir)) {
-            mkdir($uploadDir, 0755, true);
-        }
-
-        foreach ($requiredDocuments as $docField) {
-            $file = $this->request->getFile($docField);
-            
-            if ($file && $file->isValid() && !$file->hasMoved()) {
-                // Validate file size (5MB max, 3MB for student_id_scan)
-                $maxSize = ($docField === 'student_id_scan') ? 3 * 1024 * 1024 : 5 * 1024 * 1024;
-                
-                if ($file->getSize() > $maxSize) {
-                    return $this->response->setJSON([
-                        'success' => false,
-                        'message' => 'File size for ' . $docField . ' exceeds the limit'
-                    ])->setStatusCode(400);
-                }
-
-                try {
-                    // Generate unique filename
-                    $filename = $docField . '_' . $applicationId . '_reupload_' . bin2hex(random_bytes(12)) . '.' . $file->getExtension();
-                    $file->move($uploadDir, $filename);
-                    
-                    // Keep the previous document until the replacement is safely saved.
-                    (new VehiclePassDocumentStorage())->store($filename);
-                    
-                    $updateData[$docField] = $filename;
-                    $uploadedFiles[] = $this->getDocumentLabel($docField);
-                    
-                } catch (\Exception $e) {
-                    log_message('error', "[REUPLOAD] Error uploading {$docField}: " . $e->getMessage());
-                    return $this->response->setJSON([
-                        'success' => false,
-                        'message' => 'Error uploading ' . $docField . ': ' . $e->getMessage()
-                    ])->setStatusCode(500);
-                }
-            }
-        }
-
-        // If no files were uploaded
-        if (empty($uploadedFiles)) {
-            return $this->response->setJSON([
-                'success' => false,
-                'message' => 'No documents were uploaded. Please select at least one document to reupload.'
-            ])->setStatusCode(400);
-        }
-
-        // Update personal information fields if ID document is being reuploaded
-        if (in_array('id_document', $requiredDocuments)) {
-            $personalFields = ['applicant_name', 'applicant_dob', 'license_number', 'id_expiry', 'address'];
-            $updatedPersonalFields = [];
-            
-            foreach ($personalFields as $field) {
-                $value = $this->request->getPost($field);
-                if ($value !== null && $value !== '') {
-                    // Sanitize and validate the value
-                    $value = trim($value);
-                    
-                    // Specific validations
-                    if ($field === 'applicant_dob' || $field === 'id_expiry') {
-                        // Validate date format
-                        if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
-                            $updateData[$field] = $value;
-                            $updatedPersonalFields[] = $field;
-                        }
-                    } elseif ($field === 'applicant_name') {
-                        // Validate name (letters, spaces, dots, hyphens, and apostrophes)
-                        if (strlen($value) >= 2 && strlen($value) <= 255) {
-                            $updateData[$field] = $value;
-                            $updatedPersonalFields[] = $field;
-                        }
-                    } elseif ($field === 'license_number') {
-                        // Validate license number format
-                        if (strlen($value) >= 5 && strlen($value) <= 50) {
-                            $updateData[$field] = strtoupper($value);
-                            $updatedPersonalFields[] = $field;
-                        }
-                    } elseif ($field === 'address') {
-                        // Validate address
-                        if (strlen($value) >= 10 && strlen($value) <= 500) {
-                            $updateData[$field] = $value;
-                            $updatedPersonalFields[] = $field;
-                        }
-                    }
-                }
-            }
-            
-            if (!empty($updatedPersonalFields)) {
-                log_message('info', "[REUPLOAD] Updated personal info fields: " . implode(', ', $updatedPersonalFields));
-            }
-        }
-
-        // Update vehicle information fields if CR document is being reuploaded
-        if (in_array('cr_document', $requiredDocuments)) {
-            $vehicleFields = ['plate_number', 'vehicle_year', 'vehicle_make', 'vehicle_model', 'vehicle_color', 'vehicle_type'];
-            $updatedVehicleFields = [];
-            
-            foreach ($vehicleFields as $field) {
-                $value = $this->request->getPost($field);
-                if ($value !== null && $value !== '') {
-                    $value = trim($value);
-                    
-                    // Specific validations
-                    if ($field === 'plate_number') {
-                        // Validate plate number format
-                        if (strlen($value) >= 6 && strlen($value) <= 15) {
-                            // Check if plate number already exists (excluding current application)
-                            $existingPlate = $this->vehiclePassModel
-                                ->where('plate_number', strtoupper($value))
-                                ->where('id !=', $applicationId)
-                                ->first();
-                            
-                            if (!$existingPlate) {
-                                $updateData[$field] = strtoupper($value);
-                                $updatedVehicleFields[] = $field;
-                            } else {
-                                log_message('warning', "[REUPLOAD] Plate number {$value} already exists");
-                            }
-                        }
-                    } elseif ($field === 'vehicle_year') {
-                        // Validate year
-                        $year = (int) $value;
-                        if ($year >= 1900 && $year <= (date('Y') + 1)) {
-                            $updateData[$field] = $year;
-                            $updatedVehicleFields[] = $field;
-                        }
-                    } elseif ($field === 'vehicle_make' || $field === 'vehicle_model') {
-                        // Validate make/model
-                        if (strlen($value) >= 2 && strlen($value) <= 50) {
-                            $updateData[$field] = $value;
-                            $updatedVehicleFields[] = $field;
-                        }
-                    } elseif ($field === 'vehicle_color') {
-                        // Validate color
-                        if (strlen($value) >= 3 && strlen($value) <= 30) {
-                            $updateData[$field] = $value;
-                            $updatedVehicleFields[] = $field;
-                        }
-                    } elseif ($field === 'vehicle_type') {
-                        // Validate vehicle type
-                        if (in_array($value, ['motorcycle', '4_wheel'])) {
-                            $updateData[$field] = $value;
-                            $updatedVehicleFields[] = $field;
-                        }
-                    }
-                }
-            }
-            
-            if (!empty($updatedVehicleFields)) {
-                log_message('info', "[REUPLOAD] Updated vehicle info fields: " . implode(', ', $updatedVehicleFields));
-            }
-        }
-
-        // Update application with new documents, form fields, and clear resubmission flags
-        $updateData['requires_resubmission'] = 0;
-        $updateData['reupload_required_documents'] = null;
-        $updateData['reupload_reason'] = null;
-        $updateData['status'] = 'pending'; // Reset to pending for re-review
-        $updateData['remarks'] = null; // Clear old remarks
-
         try {
-            $this->vehiclePassModel->update($applicationId, $updateData);
-            
-            log_message('info', "[REUPLOAD] Student {$studentId} reuploaded documents for application {$applicationId}: " . implode(', ', $uploadedFiles));
-            log_message('info', "[REUPLOAD] Updated fields: " . json_encode(array_keys($updateData)));
-            
-            // TODO: Send notification to GSU admins about document resubmission
-            
-            return $this->response->setJSON([
-                'success' => true,
-                'message' => 'Documents uploaded successfully! Your application has been resubmitted for review.',
-                'uploaded_files' => $uploadedFiles,
-                'status_changed' => true
-            ]);
-            
-        } catch (\Exception $e) {
-            log_message('error', "[REUPLOAD] Error updating application {$applicationId}: " . $e->getMessage());
-            
-            // Delete uploaded files on failure
-            foreach ($uploadedFiles as $filename) {
-                if (file_exists($uploadDir . $filename)) {
-                    @unlink($uploadDir . $filename);
-                }
-            }
-            
-            return $this->response->setJSON([
-                'success' => false,
-                'message' => 'Error saving documents. Please try again.'
-            ])->setStatusCode(500);
+            $service = new VehiclePassResubmission($this->vehiclePassModel, new VehiclePassDocumentStorage());
+            $result = $service->submit($application, $this->request->getPost(), $this->request->getFiles());
+            if (!$result['success']) return $this->response->setStatusCode(422)->setJSON($result);
+            $result['redirect_url'] = base_url('student/vehicle-pass/view/' . (int) $applicationId);
+            return $this->response->setJSON($result);
+        } catch (\Throwable $e) {
+            log_message('error', '[REUPLOAD] Save failed for application {id}: {error}', ['id' => $applicationId, 'error' => $e->getMessage()]);
+            return $this->response->setStatusCode(500)->setJSON(['success' => false, 'message' => 'Documents could not be saved. Your previous uploads are kept. Please try again.']);
         }
     }
 

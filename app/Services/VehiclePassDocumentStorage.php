@@ -64,6 +64,16 @@ class VehiclePassDocumentStorage
         }
     }
 
+    /** Remove a newly staged upload when its application save failed. */
+    public function discard(string $filename): void
+    {
+        $this->validateFilename($filename);
+        if ($this->db->tableExists(self::TABLE) && !$this->db->table(self::TABLE)->where('filename', $filename)->delete()) {
+            throw new RuntimeException('Could not remove staged document.');
+        }
+        if (is_file($this->directory . $filename)) unlink($this->directory . $filename);
+    }
+
     public function read(string $filename): ?string
     {
         $this->validateFilename($filename);
