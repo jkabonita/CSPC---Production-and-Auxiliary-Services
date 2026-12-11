@@ -6,8 +6,12 @@
     const fieldMaps = {
         license: { name: 'applicant_name', dob: 'applicant_dob', expiry: 'id_expiry', license_number: 'license_number', address: 'address' },
         cr: { plate_number: 'plate_number', year_model: 'vehicle_year', make: 'vehicle_make', series: 'vehicle_model', color: 'vehicle_color' },
+        or: { plate_number: 'plate_number', year_model: 'vehicle_year', make: 'vehicle_make', series: 'vehicle_model', color: 'vehicle_color' },
     };
-    const jobs = { license: 0, cr: 0 }, revisions = new Map(), previewUrls = new Map(), scanPanels = {};
+    const jobs = { license: 0, cr: 0, or: 0 }, revisions = new Map(), previewUrls = new Map(), scanPanels = {}, scans = {};
+    const vehicleRadios = [...form.querySelectorAll('[name="vehicle_type"]')];
+    const initialVehicleType = vehicleRadios.find(radio => radio.checked)?.value;
+    let suggestedType = null;
     let submitting = false;
     const byId = id => document.getElementById(id);
     const el = (tag, className, text) => {
@@ -48,11 +52,89 @@
     }
 
     function clearSuggestions(type) {
+        delete scans[type];
         for (const id of Object.values(fieldMaps[type])) {
             const field = byId(id);
-            if (field.dataset.ocrSource === type && field.value === field.dataset.ocrValue) field.value = '';
+            if (field.dataset.ocrSource !== type) continue;
+            if (field.value === field.dataset.ocrValue) field.value = '';
             delete field.dataset.ocrValue; delete field.dataset.ocrSource;
         }
+        if (suggestedType?.source === type) {
+            if (vehicleRadios.find(radio => radio.checked)?.value === suggestedType.value && (revisions.get('vehicle_type') || 0) === suggestedType.revision) {
+                vehicleRadios.forEach(radio => { radio.checked = radio.value === initialVehicleType; });
+            }
+            suggestedType = null;
+        }
+        if (type !== 'license') applySuggestions(['cr', 'or']);
+        compareDocuments();
+    }
+
+    const vehicleType = body => /\b(?:MOTORCYCLE|MOTOR\s+CYCLE|TRICYCLE)\b|^CYCLE\s+WITHOUT\s+SIDECAR/i.test(body || '') ? 'motorcycle'
+        : /\b(?:SEDAN|SUV|AUV|VAN|PICK.?UP|HATCHBACK|WAGON|COUPE|CAR|BUS|TRUCK|UTILITY\s+VEHICLE)\b/i.test(body || '') ? '4_wheel' : '';
+    const comparedFields = { plate_number: 'Plate number', year_model: 'Vehicle year', make: 'Manufacturer', series: 'Model', color: 'Color', body_type: 'Vehicle type' };
+    const comparisonValue = (fields, key) => key === 'body_type' ? vehicleType(fields[key]) : fields[key];
+    function differences() {
+        const cr = scans.cr?.result.fields, receipt = scans.or?.result.fields;
+        return cr && receipt ? Object.keys(comparedFields).filter(key => comparisonValue(cr, key) && comparisonValue(receipt, key) && comparisonValue(cr, key) !== comparisonValue(receipt, key)) : [];
+    }
+
+    function applySuggestions(sources) {
+        let count = 0;
+        const conflict = sources[0] === 'cr' && differences().length > 0;
+        if (conflict) sources = ['cr'];
+        for (const [key, id] of Object.entries(fieldMaps[sources[0]])) {
+            const source = sources.find(type => scans[type]?.result.fields[key]);
+            if (!source) {
+                const field = byId(id);
+                if (conflict && field.dataset.ocrSource === 'or' && field.value === field.dataset.ocrValue) {
+                    field.value = ''; delete field.dataset.ocrSource; delete field.dataset.ocrValue;
+                }
+                continue;
+            }
+            const { result, baseline } = scans[source], field = byId(id), value = result.fields[key];
+            if ((revisions.get(id) || 0) !== baseline[id].revision) continue;
+            const previousSuggestion = field.dataset.ocrValue !== undefined && field.value === field.dataset.ocrValue;
+            const profileDefault = field.dataset.profileDefault && field.value === field.dataset.profileDefault && !revisions.get(id);
+            if (field.value.trim() && !previousSuggestion && !profileDefault) continue;
+            if (field.value !== value) count++;
+            field.value = value; field.dataset.ocrValue = value; field.dataset.ocrSource = source;
+            field.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        if (sources[0] !== 'license') {
+            const source = sources.find(type => vehicleType(scans[type]?.result.fields.body_type));
+            if (!source && conflict && suggestedType?.source === 'or' && !revisions.get('vehicle_type')) {
+                vehicleRadios.forEach(radio => { radio.checked = radio.value === initialVehicleType; }); suggestedType = null;
+            }
+            if (source) {
+                const baseline = scans[source].baseline.vehicle_type, revision = revisions.get('vehicle_type') || 0;
+                if (!revision && revision === baseline.revision) {
+                    const value = vehicleType(scans[source].result.fields.body_type);
+                    if (vehicleRadios.find(radio => radio.checked)?.value !== value) count++;
+                    vehicleRadios.forEach(radio => { radio.checked = radio.value === value; });
+                    suggestedType = { source, value, revision };
+                }
+            }
+        }
+        return count;
+    }
+
+    function compareDocuments() {
+        let area = byId('vehicle-document-comparison');
+        if (!area) {
+            area = el('div', 'mt-3 p-3 border rounded-lg text-sm'); area.id = 'vehicle-document-comparison';
+            area.setAttribute('role', 'status'); area.setAttribute('aria-live', 'polite');
+            byId('cr_document').closest('.file-upload-wrapper').parentElement.append(area);
+        }
+        const cr = scans.cr?.result.fields, receipt = scans.or?.result.fields;
+        area.hidden = !cr || !receipt; area.replaceChildren();
+        if (area.hidden) return;
+        const shared = Object.keys(comparedFields).filter(key => comparisonValue(cr, key) && comparisonValue(receipt, key));
+        const different = differences();
+        area.style.color = different.length ? '#92400e' : '#166534';
+        area.append(el('p', 'font-medium', different.length ? 'OR and CR details differ. Review the documents and correct the vehicle details before submitting.'
+            : shared.length ? 'OR and CR agree on ' + shared.length + ' shared field(s).' : 'No shared readable fields to compare. Review both documents.'));
+        for (const key of different) area.append(el('p', 'mt-1', comparedFields[key] + ': OR ' + receipt[key] + ' · CR ' + cr[key]));
+        if (different.length) area.append(el('p', 'mt-1', 'CR suggestions are shown in the form. Your manual corrections are preserved.'));
     }
 
     function preview(input) {
@@ -99,30 +181,22 @@
     async function scanFile(file, type) {
         const job = ++jobs[type], ui = scanPanels[type];
         const baseline = Object.fromEntries(Object.values(fieldMaps[type]).map(id => [id, { revision: revisions.get(id) || 0, value: byId(id).value }]));
+        baseline.vehicle_type = { revision: revisions.get('vehicle_type') || 0, value: vehicleRadios.find(radio => radio.checked)?.value };
         const current = () => jobs[type] === job;
         ui.cancel.hidden = false; ui.retry.hidden = true; ui.details.hidden = true;
         ui.status.textContent = 'Queued for local scan. You can keep filling in the form.';
         try {
             const result = await LocalDocumentOCR.scan(file, type, text => { if (current()) ui.status.textContent = text; }, () => !current());
             if (!current()) return;
-            let count = 0;
-            for (const [key, id] of Object.entries(fieldMaps[type])) {
-                const field = byId(id), value = result.fields[key];
-                if (!value || (revisions.get(id) || 0) !== baseline[id].revision || field.value !== baseline[id].value) continue;
-                // Preserve a user's existing entry. Only replace blank or previous OCR values.
-                const profileDefault = field.dataset.profileDefault && field.value === field.dataset.profileDefault && !revisions.get(id);
-                if (field.value.trim() && field.value !== field.dataset.ocrValue && !profileDefault) continue;
-                field.value = value;
-                field.dataset.ocrValue = value; field.dataset.ocrSource = type;
-                field.dispatchEvent(new Event('change', { bubbles: true }));
-                count++;
-            }
-            const fields = Object.entries(result.fields);
+            scans[type] = { result, baseline };
+            const count = applySuggestions(type === 'license' ? ['license'] : ['cr', 'or']);
+            compareDocuments();
+            const fields = Object.entries(result.fields).filter(([key]) => key in fieldMaps[type] || key === 'body_type');
             ui.output.textContent = fields.length ? fields.map(([key, value]) => key.replace(/_/g, ' ') + ': ' + value).join('\n') : 'No reliable fields detected.';
             ui.details.hidden = false;
             ui.status.textContent = !result.recognized
-                ? 'No readable ' + (type === 'cr' ? 'LTO registration' : 'driver’s license') + ' detected. Try a clearer photo or enter the details manually.'
-                : count + ' field(s) filled. Review and correct the suggestions; fill any missing details manually.';
+                ? 'No readable ' + (type === 'cr' ? 'LTO registration' : type === 'or' ? 'LTO official receipt' : 'driver’s license') + ' detected. Try a clearer photo or enter the details manually.'
+                : fields.length + ' field(s) read; ' + count + ' field(s) filled. Review and correct the suggestions; fill any missing details manually.';
             if (result.confidence !== null && result.confidence < 65) ui.status.textContent += ' The photo has low text clarity.';
         } catch (error) {
             if (current()) ui.status.textContent = 'Scan unavailable. Enter the details manually or try a clearer JPG, PNG or PDF.';
@@ -133,7 +207,7 @@
 
     for (const id of fileIds) {
         const input = byId(id);
-        const type = id === 'id_document' ? 'license' : id === 'cr_document' ? 'cr' : null;
+        const type = id === 'id_document' ? 'license' : id === 'cr_document' ? 'cr' : id === 'or_document' ? 'or' : null;
         if (type) panel(input, type);
         input.addEventListener('change', () => {
             if (type) { jobs[type]++; clearSuggestions(type); }
@@ -160,6 +234,7 @@
         const field = byId(id);
         field.addEventListener('input', () => { revisions.set(id, (revisions.get(id) || 0) + 1); field.setCustomValidity(''); });
     }
+    vehicleRadios.forEach(radio => radio.addEventListener('input', () => revisions.set('vehicle_type', (revisions.get('vehicle_type') || 0) + 1)));
     byId('plate_number').addEventListener('input', event => { event.target.value = event.target.value.toUpperCase().replace(/[^A-Z0-9 ]/g, ''); });
     for (const id of ['terms_agreement', 'dpa_agreement']) byId(id).addEventListener('change', updateSubmitButtonState);
     form.addEventListener('submit', async event => {
@@ -169,7 +244,7 @@
         if (new Date(byId('id_expiry').value + 'T00:00:00') < today) { message('Your driver’s license has expired. Enter a valid expiration date.', true); byId('id_expiry').focus(); return; }
         if (fileIds.some(id => !byId(id).files.length) || !byId('terms_agreement').checked || !byId('dpa_agreement').checked) return;
         // OCR is optional: submit the student's reviewed entries, even if scanning failed or is running.
-        jobs.license++; jobs.cr++;
+        jobs.license++; jobs.cr++; jobs.or++;
         submitting = true; updateSubmitButtonState(); message('');
         try {
             const response = await fetch(form.action, { method: 'POST', body: new FormData(form), credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/json' } });

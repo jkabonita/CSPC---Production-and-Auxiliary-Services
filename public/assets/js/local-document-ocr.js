@@ -54,16 +54,9 @@
                 image.src = url;
             });
         }
-        let source = bitmap;
-        // Normalize a sideways license before resizing, so letter edges are sampled once.
-        if (type === 'license' && bitmap.height > bitmap.width * 1.1) {
-            source = document.createElement('canvas');
-            source.width = bitmap.height; source.height = bitmap.width;
-            const rotated = source.getContext('2d');
-            rotated.translate(0, source.height); rotated.rotate(-Math.PI / 2); rotated.drawImage(bitmap, 0, 0);
-        }
+        const source = bitmap;
         const width = source.width, height = source.height;
-        const scale = Math.min(2, 2400 / width, 3200 / height, Math.sqrt(7500000 / (width * height)));
+        const scale = Math.min(3, 2800 / width, 3200 / height, Math.sqrt(8500000 / (width * height)));
         const canvas = document.createElement('canvas');
         canvas.width = Math.round(width * scale); canvas.height = Math.round(height * scale);
         const context = canvas.getContext('2d', { willReadFrequently: true });
@@ -73,7 +66,7 @@
         return canvas;
     }
 
-    function enhance(source, rotation = 0) {
+    function enhance(source, rotation = 0, removeRules = false) {
         const canvas = document.createElement('canvas');
         const sideways = rotation % 180 !== 0;
         canvas.width = sideways ? source.height : source.width;
@@ -86,6 +79,30 @@
         for (let i = 0; i < pixels.length; i += 4) {
             const gray = Math.round(0.299 * pixels[i] + 0.587 * pixels[i + 1] + 0.114 * pixels[i + 2]);
             pixels[i] = gray; histogram[gray]++;
+        }
+        if (removeRules) {
+            // Old CR grids touch the printed labels. Remove long straight rules in a
+            // separate OCR pass, keeping the original image for comparison.
+            const { width, height } = canvas;
+            const mask = new Uint8Array(width * height);
+            function runs(horizontal) {
+                const outer = horizontal ? height : width, inner = horizontal ? width : height;
+                const minimum = Math.max(80, Math.round(inner * (horizontal ? 0.18 : 0.15)));
+                for (let a = 0; a < outer; a++) {
+                    let start = -1;
+                    for (let b = 0; b <= inner; b++) {
+                        const index = horizontal ? a * width + b : b * width + a;
+                        const dark = b < inner && pixels[index * 4] < 150;
+                        if (dark && start < 0) start = b;
+                        if (!dark && start >= 0) {
+                            if (b - start >= minimum) for (let c = start; c < b; c++) mask[horizontal ? a * width + c : c * width + a] = 1;
+                            start = -1;
+                        }
+                    }
+                }
+            }
+            runs(true); runs(false);
+            for (let i = 0; i < mask.length; i++) if (mask[i]) pixels[i * 4] = pixels[i * 4 + 1] = pixels[i * 4 + 2] = 255;
         }
         const count = pixels.length / 4;
         let low = 0, high = 255, sum = 0;
@@ -101,7 +118,7 @@
         return canvas;
     }
 
-    const primary = { license: ['name', 'dob', 'expiry', 'license_number', 'address'], cr: ['plate_number', 'year_model', 'make', 'series'], school_id: ['student_id_number'] };
+    const primary = { license: ['name', 'dob', 'expiry', 'license_number', 'address'], cr: ['plate_number', 'year_model', 'make', 'series', 'color', 'body_type'], or: ['plate_number', 'year_model', 'color', 'body_type'], school_id: ['student_id_number'] };
     const score = result => primary[result.documentType].filter(key => result.fields[key]).length * 100 + (result.labelled ? 100 : 0) + (result.confidence || 0);
 
     function centerCard(source) {
@@ -111,32 +128,70 @@
         return canvas;
     }
 
+    function licenseText(source, data) {
+        const rows = LTODocumentParser.rowsFromTSV(data.tsv);
+        const caption = rows.find(row => /(?:LAST|FIRST|MIDDLE)\s+N[AO]ME/i.test(row.text));
+        if (!caption) return null;
+        const first = caption.words.find(word => /^(?:LAST|FIRST|MIDDLE)$/i.test(word.text));
+        if (!first) return null;
+        const h = caption.height;
+        const x = Math.max(0, first.x - h), y = Math.max(0, caption.center - h * 1.5);
+        const width = Math.min(source.width - x, Math.max(h * 40, source.width * 0.4));
+        const height = Math.min(source.height - y, h * 24);
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(2, 2400 / width, 2400 / height);
+        canvas.width = Math.round(width * scale); canvas.height = Math.round(height * scale);
+        canvas.getContext('2d').drawImage(source, x, y, width, height, 0, 0, canvas.width, canvas.height);
+        return canvas;
+    }
+
+    function combine(results, type) {
+        const ranked = results.filter(result => result.recognized).sort((a, b) => score(b) - score(a));
+        if (!ranked.length || type === 'school_id') return ranked[0] || results[0];
+        const best = ranked[0], fields = { ...best.fields }, evidence = { ...best.evidence };
+        for (const key of LTODocumentParser.fields[type]) {
+            const candidates = ranked.filter(result => result.fields[key]);
+            // Never merge another document's fields if an identifier disagrees.
+            const compatible = candidates.filter(result => ['license_number', 'plate_number'].every(id => !best.fields[id] || !result.fields[id] || best.fields[id] === result.fields[id]));
+            compatible.sort((a, b) => {
+                const weight = r => (r.evidence?.[key]?.score || 0) * 100 + (r.confidence || 0)
+                    + compatible.filter(other => other.fields[key] === r.fields[key]).length * 30;
+                return weight(b) - weight(a);
+            });
+            if (compatible[0]) { fields[key] = compatible[0].fields[key]; evidence[key] = compatible[0].evidence?.[key]; }
+        }
+        return { ...best, fields, evidence, missing: LTODocumentParser.fields[type].filter(key => !fields[key]) };
+    }
+
     async function readCanvas(canvas, type, isCancelled) {
         const engine = await worker();
         const results = [];
-        const sidewaysLicense = type === 'license' && canvas.height > canvas.width * 1.1;
-        const passes = sidewaysLicense
-            ? [{ psm: '11', rotation: 270 }, { psm: '11', rotation: 90 }, { psm: '6', rotation: 270 }]
-            : type === 'school_id'
+        const passes = type === 'school_id'
                 ? [{ psm: '11', rotation: 0, original: true }, { psm: '11', rotation: 0 }, { psm: '11', rotation: 0, crop: true }]
                 : [{ psm: '11', rotation: 0, original: true }, { psm: '6', rotation: 0 }];
+        if (type === 'cr' || type === 'or') passes.push({ psm: '11', rotation: 0, removeRules: true });
+        let focused = false;
         for (let index = 0; index < passes.length; index++) {
             if (isCancelled()) throw new DOMException('Scan cancelled', 'AbortError');
             const pass = passes[index];
-            progress('Scanning ' + (type === 'school_id' ? 'school ID' : type === 'cr' ? 'registration' : 'license') + ' · pass ' + (index + 1));
+            progress('Scanning ' + (type === 'school_id' ? 'school ID' : type === 'cr' ? 'registration' : type === 'or' ? 'receipt' : 'license') + ' · pass ' + (index + 1));
             await engine.setParameters({ tessedit_pageseg_mode: pass.psm, preserve_interword_spaces: '1', user_defined_dpi: '300' });
-            const input = pass.original ? canvas : enhance(pass.crop ? centerCard(canvas) : canvas, pass.rotation);
+            const input = pass.input || (pass.original ? canvas : enhance(pass.crop ? centerCard(canvas) : canvas, pass.rotation, pass.removeRules));
             const { data } = await engine.recognize(input, { rotateAuto: true }, { text: true, tsv: true });
             if (isCancelled()) throw new DOMException('Scan cancelled', 'AbortError');
-            const parsed = type === 'school_id' ? CSPCIdParser.parse(data) : LTODocumentParser.parse(data, type);
+            const parsed = type === 'school_id' ? CSPCIdParser.parse(data) : LTODocumentParser.parse(pass.licenseContext ? { ...data, text: "DRIVER'S LICENSE\n" + data.text } : data, type);
             results.push({ ...parsed, confidence: Math.round(data.confidence || 0), text: data.text || '', source: 'local-ocr' });
-            if (results.at(-1).recognized && primary[type].every(key => parsed.fields[key]) && (type !== 'school_id' || parsed.labelled)) break;
+            if (type === 'license' && !focused) {
+                const crop = licenseText(input, data);
+                if (crop) { focused = true; passes.push({ psm: '6', rotation: 0, input: enhance(crop), licenseContext: parsed.recognized }, { psm: '11', rotation: 0, input: crop, licenseContext: parsed.recognized }); }
+            }
+            if (index > 0 && results.at(-1).recognized && primary[type].every(key => parsed.fields[key]) && (type !== 'school_id' || parsed.labelled)) break;
             // Retry sideways/upside-down photos only if both upright passes miss the document.
-            if (index === (type === 'school_id' ? 2 : 1) && !sidewaysLicense && !results.some(result => result.recognized)) {
+            if (index === (type === 'school_id' ? 2 : 1) && !results.some(result => result.recognized)) {
                 for (const rotation of [90, 180, 270]) passes.push({ psm: '11', rotation });
             }
         }
-        return results.sort((a, b) => score(b) - score(a))[0];
+        return combine(results, type);
     }
 
     function pdfText(items, viewport) {
@@ -185,7 +240,7 @@
                         canvas.width = viewport.width; canvas.height = viewport.height;
                         await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
                         const recognized = await readCanvas(canvas, type, isCancelled);
-                        if (score(recognized) > score(result)) result = recognized;
+                        result = type === 'school_id' ? (score(recognized) > score(result) ? recognized : result) : combine([result, recognized], type);
                     }
                     if (!best || score(result) > score(best)) best = result;
                     page.cleanup();

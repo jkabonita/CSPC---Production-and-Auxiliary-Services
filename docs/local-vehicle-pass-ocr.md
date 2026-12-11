@@ -7,11 +7,28 @@ API key, cloud OCR request, or per-scan quota. The normal application submission
 still uploads the required documents to the application server.
 
 The form supports label/value and table layouts used by older and newer LTO
-Certificates of Registration, plus driver's-license name, birth date, expiry,
-number, and address labels. It uses text positions to keep table values in their
-columns. It does not use an MV file number as a missing plate number. Unreadable
-values stay blank. Recognition depends on image clarity; these are suggestions
-for the applicant to review, not verification of document authenticity.
+Certificates of Registration and Official Receipts, plus driver's-license name,
+birth date, expiration date, number, and address labels. It uses text positions
+and neighboring headings (including headings on slightly different baselines)
+to keep values in their columns. Nationality, weight, agency code, payment fees,
+body number and other unused labels still delimit cells. Plate numbers never
+come from an MV file number. The license expiration date comes from its own
+caption, not a birth date, receipt date or registration renewal period.
+
+The scan compares original, contrast-enhanced, and grid-rule removal passes.
+License captions can identify a smaller text region for higher-resolution
+retries, including after rotating sideways photos. Reliable fields from
+compatible passes are combined rather than discarding every partial result
+except one. No corrections or values are hardcoded for particular applicants.
+
+The form fills its required vehicle fields: plate, manufacturer, model, year,
+color, and vehicle type (when the body type explicitly identifies a supported
+category). A receipt without make or series cannot supply those values. When OR
+and CR contain the same field, their suggestions are compared and disagreements
+are displayed. CR suggestions take priority independent of scan completion order.
+Conflicting documents do not supply missing vehicle fields to each other.
+Unreadable or absent values stay blank. Recognition depends on image clarity;
+these are suggestions to review, not verification of document authenticity.
 
 All fields are editable immediately. Autofill preserves manual entries and
 changes made during a scan. Replacing or removing a file invalidates its pending
@@ -24,7 +41,7 @@ details; required files, consent, field validation, and license expiry still app
 - public/assets/js/lto-document-parser.js: label, column, date, and identifier parsing.
 - public/assets/js/local-document-ocr.js: worker queue, local PDF handling, rotation,
   contrast enhancement, sparse-text and text-block passes.
-- public/assets/js/vehicle-pass-form.js: editable suggestions, upload state, and submission.
+- public/assets/js/vehicle-pass-form.js: editable suggestions, OR/CR comparison, upload state, and submission.
 - public/assets/js/document-camera-crop.js: converts the visible camera guide through
   object-fit: cover to native image coordinates, with a small border margin.
 - public/assets/vendor/local-ocr/: bundled engine, model, PDF worker, decoders, fonts,
@@ -69,6 +86,11 @@ npx --yes --package agent-browser agent-browser eval 'JSON.stringify(window.vehi
 
 The browser checks use fictional generated document images and PDFs, exercise the
 real local OCR engine, and intercept submission. They cover old/new CR layouts,
-driver's licenses, image-only PDFs, rotation, manual corrections, scan cancellation,
-failed scans, replacement races, and the submitted values. Their passing result
-does not substitute for evaluating representative real photos of LTO documents.
+driver's licenses including expiration autofill, Official Receipts, image-only
+PDFs, rotation, manual corrections, scan cancellation, failed scans, replacement
+races, OR/CR conflicts, suggestion ownership, and submitted values.
+
+The December 11, 2026 fix was also checked locally against the supplied OR and
+older CR photos and a crop of the license visible in the supplied screenshot.
+Personal document images are not stored in this repository. Testing these samples
+does not guarantee every form or photo will be readable.

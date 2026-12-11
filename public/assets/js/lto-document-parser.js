@@ -6,27 +6,31 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
     'use strict';
     const definitions = {
-        name: /\b(?:LAST\s*NAME\s*,?\s*FIRST\s*NAME\s*,?\s*MIDDLE\s*NAME|(?:FULL|REGISTERED OWNER[’']?S?)\s*NAME|NAME\s*OF\s*(?:OWNER|LICENSEE)|NAME)\b/i,
+        name: /\b(?:LAST\s*N[AO]ME\s*[,.:]?\s*FIRST\s*NAME\s*[,.:]?\s*MIDDLE\s*NAME|(?:FULL|REGISTERED OWNER[’']?S?|COMPLETE OWNER[’']?S?)\s*NAME|NAME\s*OF\s*(?:OWNER|LICENSEE)|NAME)\b/i,
         last_name: /\b(?:LAST\s*NAME|SURNAME)\b/i,
         first_name: /\b(?:FIRST\s*NAME|GIVEN\s*NAMES?)\b/i,
         middle_name: /\bMIDDLE\s*NAME\b/i,
         dob: /\b(?:DATE\s*OF\s*BIRTH|BIRTH\s*DATE|BIRTHDAY|DOB)\b/i,
-        expiry: /\b(?:EXPIR(?:ATION|Y)\s*DATE|DATE\s*OF\s*EXPIR(?:ATION|Y)|VALID\s*(?:UNTIL|THRU|TILL)|EXPIRY)\b/i,
-        license_number: /\b(?:DRIVER[’']?S?\s*)?LICEN[CS]E\s*(?:NUMBER|NO\.?|#)\b/i,
-        address: /\b(?:(?:OWNER[’']?S?|PRESENT|RESIDENTIAL|PERMANENT)\s+)?ADDRESS\b/i,
+        expiry: /\b(?:EXP[A-Z]{2,9}\s*DATE|DATE\s*OF\s*EXPIR(?:ATION|Y)|VALID\s*(?:UNTIL|THRU|TILL)|EXPIRY|EXPIRATION)\b/i,
+        license_number: /\b(?:DRIVER[’']?S?\s*)?(?:LICEN[CS]E|LCENSE|UCE[AN]SE)\s*(?:NUMBER|NO\.?|#)\b/i,
+        address: /\b(?:(?:OWNER[’']?S?|PRESENT|RESIDENTIAL|PERMANENT)\s+)?(?:ADDRESS|ADD[.:]\s*(?:ESS|EES))\b/i,
         plate_number: /\bPLATE\s*(?:NUMBER|NO\.?|#)\b/i,
         year_model: /\b(?:YEAR\s*MODEL|MODEL\s*YEAR|YEAR\s*OF\s*MANUFACTURE)\b/i,
         make: /\b(?:MAKE(?:\s*\/\s*BRAND)?|BRAND|MANUFACTURER)\b/i,
         series: /\b(?:SERIES|MODEL(?!\s*YEAR))\b/i,
-        body_type: /\b(?:BODY\s*TYPE|TYPE\s*OF\s*BODY|BODY\s*DENOMINATION|DENOMINATION)\b/i,
+        body_type: /\b(?:BODY\s*TYPE|VEHICLE\s*TYPE|TYPE\s*OF\s*BODY|BODY\s*DENOMINATION|DENOMINATION)\b/i,
         color: /\bCOLOU?R\b/i,
         engine_number: /\b(?:ENGINE|MOTOR)\s*(?:NUMBER|NO\.?|#)\b/i,
         chassis_number: /\b(?:CHASSIS\s*(?:NUMBER|NO\.?|#)|VIN)\b/i,
         mv_file_no: /\bM\.?\s*V\.?\s*FILE\s*(?:NUMBER|NO\.?|#)?\b/i,
+        // These labels delimit cells even though the vehicle-pass form does not use them.
+        _boundary: /\b(?:NATIONALITY|SEX|GENDER|WEIGHT\s*(?:\(KG\))?|HEIGHT\s*(?:\(M\))?|AGENCY\s*CODE|BLOOD\s*TYPE|EYES?\s*COLOR|DL\s*CODES?|CONDITIONS?|RESTRICTIONS?|SIGNATURE|PISTON\s*DISPLACEMENT|NO\.?\s*OF\s*CYLINDERS?|FUEL(?:\s*TYPE)?|BODY\s*NO\.?|(?:GROSS|NET|SHIPPING)\s*(?:WT\.?|WEIGHT)|NET\.?\s*CAPACITY|TELEPHONE(?:\s*\/\s*CONTACT\s*DETAILS)?|ENCUMBERED\s*TO|(?:O\.?\s*R\.?|C\.?\s*R\.?|FILE|TRANSACTION)\s*(?:NO\.?|NUMBER|DATE)|CLASSIFICATION|AIRCON\s*TYPE|COST\s*OF\s*PLATE|MVUC|SCIENCE\s*TAX|TRANSFER\s*FEE|LEGAL\s*RESEARCH\s*FEE|PHP|TOTAL\s*AMOUNT|AMOUNT\s*IN\s*WORDS|PAYMENT\s*DETAILS|BREAKDOWN\s*OF\s*PAYMENT)\b/i,
+        _unknown_identifier: /\b[A-Z]{2,12}\s+NO\b/i,
     };
     const fields = {
         license: ['name', 'dob', 'expiry', 'license_number', 'address'],
         cr: ['plate_number', 'year_model', 'make', 'series', 'body_type', 'color', 'engine_number', 'chassis_number', 'mv_file_no'],
+        or: ['plate_number', 'year_model', 'make', 'series', 'body_type', 'color', 'engine_number', 'chassis_number', 'mv_file_no'],
     };
     const tidy = value => String(value || '').replace(/[|]/g, ' ').replace(/^[\s:;.\-–—]+|[\s:;.]+$/g, '').replace(/\s+/g, ' ').trim();
 
@@ -38,7 +42,7 @@
             }
         }
         return found.filter(a => !found.some(b => b !== a && b.start <= a.start && b.end >= a.end
-            && b.end - b.start > a.end - a.start)).sort((a, b) => a.start - b.start);
+            && (b.end - b.start > a.end - a.start || (b.end - b.start === a.end - a.start && a.field.startsWith('_') && !b.field.startsWith('_'))))).sort((a, b) => a.start - b.start);
     }
 
     function date(value) {
@@ -69,8 +73,9 @@
     }
 
     function normalize(field, value) {
-        value = tidy(value);
+        value = tidy(value).replace(/^["“”]+|["“”]+$/g, '').trim();
         if (!value || /^(?:N\/?A|NONE|NOT\s*(?:AVAILABLE|ASSIGNED)|PENDING|TO FOLLOW|[-_]+)$/i.test(value)) return '';
+        if (/^(?:TYPE|NO|NUMBER|DATE|BODY|MODEL|YEAR|NAME|DETAILS)$/i.test(value)) return '';
         if (field === 'dob' || field === 'expiry') return date(value);
         if (field === 'year_model') {
             const match = value.match(/\b(?:19|20)\d{2}\b/);
@@ -99,7 +104,8 @@
                 value = tidy(rest.join(' ') + ' ' + last);
             }
         }
-        if (field === 'address' && value.length < 8) return '';
+        if (field === 'address' && (value.length < 8 || !/^[\p{L}\d .,'’/#()&\-]+$/u.test(value))) return '';
+        if (['make', 'series', 'body_type', 'color'].includes(field) && !/^[\p{L}\d .,'’/&()\-]+$/u.test(value)) return '';
         return value.length <= (field === 'address' ? 500 : 100) ? value.toUpperCase() : '';
     }
 
@@ -146,24 +152,36 @@
             const headings = labels(row.text);
             for (let j = 0; j < headings.length; j++) {
                 const label = headings[j], next = headings[j + 1];
+                const priority = label.field === 'body_type' && /BODY\s*TYPE/i.test(row.text.slice(label.start, label.end)) ? 0.1 : 0;
                 const inline = row.text.slice(label.end, next ? next.start : undefined);
-                put(label.field, inline, 3, 'label');
+                put(label.field, inline, 3 + priority, 'label');
+                if (!allowed.includes(label.field)) continue;
                 if (!normalize(label.field, inline)) {
                     const startWord = row.words?.find(word => word.end > label.start);
-                    const nextWord = next && row.words?.find(word => word.end > next.start);
+                    let nextWord = next && row.words?.find(word => word.end > next.start);
+                    if (startWord) {
+                        // A tilted table can put adjacent column headings on separate OCR rows.
+                        const adjacent = rows.filter(other => other.page === row.page && Math.abs(other.center - row.center) <= row.height * 1.2)
+                            .flatMap(other => labels(other.text).map(heading => other.words?.find(word => word.end > heading.start)))
+                            .filter(word => word && word.x > startWord.x + row.height).sort((a, b) => a.x - b.x)[0];
+                        if (adjacent && (!nextWord || adjacent.x < nextWord.x)) nextWord = adjacent;
+                    }
                     for (let offset = 1; offset <= 2 && rows[i + offset]; offset++) {
                         const below = rows[i + offset];
                         if (below.page && below.page !== row.page) break;
                         if (row.center && below.center - row.center > Math.max(row.height * 5, 90)) break;
                         let candidate = below.text;
-                        if (startWord) candidate = below.words.filter(word => word.x >= startWord.x - 12 && (!nextWord || word.x < nextWord.x - 8)).map(word => word.text).join(' ');
+                        if (startWord) {
+                            const tolerance = Math.max(12, row.height * 0.8);
+                            candidate = below.words.filter(word => word.x >= startWord.x - tolerance && (!nextWord || word.x < nextWord.x - tolerance)).map(word => word.text).join(' ');
+                        }
                         else if (headings.length > 1) {
                             const columns = below.text.split(/\s{2,}|\s*\|\s*/);
                             if (columns.length !== headings.length) break;
                             candidate = columns[j];
                         }
                         if (labels(candidate).length) break;
-                        put(label.field, candidate, 2, 'column');
+                        put(label.field, candidate, (nextWord ? 2.5 : 2) + priority, 'column');
                         if (normalize(label.field, candidate)) break;
                     }
                 }
@@ -171,9 +189,12 @@
                     let address = normalize('address', inline) ? inline : '';
                     for (let offset = 1; offset <= 3 && rows[i + offset]; offset++) {
                         const below = rows[i + offset];
-                        if (labels(below.text).length || /\b(?:SEX|NATIONALITY|WEIGHT|HEIGHT|BLOOD|CONDITIONS|RESTRICTIONS|AGENCY|SIGNATURE)\b/i.test(below.text)) break;
+                        if (labels(below.text).length || /\b(?:DATE|SEX|NATIONALITY|WEIGHT|HEIGHT|BLOOD|CONDITIONS|RESTRICTIONS|AGENCY|SIGNATURE)\b/i.test(below.text)) break;
                         if (row.center && below.center - row.center > Math.max(row.height * 6, 100)) break;
-                        address += ' ' + below.text;
+                        // Keep continuation lines inside the address column, away from the portrait and background.
+                        const left = row.words?.find(word => word.end > label.start)?.x;
+                        const continuation = left === undefined ? below.text : below.words.filter(word => word.x >= left - row.height).map(word => word.text).join(' ');
+                        address += ' ' + continuation;
                     }
                     put('address', address, 4, 'address block');
                 }
@@ -188,8 +209,8 @@
             if (match) put('license_number', match[0], 1, 'license pattern');
         }
         for (const field of ['last_name', 'first_name', 'middle_name']) delete result.fields[field];
-        result.recognized = type === 'cr'
-            ? /CERTIFICATE\s+OF\s+REGISTRATION/.test(text) || ['plate_number', 'make', 'engine_number', 'chassis_number'].filter(k => result.fields[k]).length >= 2
+        result.recognized = type === 'cr' || type === 'or'
+            ? (type === 'or' ? /OFFICIAL\s+RECEIPT/.test(text) : /CERTIFICATE\s+OF\s+REGISTRATION/.test(text)) || ['plate_number', 'make', 'engine_number', 'chassis_number'].filter(k => result.fields[k]).length >= 2
             : /DRIVER[’']?S?\s+LICEN[CS]E/.test(text) || Boolean(result.fields.license_number);
         if (!result.recognized) { result.fields = {}; result.evidence = {}; }
         result.missing = fields[type].filter(field => !result.fields[field]);
