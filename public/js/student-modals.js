@@ -117,7 +117,7 @@
             content.append(buttons); row.append(image, content); preorders.body.append(row);
         }
     }
-    window.openNotificationModal = () => load(notifications, '/api/universal-notifications/?limit=20', renderNotifications);
+    window.openNotificationModal = () => load(notifications, '/api/universal-notifications?limit=20', renderNotifications);
     window.closeNotificationModal = () => dialogs.close(notifications.root);
     window.openPreOrdersModal = () => { preorderLimit = 20; return load(preorders, '/student/pre-orders/items?limit=20', renderPreorders); };
     window.loadPreOrdersModal = window.openPreOrdersModal;
