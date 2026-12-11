@@ -97,3 +97,82 @@ test('camera guide maps through object-fit cover and stays inside the native fra
     const portrait = crop.rectangle(1080, 1920, { left: 0, top: 0, width: 800, height: 480 }, { left: 250, top: 40, width: 300, height: 400 });
     assert.ok(portrait.y > 0 && portrait.y + portrait.height <= 1920);
 });
+
+test('license columns stop at non-form headings and keep postcode and expiration separate', () => {
+    const result = parser.parse({ tsv: tsv([
+        [[10, "DRIVER'S LICENSE"]],
+        [[200, 'Last Nome. First Name. Middle Name']],
+        [[200, 'SANTOS, MARIA REYES']],
+        [[200, 'Nationality'], [340, 'Sex'], [450, 'Date of Birth'], [660, 'Weight'], [790, 'Height']],
+        [[200, 'PHL'], [340, 'F'], [450, '1996/12/23'], [660, '55'], [790, '1.65']],
+        [[200, 'Address']],
+        [[200, 'ZONE 2, SAMPLE ROAD, NABUA, CAMARINES SUR,']],
+        [[200, '4434']],
+        [[200, 'License No.'], [480, 'Expiration Date'], [730, 'Agency Code']],
+        [[200, 'N01-23-456789'], [480, '2031/12/23'], [730, 'N01']],
+        [[200, 'Blood Type'], [480, 'Eyes Color']],
+        [[200, 'O+'], [480, 'BLACK']],
+    ]) });
+    assert.deepEqual(result.fields, { name: 'MARIA REYES SANTOS', dob: '1996-12-23',
+        address: 'ZONE 2, SAMPLE ROAD, NABUA, CAMARINES SUR, 4434',
+        license_number: 'N01-23-456789', expiry: '2031-12-23' });
+});
+
+test('OR payment details use vehicle labels and ignore fee amounts, owner and renewal dates', () => {
+    const result = parser.parse({ tsv: tsv([
+        [[10, 'LAND TRANSPORTATION OFFICE OFFICIAL RECEIPT']],
+        [[10, 'RECEIVED FROM: FICTIONAL OWNER']],
+        [[10, 'PAYMENT DETAILS'], [500, 'BREAKDOWN OF PAYMENT']],
+        [[10, 'Transaction No.: TX-20230001'], [500, 'Cost of plate'], [720, 'PHP 120.00']],
+        [[10, 'Plate No.: 2460AB'], [500, 'MVUC'], [720, 'PHP 720.00']],
+        [[10, 'File No.: 042023000167583'], [500, 'Science Tax'], [720, 'PHP 40.50']],
+        [[10, 'Classification: Private'], [500, 'Transfer Fee'], [720, 'PHP 50.00']],
+        [[10, 'Vehicle Type: Motorcycle Without Sidecar']],
+        [[10, 'Fuel Type: Gas']], [[10, 'Color: RED']], [[10, 'Year Model: 2023']],
+        [[10, 'This payment is valid until 05/2026 and due for renewal on 05/01/2026']],
+    ]) }, 'or');
+    assert.equal(result.recognized, true);
+    assert.equal(result.fields.plate_number, '2460AB');
+    assert.equal(result.fields.year_model, '2023');
+    assert.equal(result.fields.color, 'RED');
+    assert.equal(result.fields.body_type, 'MOTORCYCLE WITHOUT SIDECAR');
+    for (const key of ['name', 'address', 'expiry', 'make', 'series']) assert.equal(result.fields[key], undefined);
+});
+
+test('old CR four-column grid does not mix engine, chassis, body number or year', () => {
+    const result = parser.parse({ tsv: tsv([
+        [[10, 'CERTIFICATE OF REGISTRATION']],
+        [[10, 'MV FILE NO.'], [240, 'PLATE NO.'], [470, 'ENGINE NO.'], [700, 'CHASSIS NO.']],
+        [[10, '0532-00000123456'], [240, 'TG1234'], [470, 'KYH123400156'], [700, 'RFBSH30BA34000999']],
+        [[10, 'DENOMINATION'], [240, 'PISTON DISPLACEMENT'], [470, 'NO. OF CYLINDER'], [700, 'FUEL']],
+        [[10, 'CYCLE WITHOUT SIDECAR'], [240, '150'], [470, '1'], [700, 'GAS']],
+        [[10, 'MAKE'], [240, 'SERIES'], [470, 'BODY TYPE'], [650, 'BODY NO.'], [800, 'YEAR MODEL']],
+        [[10, 'Kymco"'], [240, 'LX150'], [470, 'MOTORCYCLE'], [650, '1234'], [800, '2003']],
+    ]) }, 'cr');
+    assert.equal(result.fields.make, 'KYMCO');
+    assert.equal(result.fields.series, 'LX150');
+    assert.equal(result.fields.plate_number, 'TG1234');
+    assert.equal(result.fields.engine_number, 'KYH123400156');
+    assert.equal(result.fields.chassis_number, 'RFBSH30BA34000999');
+    assert.equal(result.fields.body_type, 'MOTORCYCLE');
+    assert.equal(result.fields.year_model, '2003');
+});
+
+test('misaligned adjacent headings still bound the engine column', () => {
+    const data = tsv([[[10, 'CERTIFICATE OF REGISTRATION']],
+        [[10, 'ENGINE NO.']], [[300, 'CHASSIS NO.']],
+        [[10, 'ENG123456'], [300, 'CHS987654']]]).split('\n').map((line, index) => {
+            if (!index) return line;
+            const cells = line.split('\t');
+            if (+cells[4] === 3) cells[7] = '43';
+            return cells.join('\t');
+        }).join('\n');
+    const result = parser.parse({ tsv: data }, 'cr');
+    assert.equal(result.fields.engine_number, 'ENG123456');
+    assert.equal(result.fields.chassis_number, 'CHS987654');
+});
+
+test('unreadable or missing form fields stay blank instead of accepting caption fragments', () => {
+    for (const value of ['TYPE', 'MODEL', 'YEAR', 'BODY']) assert.equal(parser.normalize('series', value), '');
+    assert.deepEqual(parser.parse('GROCERY RECEIPT\nCOLOR: RED\nYEAR MODEL: 2023', 'or').fields, {});
+});

@@ -41,6 +41,9 @@ window.vehiclePassOCRTest = { status: 'running', phase: 'Starting', checks: [] }
         [[60, 'TOYOTA'], [620, 'VIOS'], [1180, '2023']],
         [[60, 'BODY TYPE'], [620, 'COLOR']], [[60, 'SEDAN'], [620, 'WHITE']],
     ], 'fictional-new-cr.png');
+    const receiptFile = await image(['LAND TRANSPORTATION OFFICE', 'OFFICIAL RECEIPT',
+        'Plate No.: NAB 1234', 'Vehicle Type: SEDAN', 'Color: WHITE', 'Year Model: 2023',
+        'File No.: 042023000167583', 'TOTAL AMOUNT PAID: PHP 940.50'], 'fictional-receipt.png');
     const editable = ['applicant_name', 'applicant_dob', 'id_expiry', 'license_number', 'address', 'plate_number'];
     check(editable.every(id => !document.getElementById(id).readOnly && !document.getElementById(id).disabled), 'All OCR fields are editable before any scan');
     state.phase = 'Actual local license OCR';
@@ -54,6 +57,9 @@ window.vehiclePassOCRTest = { status: 'running', phase: 'Starting', checks: [] }
     state.phase = 'Actual local new CR OCR';
     const newCR = await originalScan(newCRFile, 'cr', text => { state.phase = text; }); state.newCR = newCR.fields;
     check(newCR.fields.plate_number === 'NAB1234' && newCR.fields.make === 'TOYOTA' && newCR.fields.series === 'VIOS' && newCR.fields.year_model === '2023', 'Real local OCR follows fictional new CR table columns');
+    state.phase = 'Actual local OR OCR';
+    const receipt = await originalScan(receiptFile, 'or', text => { state.phase = text; }); state.receipt = receipt.fields;
+    check(receipt.fields.plate_number === 'NAB1234' && receipt.fields.year_model === '2023' && receipt.fields.color === 'WHITE' && receipt.fields.body_type === 'SEDAN', 'Real local OCR extracts OR vehicle fields without treating payment amounts as vehicle data');
 
     // A text PDF exercises local PDF.js and positioned text without any API.
     function buildPDF(objects) {
@@ -103,6 +109,7 @@ window.vehiclePassOCRTest = { status: 'running', phase: 'Starting', checks: [] }
         choose('id_document', licenseFile); pending.shift().resolve(license);
         await waitFor(() => document.getElementById('applicant_name').value === 'MARIA REYES SANTOS');
         check(true, 'An untouched account display name can be replaced by the scanned license name');
+        check(document.getElementById('id_expiry').value === '2031-12-23', 'License expiration fills the required date input');
         choose('id_document', licenseFile);
         edit('applicant_name', 'MY CORRECTED NAME');
         pending.shift().resolve(license);
@@ -116,6 +123,23 @@ window.vehiclePassOCRTest = { status: 'running', phase: 'Starting', checks: [] }
         latest.resolve(newCR); await waitFor(() => document.getElementById('plate_number').value === 'NAB1234');
         first.resolve(oldCR); await new Promise(resolve => setTimeout(resolve, 50));
         check(document.getElementById('plate_number').value === 'NAB1234', 'An old upload cannot overwrite results from its replacement');
+        check(document.querySelector('[name="vehicle_type"]:checked').value === '4_wheel', 'CR body type fills the required vehicle type');
+        choose('or_document', receiptFile); pending.shift().resolve(receipt);
+        await waitFor(() => document.getElementById('vehicle-document-comparison').textContent.includes('agree'));
+        check(document.getElementById('plate_number').dataset.ocrSource === 'cr', 'OR scans preserve CR suggestion ownership');
+        const noColor = { ...newCR, fields: { ...newCR.fields } }; delete noColor.fields.color;
+        choose('cr_document', newCRFile); pending.shift().resolve(noColor);
+        await waitFor(() => document.getElementById('vehicle_color').value === 'WHITE');
+        const differentReceipt = { ...receipt, fields: { ...receipt.fields, plate_number: 'ABC1234', color: 'RED' } };
+        choose('or_document', receiptFile); pending.shift().resolve(differentReceipt);
+        await waitFor(() => document.getElementById('vehicle-document-comparison').textContent.includes('differ'));
+        check(document.getElementById('plate_number').value === 'NAB1234' && document.getElementById('vehicle_color').value === '', 'Mismatched documents show differences and do not combine another vehicle’s color');
+        edit('vehicle_year', '2024');
+        choose('or_document', receiptFile); pending.shift().resolve(receipt);
+        await waitFor(() => document.getElementById('vehicle-document-comparison').textContent.includes('agree'));
+        check(document.getElementById('vehicle_year').value === '2024', 'A manual correction survives OR and CR reconciliation');
+        const receiptInput = document.getElementById('or_document'); receiptInput.value = ''; receiptInput.dispatchEvent(new Event('change', { bubbles: true }));
+        check(document.getElementById('plate_number').dataset.ocrSource === 'cr' && document.getElementById('vehicle-document-comparison').hidden, 'Removing OR preserves CR suggestions and clears the comparison');
         choose('cr_document', crFile); const cancelled = pending.shift();
         document.querySelector('#cr_document_ocr_panel button:nth-child(2)').click();
         cancelled.resolve(oldCR); await new Promise(resolve => setTimeout(resolve, 50));

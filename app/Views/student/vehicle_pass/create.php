@@ -56,7 +56,7 @@
                 <h2 class="text-title-sm font-semibold text-black">
                     <i class="fas fa-upload text-primary mr-2"></i>Document Upload
                 </h2>
-                <p class="text-sm text-bodydark mt-1">Upload clear copies of the required documents. Scan your license and old or new LTO registration as often as needed. Scans run on your device; review and edit the suggested details before submitting.</p>
+                <p class="text-sm text-bodydark mt-1">Upload clear copies of the required documents. Scan your license, OR and old or new CR as often as needed. Review the suggested details and any OR/CR differences before submitting.</p>
                 <div class="mt-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
                     <div class="flex items-center">
                         <i class="fas fa-exclamation-triangle text-yellow-600 mr-2"></i>
@@ -221,7 +221,7 @@
                         </div>
                         <div class="mt-4">
                             <label for="id_expiry" class="block text-sm font-medium text-black mb-2">
-                                ID Expiration Date <span class="text-meta-1">*</span>
+                                License Expiration Date <span class="text-meta-1">*</span>
                                 <span class="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800">
                                     <i class="fas fa-pen mr-1 text-xs"></i>Editable · ID suggestion
                                 </span>
@@ -365,7 +365,7 @@
                             <label for="plate_number" class="block text-sm font-medium text-black">
                                 Plate Number <span class="text-meta-1">*</span>
                                 <span id="plateNumberLockBadge" class="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">
-                                    <i class="fas fa-pen mr-1 text-xs"></i>Editable · CR suggestion
+                                    <i class="fas fa-pen mr-1 text-xs"></i>Editable · OR/CR suggestion
                                 </span>
                             </label>
 
@@ -620,9 +620,9 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
-<script src="<?= base_url('assets/js/lto-document-parser.js') ?>"></script>
-<script src="<?= base_url('assets/js/local-document-ocr.js') ?>"></script>
-<script src="<?= base_url('assets/js/vehicle-pass-form.js') ?>"></script>
+<script src="<?= base_url('assets/js/lto-document-parser.js') ?>?v=20261211-2"></script>
+<script src="<?= base_url('assets/js/local-document-ocr.js') ?>?v=20261211-2"></script>
+<script src="<?= base_url('assets/js/vehicle-pass-form.js') ?>?v=20261211-2"></script>
 <script src="<?= base_url('assets/js/document-camera-crop.js') ?>"></script>
 <script src="<?= base_url('assets/js/id-camera-capture.js') ?>"></script>
 <script src="<?= base_url('assets/js/cr-camera-capture.js') ?>"></script>
