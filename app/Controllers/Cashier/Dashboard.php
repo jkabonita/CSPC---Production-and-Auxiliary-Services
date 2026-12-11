@@ -1767,7 +1767,7 @@ class Dashboard extends BaseController
                 // Get order items for email
                 $db = \Config\Database::connect();
                 $orderItems = $db->table('order_items oi')
-                    ->select('oi.quantity, oi.price, p.name as product_name')
+                    ->select('oi.*, p.name as product_name')
                     ->join('products p', 'oi.product_id = p.id')
                     ->where('oi.order_id', $orderId)
                     ->get()->getResultArray();

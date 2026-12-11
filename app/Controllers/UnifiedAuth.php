@@ -7,7 +7,7 @@ use App\Models\AdminModel;
 use App\Models\CashierModel;
 use App\Models\PasswordResetTokenModel;
 use App\Services\SessionManager;
-use App\Services\AdminEmailService;
+use App\Services\EmailService;
 
 class UnifiedAuth extends BaseController
 {
@@ -25,7 +25,7 @@ class UnifiedAuth extends BaseController
         $this->cashierModel = new CashierModel();
         $this->sessionManager = \Config\Services::sessionManager();
         $this->resetTokenModel = new PasswordResetTokenModel();
-        $this->emailService = new AdminEmailService();
+        $this->emailService = new EmailService();
     }
 
     /**
@@ -414,7 +414,7 @@ class UnifiedAuth extends BaseController
                     stripos($admin['full_name'], 'GSU') !== false
                 );
                 
-                $userType = $isGSU ? 'gsu_admin' : 'admin';
+                $userType = $isGSU ? 'gsu' : 'admin';
             } else {
                 // Check in cashiers table
                 $cashier = $this->cashierModel->where('email', $email)->first();
@@ -437,18 +437,26 @@ class UnifiedAuth extends BaseController
             $expiresAt = date('Y-m-d H:i:s', strtotime('+1 hour'));
 
             // Save token
-            $this->resetTokenModel->insert([
+            $saved = $this->resetTokenModel->insert([
                 'email' => $email,
                 'token' => $token,
+                'token_hash' => password_hash($token, PASSWORD_DEFAULT),
                 'user_type' => $userType,
                 'user_id' => $userId,
                 'expires_at' => $expiresAt,
                 'created_at' => date('Y-m-d H:i:s')
             ]);
+            if (!$saved) {
+                return redirect()->back()->with('error', 'Unable to start the password reset. Please try again later.');
+            }
 
             // Send reset email
             $resetLink = base_url('staff/reset-password/' . $token);
-            $this->emailService->sendPasswordResetEmail($email, $userName, $resetLink, $userType);
+            $emailSent = $this->emailService->sendPasswordResetLinkEmail($email, $userName, $resetLink, $userType);
+            if (!$emailSent) {
+                $this->resetTokenModel->where('email', $email)->where('token', $token)->delete();
+                return redirect()->back()->with('error', 'Unable to send the reset email. Please try again later.');
+            }
 
             log_message('info', '[UNIFIED-AUTH] Password reset email sent to: ' . $email . ' (type: ' . $userType . ')');
 

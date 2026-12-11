@@ -56,7 +56,8 @@ if (!function_exists('sendOrderReadyEmailWithQR')) {
                 $items[] = [
                     'product_name' => $product['name'] ?? 'Product',
                     'quantity' => $item['quantity'],
-                    'price' => $item['price']
+                    'price' => $item['price'],
+                    'selected_variations' => $item['selected_variations'] ?? null
                 ];
             }
             
@@ -155,7 +156,8 @@ if (!function_exists('sendOrderConfirmedEmailHelper')) {
                 $items[] = [
                     'product_name' => $product['name'] ?? 'Product',
                     'quantity' => $item['quantity'],
-                    'price' => $item['price']
+                    'price' => $item['price'],
+                    'selected_variations' => $item['selected_variations'] ?? null
                 ];
             }
             
@@ -210,7 +212,8 @@ if (!function_exists('sendOrderCompletedEmailHelper')) {
                 $items[] = [
                     'product_name' => $product['name'] ?? 'Product',
                     'quantity' => $item['quantity'],
-                    'price' => $item['price']
+                    'price' => $item['price'],
+                    'selected_variations' => $item['selected_variations'] ?? null
                 ];
             }
             
@@ -218,7 +221,8 @@ if (!function_exists('sendOrderCompletedEmailHelper')) {
                 'id' => $orderId,
                 'order_number' => $order['order_number'],
                 'total_amount' => $order['total_amount'],
-                'payment_completed_at' => $order['payment_completed_at'] ?? date('Y-m-d H:i:s'),
+                'payment_completed_at' => $order['payment_completed_at'] ?? $order['completed_at'] ?? null,
+                'or_number' => $order['or_number'] ?? '',
                 'items' => $items
             ];
             
@@ -264,7 +268,8 @@ if (!function_exists('sendOrderCancelledEmailHelper')) {
                 $items[] = [
                     'product_name' => $product['name'] ?? 'Product',
                     'quantity' => $item['quantity'],
-                    'price' => $item['price']
+                    'price' => $item['price'],
+                    'selected_variations' => $item['selected_variations'] ?? null
                 ];
             }
             

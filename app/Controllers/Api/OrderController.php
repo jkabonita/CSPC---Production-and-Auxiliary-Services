@@ -264,7 +264,8 @@ class OrderController extends ResourceController
                         $orderDetails['items'][] = [
                             'name' => $item['name'] ?? 'Product #' . $item['product_id'],
                             'quantity' => (int) $item['quantity'],
-                            'price' => (float) $item['price']
+                            'price' => (float) $item['price'],
+                            'selected_variations' => $item['selected_variations'] ?? null
                         ];
                     }
                     

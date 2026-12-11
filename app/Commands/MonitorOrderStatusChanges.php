@@ -224,7 +224,7 @@ class MonitorOrderStatusChanges extends BaseCommand
             
             // Get order items
             $orderItems = $this->db->table('order_items oi')
-                ->select('oi.quantity, oi.price, p.name as product_name')
+                ->select('oi.*, p.name as product_name')
                 ->join('products p', 'oi.product_id = p.id')
                 ->where('oi.order_id', $orderId)
                 ->get()->getResultArray();
@@ -236,6 +236,8 @@ class MonitorOrderStatusChanges extends BaseCommand
                 'id' => $orderId,
                 'order_number' => $orderNumber,
                 'total_amount' => $order['total_amount'],
+                'or_number' => $order['or_number'] ?? '',
+                'payment_completed_at' => $order['payment_completed_at'] ?? $order['completed_at'] ?? null,
                 'items' => $orderItems,
                 'pickup_location' => $order['pickup_location'] ?? 'CSPC - Production and Auxiliary Services',
                 'confirmed_at' => $order['confirmed_at'] ?? null,

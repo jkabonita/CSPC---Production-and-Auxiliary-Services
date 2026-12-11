@@ -27,7 +27,6 @@ class Email extends BaseConfig
         $this->SMTPCrypto = strtolower((string) env('email.SMTPCrypto', env('SMTP_CRYPTO', $this->SMTPCrypto)));
         $this->SMTPTimeout = (int) env('email.SMTPTimeout', env('SMTP_TIMEOUT', $this->SMTPTimeout));
         $this->SMTPAuth = filter_var(env('email.SMTPAuth', env('SMTP_AUTH', $this->SMTPAuth)), FILTER_VALIDATE_BOOLEAN);
-        $this->customHeaders['List-Unsubscribe'] = '<mailto:' . $this->replyToEmail . '>';
     }
 
     /**
@@ -55,22 +54,18 @@ class Email extends BaseConfig
      * PHPMailer specific settings
      */
     public string $charset = 'UTF-8';
-    public string $encoding = '8bit'; // 8bit, 7bit, binary, base64, quoted-printable
+    public string $encoding = 'quoted-printable';
     public bool $isHTML = true;
     public int $priority = 3; // 1 = High, 3 = Normal, 5 = Low
     public bool $wordWrap = true;
     public int $wrapChars = 76;
     
     /**
-     * Security and Anti-spam settings
+     * Transactional headers. Authentication is handled by the SMTP provider.
      */
     public array $customHeaders = [
-        'X-Mailer' => 'CSPC - Production and Auxilary Services',
-        'X-Priority' => '3',
-        'X-MSMail-Priority' => 'Normal',
-        'List-Unsubscribe' => '<mailto:cspcpaxs@zohomail.com>',
-        'X-Auto-Response-Suppress' => 'OOF, DR, RN, NRN',
-        'Precedence' => 'bulk'
+        'Auto-Submitted' => 'auto-generated',
+        'X-Auto-Response-Suppress' => 'All'
     ];
     
     /**
@@ -127,7 +122,7 @@ class Email extends BaseConfig
      */
     public function createPHPMailer(): PHPMailer
     {
-        $mail = new PHPMailer(true);
+        $mail = $this->newPHPMailer();
         
         try {
             $this->configureTransport($mail);
@@ -135,6 +130,7 @@ class Email extends BaseConfig
             $mail->CharSet = $this->charset;
             $mail->Encoding = $this->encoding;
             $mail->Priority = $this->priority;
+            $mail->XMailer = 'PRODAXSYS';
             $mail->WordWrap = $this->wordWrap ? $this->wrapChars : 0;
             
             // Default sender
@@ -152,6 +148,11 @@ class Email extends BaseConfig
         }
         
         return $mail;
+    }
+
+    protected function newPHPMailer(): PHPMailer
+    {
+        return new PHPMailer(true);
     }
     
     public function configureTransport(PHPMailer $mail): void

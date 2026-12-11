@@ -7,6 +7,11 @@ require $paths->systemDirectory . '/Boot.php';
 \CodeIgniter\Boot::bootConsole($paths);
 $routes = service('routes');
 $routes->loadRoutes();
+foreach ($routes->getRoutes('GET') as $path => $handler) {
+    if (str_starts_with($path, 'test/email/')) {
+        throw new RuntimeException('Email test endpoints must be unavailable outside development.');
+    }
+}
 $issues = [];
 $count = 0;
 foreach (['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'] as $verb) {

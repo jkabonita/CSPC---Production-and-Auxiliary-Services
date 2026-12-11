@@ -682,11 +682,13 @@ $routes->post('resend-email-code', 'Auth::resendEmailCode');
 // ========================
 // EMAIL TESTING ROUTES (Development Only)
 // ========================
-$routes->get('test/email/config', 'EmailTest::testConfig');
-$routes->get('test/email/verification', 'EmailTest::testVerification');
-$routes->get('test/email/order', 'EmailTest::testOrder');
-$routes->get('test/email/vehicle-pass', 'EmailTest::testVehiclePass');
-$routes->get('test/email/all', 'EmailTest::testAll');
+if (ENVIRONMENT === 'development') {
+    $routes->get('test/email/config', 'EmailTest::testConfig');
+    $routes->get('test/email/verification', 'EmailTest::testVerification');
+    $routes->get('test/email/order', 'EmailTest::testOrder');
+    $routes->get('test/email/vehicle-pass', 'EmailTest::testVehiclePass');
+    $routes->get('test/email/all', 'EmailTest::testAll');
+}
 
 // ========================
 // STATIC FILE SERVING

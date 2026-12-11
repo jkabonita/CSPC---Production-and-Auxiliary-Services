@@ -349,6 +349,7 @@ class OrderModel extends Model
                 'order_number' => $orderDetails['order_number'],
                 'order_date' => $orderDetails['created_at'],
                 'completion_date' => date('Y-m-d H:i:s'),
+                'or_number' => $orderDetails['or_number'] ?? '',
                 'total_amount' => (float) $orderDetails['total_amount'],
                 'pickup_location' => $pickupLocations[$orderDetails['pickup_location']] ?? 'CSPC Campus Store',
                 'items' => []
@@ -360,7 +361,8 @@ class OrderModel extends Model
                     $emailOrderDetails['items'][] = [
                         'name' => $item['product_name'] ?? 'Product #' . $item['product_id'],
                         'quantity' => (int) $item['quantity'],
-                        'price' => (float) $item['price']
+                        'price' => (float) $item['price'],
+                        'selected_variations' => $item['selected_variations'] ?? null
                     ];
                 }
             }
