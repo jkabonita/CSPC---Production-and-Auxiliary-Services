@@ -117,7 +117,7 @@
 
             <!-- OPTIMIZED: Google Sign In Button with Performance Tracking -->
             <div class="mb-6">
-                <button id="googleSignInBtn" type="button" 
+                <button id="googleSignInBtn" type="button" disabled 
                         class="flex w-full justify-center items-center gap-3 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200">
                     <svg class="h-5 w-5" viewBox="0 0 24 24">
                         <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -284,8 +284,15 @@
             }
 
         } catch (error) {
-            console.error('Firebase initialization error:', error);
-            showAlert('Authentication service unavailable. Please contact support.', 'error');
+            const googleBtn = document.getElementById('googleSignInBtn');
+            if (googleBtn) {
+                googleBtn.disabled = true;
+                googleBtn.title = 'Google sign-in is currently unavailable. Use your email and password.';
+            }
+            if (error.message !== 'Google sign-in is not configured.') {
+                console.error('Firebase initialization error:', error);
+                showAlert('Google sign-in is currently unavailable. You can still sign in with your password.', 'error');
+            }
         }
 
         // OPTIMIZED: Fast Google Sign-in Handler
