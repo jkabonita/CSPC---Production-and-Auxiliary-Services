@@ -892,7 +892,9 @@
                         </div>
                         <div class="flex items-center space-x-2">
                             <?php if (in_array(strtolower(pathinfo($application[$key], PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png'])): ?>
-                                <button onclick="viewImage('<?= base_url('student/vehicle-pass/view-document/' . $application['id'] . '/' . $key) ?>', '<?= $doc['name'] ?>')"
+                                <button type="button" onclick="viewImage(this.dataset.documentUrl, this.dataset.documentTitle)"
+                                        data-document-url="<?= esc(base_url('student/vehicle-pass/view-document/' . $application['id'] . '/' . $key), 'attr') ?>"
+                                        data-document-title="<?= esc($doc['name'], 'attr') ?>"
                                         class="p-2 bg-meta-5 text-white rounded hover:bg-meta-5/90 transition-colors duration-200">
                                     <i class="fas fa-eye text-sm"></i>
                                 </button>
@@ -1319,7 +1321,9 @@ document.addEventListener('keydown', function(e) {
                                                 </div>
                                                 <div class="flex items-center space-x-1">
                                                     <?php if (in_array(strtolower(pathinfo($application[$fieldKey], PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png'])): ?>
-                                                        <button type="button" onclick="viewImage('<?= base_url('student/vehicle-pass/view-document/' . $application['id'] . '/' . $fieldKey) ?>', '<?= $field['name'] ?>')"
+                                                        <button type="button" onclick="viewImage(this.dataset.documentUrl, this.dataset.documentTitle)"
+                                                                data-document-url="<?= esc(base_url('student/vehicle-pass/view-document/' . $application['id'] . '/' . $fieldKey), 'attr') ?>"
+                                                                data-document-title="<?= esc($field['name'], 'attr') ?>"
                                                                 class="p-1.5 bg-green-600 text-white rounded hover:bg-green-700 transition-colors text-xs">
                                                             <i class="fas fa-eye"></i>
                                                         </button>
