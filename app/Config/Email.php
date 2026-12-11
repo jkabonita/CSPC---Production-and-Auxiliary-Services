@@ -4,28 +4,47 @@ namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
 use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\SMTP;
 
 /**
- * PHPMailer Email Configuration for ProdAxSys
+ * PHPMailer Email Configuration for PRODAXSYS
  * Updated to use PHPMailer directly for better email delivery
  */
 class Email extends BaseConfig
 {
+    public function __construct()
+    {
+        parent::__construct();
+
+        $this->transport = strtolower(trim((string) env('EMAIL_TRANSPORT', env('email.transport', $this->transport))));
+        $this->fromEmail = (string) env('email.fromEmail', env('EMAIL_FROM', $this->fromEmail));
+        $this->fromName = (string) env('email.fromName', env('EMAIL_FROM_NAME', $this->fromName));
+        $this->replyToEmail = (string) env('email.replyToEmail', env('EMAIL_REPLY_TO', $this->replyToEmail));
+        $this->replyToName = (string) env('email.replyToName', env('EMAIL_REPLY_TO_NAME', $this->replyToName));
+        $this->SMTPHost = (string) env('email.SMTPHost', env('SMTP_HOST', $this->SMTPHost));
+        $this->SMTPUser = (string) env('email.SMTPUser', env('SMTP_USER', $this->SMTPUser));
+        $this->SMTPPass = (string) env('email.SMTPPass', env('SMTP_PASS', $this->SMTPPass));
+        $this->SMTPPort = (int) env('email.SMTPPort', env('SMTP_PORT', $this->SMTPPort));
+        $this->SMTPCrypto = strtolower((string) env('email.SMTPCrypto', env('SMTP_CRYPTO', $this->SMTPCrypto)));
+        $this->SMTPTimeout = (int) env('email.SMTPTimeout', env('SMTP_TIMEOUT', $this->SMTPTimeout));
+        $this->SMTPAuth = filter_var(env('email.SMTPAuth', env('SMTP_AUTH', $this->SMTPAuth)), FILTER_VALIDATE_BOOLEAN);
+        $this->customHeaders['List-Unsubscribe'] = '<mailto:' . $this->replyToEmail . '>';
+    }
+
     /**
      * Email Settings
      */
-    public string $fromEmail  = 'productionandauxilaryservices@gmail.com';
-    public string $fromName   = 'CSPC - Production and Auxilary Services';
-    public string $replyToEmail = 'productionandauxilaryservices@gmail.com';
-    public string $replyToName  = 'ProdAxSys No-Reply';
+    public string $fromEmail  = 'cspcpaxs@zohomail.com';
+    public string $fromName   = 'PRODAXSYS - CSPC';
+    public string $replyToEmail = 'cspcpaxs@zohomail.com';
+    public string $replyToName  = 'PRODAXSYS';
+    public string $transport = 'smtp';
     
     /**
      * SMTP Configuration for PHPMailer
      */
-    public string $SMTPHost = 'smtp.gmail.com';
-    public string $SMTPUser = 'productionandauxilaryservices@gmail.com';
-    public string $SMTPPass = 'gmkt cxmm nxly xeje';
+    public string $SMTPHost = 'smtp.zoho.com';
+    public string $SMTPUser = '';
+    public string $SMTPPass = '';
     public int $SMTPPort = 587;
     public string $SMTPCrypto = 'tls'; // 'tls' or 'ssl'
     public int $SMTPTimeout = 30;
@@ -49,7 +68,7 @@ class Email extends BaseConfig
         'X-Mailer' => 'CSPC - Production and Auxilary Services',
         'X-Priority' => '3',
         'X-MSMail-Priority' => 'Normal',
-        'List-Unsubscribe' => '<mailto:productionandauxilaryservices@gmail.com>',
+        'List-Unsubscribe' => '<mailto:cspcpaxs@zohomail.com>',
         'X-Auto-Response-Suppress' => 'OOF, DR, RN, NRN',
         'Precedence' => 'bulk'
     ];
@@ -59,11 +78,11 @@ class Email extends BaseConfig
      */
     public array $templates = [
         'verification' => [
-            'subject' => 'Your ProdAxSys Verification Code',
+            'subject' => 'Your PRODAXSYS Verification Code',
             'timeout' => 600 // 10 minutes
         ],
         'password_reset' => [
-            'subject' => 'Your ProdAxSys Password Reset Code', 
+            'subject' => 'Your PRODAXSYS Password Reset Code',
             'timeout' => 600 // 10 minutes
         ]
     ];
@@ -111,18 +130,7 @@ class Email extends BaseConfig
         $mail = new PHPMailer(true);
         
         try {
-            // Server settings
-            $mail->isSMTP();
-            $mail->Host = $this->SMTPHost;
-            $mail->SMTPAuth = $this->SMTPAuth;
-            $mail->Username = $this->SMTPUser;
-            $mail->Password = $this->SMTPPass;
-            $mail->SMTPSecure = $this->SMTPCrypto === 'tls' ? PHPMailer::ENCRYPTION_STARTTLS : PHPMailer::ENCRYPTION_SMTPS;
-            $mail->Port = $this->SMTPPort;
-            $mail->Timeout = $this->SMTPTimeout;
-            $mail->SMTPKeepAlive = $this->SMTPKeepAlive;
-            
-            // Content settings
+            $this->configureTransport($mail);
             $mail->isHTML($this->isHTML);
             $mail->CharSet = $this->charset;
             $mail->Encoding = $this->encoding;
@@ -138,15 +146,6 @@ class Email extends BaseConfig
                 $mail->addCustomHeader($name, $value);
             }
             
-            // Security settings
-            $mail->SMTPOptions = [
-                'ssl' => [
-                    'verify_peer' => false,
-                    'verify_peer_name' => false,
-                    'allow_self_signed' => true
-                ]
-            ];
-            
         } catch (\Exception $e) {
             log_message('error', 'PHPMailer configuration error: ' . $e->getMessage());
             throw $e;
@@ -155,9 +154,30 @@ class Email extends BaseConfig
         return $mail;
     }
     
-    /**
-     * Validate email configuration
-     */
+    public function configureTransport(PHPMailer $mail): void
+    {
+        if ($this->transport === 'mail') {
+            $mail->isMail();
+            return;
+        }
+        if ($this->transport !== 'smtp') {
+            throw new \InvalidArgumentException('Unsupported email transport.');
+        }
+
+        $mail->isSMTP();
+        $mail->Host = $this->SMTPHost;
+        $mail->SMTPAuth = $this->SMTPAuth;
+        $mail->Username = $this->SMTPUser;
+        $mail->Password = preg_replace('/\s+/', '', $this->SMTPPass) ?? '';
+        $mail->SMTPSecure = strtolower($this->SMTPCrypto) === 'tls'
+            ? PHPMailer::ENCRYPTION_STARTTLS
+            : ($this->SMTPCrypto === 'ssl' ? PHPMailer::ENCRYPTION_SMTPS : '');
+        $mail->Port = $this->SMTPPort;
+        $mail->Timeout = $this->SMTPTimeout;
+        $mail->SMTPKeepAlive = $this->SMTPKeepAlive;
+    }
+
+    /** Validate that the selected mail transport is configured. */
     public function validate(): bool
     {
         $errors = [];
@@ -166,6 +186,13 @@ class Email extends BaseConfig
             $errors[] = 'Invalid from email address';
         }
         
+        if ($this->transport === 'mail') {
+            return true;
+        }
+        if ($this->transport !== 'smtp') {
+            $errors[] = 'Unsupported email transport';
+        }
+
         if (empty($this->SMTPHost)) {
             $errors[] = 'SMTP host is required';
         }

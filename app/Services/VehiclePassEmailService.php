@@ -41,14 +41,7 @@ class VehiclePassEmailService
         $this->phpMailer = new PHPMailer(true);
         
         try {
-            // Server settings
-            $this->phpMailer->isSMTP();
-            $this->phpMailer->Host = $this->config->SMTPHost;
-            $this->phpMailer->SMTPAuth = true;
-            $this->phpMailer->Username = $this->config->SMTPUser;
-            $this->phpMailer->Password = $this->config->SMTPPass;
-            $this->phpMailer->SMTPSecure = $this->config->SMTPCrypto === 'tls' ? PHPMailer::ENCRYPTION_STARTTLS : PHPMailer::ENCRYPTION_SMTPS;
-            $this->phpMailer->Port = $this->config->SMTPPort;
+            $this->config->configureTransport($this->phpMailer);
             $this->phpMailer->Timeout = 15; // 15 seconds timeout for easy configuration
             
             // Content settings
@@ -56,7 +49,7 @@ class VehiclePassEmailService
             $this->phpMailer->CharSet = 'UTF-8';
             
             // Anti-spam headers
-            $this->phpMailer->addCustomHeader('X-Mailer', 'ProdAxSys-VehiclePass-v1.0');
+            $this->phpMailer->addCustomHeader('X-Mailer', 'PRODAXSYS-VehiclePass-v1.0');
             $this->phpMailer->addCustomHeader('X-Priority', '2'); // High priority for vehicle pass notifications
             $this->phpMailer->addCustomHeader('X-MSMail-Priority', 'High');
             
@@ -474,7 +467,7 @@ REMARKSHTML;
                             <div style="background: #dbeafe; border-left: 4px solid #3b82f6; padding: 15px; margin: 20px 0; border-radius: 4px;">
                                 <h3 style="margin: 0 0 10px; color: #1e40af; font-size: 16px; font-weight: bold;">Next Steps:</h3>
                                 <ul style="margin: 0; padding-left: 20px; color: #1e40af; font-size: 14px; line-height: 1.8;">
-                                    <li>Log in to your ProdAxSys account</li>
+                                    <li>Log in to your PRODAXSYS account</li>
                                     <li>Go to "Vehicle Pass" section</li>
                                     <li>View your QR code and payment details</li>
                                     <li>Proceed to GSU Office for payment (₱{$price})</li>
@@ -648,7 +641,7 @@ BANNER;
                             <div style="background: #dbeafe; border-left: 4px solid #3b82f6; padding: 15px; margin: 20px 0; border-radius: 4px;">
                                 <h3 style="margin: 0 0 10px; color: #1e40af; font-size: 16px; font-weight: bold;">How to Resubmit:</h3>
                                 <ol style="margin: 0; padding-left: 20px; color: #1e40af; font-size: 14px; line-height: 1.8;">
-                                    <li>Log in to your ProdAxSys account</li>
+                                    <li>Log in to your PRODAXSYS account</li>
                                     <li>Go to "Vehicle Pass" section</li>
                                     <li>Find application <strong>{$appNumber}</strong></li>
                                     <li>Click "Resubmit Documents" button</li>
@@ -777,7 +770,7 @@ HTML;
                             <div style="background: #dbeafe; border-left: 4px solid #3b82f6; padding: 15px; margin: 20px 0; border-radius: 4px;">
                                 <p style="margin: 0; color: #1e40af; font-size: 14px; line-height: 1.6;">
                                     <strong>How to proceed:</strong><br>
-                                    1. Log in to your ProdAxSys account<br>
+                                    1. Log in to your PRODAXSYS account<br>
                                     2. Go to "Vehicle Pass" section<br>
                                     3. View your application details<br>
                                     4. Follow the instructions provided
@@ -1003,7 +996,7 @@ HTML;
                                 <ol style="margin: 0; padding-left: 20px; color: #1e40af; font-size: 14px; line-height: 1.8;">
                                     <li>Place the sticker on your vehicle</li>
                                     <li>Take a clear photo of the sticker placement</li>
-                                    <li>Log in to your ProdAxSys account</li>
+                                    <li>Log in to your PRODAXSYS account</li>
                                     <li>Go to "Vehicle Pass" section</li>
                                     <li>Click "Upload Sticker Proof" button</li>
                                     <li>Upload your sticker placement photo</li>
@@ -1076,7 +1069,7 @@ Payment Amount: ₱{$price}
 NEXT STEPS - UPLOAD STICKER PROOF:
 1. Place the sticker on your vehicle
 2. Take a clear photo of the sticker placement
-3. Log in to your ProdAxSys account
+3. Log in to your PRODAXSYS account
 4. Go to "Vehicle Pass" section
 5. Click "Upload Sticker Proof" button
 6. Upload your sticker placement photo
@@ -1137,7 +1130,7 @@ Valid Until: {$validUntil}
 Payment Required: ₱{$price}
 
 NEXT STEPS:
-1. Log in to your ProdAxSys account
+1. Log in to your PRODAXSYS account
 2. Go to "Vehicle Pass" section
 3. View your QR code and payment details
 4. Proceed to GSU Office for payment (₱{$price})
@@ -1189,7 +1182,7 @@ ACTION REQUIRED:
 {$resubmissionText}- Contact the GSU Office if you need clarification
 
 HOW TO PROCEED:
-1. Log in to your ProdAxSys account
+1. Log in to your PRODAXSYS account
 2. Go to "Vehicle Pass" section
 3. View your application details
 4. Follow the instructions provided
@@ -1289,7 +1282,7 @@ DOCUMENTS TO RESUBMIT:
 {$requiredDocsList}
 
 HOW TO RESUBMIT:
-1. Log in to your ProdAxSys account
+1. Log in to your PRODAXSYS account
 2. Go to "Vehicle Pass" section
 3. Find application {$appNumber}
 4. Click "Resubmit Documents" button
@@ -1627,7 +1620,7 @@ TEXT;
                             <div style="background: #dbeafe; border-left: 4px solid #3b82f6; padding: 15px; margin: 20px 0; border-radius: 4px;">
                                 <h3 style="margin: 0 0 10px; color: #1e40af; font-size: 16px; font-weight: bold;">📱 How to Respond:</h3>
                                 <ol style="margin: 0; padding-left: 20px; color: #1e40af; font-size: 14px; line-height: 1.8;">
-                                    <li>Log in to your ProdAxSys account</li>
+                                    <li>Log in to your PRODAXSYS account</li>
                                     <li>Go to "Vehicle Pass" section</li>
                                     <li>Find application <strong>{$appNumber}</strong></li>
                                     <li>Review the edit consent request</li>
@@ -1709,7 +1702,7 @@ ACTION REQUIRED:
 You need to approve or deny this edit request. Please log in to your account to respond.
 
 HOW TO RESPOND:
-1. Log in to your ProdAxSys account
+1. Log in to your PRODAXSYS account
 2. Go to "Vehicle Pass" section
 3. Find application {$appNumber}
 4. Review the edit consent request
@@ -2137,7 +2130,7 @@ NOTES;
                             
                             <div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px; margin: 20px 0; border-radius: 4px;">
                                 <p style="margin: 0; color: #92400e; font-size: 14px; line-height: 1.6;">
-                                    <strong>💡 Tip:</strong> Save this email as your renewal confirmation. You can also view your updated vehicle pass details in your ProdAxSys account.
+                                    <strong>💡 Tip:</strong> Save this email as your renewal confirmation. You can also view your updated vehicle pass details in your PRODAXSYS account.
                                 </p>
                             </div>
                             
@@ -2209,7 +2202,7 @@ IMPORTANT REMINDERS:
 - Follow all campus traffic rules and regulations
 - Your vehicle pass is now valid until {$validUntil}
 
-TIP: Save this email as your renewal confirmation. You can also view your updated vehicle pass details in your ProdAxSys account.
+TIP: Save this email as your renewal confirmation. You can also view your updated vehicle pass details in your PRODAXSYS account.
 
 Thank you for your continued compliance with campus vehicle regulations. If you have any questions, please visit the GSU Office during office hours.
 

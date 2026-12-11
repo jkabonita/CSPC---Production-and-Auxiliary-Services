@@ -25,8 +25,8 @@ $loginConfig = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#102444">
-    <title>Sign in - ProdAxSys | CSPC Campus Store</title>
-    <meta name="description" content="Sign in to the CSPC Campus Store. Access your orders and campus services with ProdAxSys.">
+    <title>Sign in - PRODAXSYS | CSPC Campus Store</title>
+    <meta name="description" content="Sign in to PRODAXSYS. Access your CSPC Campus Store orders and campus services.">
     <link rel="icon" type="image/png" href="<?= base_url('images/branding/paxs-icon-32.png') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/auth-login.css') ?>?v=<?= $assetVersion ?>">
     <script id="loginConfig" type="application/json"><?= json_encode($loginConfig, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) ?></script>
@@ -41,7 +41,7 @@ $loginConfig = [
         </div>
         <div class="app-brand">
             <img src="<?= base_url('images/branding/paxs-icon-192.png') ?>" alt="PAXS" width="44" height="44">
-            <div><span class="app-name">ProdAxSys</span><span class="app-caption">CSPC Campus Store</span></div>
+            <div><span class="app-name">PRODAXSYS</span><span class="app-caption">CSPC Campus Store</span></div>
         </div>
     </header>
     <main class="login-shell">
@@ -118,6 +118,6 @@ $loginConfig = [
             </div>
         </section>
     </main>
-    <footer class="site-footer">Camarines Sur Polytechnic Colleges <span aria-hidden="true">·</span> ProdAxSys</footer>
+    <footer class="site-footer">Camarines Sur Polytechnic Colleges <span aria-hidden="true">·</span> PRODAXSYS</footer>
 </body>
 </html>

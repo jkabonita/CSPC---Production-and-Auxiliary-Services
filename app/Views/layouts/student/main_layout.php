@@ -1,5 +1,7 @@
 <?php
 $studentSignedIn = (bool) session()->get('student_logged_in');
+$showLoginWelcome = $studentSignedIn && (int) session()->get('student_login_welcome') === (int) session()->get('student_id');
+if ($showLoginWelcome) session()->remove('student_login_welcome');
 $studentConfig = [
     'baseUrl' => rtrim(base_url(), '/'),
     'csrfToken' => csrf_hash(),
@@ -11,6 +13,7 @@ $studentConfig = [
     'userType' => $studentSignedIn ? 'student' : 'guest',
     'cartCount' => $studentSignedIn ? (int) (session()->get('cart_count') ?? 0) : 0,
     'syncGooglePhoto' => $studentSignedIn && (bool) session()->get('google_photo_sync_' . session()->get('student_id')),
+    'showLoginWelcome' => $showLoginWelcome,
     'isAdmin' => false, 'isCashier' => false, 'isGSU' => false,
     'brandLogo' => base_url('images/branding/paxs-logo.png'),
 ];
@@ -22,10 +25,11 @@ helper('photo');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $this->renderSection('title') ?: 'PAXS - Student Portal' ?></title>
+    <title><?= $this->renderSection('title') ?: 'PRODAXSYS - Student Portal' ?></title>
     <link rel="icon" href="<?= base_url('favicon.ico?v=paxs-20261207') ?>">
     <link rel="stylesheet" href="<?= $assetVersion('assets/css/student-utilities.css') ?>">
     <link rel="stylesheet" href="<?= $assetVersion('assets/css/student-shell.css') ?>">
+    <link rel="stylesheet" href="<?= $assetVersion('assets/css/login-welcome.css') ?>">
     <link rel="stylesheet" href="<?= $assetVersion('assets/css/about-modal.css') ?>">
     <script>window.APP_CONFIG = <?= json_encode($studentConfig, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;</script>
     <script defer src="https://unpkg.com/alpinejs@3.14.9/dist/cdn.min.js"></script>
@@ -415,6 +419,9 @@ helper('photo');
     $this->include('student/components/quick_view_modal'); */ ?>
     
     <!-- Setup Modals -->
+    <?php if ($showLoginWelcome): ?>
+        <?= $this->include('student/components/login_welcome') ?>
+    <?php endif; ?>
     <?= $this->include('student/components/password_setup_modal') ?>
     <?= $this->include('student/components/student_id_setup_modal') ?>
 

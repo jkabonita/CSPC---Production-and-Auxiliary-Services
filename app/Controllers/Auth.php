@@ -63,63 +63,6 @@ class Auth extends BaseController
     }
 
     /**
-     * SECURITY WARNING: Debug endpoint - DISABLED for production
-     * This endpoint should NEVER be active in production environments
-     */
-    public function testNoCSRF()
-    {
-        // SECURITY: Log access attempt for monitoring
-        log_message('critical', '[SECURITY_WARNING] Debug endpoint testNoCSRF accessed');
-        log_message('critical', '[SECURITY_WARNING] IP: ' . $this->request->getIPAddress());
-        log_message('critical', '[SECURITY_WARNING] User Agent: ' . $this->request->getUserAgent());
-        
-        // In production, this should return 404 or be completely removed
-        if (ENVIRONMENT === 'production') {
-            return $this->response->setStatusCode(404);
-        }
-        
-        return $this->response->setJSON([
-            'success' => true,
-            'message' => 'DEBUG ENDPOINT - This should be disabled in production',
-            'timestamp' => date('Y-m-d H:i:s'),
-            'method' => $this->request->getMethod(),
-            'post_data' => $this->request->getPost(),
-            'csrf_protection_config' => config('Security')->csrfProtection,
-            'env_security' => getenv('security.csrfProtection'),
-            'security_warning' => 'This endpoint is a security risk and should be removed in production'
-        ]);
-    }
-
-    /**
-     * SECURITY WARNING: Debug endpoint - DISABLED for production
-     * This endpoint should NEVER be active in production environments
-     */
-    public function debugPasswordResetCSRF()
-    {
-        // SECURITY: Log access attempt for monitoring
-        log_message('critical', '[SECURITY_WARNING] Debug endpoint debugPasswordResetCSRF accessed');
-        log_message('critical', '[SECURITY_WARNING] IP: ' . $this->request->getIPAddress());
-        log_message('critical', '[SECURITY_WARNING] User Agent: ' . $this->request->getUserAgent());
-        
-        // In production, this should return 404 or be completely removed
-        if (ENVIRONMENT === 'production') {
-            return $this->response->setStatusCode(404);
-        }
-        
-        $postData = $this->request->getPost();
-        log_message('critical', '[DEBUG_CSRF] POST Data: ' . json_encode($postData));
-        
-        return $this->response->setJSON([
-            'success' => true,
-            'message' => 'DEBUG ENDPOINT - This should be disabled in production',
-            'method' => $this->request->getMethod(),
-            'ajax' => $this->request->isAJAX(),
-            'post_data' => $postData,
-            'security_warning' => 'This endpoint is a security risk and should be removed in production'
-        ]);
-    }
-
-    /**
      * Redirect to forgot password page (SECURITY METHOD)
      * Block direct GET access to verify-reset-code and set-new-password
      * Force users to start from forgot-password form
@@ -134,79 +77,13 @@ class Auth extends BaseController
         
         // Clear any existing password reset session data for security
         session()->remove('password_reset_email');
+        session()->remove('password_reset_time');
         session()->remove('password_reset_verified');
         session()->remove('password_reset_student_id');
         
         // Redirect to forgot password with security message
         return redirect()->to(base_url('forgot-password'))
             ->with('security_message', 'Please enter your email address to reset your password.');
-    }
-
-    /**
-     * Get user profile info by email (for forgot password preview)
-     */
-    public function getUserProfileByEmail()
-    {
-        if (!$this->request->isAJAX()) {
-            return $this->response->setStatusCode(404);
-        }
-        
-        $email = $this->request->getPost('email');
-        
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            return $this->response->setJSON([
-                'success' => false,
-                'message' => 'Invalid email format'
-            ]);
-        }
-        
-        try {
-            // Find student by email using the existing StudentModel which handles both auth and profile
-            $student = $this->studentModel->findByEmail($email);
-            
-            if (!$student) {
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Email not found'
-                ]);
-            }
-            
-            // Generate photo URL using the same algorithm as the rest of the system
-            helper('photo');
-            
-            // Use the same logic as in the rest of the system for photo generation
-            $photoUrl = null;
-            
-            // Priority 1: Local cached photo
-            if (!empty($student['photo'])) {
-                $photoPath = WRITEPATH . 'profile_photos/' . $student['photo'];
-                if (file_exists($photoPath)) {
-                    $photoUrl = base_url('profile-photo/' . $student['photo']);
-                }
-            }
-            
-            // Priority 2: Generated avatar (consistent with system)
-            if (!$photoUrl) {
-                $photoUrl = generateAvatar($student['name'] ?? 'Unknown', $student['email'], 150);
-            }
-            
-            return $this->response->setJSON([
-                'success' => true,
-                'user' => [
-                    'name' => $student['name'] ?? 'Unknown User',
-                    'email' => $student['email'],
-                    'photo_url' => $photoUrl,
-                    'student_id_number' => $student['student_id_number'] ?? null
-                ]
-            ]);
-            
-        } catch (\Exception $e) {
-            log_message('error', 'Profile lookup error in getUserProfileByEmail: ' . $e->getMessage());
-            return $this->response->setJSON([
-                'success' => false,
-                'message' => 'Unable to retrieve profile information'
-            ]);
-        }
     }
 
     /**
@@ -581,6 +458,7 @@ class Auth extends BaseController
         
         // Set student session using SessionManager
         $this->sessionManager->setUserSession('student', $sessionData);
+        session()->set('student_login_welcome', (int) $student['id']);
         
         // Log login activity
         try {
@@ -1090,8 +968,7 @@ class Auth extends BaseController
         $verificationCode = $this->request->getPost('verification_code');
         $isNewUser = $this->session->getTempdata('new_user_registration') ?? false;
         
-        // Enhanced debugging
-        log_message('info', "Email verification attempt - User ID: {$userId}, Code: {$verificationCode}, New User: " . ($isNewUser ? 'true' : 'false'));
+        log_message('info', 'Email verification request received.');
         
         if (!$userId) {
             log_message('error', 'Verification session expired - no user ID in session');
@@ -1152,7 +1029,7 @@ class Auth extends BaseController
             
             return $this->createUserSession($student, $loginMethod)->with('success', $welcomeMessage);
         } else {
-            log_message('warning', "Failed email verification attempt for user ID: {$userId}, code: {$verificationCode}");
+            log_message('warning', "Failed email verification attempt for user ID: {$userId}");
             return redirect()->to('/verify-email-code')->with('error', 'Invalid or expired verification code.');
         }
     }
@@ -1312,6 +1189,7 @@ class Auth extends BaseController
         
         // Set student session using SessionManager
         $this->sessionManager->setUserSession('student', $sessionData);
+        session()->set('student_login_welcome', (int) $student['id']);
         
         // Log login activity with proper method
         try {
@@ -1390,6 +1268,7 @@ class Auth extends BaseController
         
         // Set student session using SessionManager
         $this->sessionManager->setUserSession('student', $sessionData);
+        session()->set('student_login_welcome', (int) $student['id']);
         
         // Log login activity with proper method
         try {
@@ -1681,6 +1560,7 @@ class Auth extends BaseController
         
             // Set student session using SessionManager (this handles conflicts automatically)
             $this->sessionManager->setUserSession('student', $sessionData);
+            session()->set('student_login_welcome', (int) $studentId);
             $this->session->set('google_photo_sync_' . $studentId, $needsPhotoSync);
         
             // CLEANUP: Auto-delete all verification codes for this user after successful Google OAuth login
@@ -1822,6 +1702,7 @@ class Auth extends BaseController
      */
     public function processForgotPassword()
     {
+        $this->clearPasswordResetSession();
         $validation = \Config\Services::validation();
         
         $validation->setRules([
@@ -1832,7 +1713,7 @@ class Auth extends BaseController
             return redirect()->back()->withInput()->with('errors', $validation->getErrors());
         }
 
-        $email = $this->request->getPost('email');
+        $email = strtolower(trim((string) $this->request->getPost('email')));
         
         // Check if user exists
         $student = $this->studentModel->findByEmail($email);
@@ -1850,30 +1731,41 @@ class Auth extends BaseController
         }
 
         // Generate verification code for password reset using email directly
-        $resetCode = $verificationModel->generateVerificationCodeByEmail($email);
+        try {
+            $resetCode = $verificationModel->generateVerificationCodeByEmail($email);
+        } catch (\Throwable $e) {
+            log_message('error', '[PASSWORD_RESET] Could not create reset code.');
+            return redirect()->back()->withInput()->with('error', 'Failed to generate reset code. Please try again.');
+        }
         
         if (!$resetCode) {
             return redirect()->back()->with('error', 'Failed to generate reset code. Please try again.');
         }
 
         // Send reset code email
-        $emailSent = $this->emailService->sendStudentPasswordResetCode(
-            $student['email'],
-            $student['name'],
-            $resetCode
-        );
+        try {
+            $emailSent = $this->emailService->sendStudentPasswordResetCode(
+                $student['email'],
+                $student['name'],
+                $resetCode
+            );
+        } catch (\Throwable $e) {
+            log_message('error', '[PASSWORD_RESET] Email delivery failed.');
+            $emailSent = false;
+        }
 
         if ($emailSent) {
-            log_message('info', "Password reset code sent to: {$student['email']}");
-            
             // Store email and timestamp in session for verification page
             session()->set('password_reset_email', $student['email']);
-            session()->set('password_reset_time', time()); // Add timestamp for timeout checking
+            session()->set('password_reset_time', time());
+            session()->remove('password_reset_verified');
+            session()->remove('password_reset_student_id');
             
             return redirect()->to(base_url('verify-password-reset'))
                 ->with('success', 'Password reset code sent to your email.');
         } else {
-            log_message('error', "Failed to send password reset code to: {$student['email']}");
+            $verificationModel->deleteCodeByEmailAndCode($email, $resetCode);
+            log_message('error', '[PASSWORD_RESET] Email delivery failed.');
             return redirect()->back()->with('error', 'Failed to send reset code. Please try again.');
         }
     }
@@ -2006,32 +1898,16 @@ class Auth extends BaseController
         $email = session()->get('password_reset_email');
         $resetTime = session()->get('password_reset_time');
         
-        log_message('info', '[STUDENT_PASSWORD_RESET_SECURITY] showPasswordResetVerification accessed');
-        log_message('info', '[STUDENT_PASSWORD_RESET_SECURITY] Session email: ' . ($email ? 'SET' : 'NOT_SET'));
-        log_message('info', '[STUDENT_PASSWORD_RESET_SECURITY] Session time: ' . ($resetTime ? date('Y-m-d H:i:s', $resetTime) : 'NOT_SET'));
-        
         if (!$email) {
-            log_message('warning', '[STUDENT_PASSWORD_RESET_SECURITY] No email in session - redirecting to forgot password');
-            
-            // Clear any remaining session data for security
-            session()->remove('password_reset_time');
-            session()->remove('password_reset_verified');
-            session()->remove('password_reset_student_id');
+            $this->clearPasswordResetSession();
             
             return redirect()->to(base_url('forgot-password'))
                 ->with('error', 'Session expired. Please request a new reset code.');
         }
         
         // Check session timeout (10 minutes)
-        if ($resetTime && (time() - $resetTime) > 600) {
-            log_message('warning', '[STUDENT_PASSWORD_RESET_SECURITY] Session timeout exceeded for: ' . $email);
-            log_message('warning', '[STUDENT_PASSWORD_RESET_SECURITY] Session age: ' . (time() - $resetTime) . ' seconds');
-            
-            // Clear expired session data
-            session()->remove('password_reset_email');
-            session()->remove('password_reset_time');
-            session()->remove('password_reset_verified');
-            session()->remove('password_reset_student_id');
+        if ($this->passwordResetSessionExpired()) {
+            $this->clearPasswordResetSession();
             
             return redirect()->to(base_url('forgot-password'))
                 ->with('error', 'Password reset session expired (10 minutes). Please request a new code.');
@@ -2040,13 +1916,7 @@ class Auth extends BaseController
         // Get user profile for display
         $student = $this->studentModel->findByEmail($email);
         if (!$student) {
-            log_message('error', '[STUDENT_PASSWORD_RESET_SECURITY] User not found for email: ' . $email);
-            
-            // Clear invalid session data
-            session()->remove('password_reset_email');
-            session()->remove('password_reset_time');
-            session()->remove('password_reset_verified');
-            session()->remove('password_reset_student_id');
+            $this->clearPasswordResetSession();
             
             return redirect()->to(base_url('forgot-password'))
                 ->with('error', 'User not found.');
@@ -2071,8 +1941,6 @@ class Auth extends BaseController
             $photoUrl = generateAvatar($student['name'] ?? 'Unknown', $student['email'], 150);
         }
         
-        log_message('info', '[STUDENT_PASSWORD_RESET_SECURITY] Showing verification form for: ' . $email);
-        
         return view('auth/verify_password_reset', [
             'email' => $email,
             'user' => [
@@ -2096,44 +1964,18 @@ class Auth extends BaseController
             log_message('warning', '[STUDENT_PASSWORD_RESET_SECURITY] Method: ' . $this->request->getMethod());
             log_message('warning', '[STUDENT_PASSWORD_RESET_SECURITY] IP: ' . $this->request->getIPAddress());
             
-            // Clear any session data for security
-            session()->remove('password_reset_email');
-            session()->remove('password_reset_time');
-            session()->remove('password_reset_verified');
-            session()->remove('password_reset_student_id');
+            $this->clearPasswordResetSession();
             
             return redirect()->to(base_url('forgot-password'))
                 ->with('security_message', 'Invalid request method. Please start password reset process again.');
         }
         
-        // CRITICAL DEBUG: Log that we reached the controller method
-        log_message('critical', '[PASSWORD_RESET_VERIFY] ===== CONTROLLER METHOD REACHED =====');
-        log_message('critical', '[PASSWORD_RESET_VERIFY] Timestamp: ' . date('Y-m-d H:i:s'));
-        log_message('critical', '[PASSWORD_RESET_VERIFY] Request reached controller successfully');
-        
         $isAjax = $this->request->isAJAX();
-        
-        // Comprehensive debugging
-        log_message('info', '[PASSWORD_RESET_VERIFY] Processing verification request');
-        log_message('info', '[PASSWORD_RESET_VERIFY] Is AJAX: ' . ($isAjax ? 'true' : 'false'));
-        log_message('info', '[PASSWORD_RESET_VERIFY] Request method: ' . $this->request->getMethod());
-        log_message('info', '[PASSWORD_RESET_VERIFY] Request URI: ' . $this->request->getUri());
-        log_message('info', '[PASSWORD_RESET_VERIFY] User Agent: ' . $this->request->getUserAgent());
-        
-        // Log all POST data (excluding sensitive info)
-        $postData = $this->request->getPost();
-        $logData = $postData;
-        if (isset($logData['verification_code'])) {
-            $logData['verification_code'] = '***' . substr($logData['verification_code'], -2); // Show last 2 digits only
-        }
-        log_message('info', '[PASSWORD_RESET_VERIFY] POST data: ' . json_encode($logData));
+        log_message('info', '[PASSWORD_RESET_VERIFY] Verification request received.');
         
         // Enhanced session validation with timeout checking
         $email = session()->get('password_reset_email');
         $resetTime = session()->get('password_reset_time');
-        
-        log_message('info', '[PASSWORD_RESET_VERIFY] Session email: ' . ($email ? 'SET' : 'NOT_SET'));
-        log_message('info', '[PASSWORD_RESET_VERIFY] Session time: ' . ($resetTime ? date('Y-m-d H:i:s', $resetTime) : 'NOT_SET'));
         
         $validation = \Config\Services::validation();
         
@@ -2162,12 +2004,7 @@ class Auth extends BaseController
         }
 
         if (!$email) {
-            log_message('error', '[PASSWORD_RESET_VERIFY] No email in session - session expired');
-            
-            // Clear any remaining session data for security
-            session()->remove('password_reset_time');
-            session()->remove('password_reset_verified');
-            session()->remove('password_reset_student_id');
+            $this->clearPasswordResetSession();
             
             if ($isAjax) {
                 return $this->response->setJSON([
@@ -2180,15 +2017,8 @@ class Auth extends BaseController
         }
         
         // Check session timeout (10 minutes)
-        if ($resetTime && (time() - $resetTime) > 600) {
-            log_message('warning', '[PASSWORD_RESET_VERIFY] Session timeout exceeded for: ' . $email);
-            log_message('warning', '[PASSWORD_RESET_VERIFY] Session age: ' . (time() - $resetTime) . ' seconds');
-            
-            // Clear expired session data
-            session()->remove('password_reset_email');
-            session()->remove('password_reset_time');
-            session()->remove('password_reset_verified');
-            session()->remove('password_reset_student_id');
+        if ($this->passwordResetSessionExpired()) {
+            $this->clearPasswordResetSession();
             
             if ($isAjax) {
                 return $this->response->setJSON([
@@ -2201,18 +2031,10 @@ class Auth extends BaseController
         }
 
         $verificationCode = $this->request->getPost('verification_code');
-        log_message('info', '[PASSWORD_RESET_VERIFY] Verifying code for email: ' . $email);
-
         // Get student by email
         $student = $this->studentModel->findByEmail($email);
         if (!$student) {
-            log_message('error', '[PASSWORD_RESET_VERIFY] Student not found for email: ' . $email);
-            
-            // Clear invalid session data
-            session()->remove('password_reset_email');
-            session()->remove('password_reset_time');
-            session()->remove('password_reset_verified');
-            session()->remove('password_reset_student_id');
+            $this->clearPasswordResetSession();
             
             if ($isAjax) {
                 return $this->response->setJSON([
@@ -2224,22 +2046,17 @@ class Auth extends BaseController
                 ->with('error', 'User not found.');
         }
 
-        log_message('info', '[PASSWORD_RESET_VERIFY] Found student ID: ' . $student['id']);
-
         // Verify the code using email-based verification
         $verificationModel = new \App\Models\UserVerificationCodeModel();
         
         try {
             $isValid = $verificationModel->verifyCodeByEmail($email, $verificationCode);
-            log_message('info', '[PASSWORD_RESET_VERIFY] Code verification result: ' . ($isValid ? 'SUCCESS' : 'FAILED'));
         } catch (\Exception $e) {
-            log_message('error', '[PASSWORD_RESET_VERIFY] Code verification exception: ' . $e->getMessage());
+            log_message('error', '[PASSWORD_RESET_VERIFY] Code verification failed.');
             $isValid = false;
         }
         
         if (!$isValid) {
-            log_message('warning', '[PASSWORD_RESET_VERIFY] Invalid verification code for email: ' . $email);
-            
             if ($isAjax) {
                 return $this->response->setJSON([
                     'success' => false,
@@ -2254,17 +2071,15 @@ class Auth extends BaseController
         try {
             $this->verificationModel->deleteAllCodesForEmail($email);
             $this->verificationModel->deleteAllCodesForUser($student['id']);
-            log_message('info', '[PASSWORD_RESET_VERIFY] Auto-deleted verification codes for email: ' . $email . ', user ID: ' . $student['id']);
         } catch (\Exception $e) {
-            log_message('warning', '[PASSWORD_RESET_VERIFY] Failed to auto-delete verification codes: ' . $e->getMessage());
+            log_message('warning', '[PASSWORD_RESET_VERIFY] Verification code cleanup failed.');
         }
 
         // Code is valid - store verified status in session and proceed to password step
         session()->set('password_reset_verified', true);
         session()->set('password_reset_student_id', $student['id']);
         
-        log_message('info', '[PASSWORD_RESET_VERIFY] Code verified successfully for email: ' . $email . ', student ID: ' . $student['id']);
-        log_message('info', '[PASSWORD_RESET_VERIFY] Session updated with verification status');
+        log_message('info', '[PASSWORD_RESET_VERIFY] Code verified successfully.');
         
         if ($isAjax) {
             return $this->response->setJSON([
@@ -2284,8 +2099,6 @@ class Auth extends BaseController
      */
     public function showSetNewPassword()
     {
-        log_message('info', '[STUDENT_PASSWORD_RESET_SECURITY] showSetNewPassword accessed');
-        
         // Check if password reset was completed (prevent back button)
         if (session()->getFlashdata('password_reset_complete')) {
             log_message('info', '[STUDENT_PASSWORD_RESET_SECURITY] Password reset already completed - redirecting to login');
@@ -2299,51 +2112,27 @@ class Auth extends BaseController
         $resetTime = session()->get('password_reset_time');
         $verified = session()->get('password_reset_verified');
         
-        log_message('info', '[STUDENT_PASSWORD_RESET_SECURITY] Session validation - Email: ' . ($email ? 'SET' : 'NOT_SET') . 
-                   ', Time: ' . ($resetTime ? date('Y-m-d H:i:s', $resetTime) : 'NOT_SET') . 
-                   ', Verified: ' . ($verified ? 'true' : 'false'));
-        
         // Check if user has completed step 1 (code verification)
-        if (!$verified) {
-            log_message('warning', '[STUDENT_PASSWORD_RESET_SECURITY] Code verification not completed - redirecting to forgot password');
-            
-            // Clear any remaining session data for security
-            session()->remove('password_reset_email');
-            session()->remove('password_reset_time');
-            session()->remove('password_reset_student_id');
+        if (!$verified || $this->passwordResetSessionExpired()) {
+            $this->clearPasswordResetSession();
             
             return redirect()->to(base_url('forgot-password'))
                 ->with('error', 'Please verify your reset code first.');
         }
         
         if (!$email) {
-            log_message('warning', '[STUDENT_PASSWORD_RESET_SECURITY] No email in session - redirecting to forgot password');
-            
-            // Clear any remaining session data for security
-            session()->remove('password_reset_time');
-            session()->remove('password_reset_verified');
-            session()->remove('password_reset_student_id');
+            $this->clearPasswordResetSession();
             
             return redirect()->to(base_url('forgot-password'))
                 ->with('error', 'Session expired. Please request a new reset code.');
         }
         
         // Check session timeout (10 minutes from initial request)
-        if ($resetTime && (time() - $resetTime) > 600) {
-            log_message('warning', '[STUDENT_PASSWORD_RESET_SECURITY] Session timeout exceeded for: ' . $email);
-            log_message('warning', '[STUDENT_PASSWORD_RESET_SECURITY] Session age: ' . (time() - $resetTime) . ' seconds');
-            
-            // Clear expired session data
-            session()->remove('password_reset_email');
-            session()->remove('password_reset_time');
-            session()->remove('password_reset_verified');
-            session()->remove('password_reset_student_id');
-            
+        if ($this->passwordResetSessionExpired()) {
+            $this->clearPasswordResetSession();
             return redirect()->to(base_url('forgot-password'))
                 ->with('error', 'Password reset session expired (10 minutes). Please request a new code.');
         }
-        
-        log_message('info', '[STUDENT_PASSWORD_RESET_SECURITY] Showing password form for: ' . $email);
         
         return view('auth/set_new_password', [
             'email' => $email
@@ -2356,7 +2145,10 @@ class Auth extends BaseController
     public function processSetNewPassword()
     {
         // Check if user has completed step 1 (code verification)
-        if (!session()->get('password_reset_verified')) {
+        $email = session()->get('password_reset_email');
+        $studentId = session()->get('password_reset_student_id');
+        if (!session()->get('password_reset_verified') || !$email || !$studentId || $this->passwordResetSessionExpired()) {
+            $this->clearPasswordResetSession();
             return redirect()->to(base_url('forgot-password'))->with('error', 'Please verify your reset code first.');
         }
         
@@ -2381,10 +2173,14 @@ class Auth extends BaseController
             return redirect()->to('/set-new-password')->withInput()->with('errors', $validation->getErrors());
         }
 
-        $studentId = session()->get('password_reset_student_id');
-        $email = session()->get('password_reset_email');
-        
         if (!$studentId || !$email) {
+            $this->clearPasswordResetSession();
+            return redirect()->to(base_url('forgot-password'))->with('error', 'Session expired. Please start over.');
+        }
+
+        $student = $this->studentModel->findByEmail($email);
+        if (!$student || (int) $student['id'] !== (int) $studentId) {
+            $this->clearPasswordResetSession();
             return redirect()->to(base_url('forgot-password'))->with('error', 'Session expired. Please start over.');
         }
 
@@ -2399,15 +2195,12 @@ class Auth extends BaseController
         ]);
 
         if ($updated) {
-            // Clear all password reset session data
-            session()->remove('password_reset_email');
-            session()->remove('password_reset_verified');
-            session()->remove('password_reset_student_id');
+            $this->clearPasswordResetSession();
             
             // Set flag to prevent back button
             session()->setFlashdata('password_reset_complete', true);
             
-            log_message('info', "Password reset completed successfully for: {$email}");
+            log_message('info', 'Password reset completed successfully.');
             return redirect()->to(base_url('login'))->with('success', 'Password reset successful! You can now login with your new password.');
         } else {
             return redirect()->to('/set-new-password')->with('error', 'Failed to update password. Please try again.');
@@ -2420,43 +2213,26 @@ class Auth extends BaseController
     public function resendPasswordResetCode()
     {
         $isAjax = $this->request->isAJAX();
-        
-        // Comprehensive debugging
-        log_message('info', '[PASSWORD_RESET_RESEND] Processing resend request');
-        log_message('info', '[PASSWORD_RESET_RESEND] Is AJAX: ' . ($isAjax ? 'true' : 'false'));
-        log_message('info', '[PASSWORD_RESET_RESEND] Request method: ' . $this->request->getMethod());
-        log_message('info', '[PASSWORD_RESET_RESEND] Request URI: ' . $this->request->getUri());
-        
         $email = session()->get('password_reset_email');
-        log_message('info', '[PASSWORD_RESET_RESEND] Session email: ' . ($email ? $email : 'NOT_SET'));
-        
-        if (!$email) {
-            log_message('error', '[PASSWORD_RESET_RESEND] No email in session - session expired');
-            
+        $reply = function (bool $success, string $message) use ($isAjax) {
             if ($isAjax) {
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Session expired. Please request a new reset code.'
-                ]);
+                return $this->response->setJSON(['success' => $success, 'message' => $message]);
             }
-            return redirect()->to(base_url('forgot-password'))->with('error', 'Session expired. Please request a new reset code.');
+            return redirect()->to($success ? '/verify-password-reset' : '/verify-password-reset')
+                ->with($success ? 'success' : 'error', $message);
+        };
+
+        if (!$email || $this->passwordResetSessionExpired()) {
+            $this->clearPasswordResetSession();
+            return $reply(false, 'Session expired. Please request a new reset code.');
         }
 
         // Get student by email
         $student = $this->studentModel->findByEmail($email);
         if (!$student) {
-            log_message('error', '[PASSWORD_RESET_RESEND] Student not found for email: ' . $email);
-            
-            if ($isAjax) {
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'User not found.'
-                ]);
-            }
+            $this->clearPasswordResetSession();
             return redirect()->to(base_url('forgot-password'))->with('error', 'User not found.');
         }
-
-        log_message('info', '[PASSWORD_RESET_RESEND] Found student ID: ' . $student['id']);
 
         // Use UserVerificationCodeModel for password reset codes
         $verificationModel = new \App\Models\UserVerificationCodeModel();
@@ -2464,39 +2240,23 @@ class Auth extends BaseController
         // Check rate limiting - 3 attempts in 5 minutes for resend
         try {
             if ($verificationModel->isRateLimited($email, 3, 5)) {
-                log_message('warning', '[PASSWORD_RESET_RESEND] Rate limited for email: ' . $email);
-                
-                if ($isAjax) {
-                    return $this->response->setJSON([
-                        'success' => false,
-                        'message' => 'Too many resend attempts. Please wait 5 minutes before trying again.'
-                    ]);
-                }
-                return redirect()->to('/verify-password-reset')->with('error', 'Too many resend attempts. Please wait 5 minutes before trying again.');
+                return $reply(false, 'Too many resend attempts. Please wait 5 minutes before trying again.');
             }
-        } catch (\Exception $e) {
-            log_message('error', '[PASSWORD_RESET_RESEND] Rate limiting check failed: ' . $e->getMessage());
+        } catch (\Throwable $e) {
+            log_message('error', '[PASSWORD_RESET_RESEND] Rate limit check failed.');
+            return $reply(false, 'Unable to resend the code right now. Please try again later.');
         }
 
         // Generate new verification code for password reset
         try {
             $resetCode = $verificationModel->generateVerificationCodeByEmail($email);
-            log_message('info', '[PASSWORD_RESET_RESEND] Generated new reset code for email: ' . $email);
-        } catch (\Exception $e) {
-            log_message('error', '[PASSWORD_RESET_RESEND] Failed to generate reset code: ' . $e->getMessage());
+        } catch (\Throwable $e) {
+            log_message('error', '[PASSWORD_RESET_RESEND] Reset code generation failed.');
             $resetCode = false;
         }
         
         if (!$resetCode) {
-            log_message('error', '[PASSWORD_RESET_RESEND] Failed to generate reset code for email: ' . $email);
-            
-            if ($isAjax) {
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Failed to generate new reset code. Please try again.'
-                ]);
-            }
-            return redirect()->to('/verify-password-reset')->with('error', 'Failed to generate new reset code. Please try again.');
+            return $reply(false, 'Failed to generate a new reset code. Please try again.');
         }
 
         // Send new reset code email
@@ -2506,32 +2266,40 @@ class Auth extends BaseController
                 $student['name'],
                 $resetCode
             );
-            log_message('info', '[PASSWORD_RESET_RESEND] Email send result: ' . ($emailSent ? 'SUCCESS' : 'FAILED'));
-        } catch (\Exception $e) {
-            log_message('error', '[PASSWORD_RESET_RESEND] Email send exception: ' . $e->getMessage());
+        } catch (\Throwable $e) {
+            log_message('error', '[PASSWORD_RESET_RESEND] Email delivery failed.');
             $emailSent = false;
         }
 
         if ($emailSent) {
-            log_message('info', '[PASSWORD_RESET_RESEND] New password reset code sent successfully to: ' . $student['email']);
-            
-            if ($isAjax) {
-                return $this->response->setJSON([
-                    'success' => true,
-                    'message' => 'New verification code sent to your email.'
-                ]);
-            }
-            return redirect()->to('/verify-password-reset')->with('success', 'New verification code sent to your email.');
-        } else {
-            log_message('error', '[PASSWORD_RESET_RESEND] Failed to send new password reset code to: ' . $student['email']);
-            
-            if ($isAjax) {
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Failed to send new verification code. Please try again.'
-                ]);
-            }
-            return redirect()->to('/verify-password-reset')->with('error', 'Failed to send new verification code. Please try again.');
+            session()->set('password_reset_time', time());
+            session()->remove('password_reset_verified');
+            session()->remove('password_reset_student_id');
+            return $reply(true, 'New verification code sent to your email.');
         }
+
+        $verificationModel->deleteCodeByEmailAndCode($email, $resetCode);
+        log_message('error', '[PASSWORD_RESET_RESEND] Email delivery failed.');
+        return $reply(false, 'Failed to send a new verification code. Please try again.');
+    }
+
+    private function clearPasswordResetSession(): void
+    {
+        foreach ([
+            'password_reset_email',
+            'password_reset_time',
+            'password_reset_verified',
+            'password_reset_student_id',
+        ] as $key) {
+            session()->remove($key);
+        }
+    }
+
+    private function passwordResetSessionExpired(): bool
+    {
+        $startedAt = session()->get('password_reset_time');
+        return !is_numeric($startedAt)
+            || (int) $startedAt > time()
+            || (time() - (int) $startedAt) > 600;
     }
 }

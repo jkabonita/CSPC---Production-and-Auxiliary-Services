@@ -42,37 +42,21 @@ class OrderEmailService
         $this->phpMailer = new PHPMailer(true);
         
         try {
-            // Server settings - always use SMTP
-            $this->phpMailer->isSMTP();
-            $this->phpMailer->Host = $this->config->SMTPHost;
-            $this->phpMailer->SMTPAuth = true;
-            $this->phpMailer->Username = $this->config->SMTPUser;
-            $this->phpMailer->Password = $this->config->SMTPPass;
-            $this->phpMailer->SMTPSecure = $this->config->SMTPCrypto === 'tls' ? PHPMailer::ENCRYPTION_STARTTLS : PHPMailer::ENCRYPTION_SMTPS;
-            $this->phpMailer->Port = $this->config->SMTPPort;
+            $this->config->configureTransport($this->phpMailer);
             
             // Set timeout to detect SMTP blocking faster
             $this->phpMailer->Timeout = 10;
-            
-            // SSL options for compatibility
-            $this->phpMailer->SMTPOptions = [
-                'ssl' => [
-                    'verify_peer' => false,
-                    'verify_peer_name' => false,
-                    'allow_self_signed' => true
-                ]
-            ];
             
             // Content settings
             $this->phpMailer->isHTML(true);
             $this->phpMailer->CharSet = 'UTF-8';
             
             // Anti-spam headers
-            $this->phpMailer->addCustomHeader('X-Mailer', 'ProdAxSys-Orders-v1.0');
+            $this->phpMailer->addCustomHeader('X-Mailer', 'PRODAXSYS-Orders-v1.0');
             $this->phpMailer->addCustomHeader('X-Priority', '2'); // High priority for order notifications
             $this->phpMailer->addCustomHeader('X-MSMail-Priority', 'High');
             
-            log_message('info', '[ORDER-EMAIL] PHPMailer initialized with SMTP: ' . $this->config->SMTPHost . ':' . $this->config->SMTPPort);
+            log_message('info', '[ORDER-EMAIL] PHPMailer initialized with configured mail transport.');
             
         } catch (Exception $e) {
             log_message('error', '[ORDER-EMAIL] PHPMailer initialization error: ' . $e->getMessage());
@@ -103,7 +87,7 @@ class OrderEmailService
             $this->phpMailer->addAddress($toEmail, $studentName);
             
             $orderNumber = $orderData['order_number'] ?? '#' . ($orderData['id'] ?? 'N/A');
-            $this->phpMailer->Subject = "Order Confirmed - {$orderNumber} - ProdAxSys";
+            $this->phpMailer->Subject = "Order Confirmed - {$orderNumber} - PRODAXSYS";
             $this->phpMailer->Body = $this->getOrderConfirmedTemplate($studentName, $orderData);
             $this->phpMailer->AltBody = $this->getOrderConfirmedPlainText($studentName, $orderData);
             
@@ -161,7 +145,7 @@ class OrderEmailService
             }
             
             $orderNumber = $orderData['order_number'] ?? '#' . ($orderData['id'] ?? 'N/A');
-            $this->phpMailer->Subject = "Order Ready for Pickup - {$orderNumber} - ProdAxSys";
+            $this->phpMailer->Subject = "Order Ready for Pickup - {$orderNumber} - PRODAXSYS";
             $this->phpMailer->Body = $this->getOrderReadyTemplate($studentName, $orderData);
             $this->phpMailer->AltBody = $this->getOrderReadyPlainText($studentName, $orderData);
             
@@ -201,7 +185,7 @@ class OrderEmailService
             $this->phpMailer->addAddress($toEmail, $studentName);
             
             $orderNumber = $orderData['order_number'] ?? '#' . ($orderData['id'] ?? 'N/A');
-            $this->phpMailer->Subject = "Order Completed - {$orderNumber} - ProdAxSys";
+            $this->phpMailer->Subject = "Order Completed - {$orderNumber} - PRODAXSYS";
             $this->phpMailer->Body = $this->getOrderCompletedTemplate($studentName, $orderData);
             $this->phpMailer->AltBody = $this->getOrderCompletedPlainText($studentName, $orderData);
             
@@ -241,7 +225,7 @@ class OrderEmailService
             $this->phpMailer->addAddress($toEmail, $studentName);
             
             $orderNumber = $orderData['order_number'] ?? '#' . ($orderData['id'] ?? 'N/A');
-            $this->phpMailer->Subject = "Order Cancelled - {$orderNumber} - ProdAxSys";
+            $this->phpMailer->Subject = "Order Cancelled - {$orderNumber} - PRODAXSYS";
             $this->phpMailer->Body = $this->getOrderCancelledTemplate($studentName, $orderData);
             $this->phpMailer->AltBody = $this->getOrderCancelledPlainText($studentName, $orderData);
             
@@ -600,7 +584,7 @@ HTML;
                             <div style="background: #dbeafe; border-left: 4px solid #3b82f6; padding: 15px; margin: 20px 0; border-radius: 4px;">
                                 <p style="margin: 0; color: #1e40af; font-size: 14px; line-height: 1.6;">
                                     <strong>How to access your QR code:</strong><br>
-                                    1. Log in to your ProdAxSys account<br>
+                                    1. Log in to your PRODAXSYS account<br>
                                     2. Go to "My Orders"<br>
                                     3. Select this order to view and present your QR code
                                 </p>
@@ -960,7 +944,7 @@ IMPORTANT PICKUP INSTRUCTIONS:
 - Please collect your order within this timeframe
 
 HOW TO ACCESS YOUR QR CODE:
-1. Log in to your ProdAxSys account
+1. Log in to your PRODAXSYS account
 2. Go to "My Orders"
 3. Select this order to view and present your QR code
 
@@ -1085,7 +1069,7 @@ TEXT;
             $this->phpMailer->addAddress($toEmail, $studentName);
             
             $orderNumber = $orderData['order_number'] ?? '#' . ($orderData['id'] ?? 'N/A');
-            $this->phpMailer->Subject = "Order Received - {$orderNumber} - ProdAxSys";
+            $this->phpMailer->Subject = "Order Received - {$orderNumber} - PRODAXSYS";
             $this->phpMailer->Body = $this->getOrderPlacedTemplate($studentName, $orderData);
             $this->phpMailer->AltBody = $this->getOrderPlacedPlainText($studentName, $orderData);
             
@@ -1191,7 +1175,7 @@ TEXT;
                                     <li>Our team will review and confirm your order shortly</li>
                                     <li>You'll receive an email notification once your order is confirmed</li>
                                     <li>Another notification will be sent when your order is ready for pickup</li>
-                                    <li>Track your order status anytime in your ProdAxSys account</li>
+                                    <li>Track your order status anytime in your PRODAXSYS account</li>
                                 </ul>
                             </div>
                             
@@ -1262,7 +1246,7 @@ WHAT HAPPENS NEXT?
 - Our team will review and confirm your order shortly
 - You'll receive an email notification once your order is confirmed
 - Another notification will be sent when your order is ready for pickup
-- Track your order status anytime in your ProdAxSys account
+- Track your order status anytime in your PRODAXSYS account
 
 IMPORTANT: Please check your email regularly for order updates. You can also view your order status in the "My Orders" section of your account.
 
@@ -1297,7 +1281,7 @@ TEXT;
             $this->phpMailer->addAddress($toEmail, $studentName);
             
             $orderNumber = $orderData['order_number'] ?? '#' . ($orderData['id'] ?? 'N/A');
-            $this->phpMailer->Subject = "Order Sent to Cashier - {$orderNumber} - ProdAxSys";
+            $this->phpMailer->Subject = "Order Sent to Cashier - {$orderNumber} - PRODAXSYS";
             $this->phpMailer->Body = $this->getOrderSentToCashierTemplate($studentName, $orderData);
             $this->phpMailer->AltBody = $this->getOrderSentToCashierPlainText($studentName, $orderData);
             
@@ -1414,7 +1398,7 @@ TEXT;
                                     <li>The cashier will enter your Official Receipt (OR) number</li>
                                     <li>Once payment is confirmed, your order will be marked as completed</li>
                                     <li>You will receive a final confirmation email with your receipt</li>
-                                    <li>You can track your order status in your ProdAxSys account</li>
+                                    <li>You can track your order status in your PRODAXSYS account</li>
                                 </ul>
                             </div>
                             
@@ -1491,7 +1475,7 @@ WHAT HAPPENS NEXT?
 - The cashier will enter your Official Receipt (OR) number
 - Once payment is confirmed, your order will be marked as completed
 - You will receive a final confirmation email with your receipt
-- You can track your order status in your ProdAxSys account
+- You can track your order status in your PRODAXSYS account
 
 IMPORTANT: If you haven't completed payment yet, please proceed to the cashier at {$pickupLocation} to pay for your order and receive your Official Receipt.
 

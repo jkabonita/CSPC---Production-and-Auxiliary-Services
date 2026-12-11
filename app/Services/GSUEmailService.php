@@ -30,14 +30,7 @@ class GSUEmailService
         $this->phpMailer = new PHPMailer(true);
         
         try {
-            // Server settings - always use SMTP
-            $this->phpMailer->isSMTP();
-            $this->phpMailer->Host = $this->config->SMTPHost;
-            $this->phpMailer->SMTPAuth = true;
-            $this->phpMailer->Username = $this->config->SMTPUser;
-            $this->phpMailer->Password = $this->config->SMTPPass;
-            $this->phpMailer->SMTPSecure = $this->config->SMTPCrypto === 'tls' ? PHPMailer::ENCRYPTION_STARTTLS : PHPMailer::ENCRYPTION_SMTPS;
-            $this->phpMailer->Port = $this->config->SMTPPort;
+            $this->config->configureTransport($this->phpMailer);
             $this->phpMailer->Timeout = 10;
             
             // Content settings
@@ -45,7 +38,7 @@ class GSUEmailService
             $this->phpMailer->CharSet = 'UTF-8';
             
             // Anti-spam headers
-            $this->phpMailer->addCustomHeader('X-Mailer', 'ProdAxSys-GSU-v1.0');
+            $this->phpMailer->addCustomHeader('X-Mailer', 'PRODAXSYS-GSU-v1.0');
             $this->phpMailer->addCustomHeader('X-Priority', '2'); // Normal priority
             $this->phpMailer->addCustomHeader('X-MSMail-Priority', 'Normal');
             
@@ -68,11 +61,11 @@ class GSUEmailService
             $this->phpMailer->clearAddresses();
             $this->phpMailer->clearAttachments();
             
-            $this->phpMailer->setFrom($this->config->fromEmail, 'CSPC ProdAxSys - GSU Access');
+            $this->phpMailer->setFrom($this->config->fromEmail, 'CSPC PRODAXSYS - GSU Access');
             $this->phpMailer->addReplyTo($this->config->replyToEmail, $this->config->replyToName);
             $this->phpMailer->addAddress($toEmail, $name);
             
-            $this->phpMailer->Subject = 'GSU Password Reset Request - ProdAxSys';
+            $this->phpMailer->Subject = 'GSU Password Reset Request - PRODAXSYS';
             $this->phpMailer->Body = $this->getPasswordResetTemplate($name, $resetToken, $resetLink);
             $this->phpMailer->AltBody = $this->getPasswordResetPlainText($name, $resetToken, $resetLink);
             
@@ -127,7 +120,7 @@ class GSUEmailService
                             </p>
                             
                             <p style="margin: 0 0 20px 0; color: #666666; font-size: 14px; line-height: 1.6;">
-                                We received a request to reset your GSU account password for the ProdAxSys platform.
+                                We received a request to reset your GSU account password for the PRODAXSYS platform.
                             </p>
                             
                             <div style="background-color: #fffbeb; border-left: 4px solid #f59e0b; padding: 20px; margin: 30px 0; border-radius: 4px;">
@@ -180,7 +173,7 @@ class GSUEmailService
                                 GSU Portal - This is an automated email. Please do not reply.
                             </p>
                             <p style="margin: 10px 0 0 0; color: #999999; font-size: 11px;">
-                                © 2025 ProdAxSys. All rights reserved.
+                                © 2025 PRODAXSYS. All rights reserved.
                             </p>
                         </td>
                     </tr>
@@ -203,7 +196,7 @@ GSU PASSWORD RESET REQUEST
 
 Hello {$name},
 
-We received a request to reset your GSU account password for the ProdAxSys platform.
+We received a request to reset your GSU account password for the PRODAXSYS platform.
 
 Your Password Reset Token: {$resetToken}
 

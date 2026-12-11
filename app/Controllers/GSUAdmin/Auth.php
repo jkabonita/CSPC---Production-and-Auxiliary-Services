@@ -458,7 +458,7 @@ class Auth extends BaseController
                 // Increment failed attempts
                 $cache->save($rateLimitKey, $attempts + 1, 180); // 3 minutes
                 
-                log_message('warning', '[GSU-RESET] Invalid or expired verification code: ' . substr($verificationCode, 0, 3) . '*** from IP: ' . $ipAddress);
+                log_message('warning', '[GSU-RESET] Invalid or expired verification code from IP: ' . $ipAddress);
                 return redirect()->to('/gsu/reset-password')
                     ->withInput()
                     ->with('error', 'Invalid or expired verification code. Please request a new code.');

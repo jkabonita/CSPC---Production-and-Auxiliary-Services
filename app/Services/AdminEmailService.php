@@ -30,14 +30,7 @@ class AdminEmailService
         $this->phpMailer = new PHPMailer(true);
         
         try {
-            // Server settings - always use SMTP
-            $this->phpMailer->isSMTP();
-            $this->phpMailer->Host = $this->config->SMTPHost;
-            $this->phpMailer->SMTPAuth = true;
-            $this->phpMailer->Username = $this->config->SMTPUser;
-            $this->phpMailer->Password = $this->config->SMTPPass;
-            $this->phpMailer->SMTPSecure = $this->config->SMTPCrypto === 'tls' ? PHPMailer::ENCRYPTION_STARTTLS : PHPMailer::ENCRYPTION_SMTPS;
-            $this->phpMailer->Port = $this->config->SMTPPort;
+            $this->config->configureTransport($this->phpMailer);
             $this->phpMailer->Timeout = 10;
             
             // Content settings
@@ -45,7 +38,7 @@ class AdminEmailService
             $this->phpMailer->CharSet = 'UTF-8';
             
             // Anti-spam headers
-            $this->phpMailer->addCustomHeader('X-Mailer', 'ProdAxSys-Admin-v1.0');
+            $this->phpMailer->addCustomHeader('X-Mailer', 'PRODAXSYS-Admin-v1.0');
             $this->phpMailer->addCustomHeader('X-Priority', '1'); // High priority for admin emails
             $this->phpMailer->addCustomHeader('X-MSMail-Priority', 'High');
             
@@ -67,11 +60,11 @@ class AdminEmailService
             $this->phpMailer->clearAddresses();
             $this->phpMailer->clearAttachments();
             
-            $this->phpMailer->setFrom($this->config->fromEmail, 'CSPC ProdAxSys - Admin Security');
+            $this->phpMailer->setFrom($this->config->fromEmail, 'CSPC PRODAXSYS - Admin Security');
             $this->phpMailer->addReplyTo($this->config->replyToEmail, $this->config->replyToName);
             $this->phpMailer->addAddress($toEmail, $name);
             
-            $this->phpMailer->Subject = 'Admin Password Reset Verification Code - ProdAxSys';
+            $this->phpMailer->Subject = 'Admin Password Reset Verification Code - PRODAXSYS';
             $this->phpMailer->Body = $this->getPasswordResetTemplate($name, $verificationCode);
             $this->phpMailer->AltBody = $this->getPasswordResetPlainText($name, $verificationCode);
             
@@ -104,11 +97,11 @@ class AdminEmailService
             $this->phpMailer->clearAddresses();
             $this->phpMailer->clearAttachments();
             
-            $this->phpMailer->setFrom($this->config->fromEmail, 'CSPC ProdAxSys - Admin Access');
+            $this->phpMailer->setFrom($this->config->fromEmail, 'CSPC PRODAXSYS - Admin Access');
             $this->phpMailer->addReplyTo($this->config->replyToEmail, $this->config->replyToName);
             $this->phpMailer->addAddress($toEmail, $name);
             
-            $this->phpMailer->Subject = 'Admin Login Verification Code - ProdAxSys';
+            $this->phpMailer->Subject = 'Admin Login Verification Code - PRODAXSYS';
             $this->phpMailer->Body = $this->getVerificationCodeTemplate($name, $verificationCode);
             $this->phpMailer->AltBody = $this->getVerificationCodePlainText($name, $verificationCode);
             
@@ -204,7 +197,7 @@ class AdminEmailService
                                 This is an automated security email. Please do not reply.
                             </p>
                             <p style="margin: 10px 0 0 0; color: #999999; font-size: 11px;">
-                                © 2025 ProdAxSys Admin Panel. All rights reserved.
+                                © 2025 PRODAXSYS Admin Panel. All rights reserved.
                             </p>
                         </td>
                     </tr>
@@ -241,7 +234,7 @@ SECURITY NOTICE:
 
 ---
 CSPC Production and Auxiliary Services
-ProdAxSys Admin Panel
+PRODAXSYS Admin Panel
 This is an automated security email. Please do not reply.
 TEXT;
     }
@@ -297,7 +290,7 @@ TEXT;
                     <tr>
                         <td style="background-color: #f8f9fa; padding: 20px; text-align: center; border-radius: 0 0 8px 8px;">
                             <p style="margin: 0; color: #999999; font-size: 11px;">
-                                © 2025 ProdAxSys Admin Panel
+                                © 2025 PRODAXSYS Admin Panel
                             </p>
                         </td>
                     </tr>
@@ -325,7 +318,7 @@ Your admin login verification code is: {$verificationCode}
 This code expires in 10 minutes.
 
 ---
-© 2025 ProdAxSys Admin Panel
+© 2025 PRODAXSYS Admin Panel
 TEXT;
     }
 }

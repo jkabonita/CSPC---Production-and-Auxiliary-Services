@@ -26,26 +26,10 @@ class EmailService
         $this->phpMailer = new PHPMailer(true);
         
         try {
-            // Server settings - always use SMTP
-            $this->phpMailer->isSMTP();
-            $this->phpMailer->Host = $this->config->SMTPHost;
-            $this->phpMailer->SMTPAuth = true;
-            $this->phpMailer->Username = $this->config->SMTPUser;
-            $this->phpMailer->Password = $this->config->SMTPPass;
-            $this->phpMailer->SMTPSecure = $this->config->SMTPCrypto === 'tls' ? PHPMailer::ENCRYPTION_STARTTLS : PHPMailer::ENCRYPTION_SMTPS;
-            $this->phpMailer->Port = $this->config->SMTPPort;
+            $this->config->configureTransport($this->phpMailer);
             
             // Set timeout
             $this->phpMailer->Timeout = 10;
-            
-            // SSL options for compatibility
-            $this->phpMailer->SMTPOptions = [
-                'ssl' => [
-                    'verify_peer' => false,
-                    'verify_peer_name' => false,
-                    'allow_self_signed' => true
-                ]
-            ];
             
             log_message('info', '[EMAIL-SERVICE] Using SMTP: ' . $this->config->SMTPHost . ':' . $this->config->SMTPPort);
             
@@ -54,10 +38,10 @@ class EmailService
             $this->phpMailer->CharSet = 'UTF-8';
             
             // Anti-spam headers
-            $this->phpMailer->addCustomHeader('X-Mailer', 'ProdAxSys-v1.0');
+            $this->phpMailer->addCustomHeader('X-Mailer', 'PRODAXSYS-v1.0');
             $this->phpMailer->addCustomHeader('X-Priority', '3');
             $this->phpMailer->addCustomHeader('X-MSMail-Priority', 'Normal');
-            $this->phpMailer->addCustomHeader('List-Unsubscribe', '<mailto:productionandauxilaryservices@gmail.com>');
+            $this->phpMailer->addCustomHeader('List-Unsubscribe', '<mailto:' . $this->config->replyToEmail . '>');
             
         } catch (Exception $e) {
             log_message('error', '[EMAIL-SERVICE] PHPMailer initialization error: ' . $e->getMessage());
@@ -107,14 +91,14 @@ class EmailService
             $this->phpMailer->clearAttachments();
             $this->phpMailer->clearCustomHeaders();
             
-            $this->phpMailer->setFrom($this->config->fromEmail, 'CSPC Production and Auxiliary Services');
+            $this->phpMailer->setFrom($this->config->fromEmail, $this->config->fromName);
             $this->phpMailer->addReplyTo($this->config->replyToEmail, $this->config->replyToName);
             $this->phpMailer->addAddress($toEmail, $name);
             
             $subjects = [
-                'student_login' => 'Your ProdAxSys Login Code',
-                'admin_login' => 'Your ProdAxSys Admin Login Code',
-                'password_reset' => 'Your ProdAxSys Password Reset Code'
+                'student_login' => 'Your PRODAXSYS Login Code',
+                'admin_login' => 'Your PRODAXSYS Admin Login Code',
+                'password_reset' => 'Your PRODAXSYS Password Reset Code'
             ];
             
             $this->phpMailer->Subject = $subjects[$type] ?? $subjects['student_login'];
@@ -177,8 +161,8 @@ class EmailService
             $this->phpMailer->addAddress($toEmail, $customerName);
             
             $subjects = [
-                'order_placed' => 'Order Confirmation - ProdAxSys',
-                'order_completed' => 'Order Completed - ProdAxSys'
+                'order_placed' => 'Order Confirmation - PRODAXSYS',
+                'order_completed' => 'Order Completed - PRODAXSYS'
             ];
             
             $this->phpMailer->Subject = $subjects[$type] ?? $subjects['order_placed'];
@@ -247,9 +231,9 @@ class EmailService
             $this->phpMailer->addAddress($toEmail, $applicantName);
             
             $subjects = [
-                'approved' => 'Vehicle Pass Approved - ProdAxSys',
-                'rejected' => 'Vehicle Pass Application Update - ProdAxSys',
-                'under_review' => 'Vehicle Pass Under Review - ProdAxSys'
+                'approved' => 'Vehicle Pass Approved - PRODAXSYS',
+                'rejected' => 'Vehicle Pass Application Update - PRODAXSYS',
+                'under_review' => 'Vehicle Pass Under Review - PRODAXSYS'
             ];
             
             $this->phpMailer->Subject = $subjects[$status] ?? $subjects['under_review'];
@@ -291,21 +275,21 @@ class EmailService
             'student_login' => [
                 'title' => 'Student Login Verification',
                 'subject' => 'Complete your student login',
-                'message' => 'Use this code to complete your login to ProdAxSys Student Portal. This code expires in 5 minutes.',
+                'message' => 'Use this code to complete your login to PRODAXSYS Student Portal. This code expires in 5 minutes.',
                 'expiry' => '5 minutes',
                 'gradient' => 'from-blue-600 to-indigo-600'
             ],
             'admin_login' => [
                 'title' => 'Admin Login Verification', 
                 'subject' => 'Complete your admin login',
-                'message' => 'Use this code to complete your login to ProdAxSys Admin Panel. This code expires in 5 minutes.',
+                'message' => 'Use this code to complete your login to PRODAXSYS Admin Panel. This code expires in 5 minutes.',
                 'expiry' => '5 minutes',
                 'gradient' => 'from-red-600 to-orange-600'
             ],
             'password_reset' => [
                 'title' => 'Password Reset Verification',
                 'subject' => 'Reset your password securely', 
-                'message' => 'Use this code to reset your ProdAxSys password. This code expires in 10 minutes.',
+                'message' => 'Use this code to reset your PRODAXSYS password. This code expires in 10 minutes.',
                 'expiry' => '10 minutes',
                 'gradient' => 'from-purple-600 to-indigo-600'
             ]
@@ -318,7 +302,7 @@ class EmailService
 <head>
     <meta charset='UTF-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-    <title>{$ctx['title']} - ProdAxSys</title>
+    <title>{$ctx['title']} - PRODAXSYS</title>
     <script src='https://cdn.tailwindcss.com'></script>
 </head>
 <body style='margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; background-color: #f3f4f6;'>
@@ -337,7 +321,7 @@ class EmailService
                             </svg>
                         </div>
                     </div>
-                    <h1 style='margin: 0; color: #ffffff; font-size: 32px; font-weight: 700; letter-spacing: -0.5px;'>ProdAxSys</h1>
+                    <h1 style='margin: 0; color: #ffffff; font-size: 32px; font-weight: 700; letter-spacing: -0.5px;'>PRODAXSYS</h1>
                     <p style='margin: 8px 0 0 0; color: rgba(255, 255, 255, 0.9); font-size: 18px; font-weight: 500;'>{$ctx['subject']}</p>
                     <div style='margin-top: 8px; color: rgba(255, 255, 255, 0.8); font-size: 14px;'>CSPC Production and Auxiliary Services</div>
                 </div>
@@ -404,11 +388,11 @@ class EmailService
             
             <!-- Footer -->
             <div style='background: linear-gradient(to right, #f9fafb, #f3f4f6); padding: 32px; text-align: center; border-top: 1px solid #e5e7eb;'>
-                <div style='color: #111827; font-weight: 700; font-size: 20px; margin-bottom: 8px;'>ProdAxSys</div>
+                <div style='color: #111827; font-weight: 700; font-size: 20px; margin-bottom: 8px;'>PRODAXSYS</div>
                 <div style='color: #374151; font-weight: 500; font-size: 14px; margin-bottom: 4px;'>Production and Auxiliary Services System</div>
                 <div style='color: #6b7280; font-size: 14px; margin-bottom: 12px;'>Camarines Sur Polytechnic Colleges</div>
                 <div style='color: #9ca3af; font-size: 12px; line-height: 1.5;'>
-                    <p style='margin: 0 0 4px 0;'>This is an automated message from ProdAxSys. Please do not reply to this email.</p>
+                    <p style='margin: 0 0 4px 0;'>This is an automated message from PRODAXSYS. Please do not reply to this email.</p>
                     <p style='margin: 0;'>Sent on {$currentTime} (Philippine Time)</p>
                 </div>
             </div>
@@ -474,7 +458,7 @@ class EmailService
 <head>
     <meta charset='UTF-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-    <title>{$ctx['title']} - ProdAxSys</title>
+    <title>{$ctx['title']} - PRODAXSYS</title>
 </head>
 <body style='margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; background-color: #f3f4f6;'>
     <div style='min-height: 100vh; padding: 2rem 1rem;'>
@@ -484,7 +468,7 @@ class EmailService
             <div style='background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 48px 32px; text-align: center; position: relative;'>
                 <div style='position: absolute; inset: 0; background-color: rgba(0, 0, 0, 0.1);'></div>
                 <div style='position: relative; z-index: 10;'>
-                    <h1 style='margin: 0; color: #ffffff; font-size: 32px; font-weight: 700; letter-spacing: -0.5px;'>ProdAxSys</h1>
+                    <h1 style='margin: 0; color: #ffffff; font-size: 32px; font-weight: 700; letter-spacing: -0.5px;'>PRODAXSYS</h1>
                     <p style='margin: 8px 0 0 0; color: rgba(255, 255, 255, 0.9); font-size: 18px; font-weight: 500;'>{$ctx['subject']}</p>
                     <div style='margin-top: 8px; color: rgba(255, 255, 255, 0.8); font-size: 14px;'>CSPC Campus Store</div>
                 </div>
@@ -552,11 +536,11 @@ class EmailService
             
             <!-- Footer -->
             <div style='background: linear-gradient(to right, #f9fafb, #f3f4f6); padding: 32px; text-align: center; border-top: 1px solid #e5e7eb;'>
-                <div style='color: #111827; font-weight: 700; font-size: 20px; margin-bottom: 8px;'>ProdAxSys</div>
+                <div style='color: #111827; font-weight: 700; font-size: 20px; margin-bottom: 8px;'>PRODAXSYS</div>
                 <div style='color: #374151; font-weight: 500; font-size: 14px; margin-bottom: 4px;'>Production and Auxiliary Services System</div>
                 <div style='color: #6b7280; font-size: 14px; margin-bottom: 12px;'>Camarines Sur Polytechnic Colleges</div>
                 <div style='color: #9ca3af; font-size: 12px; line-height: 1.5;'>
-                    <p style='margin: 0 0 4px 0;'>This is an automated message from ProdAxSys. Please do not reply to this email.</p>
+                    <p style='margin: 0 0 4px 0;'>This is an automated message from PRODAXSYS. Please do not reply to this email.</p>
                     <p style='margin: 0;'>Sent on {$currentTime} (Philippine Time)</p>
                 </div>
             </div>
@@ -624,7 +608,7 @@ class EmailService
 <head>
     <meta charset='UTF-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-    <title>{$ctx['title']} - ProdAxSys</title>
+    <title>{$ctx['title']} - PRODAXSYS</title>
 </head>
 <body style='margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif; background-color: #f3f4f6;'>
     <div style='min-height: 100vh; padding: 2rem 1rem;'>
@@ -634,7 +618,7 @@ class EmailService
             <div style='background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 48px 32px; text-align: center; position: relative;'>
                 <div style='position: absolute; inset: 0; background-color: rgba(0, 0, 0, 0.1);'></div>
                 <div style='position: relative; z-index: 10;'>
-                    <h1 style='margin: 0; color: #ffffff; font-size: 32px; font-weight: 700; letter-spacing: -0.5px;'>ProdAxSys</h1>
+                    <h1 style='margin: 0; color: #ffffff; font-size: 32px; font-weight: 700; letter-spacing: -0.5px;'>PRODAXSYS</h1>
                     <p style='margin: 8px 0 0 0; color: rgba(255, 255, 255, 0.9); font-size: 18px; font-weight: 500;'>{$ctx['subject']}</p>
                     <div style='margin-top: 8px; color: rgba(255, 255, 255, 0.8); font-size: 14px;'>CSPC Vehicle Pass System</div>
                 </div>
@@ -685,11 +669,11 @@ class EmailService
             
             <!-- Footer -->
             <div style='background: linear-gradient(to right, #f9fafb, #f3f4f6); padding: 32px; text-align: center; border-top: 1px solid #e5e7eb;'>
-                <div style='color: #111827; font-weight: 700; font-size: 20px; margin-bottom: 8px;'>ProdAxSys</div>
+                <div style='color: #111827; font-weight: 700; font-size: 20px; margin-bottom: 8px;'>PRODAXSYS</div>
                 <div style='color: #374151; font-weight: 500; font-size: 14px; margin-bottom: 4px;'>Production and Auxiliary Services System</div>
                 <div style='color: #6b7280; font-size: 14px; margin-bottom: 12px;'>Camarines Sur Polytechnic Colleges</div>
                 <div style='color: #9ca3af; font-size: 12px; line-height: 1.5;'>
-                    <p style='margin: 0 0 4px 0;'>This is an automated message from ProdAxSys. Please do not reply to this email.</p>
+                    <p style='margin: 0 0 4px 0;'>This is an automated message from PRODAXSYS. Please do not reply to this email.</p>
                     <p style='margin: 0;'>Sent on {$currentTime} (Philippine Time)</p>
                 </div>
             </div>
@@ -711,24 +695,24 @@ class EmailService
         $config = [
             'student_login' => [
                 'title' => 'Student Login Verification Code',
-                'message' => 'Use this code to complete your login to ProdAxSys Student Portal. This code expires in 5 minutes.',
+                'message' => 'Use this code to complete your login to PRODAXSYS Student Portal. This code expires in 5 minutes.',
                 'expiry' => '5 minutes'
             ],
             'admin_login' => [
                 'title' => 'Admin Login Verification Code', 
-                'message' => 'Use this code to complete your login to ProdAxSys Admin Panel. This code expires in 5 minutes.',
+                'message' => 'Use this code to complete your login to PRODAXSYS Admin Panel. This code expires in 5 minutes.',
                 'expiry' => '5 minutes'
             ],
             'password_reset' => [
                 'title' => 'Password Reset Verification Code',
-                'message' => 'Use this code to reset your ProdAxSys password. This code expires in 10 minutes.',
+                'message' => 'Use this code to reset your PRODAXSYS password. This code expires in 10 minutes.',
                 'expiry' => '10 minutes'
             ]
         ];
         
         $ctx = $config[$type] ?? $config['student_login'];
         
-        return "ProdAxSys - {$ctx['title']}
+        return "PRODAXSYS - {$ctx['title']}
 
 Production and Auxiliary Services System
 Camarines Sur Polytechnic Colleges
@@ -747,7 +731,7 @@ Need assistance?
 Contact support at: productionandauxilaryservices@gmail.com
 
 ---
-ProdAxSys - CSPC Production and Auxiliary Services
+PRODAXSYS - CSPC Production and Auxiliary Services
 This is an automated message. Please do not reply to this email.
 Sent on " . date('F j, Y \a\t g:i A') . " (Philippine Time)";
     }
@@ -791,7 +775,7 @@ Sent on " . date('F j, Y \a\t g:i A') . " (Philippine Time)";
             }
         }
         
-        return "ProdAxSys - {$ctx['title']}
+        return "PRODAXSYS - {$ctx['title']}
 
 Production and Auxiliary Services System
 Camarines Sur Polytechnic Colleges
@@ -814,8 +798,8 @@ Need assistance?
 Contact support at: productionandauxilaryservices@gmail.com
 
 ---
-ProdAxSys Campus Store
-This is an automated message from ProdAxSys. Please do not reply to this email.
+PRODAXSYS Campus Store
+This is an automated message from PRODAXSYS. Please do not reply to this email.
 Sent on " . date('F j, Y \a\t g:i A') . " (Philippine Time)";
     }
 
@@ -843,7 +827,7 @@ Sent on " . date('F j, Y \a\t g:i A') . " (Philippine Time)";
             $rejectionText = "\nREASON FOR REJECTION:\n{$rejectionReason}\n";
         }
         
-        return "ProdAxSys Vehicle Pass System
+        return "PRODAXSYS Vehicle Pass System
 
 Production and Auxiliary Services System
 Camarines Sur Polytechnic Colleges
@@ -864,8 +848,8 @@ Need assistance?
 Contact support at: productionandauxilaryservices@gmail.com
 
 ---
-ProdAxSys Vehicle Pass System
-This is an automated message from ProdAxSys. Please do not reply to this email.
+PRODAXSYS Vehicle Pass System
+This is an automated message from PRODAXSYS. Please do not reply to this email.
 Sent on " . date('F j, Y \a\t g:i A') . " (Philippine Time)";
     }
 
@@ -940,16 +924,17 @@ Sent on " . date('F j, Y \a\t g:i A') . " (Philippine Time)";
         try {
             $this->phpMailer->clearAddresses();
             $this->phpMailer->clearAttachments();
+
+            if ($this->config->transport === 'mail') {
+                return [
+                    'success' => true,
+                    'message' => 'Native mail transport is selected; send a test message to verify delivery.',
+                    'details' => ['transport' => 'mail', 'status' => 'Configured; no message sent']
+                ];
+            }
             
-            $this->phpMailer->isSMTP();
-            $this->phpMailer->Host = $this->config->SMTPHost;
-            $this->phpMailer->SMTPAuth = true;
-            $this->phpMailer->Username = $this->config->SMTPUser;
-            $this->phpMailer->Password = $this->config->SMTPPass;
-            $this->phpMailer->SMTPSecure = $this->config->SMTPCrypto === 'tls' ? PHPMailer::ENCRYPTION_STARTTLS : PHPMailer::ENCRYPTION_SMTPS;
-            $this->phpMailer->Port = $this->config->SMTPPort;
-            
-            $this->phpMailer->SMTPDebug = SMTP::DEBUG_CONNECTION;
+            $this->config->configureTransport($this->phpMailer);
+            $this->phpMailer->SMTPDebug = SMTP::DEBUG_OFF;
             
             if ($this->phpMailer->smtpConnect()) {
                 $this->phpMailer->smtpClose();
@@ -960,7 +945,6 @@ Sent on " . date('F j, Y \a\t g:i A') . " (Philippine Time)";
                     'details' => [
                         'host' => $this->config->SMTPHost,
                         'port' => $this->config->SMTPPort,
-                        'username' => $this->config->SMTPUser,
                         'encryption' => $this->config->SMTPCrypto,
                         'status' => 'Connected successfully'
                     ]
@@ -972,7 +956,6 @@ Sent on " . date('F j, Y \a\t g:i A') . " (Philippine Time)";
                     'details' => [
                         'host' => $this->config->SMTPHost,
                         'port' => $this->config->SMTPPort,
-                        'username' => $this->config->SMTPUser,
                         'encryption' => $this->config->SMTPCrypto,
                         'error' => $this->phpMailer->ErrorInfo
                     ]

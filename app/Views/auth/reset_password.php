@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reset Password - ProdAxSys | CSPC Campus Store</title>
+    <title>Reset Password - PRODAXSYS | CSPC Campus Store</title>
     
     <?php helper('dynamic_url'); ?>
     
@@ -27,8 +27,8 @@
     </script>
     
     <!-- Meta Tags -->
-    <meta name="description" content="Set your new ProdAxSys password. Secure access to your CSPC Campus Store account.">
-    <meta name="keywords" content="CSPC, campus store, password reset, ProdAxSys, new password">
+    <meta name="description" content="Set your new PRODAXSYS password. Secure access to your CSPC Campus Store account.">
+    <meta name="keywords" content="CSPC, campus store, password reset, PRODAXSYS, new password">
     <link rel="icon" type="image/png" href="<?= base_url('images/branding/paxs-icon-32.png') ?>">
 </head>
 <body class="h-full">

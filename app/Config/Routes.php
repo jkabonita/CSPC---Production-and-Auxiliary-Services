@@ -731,89 +731,6 @@ $routes->get('uploads/products/(:segment)', function($filename) {
     return $response;
 });
 
-// Debug route (remove in production)
-$routes->get('debug-verification/(:num)/(:segment)', function($userId, $code) {
-    $verificationModel = new \App\Models\UserVerificationCodeModel();
-    $debugResult = $verificationModel->debugVerifyCode($userId, $code);
-    
-    return '<pre>' . json_encode($debugResult, JSON_PRETTY_PRINT) . '</pre>';
-});
-
-// Simple test route to verify CSRF is disabled
-$routes->get('test-csrf-disabled', function() {
-    return response()->setJSON([
-        'success' => true,
-        'message' => 'CSRF is disabled - this route is accessible',
-        'timestamp' => date('Y-m-d H:i:s'),
-        'method' => 'GET'
-    ]);
-});
-
-$routes->post('test-csrf-disabled', function() {
-    return response()->setJSON([
-        'success' => true,
-        'message' => 'CSRF is disabled - POST requests work without token',
-        'timestamp' => date('Y-m-d H:i:s'),
-        'method' => 'POST',
-        'post_data' => request()->getPost(),
-        'csrf_config' => config('Security')->csrfProtection
-    ]);
-});
-
-// Test route with no filters at all
-$routes->post('test-no-csrf', 'Auth::testNoCSRF');
-
-// Debug route to check what filters are active
-$routes->get('debug-filters', function() {
-    $filters = config('Filters');
-    $security = config('Security');
-    
-    return response()->setJSON([
-        'success' => true,
-        'message' => 'Filter debug information',
-        'timestamp' => date('Y-m-d H:i:s'),
-        'filters' => [
-            'globals' => $filters->globals,
-            'methods' => $filters->methods,
-            'filters' => $filters->filters,
-            'aliases' => $filters->aliases
-        ],
-        'security' => [
-            'csrf_protection' => config('Security')->csrfProtection,
-            'csrf_enabled' => (!empty(config('Security')->csrfProtection)),
-            'csrf_token_name' => csrf_token(),
-            'csrf_hash' => csrf_hash(),
-            'session_csrf' => session('csrf_test_name')
-        ],
-        'session' => [
-            'csrf_token' => session('csrf_test_name'),
-            'session_data' => session()->get()
-        ]
-    ]);
-});
-
-// Direct test verification (remove in production)
-$routes->get('test-verify/(:segment)', function($code) {
-    // Test with the known user for abonita.jancee@gmail.com
-    $verificationModel = new \App\Models\UserVerificationCodeModel();
-    
-    echo "<h3>Testing Verification for Code: {$code}</h3>";
-    
-    // Test with user ID 7 (abonita.jancee@gmail.com)
-    $result = $verificationModel->verifyCode(7, $code);
-    
-    echo "<p><strong>Verification Result:</strong> " . ($result ? 'SUCCESS' : 'FAILED') . "</p>";
-    
-    // Check logs
-    $logFile = WRITEPATH . 'logs/log-' . date('Y-m-d') . '.log';
-    if (file_exists($logFile)) {
-        $logs = file_get_contents($logFile);
-        $recentLogs = array_slice(explode("\n", $logs), -50); // Last 50 lines
-        echo "<h4>Recent Logs:</h4>";
-        echo "<pre>" . implode("\n", $recentLogs) . "</pre>";
-    }
-});
-
 // Password Setup Routes (for Google OAuth users)
 $routes->post('setup-password', 'Auth::setupPassword');
 $routes->post('setup-student-id', 'Auth::setupStudentId');
@@ -821,13 +738,9 @@ $routes->post('setup-student-id', 'Auth::setupStudentId');
 // Forgot Password Routes
 $routes->get('forgot-password', 'Auth::showForgotPassword');
 $routes->post('forgot-password', 'Auth::processForgotPassword');
-$routes->post('get-user-profile-by-email', 'Auth::getUserProfileByEmail');
 
 // Password reset CSRF token endpoint
 $routes->get('csrf-token', 'Auth::getCsrfToken');
-
-// DEBUG: Test CSRF bypass (remove in production)
-$routes->post('debug-password-reset-csrf', 'Auth::debugPasswordResetCSRF');
 
 // Two-Step Password Reset Routes
 $routes->get('verify-password-reset', 'Auth::showPasswordResetVerification');

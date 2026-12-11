@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Forgot Password - ProdAxSys | CSPC Campus Store</title>
+    <title>Forgot Password - PRODAXSYS | CSPC Campus Store</title>
     
     <?php helper('dynamic_url'); ?>
     
@@ -27,8 +27,8 @@
     </script>
     
     <!-- Meta Tags -->
-    <meta name="description" content="Reset your ProdAxSys password. Get secure access to your CSPC Campus Store account.">
-    <meta name="keywords" content="CSPC, campus store, password reset, ProdAxSys, forgot password">
+    <meta name="description" content="Reset your PRODAXSYS password. Get secure access to your CSPC Campus Store account.">
+    <meta name="keywords" content="CSPC, campus store, password reset, PRODAXSYS, forgot password">
     <link rel="icon" type="image/png" href="<?= base_url('images/branding/paxs-icon-32.png') ?>">
 </head>
 <body class="h-full">
@@ -43,7 +43,7 @@
             <!-- Header -->
             <h2 class="mt-10 text-center text-2xl/9 font-bold tracking-tight text-gray-900">Reset your password</h2>
             <p class="mt-2 text-center text-sm text-gray-600">
-                Enter your email address and we'll send you a link to reset your password
+                Enter your email address and we’ll send a six-digit code to verify your reset request.
             </p>
         </div>
 
@@ -123,37 +123,12 @@
                                name="email" 
                                required 
                                autocomplete="email" 
-                               value="<?= old('email') ?>"
+                               value="<?= esc(old('email')) ?>"
                                class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-red-600 sm:text-sm/6" 
                                placeholder="Enter your email address">
-                        
-                        <!-- Profile Preview (hidden by default) -->
-                        <div id="profilePreview" class="hidden mt-4 p-4 bg-gray-50 rounded-lg border">
-                            <div class="flex items-center space-x-3">
-                                <div class="flex-shrink-0">
-                                    <img id="userPhoto" class="h-12 w-12 rounded-full object-cover" src="" alt="Profile photo">
-                                </div>
-                                <div class="flex-1">
-                                    <p class="text-sm font-medium text-gray-900" id="userName"></p>
-                                    <p class="text-sm text-gray-500" id="userEmail"></p>
-                                    <p class="text-xs text-green-600" id="accountFound">✓ Account found</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Loading indicator -->
-                        <div id="emailLoading" class="hidden mt-2">
-                            <div class="flex items-center space-x-2 text-sm text-gray-500">
-                                <svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                </svg>
-                                <span>Verifying email...</span>
-                            </div>
-                        </div>
                     </div>
                     <p class="mt-2 text-sm text-gray-600">
-                        We'll send password reset instructions to this email address
+                        If the address belongs to a PRODAXSYS account, we’ll email you a reset code.
                     </p>
                 </div>
 
@@ -161,7 +136,7 @@
                     <button type="submit" 
                             id="submitBtn"
                             class="flex w-full justify-center items-center gap-2 rounded-md bg-red-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-sm hover:bg-red-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 disabled:opacity-50 disabled:cursor-not-allowed">
-                        <span id="submitText">Send Reset Instructions</span>
+                        <span id="submitText">Send reset code</span>
                         <span id="submitLoader" class="hidden">
                             <svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -206,9 +181,9 @@
                         <h3 class="text-sm font-medium text-amber-800">Security Notice</h3>
                         <div class="mt-1 text-sm text-amber-700">
                             <ul class="list-disc list-inside space-y-1">
-                                <li>Reset links expire after 1 hour for security</li>
+                                <li>Reset codes expire after 10 minutes</li>
                                 <li>Check your spam folder if you don't see the email</li>
-                                <li>Only registered email addresses will receive reset instructions</li>
+                                <li>If you don’t see a message, check your spam folder or request a new code</li>
                             </ul>
                         </div>
                     </div>
@@ -226,15 +201,6 @@
 
     <script>
         // Elements
-        const emailInput = document.getElementById('email');
-        const profilePreview = document.getElementById('profilePreview');
-        const emailLoading = document.getElementById('emailLoading');
-        const userPhoto = document.getElementById('userPhoto');
-        const userName = document.getElementById('userName');
-        const userEmail = document.getElementById('userEmail');
-        
-        let emailLookupTimeout;
-        
         // Form handling with loading state
         document.querySelector('form').addEventListener('submit', function(e) {
             const submitBtn = document.getElementById('submitBtn');
@@ -257,101 +223,6 @@
             }, 10000);
         });
 
-        // Email input handler with profile lookup
-        emailInput.addEventListener('input', function() {
-            const email = this.value.trim();
-            
-            // Clear previous timeout
-            if (emailLookupTimeout) {
-                clearTimeout(emailLookupTimeout);
-            }
-            
-            // Hide profile preview and loading
-            profilePreview.classList.add('hidden');
-            emailLoading.classList.add('hidden');
-            
-            // Real-time email validation
-            const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-            
-            if (email && !isValid) {
-                this.classList.add('outline-red-500');
-                this.classList.remove('outline-gray-300');
-                return;
-            } else {
-                this.classList.remove('outline-red-500');
-                this.classList.add('outline-gray-300');
-            }
-            
-            // If email is valid, lookup user profile after 1 second delay
-            if (isValid) {
-                emailLookupTimeout = setTimeout(() => {
-                    lookupUserProfile(email);
-                }, 1000);
-            }
-        });
-        
-        // Function to lookup user profile by email
-        async function lookupUserProfile(email) {
-            try {
-                // Show loading indicator
-                emailLoading.classList.remove('hidden');
-                
-                const response = await fetch('<?= site_url('get-user-profile-by-email') ?>', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                        'X-Requested-With': 'XMLHttpRequest'
-                    },
-                    body: new URLSearchParams({
-                        'email': email
-                        // CSRF disabled globally - no token needed
-                    })
-                });
-                
-                const data = await response.json();
-                
-                // Hide loading indicator
-                emailLoading.classList.add('hidden');
-                
-                if (data.success && data.user) {
-                    // Show profile preview
-                    userPhoto.src = data.user.photo_url;
-                    userName.textContent = data.user.name;
-                    userEmail.textContent = data.user.email;
-                    
-                    // Add fade-in effect
-                    profilePreview.classList.remove('hidden');
-                    profilePreview.style.opacity = '0';
-                    profilePreview.style.transform = 'translateY(-10px)';
-                    
-                    setTimeout(() => {
-                        profilePreview.style.transition = 'all 0.3s ease';
-                        profilePreview.style.opacity = '1';
-                        profilePreview.style.transform = 'translateY(0)';
-                    }, 10);
-                } else {
-                    // Hide profile preview for non-existent emails
-                    profilePreview.classList.add('hidden');
-                }
-            } catch (error) {
-                console.error('Error looking up user profile:', error);
-                emailLoading.classList.add('hidden');
-                profilePreview.classList.add('hidden');
-            }
-        }
-
-        // Enhanced focus states
-        emailInput.addEventListener('focus', function() {
-            this.classList.add('outline-red-600', 'outline-2', '-outline-offset-2');
-            this.classList.remove('outline-gray-300', 'outline-1', '-outline-offset-1');
-        });
-        
-        emailInput.addEventListener('blur', function() {
-            if (!this.classList.contains('outline-red-500')) {
-                this.classList.remove('outline-red-600', 'outline-2', '-outline-offset-2');
-                this.classList.add('outline-gray-300', 'outline-1', '-outline-offset-1');
-            }
-        });
     </script>
 </body>
 </html>
