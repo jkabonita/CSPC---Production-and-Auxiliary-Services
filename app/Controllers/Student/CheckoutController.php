@@ -312,6 +312,7 @@ class CheckoutController extends BaseController
      */
     public function processOrder()
     {
+        $transactionOpen = false;
         try {
             // Check if user is authenticated
             if (!session()->has('student_id')) {
@@ -360,7 +361,10 @@ class CheckoutController extends BaseController
                     ]);
                 }
 
-                $quantity = (int)$input['quantity'];
+                $quantity = filter_var($input['quantity'], FILTER_VALIDATE_INT);
+                if (!$quantity || $quantity < 1 || $quantity > 10000) {
+                    return $this->response->setStatusCode(422)->setJSON(['success' => false, 'message' => 'Choose a positive whole quantity.']);
+                }
                 
                 // Determine available stock (variation-specific or base stock)
                 $availableStock = (int)$product['stock']; // Default to base stock
@@ -568,6 +572,16 @@ class CheckoutController extends BaseController
                 }
             }
 
+            $db = \Config\Database::connect();
+            try {
+                $orderItems = (new \App\Services\CheckoutItems($db))->resolve($orderItems);
+            } catch (\InvalidArgumentException | \JsonException $e) {
+                return $this->response->setStatusCode(422)->setJSON(['success' => false, 'message' => $e->getMessage()]);
+            }
+            $totalAmount = array_sum(array_column($orderItems, 'subtotal'));
+            if (!$db->transBegin()) throw new \RuntimeException('Could not begin order transaction.');
+            $transactionOpen = true;
+
             // Create order
             $orderData = [
                 'student_id' => $studentId,
@@ -589,12 +603,7 @@ class CheckoutController extends BaseController
 
             $orderId = $this->orderModel->insert($orderData);
 
-            if (!$orderId) {
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Failed to create order'
-                ]);
-            }
+            if (!$orderId) throw new \RuntimeException('Failed to create order.');
 
             // Add order items
             foreach ($orderItems as $item) {
@@ -610,12 +619,11 @@ class CheckoutController extends BaseController
                     'created_at' => date('Y-m-d H:i:s')
                 ];
 
-                $this->orderItemModel->insert($orderItemData);
+                if (!$this->orderItemModel->insert($orderItemData)) {
+                    throw new \RuntimeException('Failed to save order item.');
+                }
+                // Inventory is deducted once by the staff completion workflow.
 
-                // Update product stock
-                $this->productModel->where('id', $item['product_id'])
-                                  ->set('stock', 'stock - ' . $item['quantity'], false)
-                                  ->update();
             }
 
             // Clear cart items (only selected items, or all if no selection)
@@ -631,24 +639,20 @@ class CheckoutController extends BaseController
                     if (!empty($selectedIds)) {
                         // Only delete selected cart items, keep unselected items
                         log_message('info', 'processOrder: Deleting only selected cart items: ' . implode(',', $selectedIds));
-                        $this->cartModel->whereIn('id', $selectedIds)
-                                        ->where('student_id', $studentId)
-                                        ->delete();
+                        if (!$this->cartModel->whereIn('id', $selectedIds)->where('student_id', $studentId)->delete()) throw new \RuntimeException('Failed to clear selected cart items.');
                     } else {
                         // No specific selection, delete all cart items
-                        $this->cartModel->where('student_id', $studentId)->delete();
+                        if (!$this->cartModel->where('student_id', $studentId)->delete()) throw new \RuntimeException('Failed to clear cart.');
                     }
                 } else {
                     // No selection data, delete all cart items
-                    $this->cartModel->where('student_id', $studentId)->delete();
+                    if (!$this->cartModel->where('student_id', $studentId)->delete()) throw new \RuntimeException('Failed to clear cart.');
                 }
-            } else {
-                // Clear Buy Now session data after successful order
-                session()->remove('buy_now_product_id');
-                session()->remove('buy_now_quantity');
-                session()->remove('buy_now_variations');
-                session()->remove('buy_now_variation_price_adjustment');
-                log_message('info', 'Checkout: Buy Now session data cleared after successful order');
+            }
+            if (!$db->transStatus() || !$db->transCommit()) throw new \RuntimeException('Could not commit order.');
+            $transactionOpen = false;
+            if ($isBuyNow) {
+                session()->remove(['buy_now_product_id', 'buy_now_quantity', 'buy_now_variations', 'buy_now_variation_price_adjustment']);
             }
 
             // Send comprehensive notification to all admins about new order
@@ -660,7 +664,7 @@ class CheckoutController extends BaseController
                 } else {
                     log_message('warning', "Failed to send new order notification for order {$orderId}");
                 }
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 log_message('error', "Error sending new order notification for order {$orderId}: " . $e->getMessage());
                 // Don't fail the order creation if notification fails
             }
@@ -677,7 +681,7 @@ class CheckoutController extends BaseController
                 $orderDataForEmail['items'] = $orderItems;
                 
                 log_message('info', "[CHECKOUT] Async order placed notification initiated for student {$studentId}");
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 log_message('error', "[CHECKOUT] Error preparing async order placed notification: " . $e->getMessage());
                 // Don't fail the order creation if notification fails
             }
@@ -721,7 +725,8 @@ class CheckoutController extends BaseController
             }
             // ===================================================================
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
+            if ($transactionOpen) $db->transRollback();
             log_message('error', 'Checkout error: ' . $e->getMessage());
             
             return $this->response->setJSON([
@@ -754,7 +759,10 @@ class CheckoutController extends BaseController
 
             $input = $rawInput;
             $productId = $input['product_id'] ?? null;
-            $quantity = $input['quantity'] ?? 1;
+            $quantity = filter_var($input['quantity'] ?? 1, FILTER_VALIDATE_INT);
+            if (!$quantity || $quantity < 1 || $quantity > 10000) {
+                return $this->response->setStatusCode(422)->setJSON(['success' => false, 'message' => 'Choose a positive whole quantity.']);
+            }
             // Check both 'selected_variations' and 'variations' parameter names
             $variations = $input['selected_variations'] ?? $input['variations'] ?? null;
             $variationPriceAdjustment = $input['variation_price_adjustment'] ?? null;

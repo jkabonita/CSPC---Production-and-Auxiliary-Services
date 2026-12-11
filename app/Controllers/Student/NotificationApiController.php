@@ -59,7 +59,7 @@ class NotificationApiController extends BaseController
 
             // Get all unread notifications for this student
             $unreadNotifications = $this->notificationModel
-                ->where('user_id', $studentId) // Use user_id instead of student_id
+                ->where('student_id', $studentId)
                 ->where('is_read', 0) // Use is_read field
                 ->orderBy('created_at', 'DESC')
                 ->findAll();
@@ -70,7 +70,7 @@ class NotificationApiController extends BaseController
             $newNotifications = [];
             if ($lastCheckTimestamp) {
                 $newNotifications = $this->notificationModel
-                    ->where('user_id', $studentId) // Use user_id instead of student_id
+                    ->where('student_id', $studentId)
                     ->where('created_at >', date('Y-m-d H:i:s', $lastCheckTimestamp))
                     ->orderBy('created_at', 'DESC')
                     ->findAll();
@@ -79,7 +79,7 @@ class NotificationApiController extends BaseController
                 // Get notifications from last 5 minutes to avoid overwhelming user on first load
                 $fiveMinutesAgo = date('Y-m-d H:i:s', strtotime('-5 minutes'));
                 $newNotifications = $this->notificationModel
-                    ->where('user_id', $studentId) // Use user_id instead of student_id
+                    ->where('student_id', $studentId)
                     ->where('created_at >', $fiveMinutesAgo)
                     ->orderBy('created_at', 'DESC')
                     ->findAll();
@@ -129,6 +129,10 @@ class NotificationApiController extends BaseController
         }
 
         if (!$notificationId) {
+            $input = str_contains($this->request->getHeaderLine('Content-Type'), 'application/json') ? ($this->request->getJSON(true) ?? []) : $this->request->getPost();
+            $notificationId = $input['notification_id'] ?? null;
+        }
+        if (!$notificationId) {
             return $this->response->setStatusCode(400)->setJSON([
                 'success' => false,
                 'error' => 'Notification ID is required'
@@ -139,7 +143,7 @@ class NotificationApiController extends BaseController
             // Find the notification and ensure it belongs to this student
             $notification = $this->notificationModel
                 ->where('id', $notificationId)
-                ->where('user_id', $studentId) // Use user_id instead of student_id
+                ->where('student_id', $studentId)
                 ->first();
 
             if (!$notification) {
@@ -193,7 +197,7 @@ class NotificationApiController extends BaseController
         try {
             // Mark all unread notifications as read
             $this->notificationModel
-                ->where('user_id', $studentId) // Use user_id instead of student_id
+                ->where('student_id', $studentId)
                 ->where('is_read', 0) // Use is_read field
                 ->set([
                     'is_read' => 1,
@@ -424,7 +428,7 @@ class NotificationApiController extends BaseController
             
             foreach ($testNotifications as $index => $notification) {
                 $notificationData = array_merge($notification, [
-                    'user_id' => $studentId, // Use user_id instead of student_id
+                    'student_id' => $studentId, // Use user_id instead of student_id
                     'created_at' => date('Y-m-d H:i:s', strtotime("+{$index} seconds")) // Stagger notifications
                 ]);
                 

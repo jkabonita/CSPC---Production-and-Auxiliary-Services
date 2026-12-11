@@ -622,7 +622,7 @@
 <?= $this->section('scripts') ?>
 <script src="<?= base_url('assets/js/lto-document-parser.js') ?>?v=20261211-2"></script>
 <script src="<?= base_url('assets/js/local-document-ocr.js') ?>?v=20261211-2"></script>
-<script src="<?= base_url('assets/js/vehicle-pass-form.js') ?>?v=20261211-2"></script>
+<script src="<?= base_url('assets/js/vehicle-pass-form.js') ?>?v=20261211-3"></script>
 <script src="<?= base_url('assets/js/document-camera-crop.js') ?>"></script>
 <script src="<?= base_url('assets/js/id-camera-capture.js') ?>"></script>
 <script src="<?= base_url('assets/js/cr-camera-capture.js') ?>"></script>

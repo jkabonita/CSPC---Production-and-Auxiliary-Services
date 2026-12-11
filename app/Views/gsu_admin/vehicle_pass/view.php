@@ -462,12 +462,19 @@
                             <div class="text-center">
                                 <h3 class="text-sm font-medium text-slate-700 mb-3"><?= $doc['name'] ?></h3>
                                 
-                                <?php if ($application[$doc['type']]): ?>
+                                <?php if (!empty($application[$doc['type']]) && ($documentAvailability[$doc['type']] ?? true)): ?>
                                     <div class="mb-3">
+                                        <?php if (in_array(strtolower(pathinfo($application[$doc['type']], PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png', 'gif', 'webp'], true)): ?>
                                         <img src="<?= base_url('gsu/vehicle-pass/view-document/' . $application['id'] . '/' . $doc['type']) ?>" 
                                              class="mx-auto max-w-full max-h-32 rounded-lg shadow-sm cursor-pointer hover:shadow-md transition-shadow duration-200" 
                                              alt="<?= $doc['name'] ?>" 
+                                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden')"
                                              onclick="viewDocument('<?= base_url('gsu/vehicle-pass/view-document/' . $application['id'] . '/' . $doc['type']) ?>')">
+                                        <p class="hidden text-sm text-amber-700">Preview unavailable. Use View to check the document.</p>
+                                        <?php else: ?>
+                                        <i class="fas fa-file-pdf text-4xl text-purple-500 mb-2" aria-hidden="true"></i>
+                                        <p class="text-sm text-slate-500"><?= esc(strtoupper(pathinfo($application[$doc['type']], PATHINFO_EXTENSION))) ?> document</p>
+                                        <?php endif; ?>
                                     </div>
                                     <div class="flex justify-center space-x-2">
                                         <button onclick="viewDocument('<?= base_url('gsu/vehicle-pass/view-document/' . $application['id'] . '/' . $doc['type']) ?>')"
@@ -484,7 +491,7 @@
                                 <?php else: ?>
                                     <div class="mb-3">
                                         <i class="fas fa-file-times text-4xl text-slate-300 mb-2"></i>
-                                        <p class="text-sm text-slate-500">Not submitted</p>
+                                        <p class="text-sm text-slate-500"><?= empty($application[$doc['type']]) ? 'Not submitted' : 'Document unavailable. Request a reupload from the applicant.' ?></p>
                                     </div>
                                 <?php endif; ?>
                             </div>
@@ -1077,7 +1084,10 @@
             </button>
         </div>
         <div class="p-4 text-center overflow-auto max-h-[calc(90vh-8rem)]">
-            <img id="documentImage" src="" class="max-w-full h-auto rounded-lg shadow-lg" alt="Document">
+            <p id="documentPreviewStatus" role="status" class="text-sm text-slate-600"></p>
+            <img id="documentImage" class="hidden max-w-full h-auto mx-auto rounded-lg shadow-lg" alt="Document">
+            <iframe id="documentPdf" class="hidden w-full border-0" style="height:60vh" title="PDF document preview"></iframe>
+            <a id="documentPreviewDownload" class="hidden inline-block mt-3 text-blue-700 underline">Download document</a>
         </div>
         <div class="flex justify-end space-x-3 p-6 border-t border-slate-200 bg-slate-50">
             <button onclick="closeDocumentModal()" 
@@ -1200,20 +1210,10 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('page_scripts') ?>
+<script src="<?= base_url('js/vehicle-document-preview.js') ?>"></script>
+<script src="<?= base_url('js/gsu-vehicle-pass-status.js') ?>"></script>
 <script>
-function viewDocument(url) {
-    document.getElementById('documentImage').src = url;
-    document.getElementById('documentViewModal').classList.remove('hidden');
-}
-
-function closeDocumentModal() {
-    document.getElementById('documentViewModal').classList.add('hidden');
-}
-
 function updateStatus(applicationId, status) {
-    console.log('🔵 [GSU-DEBUG] updateStatus called');
-    console.log('🔵 [GSU-DEBUG] Application ID:', applicationId);
-    console.log('🔵 [GSU-DEBUG] New Status:', status);
     
     document.getElementById('statusApplicationId').value = applicationId;
     document.getElementById('statusValue').value = status;
@@ -1223,7 +1223,6 @@ function updateStatus(applicationId, status) {
     const statusText = status.charAt(0).toUpperCase() + status.slice(1).replace('_', ' ');
     title.textContent = `${statusText} Application`;
     
-    console.log('🔵 [GSU-DEBUG] Modal title updated to:', title.textContent);
     
     // Show/hide resubmission section based on status
     const resubmissionSection = document.getElementById('resubmissionSection');
@@ -1232,7 +1231,6 @@ function updateStatus(applicationId, status) {
     const remarksTextarea = document.querySelector('textarea[name="remarks"]');
     
     if (status === 'under_review' || status === 'rejected') {
-        console.log('🔵 [GSU-DEBUG] Showing resubmission section');
         resubmissionSection.classList.remove('hidden');
         
         // Check if application already has resubmission requirement
@@ -1240,9 +1238,6 @@ function updateStatus(applicationId, status) {
         const existingDocuments = <?= !empty($application['reupload_required_documents']) ? $application['reupload_required_documents'] : '[]' ?>;
         const existingReason = <?= !empty($application['reupload_reason']) ? json_encode($application['reupload_reason']) : '""' ?>;
         
-        console.log('🔵 [GSU-DEBUG] Requires resubmission:', requiresResubmission);
-        console.log('🔵 [GSU-DEBUG] Existing documents:', existingDocuments);
-        console.log('🔵 [GSU-DEBUG] Existing reason:', existingReason);
         
         if (requiresResubmission) {
             // Pre-check the resubmission checkbox
@@ -1252,23 +1247,19 @@ function updateStatus(applicationId, status) {
             // Pre-fill the reason textarea
             if (remarksTextarea && existingReason) {
                 remarksTextarea.value = existingReason;
-                console.log('✅ [GSU-DEBUG] Pre-filled reason textarea with:', existingReason);
             }
             
             // Pre-check the existing required documents
             if (Array.isArray(existingDocuments) && existingDocuments.length > 0) {
-                console.log('🔵 [GSU-DEBUG] Pre-checking existing documents:', existingDocuments);
                 existingDocuments.forEach(doc => {
                     const checkbox = document.querySelector(`input[name="resubmit_documents[]"][value="${doc}"]`);
                     if (checkbox) {
                         checkbox.checked = true;
-                        console.log('✅ [GSU-DEBUG] Pre-checked:', doc);
                     }
                 });
             }
         }
     } else {
-        console.log('🔵 [GSU-DEBUG] Hiding resubmission section');
         resubmissionSection.classList.add('hidden');
         // Uncheck the checkbox when hidden
         resubmissionCheckbox.checked = false;
@@ -1283,7 +1274,6 @@ function updateStatus(applicationId, status) {
     }
     
     // Show modal
-    console.log('🔵 [GSU-DEBUG] Opening status update modal');
     document.getElementById('statusUpdateModal').classList.remove('hidden');
 }
 
@@ -1320,147 +1310,6 @@ function printApplication() {
     printWindow.document.write(printContent);
     printWindow.document.close();
 }
-
-// Form submission with loading state and debug logging - PREVENT DEFAULT AND USE AJAX
-document.getElementById('statusUpdateForm').addEventListener('submit', function(e) {
-    e.preventDefault(); // PREVENT DEFAULT FORM SUBMISSION
-    
-    console.log('🔵 [GSU-DEBUG] Form submit triggered');
-    
-    const submitBtn = this.querySelector('button[type="submit"]');
-    const originalText = submitBtn.innerHTML;
-    
-    // Get form data for debugging
-    const formData = new FormData(this);
-    const formDataObj = {};
-    formData.forEach((value, key) => {
-        formDataObj[key] = value;
-    });
-    
-    console.log('🔵 [GSU-DEBUG] Form Data:', JSON.stringify(formDataObj, null, 2));
-    console.log('🔵 [GSU-DEBUG] Form Action URL:', this.action);
-    console.log('🔵 [GSU-DEBUG] Form Method:', this.method);
-    
-    // Get CSRF token from meta tag
-    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-    const csrfTokenName = document.querySelector('meta[name="csrf-token-name"]').getAttribute('content');
-    
-    console.log('🔵 [GSU-DEBUG] CSRF Token Name:', csrfTokenName);
-    console.log('🔵 [GSU-DEBUG] CSRF Token Value:', csrfToken);
-    
-    // Add CSRF token to FormData
-    formData.append(csrfTokenName, csrfToken);
-    
-    console.log('🔵 [GSU-DEBUG] Disabling submit button and showing loading state');
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Updating...';
-    
-    // Convert FormData to JSON for AJAX
-    const jsonData = {};
-    formData.forEach((value, key) => {
-        // Handle array fields (resubmit_documents[])
-        if (key.endsWith('[]')) {
-            const cleanKey = key.replace('[]', '');
-            if (!jsonData[cleanKey]) {
-                jsonData[cleanKey] = [];
-            }
-            jsonData[cleanKey].push(value);
-        } else {
-            jsonData[key] = value;
-        }
-    });
-    
-    console.log('🔵 [GSU-DEBUG] Sending AJAX request...');
-    
-    // Send AJAX request
-    fetch(this.action, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-Requested-With': 'XMLHttpRequest'
-        },
-        body: JSON.stringify(jsonData)
-    })
-    .then(response => {
-        console.log('🔵 [GSU-DEBUG] Response Status:', response.status);
-        console.log('🔵 [GSU-DEBUG] Response OK:', response.ok);
-        
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        return response.json();
-    })
-    .then(data => {
-        console.log('🔵 [GSU-DEBUG] Response Data:', JSON.stringify(data, null, 2));
-        
-        if (data.success) {
-            console.log('✅ [GSU-DEBUG] Status update successful!');
-            console.log('🔵 [GSU-DEBUG] Notification sent:', data.notification_sent || false);
-            
-            // ========== COMPREHENSIVE NOTIFICATION DEBUGGING ==========
-            console.log('🔍 [GSU-DEBUG-NOTIFICATION] ========== ANALYZING NOTIFICATION RESULT ==========');
-            console.log('🔍 [GSU-DEBUG-NOTIFICATION] notification_sent value:', data.notification_sent);
-            console.log('🔍 [GSU-DEBUG-NOTIFICATION] notification_sent type:', typeof data.notification_sent);
-            console.log('🔍 [GSU-DEBUG-NOTIFICATION] Is exactly false?', data.notification_sent === false);
-            console.log('🔍 [GSU-DEBUG-NOTIFICATION] Is exactly true?', data.notification_sent === true);
-            console.log('🔍 [GSU-DEBUG-NOTIFICATION] Is undefined?', data.notification_sent === undefined);
-            console.log('🔍 [GSU-DEBUG-NOTIFICATION] Is null?', data.notification_sent === null);
-            
-            if (data.notification_sent === false) {
-                console.error('❌ [GSU-DEBUG-NOTIFICATION] NOTIFICATION FAILED!');
-                console.error('❌ [GSU-DEBUG-NOTIFICATION] Backend returned notification_sent: false');
-                console.error('❌ [GSU-DEBUG-NOTIFICATION] This means ComprehensiveNotificationService->notifyStudentVehiclePassUpdate() returned FALSE');
-                console.error('❌ [GSU-DEBUG-NOTIFICATION] Possible causes:');
-                console.error('  1. SQL syntax error when inserting notification');
-                console.error('  2. Model validation failed');
-                console.error('  3. Exception thrown in service');
-                console.error('  4. Database connection issue');
-                console.error('❌ [GSU-DEBUG-NOTIFICATION] ACTION REQUIRED: Check server logs at writable/logs/log-' + new Date().toISOString().split('T')[0] + '.log');
-                console.error('❌ [GSU-DEBUG-NOTIFICATION] Look for [COMPREHENSIVE-NOTIFICATION] or [GSU-UPDATE-STATUS] tags');
-                console.error('❌ [GSU-DEBUG-NOTIFICATION] Also check database: SELECT * FROM notifications WHERE student_id=8 AND type="vehicle_pass_update"');
-            } else if (data.notification_sent === true) {
-                console.log('✅ [GSU-DEBUG-NOTIFICATION] NOTIFICATION SUCCESSFUL!');
-                console.log('✅ [GSU-DEBUG-NOTIFICATION] Backend confirmed notification was created');
-                console.log('✅ [GSU-DEBUG-NOTIFICATION] Verify in database: SELECT * FROM notifications WHERE student_id=8 AND type="vehicle_pass_update" ORDER BY created_at DESC LIMIT 1');
-            } else {
-                console.warn('⚠️ [GSU-DEBUG-NOTIFICATION] Unexpected notification_sent value:', data.notification_sent);
-                console.warn('⚠️ [GSU-DEBUG-NOTIFICATION] Expected true or false, got:', typeof data.notification_sent);
-            }
-            
-            if (data.notification_error) {
-                console.error('❌ [GSU-DEBUG] Notification error:', data.notification_error);
-            }
-            
-            // Show success message
-            Utils.showToast(data.message || 'Status updated successfully', 'success');
-            
-            // Close modal
-            closeStatusModal();
-            
-            // Reload page after short delay to show updated status
-            setTimeout(() => {
-                console.log('🔵 [GSU-DEBUG] Reloading page to show updated status...');
-                window.location.reload();
-            }, 1500);
-        } else {
-            console.log('❌ [GSU-DEBUG] Update failed:', data.message);
-            Utils.showToast(data.message || 'Failed to update status', 'error');
-            
-            // Re-enable submit button
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalText;
-        }
-    })
-    .catch(error => {
-        console.error('❌ [GSU-DEBUG] Error occurred:', error);
-        console.error('❌ [GSU-DEBUG] Error stack:', error.stack);
-        Utils.showToast('Failed to update status: ' + error.message, 'error');
-        
-        // Re-enable submit button
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
-    });
-});
 
 // Show success/error messages
 <?php if (session()->getFlashdata('success')): ?>

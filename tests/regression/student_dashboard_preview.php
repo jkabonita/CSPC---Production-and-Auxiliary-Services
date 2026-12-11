@@ -59,6 +59,23 @@ function previewRender(string $view, array $data): void {
     echo $html;
 }
 $state = $_GET['state'] ?? 'populated';
+if (($_GET['page'] ?? '') === 'reupload') {
+    session()->set(['student_logged_in' => true, 'student_id' => 0, 'student_name' => 'Alex Student']);
+    $required = match ($_GET['documents'] ?? 'all') {
+        'id' => ['student_id_scan'], 'license' => ['id_document'], 'cr' => ['cr_document'], 'or' => ['or_document'],
+        default => ['or_document', 'cr_document', 'id_document', 'student_id_scan'],
+    };
+    previewRender('student/vehicle_pass/reupload', [
+        'application' => ['id' => 101, 'application_number' => 'VP-FIXTURE-101', 'applicant_name' => 'PREVIOUS APPLICANT',
+            'license_number' => 'N01-20-123456', 'applicant_dob' => '1990-01-01', 'id_expiry' => '2031-01-01',
+            'address' => '123 Previous Street, Nabua', 'plate_number' => 'OLD1234', 'vehicle_year' => '2019',
+            'vehicle_make' => 'OLD MAKE', 'vehicle_model' => 'OLD MODEL', 'vehicle_color' => 'BLACK', 'vehicle_type' => 'motorcycle',
+            'or_document' => 'previous-or.pdf', 'cr_document' => 'previous-cr.png', 'id_document' => 'previous-license.png'],
+        'requiredDocuments' => $required, 'reuploadReason' => $state === 'escaping' ? '<img src=x onerror=alert(1)>' : 'Please upload complete documents. The vehicle details and license number need to be readable.',
+        'documentAvailability' => ['or_document' => true, 'cr_document' => true, 'id_document' => false, 'student_id_scan' => false],
+    ]);
+    return;
+}
 $name = $state === 'escaping' ? '<img src=x onerror=alert(1)> Student' : 'Alex Student';
 session()->set([
     'student_logged_in' => $state !== 'guest',

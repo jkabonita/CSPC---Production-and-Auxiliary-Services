@@ -84,15 +84,20 @@ class OrderController extends ResourceController
                 ], 400);
             }
 
-            // Start database transaction
+            // Validate catalog data before opening the write transaction.
             $db = \Config\Database::connect();
+            try {
+                $cartItems = (new \App\Services\CheckoutItems($db))->resolve($cartItems);
+            } catch (\InvalidArgumentException | \JsonException $e) {
+                return $this->respond(['status' => 'error', 'message' => $e->getMessage(), 'data' => null], 422);
+            }
             $db->transStart();
 
             // Generate order details
             $orderNumber = $this->orderModel->generateOrderNumber();
             $verificationToken = $this->orderModel->generateVerificationToken();
             $qrExpiresAt = date('Y-m-d H:i:s', strtotime('+7 days'));
-            $totalAmount = (float) $json['total'];
+            $totalAmount = array_sum(array_column($cartItems, 'subtotal'));
 
             log_message('info', '[API-ORDER] Creating order for student: ' . $studentId . ', total: ' . $totalAmount);
 
@@ -134,6 +139,10 @@ class OrderController extends ResourceController
                     'product_id' => (int) $item['product_id'],
                     'quantity' => (int) $item['quantity'],
                     'price' => (float) $item['price'],
+                    'product_name' => $item['product_name'],
+                    'subtotal' => $item['subtotal'],
+                    'selected_variations' => $item['selected_variations'],
+                    'variation_price_adjustment' => $item['variation_price_adjustment'],
                     'created_at' => date('Y-m-d H:i:s') // Explicitly set timestamp
                 ];
                 
@@ -171,12 +180,8 @@ class OrderController extends ResourceController
                     log_message('warning', '[API-ORDER] Failed to update order item QR code for item: ' . $orderItemId);
                 }
 
-                // Update product stock
-                $stockUpdateResult = $this->productModel->updateStock($item['product_id'], $item['quantity']);
-                
-                if (!$stockUpdateResult) {
-                    log_message('warning', '[API-ORDER] Failed to update stock for product: ' . $item['product_id']);
-                }
+                // Inventory is deducted by the staff completion workflow.
+
             }
 
             // Generate master QR code for order
@@ -199,7 +204,7 @@ class OrderController extends ResourceController
             }
 
             // Clear cart
-            $this->cartModel->clearCart($studentId);
+            if (!$this->cartModel->clearCart($studentId)) throw new \RuntimeException('Failed to clear purchased cart items.');
             
             log_message('info', '[API-ORDER] Order processing completed successfully: ' . $orderNumber);
             
@@ -227,7 +232,7 @@ class OrderController extends ResourceController
                 } else {
                     log_message('warning', '[API-ORDER] Failed to send admin notification for order: ' . $orderNumber);
                 }
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 // Don't fail order creation if notification fails
                 log_message('error', '[API-ORDER] Admin notification failed: ' . $e->getMessage());
             }
@@ -279,7 +284,7 @@ class OrderController extends ResourceController
                 } else {
                     log_message('error', '[API-ORDER] Student not found for email notification: ' . $studentId);
                 }
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 // Don't fail the order creation if email fails
                 log_message('error', '[API-ORDER] Order email notification failed: ' . $e->getMessage());
                 log_message('error', '[API-ORDER] Email error trace: ' . $e->getTraceAsString());
@@ -297,7 +302,7 @@ class OrderController extends ResourceController
                 ]
             ], 201);
             
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // Rollback transaction if started
             if (isset($db)) {
                 $db->transRollback();
@@ -312,6 +317,16 @@ class OrderController extends ResourceController
                 'data' => null
             ], 500);
         }
+    }
+
+    public function getOrder($orderId)
+    {
+        $studentId = session()->get('student_id');
+        if (!$studentId) return $this->respond(['success' => false], 401);
+        $order = $this->orderModel->where('student_id', $studentId)->find($orderId);
+        if (!$order) return $this->respond(['success' => false, 'message' => 'Order not found'], 404);
+        $order['items'] = $this->orderItemModel->where('order_id', $orderId)->findAll();
+        return $this->respond(['success' => true, 'data' => $order]);
     }
 
     /**
@@ -364,7 +379,7 @@ class OrderController extends ResourceController
                 ]
             ], 200);
             
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             log_message('error', '[API-ORDER] Error retrieving order: ' . $e->getMessage());
             
             return $this->respond([

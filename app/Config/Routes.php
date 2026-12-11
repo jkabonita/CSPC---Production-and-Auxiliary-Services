@@ -10,14 +10,14 @@ use CodeIgniter\Router\RouteCollection;
 // STUDENT LOGIN (Original)
 // ========================
 $routes->get('login', 'Auth::login');
-$routes->post('login', 'Auth::attemptLogin');
+$routes->post('login', 'Auth::attemptEmailLogin');
 $routes->get('logout', 'Auth::logout');
-$routes->get('register', 'Auth::register');
-$routes->post('register', 'Auth::processRegistration');
-$routes->get('verify-email', 'Auth::verifyEmail');
+$routes->get('register', 'Auth::login');
+$routes->post('register', 'Auth::attemptEmailLogin');
+$routes->get('verify-email', 'Auth::showVerifyEmailCode');
 $routes->get('forgot-password', 'Auth::showForgotPassword');
 $routes->post('forgot-password', 'Auth::processForgotPassword');
-$routes->get('reset-password/(:segment)', 'Auth::resetPassword/$1');
+$routes->get('reset-password/(:segment)', 'Auth::showResetPassword/$1');
 $routes->post('reset-password', 'Auth::processResetPassword');
 
 // ========================
@@ -55,35 +55,7 @@ $routes->get('product-thumbnail/(:segment)', 'ProductImage::thumbnail/$1');
 $routes->get('profile-photo/(:segment)', 'ProfilePhotoController::serve/$1');
 
 // Sticker Proof Serving Route
-$routes->get('serve-sticker-proof/(:segment)', function($filename) {
-    // Security check: ensure filename contains only safe characters
-    if (!preg_match('/^[a-zA-Z0-9._-]+\.(jpg|jpeg|png|gif|webp)$/i', $filename)) {
-        throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-    }
-    
-    $filePath = WRITEPATH . 'uploads/sticker_proof/' . $filename;
-    
-    if (!file_exists($filePath)) {
-        throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-    }
-    
-    // Get MIME type
-    $mimeType = mime_content_type($filePath);
-    if (!$mimeType || !str_starts_with($mimeType, 'image/')) {
-        throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-    }
-    
-    // Set headers for image serving
-    $response = service('response');
-    $response->setHeader('Content-Type', $mimeType);
-    $response->setHeader('Content-Length', filesize($filePath));
-    $response->setHeader('Cache-Control', 'public, max-age=3600'); // Cache for 1 hour
-    $response->setHeader('Last-Modified', gmdate('D, d M Y H:i:s', filemtime($filePath)) . ' GMT');
-    
-    // Send file contents
-    $response->setBody(file_get_contents($filePath));
-    return $response;
-});
+$routes->get('serve-sticker-proof/(:segment)', 'DocumentServeController::serveStickerProof/$1');
 
 // Student ID Card Serving Route (moved to student namespace to match filter)
 $routes->get('student/id-card/(:any)', 'Student\ProfileController::serveStudentIDCard/$1');
@@ -110,7 +82,7 @@ $routes->get('debug/photo/session', 'DebugPhotoController::checkSession');
 $routes->get('debug/photo/student', 'DebugPhotoController::checkStudent');
 
 // Print Preview System Routes
-$routes->group('print', function($routes) {
+$routes->group('print', ['filter' => 'portalAuth'], function($routes) {
     $routes->post('preview', 'PrintPreviewController::preview');
     $routes->get('preview', 'PrintPreviewController::preview');
     $routes->post('preview/action/(:segment)/(:segment)', 'PrintPreviewController::action/$1/$2');
@@ -296,73 +268,7 @@ $routes->get('document-serve/vehicle-pass/(:num)/(:segment)', 'DocumentServeCont
 $routes->get('document-serve/test', 'DocumentServeController::testRouting');
 
 // Direct document serving route (outside admin group for testing)
-$routes->get('serve-vehicle-pass-document/(:num)/(:segment)', function($applicationId, $documentType) {
-    // Simple logging
-    log_message('debug', '[DIRECT-DOCUMENT-SERVE] Request: ' . $applicationId . '/' . $documentType);
-    
-    // Load models directly
-    $vehiclePassModel = new \App\Models\VehiclePassModel();
-    
-    $application = $vehiclePassModel->find($applicationId);
-    if (!$application) {
-        log_message('error', '[DIRECT-DOCUMENT-SERVE] Application not found: ' . $applicationId);
-        return response()->setJSON(['error' => 'Application not found', 'id' => $applicationId])->setStatusCode(404);
-    }
-    
-    log_message('debug', '[DIRECT-DOCUMENT-SERVE] Application found: ' . json_encode($application));
-    
-    $validTypes = ['or_document', 'cr_document', 'id_document', 'student_id_scan'];
-    if (!in_array($documentType, $validTypes)) {
-        log_message('error', '[DIRECT-DOCUMENT-SERVE] Invalid document type: ' . $documentType);
-        return response()->setJSON(['error' => 'Invalid document type', 'type' => $documentType, 'valid_types' => $validTypes])->setStatusCode(400);
-    }
-    
-    $filename = $application[$documentType];
-    if (!$filename) {
-        log_message('error', '[DIRECT-DOCUMENT-SERVE] No filename for type: ' . $documentType);
-        return response()->setJSON(['error' => 'Document filename not found', 'type' => $documentType, 'application' => $application])->setStatusCode(404);
-    }
-    
-    log_message('debug', '[DIRECT-DOCUMENT-SERVE] Filename from DB: ' . $filename);
-    
-    $filePath = WRITEPATH . 'uploads/vehicle_pass_documents/' . $filename;
-    log_message('debug', '[DIRECT-DOCUMENT-SERVE] Full file path: ' . $filePath);
-    
-    if (!file_exists($filePath)) {
-        log_message('error', '[DIRECT-DOCUMENT-SERVE] File not found on disk: ' . $filePath);
-        return response()->setJSON([
-            'error' => 'File not found on disk', 
-            'path' => $filePath,
-            'filename' => $filename,
-            'writepath' => WRITEPATH,
-            'directory_exists' => is_dir(WRITEPATH . 'uploads/vehicle_pass_documents/'),
-            'directory_contents' => scandir(WRITEPATH . 'uploads/vehicle_pass_documents/')
-        ])->setStatusCode(404);
-    }
-    
-    // Determine MIME type
-    $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
-    $mimeTypes = [
-        'jpg' => 'image/jpeg',
-        'jpeg' => 'image/jpeg', 
-        'png' => 'image/png',
-        'gif' => 'image/gif',
-        'pdf' => 'application/pdf'
-    ];
-    $mimeType = $mimeTypes[$extension] ?? 'application/octet-stream';
-    
-    log_message('debug', '[DIRECT-DOCUMENT-SERVE] Serving file with MIME: ' . $mimeType . ', size: ' . filesize($filePath));
-    
-    // Serve the file
-    $response = service('response');
-    $response->setHeader('Content-Type', $mimeType);
-    $response->setHeader('Content-Disposition', 'inline; filename="' . $filename . '"');
-    $response->setHeader('Content-Length', filesize($filePath));
-    $response->setHeader('Cache-Control', 'public, max-age=3600');
-    $response->setBody(file_get_contents($filePath));
-    
-    return $response;
-});
+$routes->get('serve-vehicle-pass-document/(:num)/(:segment)', 'DocumentServeController::serveVehiclePassDocument/$1/$2');
 
 // ========================
 // EMERGENCY SYSTEM TEST ROUTES
@@ -476,12 +382,11 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
     // Vehicle Pass Management (Admin - Read Only)
     $routes->get('vehicle-passes', 'VehiclePassController::index', ['filter' => 'adminAuth']);
     $routes->get('vehicle-passes/view/(:num)', 'VehiclePassController::view/$1', ['filter' => 'adminAuth']);
-    $routes->get('vehicle-passes/view-modal/(:num)', 'VehiclePassController::viewModal/$1', ['filter' => 'adminAuth']);
-    $routes->get('vehicle-passes/download/(:num)/(:alpha)', 'VehiclePassController::downloadDocument/$1/$2', ['filter' => 'adminAuth']);
-    $routes->get('vehicle-passes/view-document/(:num)/(:alpha)', 'VehiclePassController::viewDocument/$1/$2', ['filter' => 'adminAuth']);
+    $routes->get('vehicle-passes/view-modal/(:num)', 'VehiclePassController::getApplicationDetails/$1', ['filter' => 'adminAuth']);
+    $routes->get('vehicle-passes/download/(:num)/(:segment)', 'VehiclePassController::downloadDocument/$1/$2', ['filter' => 'adminAuth']);
+    $routes->get('vehicle-passes/view-document/(:num)/(:segment)', 'VehiclePassController::viewDocument/$1/$2', ['filter' => 'adminAuth']);
     $routes->post('vehicle-passes/assign-sticker', 'VehiclePassController::assignSticker', ['filter' => 'adminAuth']);
     $routes->post('vehicle-passes/update-sticker', 'VehiclePassController::updateStickerNumber', ['filter' => 'adminAuth']);
-    $routes->post('vehicle-passes/update-status', 'VehiclePassController::updateStatus', ['filter' => 'adminAuth']);
     $routes->post('vehicle-passes/bulk-update-status', 'VehiclePassController::bulkUpdateStatus', ['filter' => 'adminAuth']);
     $routes->post('vehicle-passes/lookup-application', 'VehiclePassController::lookupApplication', ['filter' => 'adminAuth']);
     $routes->post('vehicle-pass/send-to-cashier', 'VehiclePassController::sendToCashier', ['filter' => 'adminAuth']);
@@ -623,10 +528,7 @@ $routes->group('gsu', ['namespace' => 'App\Controllers\GSUAdmin'], function ($ro
     $routes->post('vehicle-pass/send-to-cashier/(:num)', 'VehiclePassController::sendToCashier/$1', ['filter' => 'gsuAdminAuth']); // Send approved application to cashier queue
     
     // System Management
-    $routes->get('users', 'Users::index', ['filter' => 'gsuAdminAuth']);
-    $routes->get('settings', 'Settings::index', ['filter' => 'gsuAdminAuth']);
-    $routes->get('reports', 'Reports::index', ['filter' => 'gsuAdminAuth']);
-    $routes->get('logs', 'Logs::index', ['filter' => 'gsuAdminAuth']);
+    $routes->get('reports', 'Dashboard::analytics', ['filter' => 'gsuAdminAuth']);
     
     // QR Scanner API for Vehicle Pass Lookup
     $routes->post('api/lookup-vehicle-pass', 'VehiclePassController::lookupVehiclePass', ['filter' => 'gsuAdminAuth']);
@@ -752,7 +654,7 @@ $routes->group('api', function ($routes) {
     $routes->get('pre-orders/count', 'Student\PreOrderController::count');
     
     // Cart API (for real-time updates)
-    $routes->get('cart/count', 'CartController::getCartCount');
+    $routes->get('cart/count', '\App\Controllers\Api\CartController::getCartCount');
 });
 
 // Cashier Login Routes
@@ -984,13 +886,13 @@ $routes->group('student', ['namespace' => 'App\Controllers\Student'], function (
     $routes->post('pre-orders/check', 'PreOrderController::checkProducts'); // Check if products are in pre-orders
     
     // Notification Routes
-    $routes->get('notifications', 'NotificationController::index');
-    $routes->get('notifications/api', 'NotificationController::getNotifications');
-    $routes->post('notifications/mark-read', 'NotificationController::markAsRead');
-    $routes->post('notifications/mark-all-read', 'NotificationController::markAllAsRead');
-    $routes->get('notifications/preferences', 'NotificationController::preferences');
-    $routes->post('notifications/update-preferences', 'NotificationController::updatePreferences');
-    $routes->get('notifications/count', 'NotificationController::getUnreadCount');
+    $routes->get('notifications', 'NotificationController::index', ['filter' => 'studentAuth']);
+    $routes->get('notifications/api', 'NotificationController::getNotifications', ['filter' => 'studentAuth']);
+    $routes->post('notifications/mark-read', 'NotificationController::markAsRead', ['filter' => 'studentAuth']);
+    $routes->post('notifications/mark-all-read', 'NotificationController::markAllAsRead', ['filter' => 'studentAuth']);
+    $routes->get('notifications/preferences', 'NotificationController::preferences', ['filter' => 'studentAuth']);
+    $routes->post('notifications/update-preferences', 'NotificationController::updatePreferences', ['filter' => 'studentAuth']);
+    $routes->get('notifications/count', 'NotificationController::getUnreadCount', ['filter' => 'studentAuth']);
     
     // Orders
     $routes->get('orders', 'OrdersController::index');
@@ -1028,7 +930,7 @@ $routes->group('student', ['namespace' => 'App\Controllers\Student'], function (
     $routes->get('vehicle-pass/create', 'VehiclePassController::create');
     $routes->post('vehicle-pass/store', 'VehiclePassController::store');
     $routes->get('vehicle-pass/view/(:num)', 'VehiclePassController::view/$1');
-    $routes->post('vehicle-pass/reupload/(:num)', 'VehiclePassController::reupload/$1');
+    $routes->post('vehicle-pass/reupload/(:num)', 'VehiclePassController::processReupload/$1');
     $routes->post('vehicle-pass/cancel-application/(:num)', 'VehiclePassController::cancel/$1');
     $routes->get('vehicle-pass/download/(:num)/(:segment)', 'VehiclePassController::downloadDocument/$1/$2');
     $routes->get('vehicle-pass/view-document/(:num)/(:segment)', 'VehiclePassController::viewDocument/$1/$2');
@@ -1282,11 +1184,11 @@ $routes->group('api/notifications', ['namespace' => 'App\Controllers\Api'], func
     
     $routes->get('/', 'NotificationModalController::getNotifications');
     $routes->get('unread-count', 'NotificationModalController::getUnreadCount');
-    $routes->post('mark-read', 'NotificationModalController::markAsRead');
+    $routes->post('mark-read', '\App\Controllers\Api\UniversalNotificationController::markAsRead');
     $routes->post('mark-all-read', 'NotificationModalController::markAllRead');
-    $routes->get('preferences', 'NotificationModalController::getPreferences');
-    $routes->post('preferences', 'NotificationModalController::updatePreferences');
-    $routes->get('stats', 'NotificationModalController::getStats');
+    $routes->get('preferences', '\App\Controllers\NotificationController::getPreferences');
+    $routes->post('preferences', '\App\Controllers\NotificationController::updatePreferences');
+    $routes->get('stats', '\App\Controllers\NotificationController::getStats');
     $routes->get('modal', 'NotificationModalController::getNotifications'); // For modal content
 });
 
@@ -1318,7 +1220,7 @@ $routes->group('api/cart', ['namespace' => 'App\Controllers\Api'], function ($ro
     $routes->post('update', 'CartController::updateItem');
     $routes->post('remove', 'CartController::removeItem');
     $routes->post('clear', 'CartController::clearCart');
-    $routes->get('count', 'CartController::getCartCount');
+    $routes->get('count', '\App\Controllers\Api\CartController::getCartCount');
 });
 
 // Student Test Routes
@@ -1350,17 +1252,18 @@ $routes->group('api/student', ['namespace' => 'App\Controllers\Student'], functi
     $routes->get('stats', 'Dashboard::getStats'); // Alias for dashboard-stats
     
     // Student Notification API Routes (for real-time notifications)
-    $routes->get('notifications/unread-count', 'NotificationApiController::getUnreadCount', ['filter' => 'studentAuth']);
-    $routes->get('notifications/check', 'NotificationApiController::checkForUpdates', ['filter' => 'studentAuth']);
-    $routes->get('notifications/recent', 'NotificationApiController::getRecentNotifications', ['filter' => 'studentAuth']);
+    $routes->get('notifications/unread-count', '\App\Controllers\NotificationController::getUnreadCount', ['filter' => 'studentAuth']);
+    $routes->get('notifications/check', 'NotificationApiController::check', ['filter' => 'studentAuth']);
+    $routes->get('notifications/recent', '\App\Controllers\NotificationController::getRecentNotifications', ['filter' => 'studentAuth']);
     $routes->post('notifications/mark-read', 'NotificationApiController::markAsRead', ['filter' => 'studentAuth']);
     $routes->post('notifications/mark-all-read', 'NotificationApiController::markAllAsRead', ['filter' => 'studentAuth']);
-    $routes->get('notifications/stats', 'NotificationApiController::getStats', ['filter' => 'studentAuth']);
+    $routes->get('notifications/stats', '\App\Controllers\NotificationController::getStats', ['filter' => 'studentAuth']);
 });
 
 // Profile API Routes
 $routes->group('api/profile', ['namespace' => 'App\Controllers\Student', 'filter' => 'studentAuth'], function ($routes) {
     $routes->get('check-setup-status', 'ProfileController::checkSetupStatus');
+    $routes->post('sync-google-photo', 'ProfileController::syncGooglePhoto');
     $routes->post('update', 'ProfileController::updateProfile');
     $routes->post('setup-password', 'ProfileController::setupPassword');
     $routes->post('setup-student-id', 'ProfileController::setupStudentId');
@@ -1401,20 +1304,17 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
     }, ['filter' => 'adminAuth']); // /admin/preline-demo
     $routes->get('dashboard/revenueData', 'Dashboard::revenueData', ['filter' => 'adminAuth']); // API endpoint
     $routes->get('dashboard/orderStatusData', 'Dashboard::orderStatusData', ['filter' => 'adminAuth']); // API endpoint
-    $routes->get('dashboard/systemStatus', 'Dashboard::systemStatus', ['filter' => 'adminAuth']); // API endpoint
     $routes->get('dashboard/quick-stats', 'Dashboard::getQuickStats', ['filter' => 'adminAuth']); // Quick stats for navbar
     $routes->get('dashboard/recent-orders-data', 'Dashboard::getRecentOrdersData', ['filter' => 'adminAuth']); // Recent orders data
     $routes->get('dashboard/notifications', 'Dashboard::notifications', ['filter' => 'adminAuth']); // Real-time notifications
     $routes->get('dashboard/notificationCounts', 'Dashboard::notificationCounts', ['filter' => 'adminAuth']); // For sidebar badges
     $routes->get('dashboard/profit-analytics', 'Dashboard::profitAnalytics', ['filter' => 'adminAuth']); // Profit analytics data
     $routes->get('dashboard/cost-analysis', 'Dashboard::costAnalysis', ['filter' => 'adminAuth']); // Cost analysis data
-    $routes->post('dashboard/validate-qr', 'Dashboard::validateQR', ['filter' => 'adminAuth']); // QR validation endpoint
     
     // Admin Dashboard API Endpoints
     $routes->get('api/revenue-data', 'Dashboard::revenueData', ['filter' => 'adminAuth']);
     $routes->get('api/order-status-data', 'Dashboard::orderStatusData', ['filter' => 'adminAuth']);
-    $routes->get('api/system-status', 'Dashboard::systemStatus', ['filter' => 'adminAuth']);
-    $routes->get('api/quick-stats', 'Dashboard::quickStats', ['filter' => 'adminAuth']);
+    $routes->get('api/quick-stats', 'Dashboard::getQuickStats', ['filter' => 'adminAuth']);
     $routes->get('api/notification-counts', 'Dashboard::notificationCounts', ['filter' => 'adminAuth']);
     
     // Order Management
@@ -1432,7 +1332,7 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
     // Other order routes
     $routes->get('orders/export', 'Orders::export', ['filter' => 'adminAuth']); // CSV export
     $routes->get('orders/view/(:num)', 'Orders::view/$1', ['filter' => 'adminAuth']);
-    $routes->get('orders/receipt/(:num)', 'Orders::receipt/$1', ['filter' => 'adminAuth']);
+    $routes->get('orders/receipt/(:num)', 'Orders::generateReceipt/$1', ['filter' => 'adminAuth']);
     $routes->get('orders/receipt-pdf/(:num)', 'Orders::receiptPDF/$1', ['filter' => 'adminAuth']); // PDF receipt generation
     $routes->post('orders/update-status', 'Orders::updateOrderStatus', ['filter' => 'adminAuth']);
     $routes->post('orders/update-order-status', 'Orders::updateOrderStatus', ['filter' => 'adminAuth']); // Kebab-case version
@@ -1440,17 +1340,10 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
     $routes->post('orders/cancel', 'Orders::cancel', ['filter' => 'adminAuth']);
     $routes->post('orders/delete', 'Orders::delete', ['filter' => 'adminAuth']); // New delete route
     $routes->delete('orders/delete/(:num)', 'Orders::delete/$1', ['filter' => 'adminAuth']); // DELETE method route
-    $routes->post('orders/complete-via-qr', 'Orders::completeViaQR', ['filter' => 'adminAuth']);
-    $routes->post('orders/process-vehicle-pass-qr', 'Orders::processVehiclePassQR', ['filter' => 'adminAuth']);
-    $routes->post('orders/update-status-direct', 'Orders::updateStatusDirect'); // No filter for testing
-    $routes->get('orders/debug-session', 'Orders::debugSession', ['filter' => 'adminAuth']); // Debug endpoint
-    $routes->get('orders/test-endpoint', 'Orders::testEndpoint', ['filter' => 'adminAuth']); // Test endpoint
-    $routes->post('orders/test-endpoint', 'Orders::testEndpoint', ['filter' => 'adminAuth']); // Test endpoint POST
-    $routes->post('orders/bulk-action', 'Orders::bulkAction', ['filter' => 'adminAuth']);
-    $routes->get('orders/stats', 'Orders::getStats', ['filter' => 'adminAuth']);
+    $routes->post('orders/update-status-direct', 'Orders::updateOrderStatus'); // No filter for testing
+    $routes->get('orders/stats', 'Orders::apiStats', ['filter' => 'adminAuth']);
     
     // QR Scanner Order Processing Routes
-    $routes->get('orders/scan-result', 'Orders::scanResult', ['filter' => 'adminAuth']); // QR scan result handler
     $routes->post('orders/process-completion', 'Orders::processCompletion', ['filter' => 'adminAuth']); // Process completion
     
     // Debug route for testing lookup routing (remove after debugging)
@@ -1466,7 +1359,6 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
     
     $routes->get('orders/lookup', 'Orders::lookup', ['filter' => 'adminAuth']); // Manual order lookup
     $routes->post('orders/lookup', 'Orders::lookup', ['filter' => 'adminAuth']); // Manual order lookup POST
-    $routes->post('orders/lookup-application', 'Orders::lookupApplication', ['filter' => 'adminAuth']); // Application number lookup
     
     // Enhanced QR Scanner Workflow - Application Number Validation
     $routes->post('validate-application-number', 'AdminQRController::lookupApplication', ['filter' => 'adminAuth']);
@@ -1501,15 +1393,11 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
     
     // Student Management
     $routes->get('students', 'Students::index', ['filter' => 'adminAuth']);
-    $routes->get('students/add', 'Students::create', ['filter' => 'adminAuth']);
-    $routes->post('students/store', 'Students::store', ['filter' => 'adminAuth']);
-    $routes->get('students/edit/(:num)', 'Students::edit/$1', ['filter' => 'adminAuth']);
-    $routes->post('students/update/(:num)', 'Students::update/$1', ['filter' => 'adminAuth']);
+    $routes->post('students/update/(:num)', 'Students::updateStudent/$1', ['filter' => 'adminAuth']);
     $routes->post('students/data', 'Students::getData', ['filter' => 'adminAuth']);
     $routes->get('students/data', 'Students::getData', ['filter' => 'adminAuth']);
     $routes->get('students/view/(:num)', 'Students::view/$1', ['filter' => 'adminAuth']);
     $routes->post('students/update-status', 'Students::updateStatus', ['filter' => 'adminAuth']);
-    $routes->post('students/bulk-action', 'Students::bulkAction', ['filter' => 'adminAuth']);
     $routes->get('students/stats', 'Students::getStats', ['filter' => 'adminAuth']);
     $routes->get('students/export', 'Students::export', ['filter' => 'adminAuth']);
     // New student editing routes
@@ -1525,7 +1413,6 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
     $routes->post('inventory/data', 'Inventory::getData', ['filter' => 'adminAuth']);
     $routes->get('inventory/stats', 'Inventory::getStats', ['filter' => 'adminAuth']); // Add this line
     $routes->get('inventory/categories', 'Inventory::getCategories', ['filter' => 'adminAuth']);
-    $routes->get('inventory/suppliers', 'Inventory::getSuppliers', ['filter' => 'adminAuth']);
     $routes->post('inventory/update-stock', 'Inventory::updateStock', ['filter' => 'adminAuth']); // Updated for simplified stock
     $routes->get('inventory/history/(:num)', 'Inventory::stockHistory/$1', ['filter' => 'adminAuth']);
     $routes->post('inventory/preview-bulk', 'Inventory::previewBulkUpdate', ['filter' => 'adminAuth']);
@@ -1575,7 +1462,7 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
     $routes->get('reports/export-profit-analysis', 'Reports::exportProfitAnalysis', ['filter' => 'adminAuth']); // NEW: Profit Analysis PDF Export
     $routes->get('reports/export-product-sales-billing', 'Reports::exportProductSalesBilling', ['filter' => 'adminAuth']); // NEW: MNM Garments-style Billing Report PDF
     $routes->get('reports/export', 'Reports::exportReport', ['filter' => 'adminAuth']); // Export functionality
-    $routes->get('reports/export-alt', 'Reports::exportReportAlt', ['filter' => 'adminAuth']); // Alternative export method
+    $routes->get('reports/export-alt', 'Reports::exportReport', ['filter' => 'adminAuth']); // Alternative export method
     $routes->get('reports/sales', 'Reports::sales', ['filter' => 'adminAuth']);
     $routes->get('reports/products', 'Reports::products', ['filter' => 'adminAuth']);
     $routes->get('reports/customers', 'Reports::customers', ['filter' => 'adminAuth']);
@@ -1686,7 +1573,7 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
     $routes->get('vehicle_pass', 'VehiclePassController::index', ['filter' => 'adminAuth']); // Alternative route with underscore
     $routes->get('vehicle-passes/view/(:num)', 'VehiclePassController::view/$1', ['filter' => 'adminAuth']);
     $routes->get('vehicle_pass/view/(:num)', 'VehiclePassController::view/$1', ['filter' => 'adminAuth']); // Alternative route with underscore
-    $routes->get('vehicle-passes/modal/(:num)', 'VehiclePassController::viewModal/$1', ['filter' => 'adminAuth']); // Modal view endpoint
+    $routes->get('vehicle-passes/modal/(:num)', 'VehiclePassController::getApplicationDetails/$1', ['filter' => 'adminAuth']); // Modal view endpoint
     // TEMPORARY: Document viewing without auth filter for debugging (Remove after debugging)
     $routes->get('vehicle-passes/view-document-debug/(:num)/(:segment)', 'VehiclePassController::viewDocument/$1/$2');
     
@@ -1698,16 +1585,15 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], function ($rou
     // REMOVED DUPLICATE - Already defined above with proper Admin namespace
     
     // Admin Consent Request Routes (for Vehicle Pass sticker editing)
-    $routes->post('admin/vehicle-pass/request-edit-consent/(:num)', 'Admin\VehiclePassController::requestEditConsent/$1', ['filter' => 'adminAuth']);
-    $routes->post('admin/vehicle-pass/cancel-consent-request/(:num)', 'Admin\VehiclePassController::cancelConsentRequest/$1', ['filter' => 'adminAuth']);
-    $routes->post('vehicle_pass/lookupApplication', 'Admin\VehiclePassController::lookupApplication', ['filter' => 'adminAuth']);
+    $routes->post('vehicle-pass/request-edit-consent/(:num)', 'VehiclePassController::requestEditConsent/$1', ['filter' => 'adminAuth']);
+    $routes->post('vehicle-pass/cancel-consent-request/(:num)', 'VehiclePassController::cancelConsentRequest/$1', ['filter' => 'adminAuth']);
+    $routes->post('vehicle_pass/lookupApplication', 'VehiclePassController::lookupApplication', ['filter' => 'adminAuth']);
     
     // Vehicle Pass Status Update Routes (with Notifications)
-    $routes->post('vehicle-passes/update-status', 'VehiclePassController::updateStatus', ['filter' => 'adminAuth']);
     $routes->post('vehicle-passes/bulk-update-status', 'VehiclePassController::bulkUpdateStatus', ['filter' => 'adminAuth']);
     
     // Vehicle Pass Lookup Route (for QR Scanner and Manual Entry)
-    $routes->post('vehicle_pass/lookup', 'Admin\VehiclePassController::lookupApplication', ['filter' => 'adminAuth']);
+    $routes->post('vehicle_pass/lookup', 'VehiclePassController::lookupApplication', ['filter' => 'adminAuth']);
 });
 
 // ========================
@@ -1923,3 +1809,13 @@ $routes->get('debug-security-config', function() {
 // ========================
 // END OF ROUTES CONFIGURATION
 // ========================
+
+$routes->group('student/notifications', ['namespace' => 'App\Controllers\Student', 'filter' => 'studentAuth'], function ($routes) {
+    $routes->post('markAsRead', 'NotificationController::markAsRead');
+    $routes->post('markAllAsRead', 'NotificationController::markAllAsRead');
+    $routes->post('delete', 'NotificationController::deleteNotification');
+    $routes->get('poll', 'NotificationController::poll');
+    $routes->post('toggleType', 'NotificationController::toggleType');
+    $routes->post('updatePreferences', 'NotificationController::updatePreferences');
+    $routes->post('resetPreferences', 'NotificationController::resetPreferences');
+});

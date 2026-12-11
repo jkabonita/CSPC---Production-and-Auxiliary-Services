@@ -163,7 +163,7 @@ class NotificationModel extends Model
      */
     public function getUserNotifications($userId, $options = [])
     {
-        $builder = $this->where('user_id', $userId);
+        $builder = $this->where(!empty($options['is_admin']) ? 'admin_id' : 'student_id', $userId);
         
         // Filter by read status
         if (isset($options['unread_only']) && $options['unread_only']) {
@@ -198,10 +198,10 @@ class NotificationModel extends Model
     /**
      * Get unread notification count
      */
-    public function getUnreadCount($userId)
+    public function getUnreadCount($userId, bool $isAdmin = false)
     {
         return $this->where([
-            'user_id' => $userId,
+            ($isAdmin ? 'admin_id' : 'student_id') => $userId,
             'is_read' => 0
         ])->countAllResults();
     }
@@ -209,35 +209,35 @@ class NotificationModel extends Model
     /**
      * Mark notification as read
      */
-    public function markAsRead($notificationId, $userId = null)
+    public function markAsRead($notificationId, $userId = null, bool $isAdmin = false)
     {
         $builder = $this->where('id', $notificationId);
         
         if ($userId) {
-            $builder->where('user_id', $userId);
+            $builder->where($isAdmin ? 'admin_id' : 'student_id', $userId);
         }
         
-        return $builder->update(['is_read' => 1, 'read_at' => date('Y-m-d H:i:s')]);
+        return $builder->update(null, ['is_read' => 1, 'read_at' => date('Y-m-d H:i:s')]);
     }
 
     /**
      * Mark all notifications as read for a user
      */
-    public function markAllAsRead($userId)
+    public function markAllAsRead($userId, bool $isAdmin = false)
     {
-        return $this->where('user_id', $userId)
+        return $this->where($isAdmin ? 'admin_id' : 'student_id', $userId)
                    ->where('is_read', 0)
-                   ->update(['is_read' => 1, 'read_at' => date('Y-m-d H:i:s')]);
+                   ->update(null, ['is_read' => 1, 'read_at' => date('Y-m-d H:i:s')]);
     }
 
     /**
      * Get notification stats for user
      */
-    public function getNotificationStats($userId)
+    public function getNotificationStats($userId, bool $isAdmin = false)
     {
         $stats = [
-            'total' => $this->where('user_id', $userId)->countAllResults(),
-            'unread' => $this->getUnreadCount($userId),
+            'total' => $this->where($isAdmin ? 'admin_id' : 'student_id', $userId)->countAllResults(),
+            'unread' => $this->getUnreadCount($userId, $isAdmin),
             'by_type' => []
         ];
         
@@ -245,7 +245,7 @@ class NotificationModel extends Model
         $types = ['vehicle_pass_update', 'stock_alert', 'order_update', 'system', 'promotion', 'pre_order'];
         foreach ($types as $type) {
             $stats['by_type'][$type] = $this->where([
-                'user_id' => $userId,
+                ($isAdmin ? 'admin_id' : 'student_id') => $userId,
                 'type' => $type
             ])->countAllResults();
         }
@@ -256,9 +256,9 @@ class NotificationModel extends Model
     /**
      * Get recent notifications for real-time polling
      */
-    public function getRecentNotifications($userId, $since = null, $limit = 10)
+    public function getRecentNotifications($userId, $since = null, $limit = 10, bool $isAdmin = false)
     {
-        $builder = $this->where('user_id', $userId);
+        $builder = $this->where($isAdmin ? 'admin_id' : 'student_id', $userId);
         
         if ($since) {
             $builder->where('created_at >', $since);

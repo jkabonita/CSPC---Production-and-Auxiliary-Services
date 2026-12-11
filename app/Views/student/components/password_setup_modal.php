@@ -1,6 +1,6 @@
 <!-- Password Setup Modal -->
-<div id="password-setup-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[999] hidden flex items-center justify-center p-4">
-    <div class="bg-white border border-stroke shadow-6 rounded-xl max-w-md w-full p-8 relative">
+<div id="password-setup-modal" role="dialog" aria-modal="true" aria-labelledby="password-setup-title" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[999] hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-stroke shadow-6 rounded-xl max-w-md w-full p-8 relative max-h-[calc(100dvh-2rem)] overflow-y-auto">
         <!-- Modal Header -->
         <div class="text-center mb-6">
             <div class="w-16 h-16 bg-meta-1/10 rounded-xl flex items-center justify-center mx-auto mb-4">
@@ -8,7 +8,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-9a2 2 0 00-2-2H6a2 2 0 00-2 2v9a2 2 0 002 2zm10-12V9a4 4 0 00-8 0v2m8 0V9a4 4 0 00-4-4 4 4 0 00-4 4v2m8 0H6"/>
                 </svg>
             </div>
-            <h3 class="text-title-sm font-bold text-black mb-2">Set Up Your Password</h3>
+            <h3 id="password-setup-title" class="text-title-sm font-bold text-black mb-2">Set Up Your Password</h3>
             <p class="text-bodydark text-sm">
                 Your account doesn't have a password yet. Please create a secure password to protect your account.
             </p>
@@ -95,6 +95,12 @@
             
             <!-- Action Buttons -->
             <div class="flex space-x-3 pt-4">
+                <button type="button"
+                        id="password-setup-later-btn"
+                        onclick="deferPasswordSetup()"
+                        class="flex-1 px-4 py-3 border border-stroke text-black font-semibold rounded-xl hover:bg-gray transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+                    Set up later
+                </button>
                 <button type="submit" 
                         id="password-setup-btn"
                         disabled
@@ -112,6 +118,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const confirmPasswordInput = document.getElementById('setup-confirm-password');
     const form = document.getElementById('password-setup-form');
     const submitBtn = document.getElementById('password-setup-btn');
+    const laterBtn = document.getElementById('password-setup-later-btn');
     
     console.log('🔐 Password modal loaded, elements found:', {
         passwordInput: !!passwordInput,
@@ -313,6 +320,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         try {
             submitBtn.disabled = true;
+            laterBtn.disabled = true;
             submitBtn.innerHTML = `
                 <svg class="animate-spin w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -370,6 +378,7 @@ document.addEventListener('DOMContentLoaded', function() {
             window.Utils?.showToast(error.message || 'Something went wrong. Please try again.', 'error');
         } finally {
             submitBtn.disabled = false;
+            laterBtn.disabled = false;
             submitBtn.innerHTML = 'Set Password';
         }
     });
@@ -399,8 +408,31 @@ function togglePasswordVisibility(inputId) {
     }
 }
 
+let passwordSetupDeferred = false;
+let passwordSetupPreviousFocus = null;
+function passwordSetupDeferralKey() {
+    return 'paxs:password-setup-deferred:' + window.APP_CONFIG.studentId;
+}
+
+function isPasswordSetupDeferred() {
+    try {
+        return passwordSetupDeferred || sessionStorage.getItem(passwordSetupDeferralKey()) === '1';
+    } catch (_) {
+        return passwordSetupDeferred;
+    }
+}
+
+function deferPasswordSetup() {
+    if (document.getElementById('password-setup-later-btn').disabled) return;
+    passwordSetupDeferred = true;
+    try { sessionStorage.setItem(passwordSetupDeferralKey(), '1'); } catch (_) {}
+    closePasswordSetupModal();
+    if (window.studentSetupRequired?.includes('student_id')) window.showStudentIdSetupModal?.();
+}
+
 function showPasswordSetupModal() {
     const modal = document.getElementById('password-setup-modal');
+    passwordSetupPreviousFocus = document.activeElement;
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
     document.getElementById('setup-password').focus();
@@ -416,9 +448,12 @@ function closePasswordSetupModal() {
     document.getElementById('password-strength').classList.add('hidden');
     document.getElementById('password-match').classList.add('hidden');
     document.getElementById('password-setup-btn').disabled = true;
+    passwordSetupPreviousFocus?.focus();
 }
 
 // Global functions
 window.showPasswordSetupModal = showPasswordSetupModal;
 window.closePasswordSetupModal = closePasswordSetupModal;
+window.isPasswordSetupDeferred = isPasswordSetupDeferred;
+window.deferPasswordSetup = deferPasswordSetup;
 </script>

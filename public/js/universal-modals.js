@@ -501,7 +501,7 @@ modal.classList.remove('hidden');
 try {
 // Use new unified API endpoint for notifications
 const currentHost = window.location.protocol + '//' + window.location.host;
-const apiUrl = currentHost + '/api/universal-notifications/?limit=20';
+const apiUrl = currentHost + '/api/universal-notifications?limit=20';
 console.log('[UNIVERSAL-MODALS] Fetching notifications from:', apiUrl);
 
 const response = await fetch(apiUrl, {

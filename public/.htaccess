@@ -1,3 +1,4 @@
+DirectoryIndex index.php
 # Disable directory browsing
 Options All -Indexes
 
@@ -5,16 +6,20 @@ Options All -Indexes
 # CORS Headers
 # ----------------------------------------------------------------------
 <IfModule mod_headers.c>
-    Header always set Access-Control-Allow-Origin "*"
-    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, PATCH, OPTIONS"
-    Header always set Access-Control-Allow-Headers "*"
-    Header always set Access-Control-Expose-Headers "*"
-    Header always set Access-Control-Max-Age "86400"
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, PATCH, OPTIONS"
+    Header set Access-Control-Allow-Headers "*"
+    Header set Access-Control-Expose-Headers "*"
+    Header set Access-Control-Max-Age "86400"
 </IfModule>
 
 # Handle preflight OPTIONS requests
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # Student identity documents must pass the controller's ownership check.
+    RewriteRule ^uploads/student_id_cards(?:/|$) - [F,L,NC]
+    RewriteRule ^uploads/.*\.(?:php[0-9]?|phtml|phar)(?:\.|$) - [F,L,NC]
     RewriteCond %{REQUEST_METHOD} OPTIONS
     RewriteRule ^(.*)$ $1 [R=200,L]
 </IfModule>
@@ -29,15 +34,15 @@ Options All -Indexes
     # SUBDIRECTORY DEPLOYMENT:
     # If you deploy to a subdirectory (e.g., http://example.com/app3/),
     # uncomment the following line and set your subdirectory path:
-    RewriteBase /app2/
+    RewriteBase /
     
     # For root deployment, you can use:
     # RewriteBase /
 
     # Redirect Trailing Slashes...
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
+    # Use a rule capture: Wasmer does not expand condition backreferences (%1).
+    RewriteRule ^(.+)/$ $1 [L,R=301]
 
     # Rewrite "www.example.com -> example.com"
     RewriteCond %{HTTPS} !=on
@@ -47,7 +52,7 @@ Options All -Indexes
     # Send requests to index.php
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^(.*)$ index.php/$1 [L]
+    RewriteRule ^ index.php [L,QSA]
 
     # Ensure Authorization header is passed along
     RewriteCond %{HTTP:Authorization} .

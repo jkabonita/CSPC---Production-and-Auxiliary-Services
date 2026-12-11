@@ -632,15 +632,15 @@ class Auth extends BaseController
             log_message('warning', '[SESSION_CONFLICT] Active session types: ' . implode(', ', $sessionTypes));
         }
         
-        // If already logged in as student, redirect to homepage
-        if ($this->sessionManager->isUserLoggedIn('student')) {
-            helper('dynamic_url');
-            return redirect()->to(dynamic_site_url(''));
-        }
-        
-        return view('auth/login_optimized', [
-            'conflict_warning' => $conflictWarning
-        ]);
+        // Keep the sign-in form accessible when an existing student session is present.
+        // A visit to /login must not bounce through Home into the dashboard.
+        return $this->response
+            ->setHeader('Cache-Control', 'private, no-store, no-cache, must-revalidate')
+            ->setHeader('Pragma', 'no-cache')
+            ->setHeader('Expires', '0')
+            ->setBody(view('auth/login_optimized', [
+                'conflict_warning' => $conflictWarning
+            ]));
     }
 
     /**
@@ -1473,23 +1473,22 @@ class Auth extends BaseController
         
             $idToken = substr($authHeader, 7); // Remove 'Bearer ' prefix
         
-            // OPTIMIZED: Skip expensive validation for fast login if token is recent
-            if (!$isFastLogin || !isset($data->authTime)) {
-                // Validate token claims if provided
-                if (isset($data->claims)) {
-                    // Verify email verification claim
-                    if (isset($data->claims->email_verified) && !$data->claims->email_verified) {
-                        log_message('warning', 'Login attempt with unverified email: ' . $data->email);
-                    }
-                    
-                    // Verify token issuer
-                    if (isset($data->claims->iss) && $data->claims->iss !== 'https://securetoken.google.com/prodaxsys') {
-                        return $this->response->setJSON([
-                            'success' => false,
-                            'message' => 'Invalid token issuer'
-                        ]);
-                    }
+            try {
+                $identity = service('firebaseTokenVerifier')->verify($idToken);
+                if ($data->uid !== $identity->sub || !is_string($data->email)
+                    || strcasecmp($data->email, $identity->email) !== 0) {
+                    throw new \UnexpectedValueException('Identity mismatch.');
                 }
+                $data->email = $identity->email;
+                $data->uid = $identity->sub;
+                $data->emailVerified = true;
+                $data->displayName = $identity->name ?? explode('@', $identity->email)[0];
+                $data->photoURL = $identity->picture ?? null;
+            } catch (\Throwable $e) {
+                log_message('warning', '[GOOGLE-AUTH] Identity verification failed.');
+                return $this->response->setStatusCode(401)->setJSON([
+                    'success' => false, 'message' => 'Google sign-in could not be verified. Please sign in again.',
+                ]);
             }
         
             // Rate limiting check (simple implementation)
@@ -1532,57 +1531,19 @@ class Auth extends BaseController
                 }
             }
         
-            // ALWAYS cache Google photo immediately during login (no background queueing)
-            // This ensures the profile photo is available immediately after login
-            // Photo will only be re-cached after 7 days to avoid unnecessary processing
+            // Authentication only checks local files. The dashboard downloads missing
+            // or stale Google photos separately, after the signed-in page has loaded.
             helper('photo');
             $localPhotoPath = null;
-            $localPhotoFilename = null;
-            
-            // Check if we have an existing cached photo that's still valid
-            $existingPhotoValid = false;
-            $needsRecache = false;
+            $needsPhotoSync = !empty($data->photoURL);
             
             if ($student && !empty($student['photo'])) {
-                // Check if the cached photo file exists
                 $photoPath = WRITEPATH . 'profile_photos/' . $student['photo'];
-                if (file_exists($photoPath)) {
-                    // Check if the photo is older than 7 days
-                    $fileAge = time() - filemtime($photoPath);
-                    $sevenDaysInSeconds = 7 * 24 * 60 * 60;
-                    
-                    if ($fileAge < $sevenDaysInSeconds) {
-                        // Photo exists and is less than 7 days old - use it as-is
-                        $localPhotoFilename = $student['photo'];
-                        $localPhotoPath = $localPhotoFilename;
-                        $existingPhotoValid = true;
-                        log_message('info', '[OPTIMIZED_AUTH] Using existing cached photo (age: ' . round($fileAge / 86400, 1) . ' days): ' . $localPhotoFilename);
-                    } else {
-                        // Photo is older than 7 days - mark for re-cache
-                        $needsRecache = true;
-                        log_message('info', '[OPTIMIZED_AUTH] Cached photo is older than 7 days (age: ' . round($fileAge / 86400, 1) . ' days), will re-cache');
-                    }
-                } else {
-                    log_message('warning', '[OPTIMIZED_AUTH] Cached photo file missing, will cache: ' . $student['photo']);
-                }
-            }
-            
-            // Cache the Google photo if: no valid photo exists OR photo needs re-caching (older than 7 days)
-            if ((!$existingPhotoValid || $needsRecache) && isset($data->photoURL) && $data->photoURL) {
-                log_message('info', '[OPTIMIZED_AUTH] Caching Google photo for: ' . $data->email . ($needsRecache ? ' (7-day refresh)' : ' (first time)'));
-                $localPhotoFilename = cacheGooglePhoto($data->photoURL, $data->uid);
-                if ($localPhotoFilename) {
-                    $localPhotoPath = $localPhotoFilename;
-                    log_message('info', '[OPTIMIZED_AUTH] Google photo cached successfully: ' . $localPhotoFilename);
-                } else {
-                    // If re-cache failed but we had an old photo, keep using the old one
-                    if ($needsRecache && $student && !empty($student['photo'])) {
-                        $localPhotoFilename = $student['photo'];
-                        $localPhotoPath = $localPhotoFilename;
-                        log_message('warning', '[OPTIMIZED_AUTH] Re-cache failed, keeping old photo: ' . $localPhotoFilename);
-                    } else {
-                        log_message('warning', '[OPTIMIZED_AUTH] Failed to cache Google photo for user: ' . $data->email);
-                    }
+                if (is_file($photoPath)) {
+                    $localPhotoPath = $student['photo'];
+                    $needsPhotoSync = $needsPhotoSync
+                        && str_starts_with($student['photo'], 'google_')
+                        && time() - filemtime($photoPath) >= 7 * 24 * 60 * 60;
                 }
             }
 
@@ -1605,13 +1566,13 @@ class Auth extends BaseController
                 // Update student data - always include photo if we have one
                 $updateData = [
                     'last_login' => date('Y-m-d H:i:s'),
-                    'last_login_ip' => $clientIP
+                    'last_login_ip' => $clientIP,
+                    'google_photo' => $data->photoURL ?? $student['google_photo'] ?? null
                 ];
                 
-                // Update photo if we have a newly cached one
+                // Retain a usable cached photo while any refresh runs separately.
                 if ($localPhotoPath) {
                     $updateData['photo'] = $localPhotoPath;
-                    $updateData['google_photo'] = isset($data->photoURL) ? $data->photoURL : null;
                     $updateData['google_photo_synced'] = 1;
                 }
                 
@@ -1635,6 +1596,9 @@ class Auth extends BaseController
                 // Create new student
                 $studentData['created_at'] = date('Y-m-d H:i:s');
                 $studentId = $this->studentModel->insert($studentData, true);
+                if (!$studentId) {
+                    throw new \RuntimeException('Unable to create your account. Please try again.');
+                }
                 
                 // Log new user registration
                 log_message('info', '[OPTIMIZED_AUTH] New user registered: ' . $data->email . ' (ID: ' . $studentId . ')');
@@ -1678,19 +1642,7 @@ class Auth extends BaseController
                     log_message('warning', '[OPTIMIZED_AUTH] Session photo file missing, resetting: ' . $studentPhoto);
                     $studentPhoto = null;
                     
-                    // Try to re-cache the photo one more time
-                    if (isset($data->photoURL) && $data->photoURL) {
-                        log_message('info', '[OPTIMIZED_AUTH] Attempting emergency photo re-cache');
-                        $studentPhoto = cacheGooglePhoto($data->photoURL, $data->uid);
-                        if ($studentPhoto) {
-                            // Update the database with the new photo
-                            $this->studentModel->update($studentId, [
-                                'photo' => $studentPhoto,
-                                'google_photo_synced' => 1
-                            ]);
-                            log_message('info', '[OPTIMIZED_AUTH] Emergency re-cache successful: ' . $studentPhoto);
-                        }
-                    }
+                    $needsPhotoSync = !empty($data->photoURL);
                 }
             }
             
@@ -1725,6 +1677,7 @@ class Auth extends BaseController
         
             // Set student session using SessionManager (this handles conflicts automatically)
             $this->sessionManager->setUserSession('student', $sessionData);
+            $this->session->set('google_photo_sync_' . $studentId, $needsPhotoSync);
         
             // CLEANUP: Auto-delete all verification codes for this user after successful Google OAuth login
             try {
@@ -1791,28 +1744,6 @@ class Auth extends BaseController
                 'success' => false,
                 'message' => 'Authentication failed: ' . $e->getMessage()
             ]);
-        }
-    }
-    
-    /**
-     * OPTIMIZED: Queue photo processing for background execution
-     */
-    private function queuePhotoProcessing($uid, $photoURL, $email)
-    {
-        try {
-            // Simple queue implementation using cache
-            $queueKey = 'photo_queue_' . md5($uid);
-            $queueData = [
-                'uid' => $uid,
-                'photo_url' => $photoURL,
-                'email' => $email,
-                'queued_at' => time()
-            ];
-            
-            cache()->save($queueKey, $queueData, 3600); // 1 hour TTL
-            log_message('info', '[OPTIMIZED_AUTH] Photo processing queued for UID: ' . $uid);
-        } catch (\Exception $e) {
-            log_message('error', '[OPTIMIZED_AUTH] Failed to queue photo processing: ' . $e->getMessage());
         }
     }
     

@@ -49,7 +49,7 @@ class ProductsController extends BaseController
         }
 
         // Handle both POST JSON and GET query parameters
-        if ($this->request->getMethod() === 'post') {
+        if ($this->request->getMethod() === 'POST') {
             $request = $this->request->getJSON(true) ?? [];
         } else {
             $request = $this->request->getGet() ?? [];

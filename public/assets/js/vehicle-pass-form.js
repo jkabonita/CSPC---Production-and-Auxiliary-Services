@@ -2,7 +2,10 @@
     'use strict';
     const form = document.getElementById('vehicle-pass-form');
     if (!form) return;
-    const fileIds = ['or_document', 'cr_document', 'id_document', 'student_id_scan'];
+    const resubmission = form.dataset.mode === 'reupload';
+    const fileIds = ['or_document', 'cr_document', 'id_document', 'student_id_scan'].filter(id => document.getElementById(id));
+    const consentIds = resubmission ? ['review_agreement'] : ['terms_agreement', 'dpa_agreement'];
+    const hasConsent = () => consentIds.every(id => document.getElementById(id)?.checked);
     const fieldMaps = {
         license: { name: 'applicant_name', dob: 'applicant_dob', expiry: 'id_expiry', license_number: 'license_number', address: 'address' },
         cr: { plate_number: 'plate_number', year_model: 'vehicle_year', make: 'vehicle_make', series: 'vehicle_model', color: 'vehicle_color' },
@@ -14,6 +17,12 @@
     let suggestedType = null;
     let submitting = false;
     const byId = id => document.getElementById(id);
+    if (resubmission) {
+        for (const id of [...Object.values(fieldMaps.license), ...Object.values(fieldMaps.cr)]) {
+            const field = byId(id);
+            if (field) field.dataset.initialValue = field.value;
+        }
+    }
     const el = (tag, className, text) => {
         const node = document.createElement(tag);
         node.className = className;
@@ -36,27 +45,30 @@
 
     function updateSubmitButtonState() {
         const count = fileIds.filter(id => byId(id).files.length).length;
-        byId('progressBar').style.width = count * 25 + '%';
-        byId('progressText').textContent = count + ' of 4 documents uploaded';
-        const statuses = ['or_status', 'cr_status', 'id_status', 'student_id_status'];
-        fileIds.forEach((id, index) => {
-            const icon = byId(statuses[index])?.querySelector('i');
+        byId('progressBar').style.width = count / fileIds.length * 100 + '%';
+        byId('progressText').textContent = count + ' of ' + fileIds.length + ' documents selected';
+        const statuses = { or_document: 'or_status', cr_document: 'cr_status', id_document: 'id_status', student_id_scan: 'student_id_status' };
+        fileIds.forEach(id => {
+            const icon = byId(statuses[id])?.querySelector('i');
             if (icon) icon.className = byId(id).files.length ? 'fas fa-check-circle text-green-500 mr-2' : 'fas fa-circle text-gray-300 mr-2';
+            const state = document.querySelector('[data-upload-state="' + id + '"]');
+            if (state) { state.textContent = byId(id).files.length ? 'Replacement selected' : 'Upload required'; state.dataset.ready = String(Boolean(byId(id).files.length)); }
         });
-        const consent = byId('terms_agreement').checked && byId('dpa_agreement').checked;
+        const consent = hasConsent();
         const button = byId('submitBtn');
-        button.disabled = submitting || count !== 4 || !consent;
+        button.disabled = submitting || count !== fileIds.length || !consent;
         button.classList.toggle('opacity-50', button.disabled);
         button.classList.toggle('cursor-not-allowed', button.disabled);
-        button.textContent = submitting ? 'Submitting…' : count < 4 ? 'Upload ' + (4 - count) + ' More Document(s)' : !consent ? 'Accept Terms and Data Privacy Consent' : 'Submit Application';
+        button.textContent = submitting ? 'Submitting…' : count < fileIds.length ? 'Select ' + (fileIds.length - count) + ' More Document(s)' : !consent ? (resubmission ? 'Confirm Your Review' : 'Accept Terms and Data Privacy Consent') : resubmission ? 'Resubmit for Review' : 'Submit Application';
     }
 
     function clearSuggestions(type) {
         delete scans[type];
         for (const id of Object.values(fieldMaps[type])) {
             const field = byId(id);
+            if (!field) continue;
             if (field.dataset.ocrSource !== type) continue;
-            if (field.value === field.dataset.ocrValue) field.value = '';
+            if (field.value === field.dataset.ocrValue) field.value = field.dataset.initialValue ?? '';
             delete field.dataset.ocrValue; delete field.dataset.ocrSource;
         }
         if (suggestedType?.source === type) {
@@ -83,6 +95,7 @@
         const conflict = sources[0] === 'cr' && differences().length > 0;
         if (conflict) sources = ['cr'];
         for (const [key, id] of Object.entries(fieldMaps[sources[0]])) {
+            if (!byId(id)) continue;
             const source = sources.find(type => scans[type]?.result.fields[key]);
             if (!source) {
                 const field = byId(id);
@@ -95,7 +108,8 @@
             if ((revisions.get(id) || 0) !== baseline[id].revision) continue;
             const previousSuggestion = field.dataset.ocrValue !== undefined && field.value === field.dataset.ocrValue;
             const profileDefault = field.dataset.profileDefault && field.value === field.dataset.profileDefault && !revisions.get(id);
-            if (field.value.trim() && !previousSuggestion && !profileDefault) continue;
+            const savedValue = resubmission && field.value === field.dataset.initialValue && !revisions.get(id);
+            if (field.value.trim() && !previousSuggestion && !profileDefault && !savedValue) continue;
             if (field.value !== value) count++;
             field.value = value; field.dataset.ocrValue = value; field.dataset.ocrSource = source;
             field.dispatchEvent(new Event('change', { bubbles: true }));
@@ -123,7 +137,9 @@
         if (!area) {
             area = el('div', 'mt-3 p-3 border rounded-lg text-sm'); area.id = 'vehicle-document-comparison';
             area.setAttribute('role', 'status'); area.setAttribute('aria-live', 'polite');
-            byId('cr_document').closest('.file-upload-wrapper').parentElement.append(area);
+            const input = byId('cr_document') || byId('or_document');
+            if (!input) return;
+            input.closest('.file-upload-wrapper').parentElement.append(area);
         }
         const cr = scans.cr?.result.fields, receipt = scans.or?.result.fields;
         area.hidden = !cr || !receipt; area.replaceChildren();
@@ -180,7 +196,7 @@
 
     async function scanFile(file, type) {
         const job = ++jobs[type], ui = scanPanels[type];
-        const baseline = Object.fromEntries(Object.values(fieldMaps[type]).map(id => [id, { revision: revisions.get(id) || 0, value: byId(id).value }]));
+        const baseline = Object.fromEntries(Object.values(fieldMaps[type]).filter(id => byId(id)).map(id => [id, { revision: revisions.get(id) || 0, value: byId(id).value }]));
         baseline.vehicle_type = { revision: revisions.get('vehicle_type') || 0, value: vehicleRadios.find(radio => radio.checked)?.value };
         const current = () => jobs[type] === job;
         ui.cancel.hidden = false; ui.retry.hidden = true; ui.details.hidden = true;
@@ -232,17 +248,18 @@
 
     for (const id of [...Object.values(fieldMaps.license), ...Object.values(fieldMaps.cr)]) {
         const field = byId(id);
+        if (!field) continue;
         field.addEventListener('input', () => { revisions.set(id, (revisions.get(id) || 0) + 1); field.setCustomValidity(''); });
     }
     vehicleRadios.forEach(radio => radio.addEventListener('input', () => revisions.set('vehicle_type', (revisions.get('vehicle_type') || 0) + 1)));
-    byId('plate_number').addEventListener('input', event => { event.target.value = event.target.value.toUpperCase().replace(/[^A-Z0-9 ]/g, ''); });
-    for (const id of ['terms_agreement', 'dpa_agreement']) byId(id).addEventListener('change', updateSubmitButtonState);
+    byId('plate_number')?.addEventListener('input', event => { event.target.value = event.target.value.toUpperCase().replace(/[^A-Z0-9 ]/g, ''); });
+    for (const id of consentIds) byId(id)?.addEventListener('change', updateSubmitButtonState);
     form.addEventListener('submit', async event => {
         event.preventDefault();
         if (submitting || !form.reportValidity()) return;
         const today = new Date(); today.setHours(0, 0, 0, 0);
-        if (new Date(byId('id_expiry').value + 'T00:00:00') < today) { message('Your driver’s license has expired. Enter a valid expiration date.', true); byId('id_expiry').focus(); return; }
-        if (fileIds.some(id => !byId(id).files.length) || !byId('terms_agreement').checked || !byId('dpa_agreement').checked) return;
+        if (byId('id_expiry') && new Date(byId('id_expiry').value + 'T00:00:00') < today) { message('Your driver’s license has expired. Enter a valid expiration date.', true); byId('id_expiry').focus(); return; }
+        if (fileIds.some(id => !byId(id).files.length) || !hasConsent()) return;
         // OCR is optional: submit the student's reviewed entries, even if scanning failed or is running.
         jobs.license++; jobs.cr++; jobs.or++;
         submitting = true; updateSubmitButtonState(); message('');

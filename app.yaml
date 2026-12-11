@@ -1,0 +1,13 @@
+kind: wasmer.io/App.v0
+name: prodaxsys
+owner: abonitajancee
+package: .
+capabilities:
+  database:
+    engine: mysql
+volumes:
+  - name: writable
+    mount: /app/writable
+env:
+  CI_ENVIRONMENT: production
+  app_baseURL: https://prodaxsys.wasmer.app/

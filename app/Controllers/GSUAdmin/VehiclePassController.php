@@ -4,6 +4,8 @@ namespace App\Controllers\GSUAdmin;
 
 use App\Controllers\BaseController;
 use App\Models\VehiclePassModel;
+use App\Services\VehiclePassDocumentStorage;
+use App\Services\VehiclePassSubmissionHistory;
 use App\Models\StudentModel;
 use App\Models\AdminModel;
 use App\Services\ComprehensiveNotificationService;
@@ -427,7 +429,8 @@ class VehiclePassController extends BaseController
             'application' => $application,
             'reviewedBy' => $reviewedBy,
             'approvedBy' => $approvedBy,
-            'submissionHistory' => $submissionHistory
+            'submissionHistory' => $submissionHistory,
+            'documentAvailability' => (new VehiclePassDocumentStorage())->availability($application),
         ];
 
         return view('gsu_admin/vehicle_pass/view', $data);
@@ -438,275 +441,99 @@ class VehiclePassController extends BaseController
      */
     public function updateStatus()
     {
-        
-        log_message('info', '🔵 [GSU-UPDATE-STATUS] ==================== METHOD CALLED ====================');
-        log_message('info', '🔵 [GSU-UPDATE-STATUS] Request Method: ' . $this->request->getMethod());
-        log_message('info', '🔵 [GSU-UPDATE-STATUS] Is AJAX: ' . ($this->request->isAJAX() ? 'YES' : 'NO'));
-        log_message('info', '🔵 [GSU-UPDATE-STATUS] Content-Type: ' . $this->request->getHeaderLine('Content-Type'));
-        log_message('info', '🔵 [GSU-UPDATE-STATUS] X-Requested-With: ' . $this->request->getHeaderLine('X-Requested-With'));
-        log_message('info', '🔵 [GSU-UPDATE-STATUS] Raw Body: ' . $this->request->getBody());
-        log_message('info', '🔵 [GSU-UPDATE-STATUS] Raw POST Data: ' . json_encode($this->request->getPost()));
-        
+        $isAjax = $this->request->isAJAX();
+        $fail = function (string $message, int $code) use ($isAjax) {
+            return $isAjax
+                ? $this->response->setStatusCode($code)->setJSON(['success' => false, 'message' => $message])
+                : redirect()->back()->with('error', $message);
+        };
         $authCheck = $this->checkAuth();
-        if ($authCheck) {
-            log_message('error', '❌ [GSU-UPDATE-STATUS] Authentication failed');
-            
-            // Return JSON for AJAX, redirect for normal requests
-            if ($this->request->getHeaderLine('X-Requested-With') === 'XMLHttpRequest') {
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Authentication failed'
-                ])->setStatusCode(401);
-            }
-            return $authCheck;
-        }
-        
-        log_message('info', '✅ [GSU-UPDATE-STATUS] Authentication successful');
-        
-        // Check access level - block partial access users from modifying applications
-        $accessLevel = $this->getAccessLevel();
-        if ($accessLevel === 'partial') {
-            log_message('warning', '⚠️ [GSU-UPDATE-STATUS] Partial access user tried to update status');
-            if ($this->request->isAJAX()) {
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Access denied. Partial access users cannot modify applications.',
-                    'redirect_url' => base_url('gsu/vehicle-pass/approved')
-                ])->setStatusCode(403);
-            }
-            return redirect()->to(base_url('gsu/vehicle-pass/approved'))
-                ->with('error', 'Access denied. Partial access users cannot modify applications.');
-        }
+        if ($authCheck) return $isAjax ? $fail('Your session has expired. Please sign in again.', 401) : $authCheck;
+        if ($this->getAccessLevel() === 'partial') return $fail('Access denied. Partial access users cannot modify applications.', 403);
+        if ($this->request->getMethod() !== 'POST') return $fail('Invalid request method.', 400);
 
-        if ($this->request->getMethod() !== 'POST') {
-            log_message('error', '❌ [GSU-UPDATE-STATUS] Invalid request method: ' . $this->request->getMethod());
-            
-            // Return JSON for AJAX, redirect for normal requests
-            if ($this->request->getHeaderLine('X-Requested-With') === 'XMLHttpRequest') {
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Invalid request method'
-                ])->setStatusCode(400);
-            }
-            return redirect()->back()->with('error', 'Invalid request method.');
+        $isJson = str_contains($this->request->getHeaderLine('Content-Type'), 'application/json');
+        $input = $isJson ? json_decode($this->request->getBody(), true) : $this->request->getPost();
+        if (!is_array($input)) return $fail('Invalid request data.', 400);
+        $applicationId = filter_var($input['application_id'] ?? null, FILTER_VALIDATE_INT);
+        $status = $input['status'] ?? null;
+        $remarks = $input['remarks'] ?? null;
+        $requireResubmission = in_array($input['require_resubmission'] ?? false, [true, 1, '1'], true);
+        $resubmitDocuments = $input['resubmit_documents'] ?? [];
+        if (!$applicationId || $applicationId < 1 || !in_array($status, ['pending', 'under_review', 'approved', 'rejected'], true)
+            || ($remarks !== null && !is_string($remarks))) {
+            return $fail('Invalid application, status, or remarks.', 400);
         }
-
-        // Parse JSON body if content-type is application/json
-        $isJson = strpos($this->request->getHeaderLine('Content-Type'), 'application/json') !== false;
-        log_message('info', '🔵 [GSU-UPDATE-STATUS] Is JSON request: ' . ($isJson ? 'YES' : 'NO'));
-        
-        if ($isJson) {
-            $jsonData = json_decode($this->request->getBody(), true);
-            log_message('info', '🔵 [GSU-UPDATE-STATUS] Parsed JSON data: ' . json_encode($jsonData));
-            
-            $applicationId = $jsonData['application_id'] ?? null;
-            $status = $jsonData['status'] ?? null;
-            $remarks = $jsonData['remarks'] ?? null;
-            $requireResubmission = ($jsonData['require_resubmission'] ?? '0') == '1';
-            $resubmitDocuments = $jsonData['resubmit_documents'] ?? []; // Get selected documents
-        } else {
-            // Regular POST form data
-            $applicationId = $this->request->getPost('application_id');
-            $status = $this->request->getPost('status');
-            $remarks = $this->request->getPost('remarks');
-            $requireResubmission = $this->request->getPost('require_resubmission') == '1';
-            $resubmitDocuments = $this->request->getPost('resubmit_documents') ?? []; // Get selected documents
+        if (!is_array($resubmitDocuments) || array_filter($resubmitDocuments, static fn($field) => !is_string($field))) {
+            return $fail('Invalid document selection.', 400);
         }
-        
-        $gsuAdminId = $this->session->get('gsu_admin_id');
-
-        log_message('info', "🔵 [GSU-UPDATE-STATUS] Processing: App ID = {$applicationId}, Status = {$status}, GSU Admin = {$gsuAdminId}");
-        log_message('info', "🔵 [GSU-UPDATE-STATUS] Require Resubmission: " . ($requireResubmission ? 'YES' : 'NO'));
-        log_message('info', "🔵 [GSU-UPDATE-STATUS] Resubmit Documents: " . json_encode($resubmitDocuments));
-        log_message('info', "🔵 [GSU-UPDATE-STATUS] Remarks: " . ($remarks ?: 'None'));
-
-        // Validate inputs
-        if (!$applicationId || !$status) {
-            log_message('error', '❌ [GSU-UPDATE-STATUS] Missing required data');
-            
-            // Return JSON for AJAX, redirect for normal requests
-            if ($this->request->getHeaderLine('X-Requested-With') === 'XMLHttpRequest') {
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Invalid request data'
-                ])->setStatusCode(400);
-            }
-            return redirect()->back()->with('error', 'Invalid request data.');
+        $resubmitDocuments = array_values(array_unique($resubmitDocuments));
+        if (array_diff($resubmitDocuments, VehiclePassDocumentStorage::FIELDS)) return $fail('Invalid document selection.', 400);
+        if ($requireResubmission && (!in_array($status, ['rejected', 'under_review'], true) || !$resubmitDocuments)) {
+            return $fail('Select at least one document for a rejected or under-review application.', 400);
         }
-
-        $validStatuses = ['pending', 'under_review', 'approved', 'rejected'];
-        if (!in_array($status, $validStatuses)) {
-            log_message('error', '❌ [GSU-UPDATE-STATUS] Invalid status: ' . $status);
-            
-            // Return JSON for AJAX, redirect for normal requests
-            if ($this->request->getHeaderLine('X-Requested-With') === 'XMLHttpRequest') {
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Invalid status'
-                ])->setStatusCode(400);
-            }
-            return redirect()->back()->with('error', 'Invalid status.');
-        }
-
-        // Get application
+        $remarks = $remarks === null ? null : trim($remarks);
         $application = $this->vehiclePassModel->find($applicationId);
-        if (!$application) {
-            log_message('error', '❌ [GSU-UPDATE-STATUS] Application not found: ' . $applicationId);
-            
-            // Return JSON for AJAX, redirect for normal requests
-            if ($this->request->getHeaderLine('X-Requested-With') === 'XMLHttpRequest') {
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Application not found'
-                ])->setStatusCode(404);
-            }
-            return redirect()->back()->with('error', 'Application not found.');
-        }
-
-        log_message('info', "✅ [GSU-UPDATE-STATUS] Application found: ID={$application['id']}, Student={$application['student_id']}, Current Status={$application['status']}");
-
-        // ========== NEW APPROVAL FLOW: GSU Approved as First Stage ==========
-        // WORKFLOW: 
-        //   1. GSU Approve → status='approved', approval_stage='gsu_approved'
-        //   2. Admin Scan QR & Assign Sticker → approval_stage='sticker_assigned'
-        //   3. Cashier Enter OR → approval_stage='payment_completed'
-        //   4. User Upload Proof → GSU Full Approve → approval_stage='fully_approved'
-        
+        if (!$application) return $fail('Application not found.', 404);
+        $gsuAdmin = (new \App\Services\SessionManager())->getUserSession('gsu_admin');
+        $gsuAdminId = (int) ($gsuAdmin['id'] ?? 0);
+        if (!$gsuAdminId) return $fail('Your session has expired. Please sign in again.', 401);
+        $isUpdatingResubmission = !empty($application['requires_resubmission']) && !empty($application['reupload_required_documents']);
         $updateData = [
             'status' => $status,
             'remarks' => $remarks,
             'reviewed_by' => $gsuAdminId,
-            'reviewed_at' => date('Y-m-d H:i:s')
+            'reviewed_at' => date('Y-m-d H:i:s'),
+            'requires_resubmission' => $requireResubmission ? 1 : 0,
+            'reupload_required_documents' => $requireResubmission ? json_encode($resubmitDocuments) : null,
+            'reupload_reason' => $requireResubmission ? $remarks : null,
         ];
-        
-        // If approving, set to GSU approved stage (waiting for Admin to assign sticker)
         if ($status === 'approved') {
-            $updateData['approval_stage'] = 'gsu_approved';
-            $updateData['approved_by'] = $gsuAdminId;
-            $updateData['approved_at'] = date('Y-m-d H:i:s');
-            // Set QR code expiration to 7 days from approval
-            $updateData['qr_expires_at'] = date('Y-m-d H:i:s', strtotime('+7 days'));
-            log_message('info', "🔵 [GSU-UPDATE-STATUS] Setting approval_stage to 'gsu_approved' - Admin must assign sticker next");
-            log_message('info', "🔵 [GSU-UPDATE-STATUS] Setting QR code expiration to 7 days: " . $updateData['qr_expires_at']);
-        }
-        
-        // If rejecting, reset approval stage
-        if ($status === 'rejected') {
+            $updateData += [
+                'approval_stage' => 'gsu_approved', 'approved_by' => $gsuAdminId,
+                'approved_at' => date('Y-m-d H:i:s'), 'qr_expires_at' => date('Y-m-d H:i:s', strtotime('+7 days')),
+            ];
+        } elseif ($status === 'rejected') {
             $updateData['approval_stage'] = 'pending';
         }
-        
-        // Handle resubmission requirement
-        $isUpdatingResubmission = false; // Track if this is updating an existing request
-        if ($requireResubmission) {
-            // Check if this is an UPDATE to an existing resubmission request
-            if (!empty($application['requires_resubmission']) && !empty($application['reupload_required_documents'])) {
-                $isUpdatingResubmission = true;
-                log_message('info', "🔵 [GSU-UPDATE-STATUS] UPDATING existing resubmission request");
-                log_message('info', "🔵 [GSU-UPDATE-STATUS] Previous documents: {$application['reupload_required_documents']}");
-                log_message('info', "🔵 [GSU-UPDATE-STATUS] Previous reason: " . ($application['reupload_reason'] ?? 'None'));
-            } else {
-                log_message('info', "🔵 [GSU-UPDATE-STATUS] CREATING new resubmission request");
-            }
-            
-            $updateData['requires_resubmission'] = 1;
-            // Store selected documents as JSON
-            if (!empty($resubmitDocuments)) {
-                $updateData['reupload_required_documents'] = json_encode($resubmitDocuments);
-                log_message('info', "🔵 [GSU-UPDATE-STATUS] Storing resubmit documents: " . $updateData['reupload_required_documents']);
-            }
-            // Store the reason in reupload_reason field (not remarks)
-            if (!empty($remarks)) {
-                $updateData['reupload_reason'] = $remarks;
-                log_message('info', "🔵 [GSU-UPDATE-STATUS] Storing resubmit reason: " . $remarks);
-            }
+
+        $db = \Config\Database::connect();
+        $history = new VehiclePassSubmissionHistory($db);
+        $transactionStarted = false;
+        try {
+            if ($requireResubmission) $history->initialize();
+            if (!$db->transBegin()) throw new \RuntimeException('Could not begin status transaction.');
+            $transactionStarted = true;
+            if (!$this->vehiclePassModel->update($applicationId, $updateData)) throw new \RuntimeException('Could not save application status.');
+            if ($requireResubmission) $history->record($application, $gsuAdminId, $remarks);
+            if (!$db->transStatus() || !$db->transCommit()) throw new \RuntimeException('Could not commit application status.');
+            $transactionStarted = false;
+        } catch (\Throwable $e) {
+            if ($transactionStarted) $db->transRollback();
+            log_message('error', '[GSU-UPDATE-STATUS] Save failed for application {id}: {error}', ['id' => $applicationId, 'error' => $e->getMessage()]);
+            return $fail('The status could not be saved. Please try again.', 500);
         }
 
-        // Update status with resubmission flag
-        log_message('info', "🔵 [GSU-UPDATE-STATUS] Attempting to update status from '{$application['status']}' to '{$status}'");
-        $updated = $this->vehiclePassModel->update($applicationId, $updateData);
-        
-        if ($updated) {
-            log_message('info', "✅ [GSU-UPDATE-STATUS] Status update successful");
-        } else {
-            log_message('error', "❌ [GSU-UPDATE-STATUS] Status update failed");
-        }
-        
-        // If resubmission is required, save the current submission and mark it
-        if ($updated && $requireResubmission && ($status === 'rejected' || $status === 'under_review')) {
-            log_message('info', "🔵 [GSU-UPDATE-STATUS] Creating submission history for resubmission");
-            $this->createSubmissionHistory($applicationId, $application, $gsuAdminId, $remarks, 'resubmission_required');
-        }
-        
-        // Generate QR code FIRST when approved, so it's available for the email
-        // QR code will contain price information for scanning
-        if ($updated && $status === 'approved') {
-            log_message('info', "[GSU-UPDATE-STATUS] Generating QR code for approved application (partially_approved stage) - payment required");
-            $this->generateVehiclePassQR($applicationId);
-            
-            // Re-fetch application data to include the newly generated QR code
-            $application = $this->vehiclePassModel->find($applicationId);
-            log_message('info', "[GSU-UPDATE-STATUS] Re-fetched application data with QR code: " . ($application['qr_code'] ?? 'NULL'));
-        }
-        
-        // Send notification and email to student (AFTER QR code generation so email includes QR)
-        if ($updated) {
-            try {
-                $this->sendVehiclePassNotificationsAsync($applicationId, $application['student_id'], $status, $remarks, $requireResubmission, $application, $resubmitDocuments, $isUpdatingResubmission);
-            } catch (\Exception $e) {
-                log_message('error', '[GSU-UPDATE-STATUS] Notification failed but continuing: ' . $e->getMessage());
-                // Don't fail the whole operation if notification fails
+        // Delivery failures must never turn a committed update into an HTTP 500.
+        $notificationSent = false;
+        $application = array_replace($application, $updateData);
+        try {
+            if ($status === 'approved') {
+                $this->generateVehiclePassQR($applicationId);
+                $application = $this->vehiclePassModel->find($applicationId) ?? $application;
             }
+            $notificationSent = $this->sendVehiclePassNotificationsAsync($applicationId, (int) $application['student_id'], $status, $remarks, $requireResubmission, $application, $resubmitDocuments, $isUpdatingResubmission);
+        } catch (\Throwable $e) {
+            log_message('error', '[GSU-UPDATE-STATUS] Notification failed after saving application {id}: {error}', ['id' => $applicationId, 'error' => $e->getMessage()]);
         }
-
-        if ($updated) {
-            $statusText = ucfirst(str_replace('_', ' ', $status));
-            log_message('info', '[GSU-UPDATE-STATUS] Status updated successfully to: ' . $status);
-            
-            // Check if this is an AJAX request
-            if ($this->request->isAJAX()) {
-                log_message('info', '✅ [GSU-UPDATE-STATUS] AJAX request detected, returning JSON response');
-                
-                // ========== COMPREHENSIVE DEBUGGING FOR RESPONSE ==========
-                log_message('info', '🔍 [GSU-UPDATE-STATUS-RESPONSE] ========== PREPARING JSON RESPONSE ==========');
-                log_message('info', '🔍 [GSU-UPDATE-STATUS-RESPONSE] $result variable value: ' . var_export($result ?? 'NOT SET', true));
-                log_message('info', '🔍 [GSU-UPDATE-STATUS-RESPONSE] isset($result): ' . (isset($result) ? 'YES' : 'NO'));
-                log_message('info', '🔍 [GSU-UPDATE-STATUS-RESPONSE] $result ? $result : false = ' . (isset($result) ? ($result ? 'true' : 'false') : 'false (not set)'));
-                log_message('info', '🔍 [GSU-UPDATE-STATUS-RESPONSE] Final notification_sent value will be: ' . var_export(isset($result) ? $result : false, true));
-                
-                $responseData = [
-                    'success' => true,
-                    'message' => "Application status updated to {$statusText} successfully. Student has been notified.",
-                    'status' => $status,
-                    'application_id' => $applicationId,
-                    'notification_sent' => isset($result) ? $result : false  // FIXED: Use actual result from service, not hardcoded true
-                ];
-                
-                log_message('info', '🔍 [GSU-UPDATE-STATUS-RESPONSE] Complete response data: ' . json_encode($responseData));
-                log_message('info', '🔍 [GSU-UPDATE-STATUS-RESPONSE] ========== SENDING JSON RESPONSE TO BROWSER ==========');
-                
-                return $this->response->setJSON($responseData);
-            }
-            
-            // Regular form submission - redirect
-            return redirect()->to(dynamic_site_url("gsu/vehicle-pass/view/{$applicationId}"))
-                ->with('success', "Application status updated to {$statusText} successfully. Student has been notified.");
-        } else {
-            log_message('error', '[GSU-UPDATE-STATUS] Failed to update status');
-            
-            // Check if this is an AJAX request
-            if ($this->request->isAJAX()) {
-                log_message('info', '❌ [GSU-UPDATE-STATUS] AJAX request detected, returning JSON error response');
-                return $this->response->setJSON([
-                    'success' => false,
-                    'message' => 'Failed to update application status.'
-                ])->setStatusCode(400);
-            }
-            
-            // Regular form submission - redirect with error
-            return redirect()->back()->with('error', 'Failed to update application status.');
-        }
+        $message = 'Application status updated to ' . ucfirst(str_replace('_', ' ', $status)) . ' successfully.';
+        if ($isAjax) return $this->response->setJSON([
+            'success' => true, 'message' => $message, 'status' => $status,
+            'application_id' => $applicationId, 'notification_sent' => $notificationSent,
+        ]);
+        return redirect()->to(dynamic_site_url('gsu/vehicle-pass/view/' . $applicationId))->with('success', $message);
     }
-    
+
     /**
      * Assign sticker to approved vehicle pass application
      * UPDATED: Now includes sticker type validation based on email domain
@@ -841,52 +668,19 @@ class VehiclePassController extends BaseController
         $authCheck = $this->checkAuth();
         if ($authCheck) return $authCheck;
 
-        // Debug: Log the request
-        log_message('info', '[GSU-DOWNLOAD-DOC] Request: App ID = ' . $applicationId . ', Doc Type = ' . $documentType);
-
         $application = $this->vehiclePassModel->find($applicationId);
         if (!$application) {
-            log_message('error', '[GSU-DOWNLOAD-DOC] Application not found: ' . $applicationId);
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Application not found');
         }
-
-        // Debug: Log application data
-        log_message('info', '[GSU-DOWNLOAD-DOC] Application found: ' . json_encode($application));
-
-        $validTypes = ['or_document', 'cr_document', 'id_document', 'student_id_scan'];
-        if (!in_array($documentType, $validTypes)) {
-            log_message('error', '[GSU-DOWNLOAD-DOC] Invalid document type: ' . $documentType);
+        if (!in_array($documentType, VehiclePassDocumentStorage::FIELDS, true)) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Invalid document type');
         }
-
-        $filename = $application[$documentType];
+        $filename = $application[$documentType] ?? null;
         if (!$filename) {
-            log_message('error', '[GSU-DOWNLOAD-DOC] Document filename is empty for type: ' . $documentType);
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Document not found');
         }
 
-        // Debug: Log filename
-        log_message('info', '[GSU-DOWNLOAD-DOC] Filename: ' . $filename);
-
-        $filePath = WRITEPATH . 'uploads/vehicle_pass_documents/' . $filename;
-        log_message('info', '[GSU-DOWNLOAD-DOC] File path: ' . $filePath);
-        
-        if (!file_exists($filePath)) {
-            log_message('error', '[GSU-DOWNLOAD-DOC] File not found at path: ' . $filePath);
-            // List files in directory for debugging
-            $files = scandir(WRITEPATH . 'uploads/vehicle_pass_documents/');
-            log_message('info', '[GSU-DOWNLOAD-DOC] Files in directory: ' . json_encode($files));
-            throw new \CodeIgniter\Exceptions\PageNotFoundException('File not found');
-        }
-
-        log_message('info', '[GSU-DOWNLOAD-DOC] File exists, preparing download');
-
-        // Set headers for file download
-        $this->response->setHeader('Content-Type', 'application/octet-stream');
-        $this->response->setHeader('Content-Disposition', 'attachment; filename="' . $filename . '"');
-        $this->response->setHeader('Content-Length', filesize($filePath));
-
-        return $this->response->setBody(file_get_contents($filePath));
+        return (new VehiclePassDocumentStorage())->respond($this->response, $filename, true);
     }
 
     /**
@@ -897,65 +691,19 @@ class VehiclePassController extends BaseController
         $authCheck = $this->checkAuth();
         if ($authCheck) return $authCheck;
 
-        // Debug: Log the request
-        log_message('info', '[GSU-VIEW-DOC] Request: App ID = ' . $applicationId . ', Doc Type = ' . $documentType);
-
         $application = $this->vehiclePassModel->find($applicationId);
         if (!$application) {
-            log_message('error', '[GSU-VIEW-DOC] Application not found: ' . $applicationId);
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Application not found');
         }
-
-        // Debug: Log application data
-        log_message('info', '[GSU-VIEW-DOC] Application found: ' . json_encode($application));
-
-        $validTypes = ['or_document', 'cr_document', 'id_document', 'student_id_scan'];
-        if (!in_array($documentType, $validTypes)) {
-            log_message('error', '[GSU-VIEW-DOC] Invalid document type: ' . $documentType);
+        if (!in_array($documentType, VehiclePassDocumentStorage::FIELDS, true)) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Invalid document type');
         }
-
-        $filename = $application[$documentType];
+        $filename = $application[$documentType] ?? null;
         if (!$filename) {
-            log_message('error', '[GSU-VIEW-DOC] Document filename is empty for type: ' . $documentType);
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Document not found');
         }
 
-        // Debug: Log filename
-        log_message('info', '[GSU-VIEW-DOC] Filename: ' . $filename);
-
-        $filePath = WRITEPATH . 'uploads/vehicle_pass_documents/' . $filename;
-        log_message('info', '[GSU-VIEW-DOC] File path: ' . $filePath);
-        
-        if (!file_exists($filePath)) {
-            log_message('error', '[GSU-VIEW-DOC] File not found at path: ' . $filePath);
-            // List files in directory for debugging
-            $files = scandir(WRITEPATH . 'uploads/vehicle_pass_documents/');
-            log_message('info', '[GSU-VIEW-DOC] Files in directory: ' . json_encode($files));
-            throw new \CodeIgniter\Exceptions\PageNotFoundException('File not found');
-        }
-
-        // Get file extension to determine MIME type
-        $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
-        $mimeTypes = [
-            'jpg' => 'image/jpeg',
-            'jpeg' => 'image/jpeg',
-            'png' => 'image/png',
-            'gif' => 'image/gif',
-            'pdf' => 'application/pdf',
-            'doc' => 'application/msword',
-            'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-        ];
-
-        $mimeType = $mimeTypes[$extension] ?? 'application/octet-stream';
-        log_message('info', '[GSU-VIEW-DOC] MIME type: ' . $mimeType);
-
-        // Set headers for inline viewing
-        $this->response->setHeader('Content-Type', $mimeType);
-        $this->response->setHeader('Content-Disposition', 'inline; filename="' . $filename . '"');
-        $this->response->setHeader('Content-Length', filesize($filePath));
-
-        return $this->response->setBody(file_get_contents($filePath));
+        return (new VehiclePassDocumentStorage())->respond($this->response, $filename);
     }
 
     /**
@@ -1416,10 +1164,11 @@ class VehiclePassController extends BaseController
      * @param array $application Application data including valid dates
      * @param array $resubmitDocuments Array of document types to resubmit
      * @param bool $isUpdatingResubmission Whether this is updating an existing resubmission request
-     * @return void
+     * @return bool Whether the in-app notification was created.
      */
-    private function sendVehiclePassNotificationsAsync(int $applicationId, int $studentId, string $status, ?string $remarks, bool $requireResubmission, array $application, array $resubmitDocuments = [], bool $isUpdatingResubmission = false): void
+    protected function sendVehiclePassNotificationsAsync(int $applicationId, int $studentId, string $status, ?string $remarks, bool $requireResubmission, array $application, array $resubmitDocuments = [], bool $isUpdatingResubmission = false): bool
     {
+        $result = false;
         // NOTE: fastcgi_finish_request() removed - shared hosting (unaux.com HTTPS) doesn't support
         // background processing after HTTP connection closes. Emails now sent synchronously.
         
@@ -1451,7 +1200,7 @@ class VehiclePassController extends BaseController
             } else {
                 log_message('warning', "[VEHICLE-PASS-NOTIFY] ⚠️ In-app notification creation returned false (student may not receive notification)");
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             log_message('error', "[VEHICLE-PASS-NOTIFY] ❌ Exception creating in-app notification (non-critical): " . $e->getMessage());
             log_message('error', "[VEHICLE-PASS-NOTIFY] Stack trace: " . $e->getTraceAsString());
             // Continue execution - notification failure should not break the update
@@ -1471,7 +1220,7 @@ class VehiclePassController extends BaseController
             
             if (!$student) {
                 log_message('error', "[VEHICLE-PASS-NOTIFY] Student not found for ID {$studentId}");
-                return;
+                return (bool) $result;
             }
             
             log_message('info', "[VEHICLE-PASS-NOTIFY] Sending email to {$student['email']}");
@@ -1522,12 +1271,13 @@ class VehiclePassController extends BaseController
             } else {
                 log_message('error', "[VEHICLE-PASS-NOTIFY] ❌ Email sending failed for {$student['email']}");
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             log_message('error', "[VEHICLE-PASS-NOTIFY] ❌ Exception sending email: " . $e->getMessage());
             log_message('error', "[VEHICLE-PASS-NOTIFY] Stack trace: " . $e->getTraceAsString());
         }
         
         log_message('info', "[VEHICLE-PASS-NOTIFY] Processing complete for application {$applicationId}");
+        return (bool) $result;
     }
 
     /**
@@ -1577,50 +1327,6 @@ class VehiclePassController extends BaseController
     }
 
     /**
-     * Create submission history record
-     */
-    private function createSubmissionHistory($applicationId, $application, $reviewedBy, $remarks, $submissionStatus)
-    {
-        try {
-            $db = \Config\Database::connect();
-            
-            // Get current submission number
-            $currentSubmissionNumber = $db->table('vehicle_pass_submissions')
-                ->where('vehicle_pass_id', $applicationId)
-                ->selectMax('submission_number')
-                ->get()
-                ->getRow()->submission_number ?? 0;
-            
-            $newSubmissionNumber = $currentSubmissionNumber + 1;
-            
-            // Create submission history record
-            $submissionData = [
-                'vehicle_pass_id' => $applicationId,
-                'submission_number' => $newSubmissionNumber,
-                'or_document' => $application['or_document'],
-                'cr_document' => $application['cr_document'],
-                'id_document' => $application['id_document'],
-                'student_id_scan' => $application['student_id_scan'],
-                'status' => $submissionStatus,
-                'remarks' => $remarks,
-                'reviewed_by' => $reviewedBy,
-                'reviewed_at' => date('Y-m-d H:i:s'),
-                'created_at' => date('Y-m-d H:i:s')
-            ];
-            
-            $db->table('vehicle_pass_submissions')->insert($submissionData);
-            
-            log_message('info', "[GSU-SUBMISSION-HISTORY] Created submission #{$newSubmissionNumber} for application {$applicationId}");
-            
-            return true;
-            
-        } catch (\Exception $e) {
-            log_message('error', '[GSU-SUBMISSION-HISTORY] Error creating submission history: ' . $e->getMessage());
-            return false;
-        }
-    }
-    
-    /**
      * Get submission history for an application
      */
     private function getSubmissionHistory($applicationId)
@@ -1629,7 +1335,7 @@ class VehiclePassController extends BaseController
             $db = \Config\Database::connect();
             
             // Check if the vehicle_pass_submissions table exists
-            $tableExists = $db->query("SHOW TABLES LIKE 'vehicle_pass_submissions'")->getNumRows() > 0;
+            $tableExists = $db->tableExists('vehicle_pass_submissions');
             
             if (!$tableExists) {
                 log_message('info', '[GSU-SUBMISSION-HISTORY] vehicle_pass_submissions table does not exist yet');
@@ -1650,7 +1356,7 @@ class VehiclePassController extends BaseController
             
             return $result->getResultArray();
             
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             log_message('error', '[GSU-SUBMISSION-HISTORY] Error getting submission history: ' . $e->getMessage());
             return [];
         }

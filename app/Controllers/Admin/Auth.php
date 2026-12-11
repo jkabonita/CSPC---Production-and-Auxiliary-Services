@@ -393,7 +393,7 @@ class Auth extends BaseController
     public function verifyResetCode()
     {
         // SECURITY: Only allow POST requests for code verification
-        if ($this->request->getMethod() !== 'post') {
+        if ($this->request->getMethod() !== 'POST') {
             log_message('warning', '[ADMIN-RESET] Invalid request method for verify-reset-code: ' . $this->request->getMethod());
             return redirect()->to('/admin/forgot-password')
                 ->with('error', 'Invalid request. Please enter your email to receive a verification code.');

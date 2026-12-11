@@ -35,8 +35,13 @@
         check(window.cartManager.items.length === 1 && !document.querySelector('#cart-modal .border-t.border-stroke').classList.contains('hidden'), 'Cart retry restores items and checkout summary');
         window.toggleCartModal();
         const opener = [...document.querySelectorAll('.notification-btn')].find(el => el.getClientRects().length); opener.focus();
-        window.fetch = async () => response({ success: true, notifications: [], total_unread: 0 });
+        let notificationRequest;
+        window.fetch = async url => {
+            notificationRequest = new URL(String(url), location.href);
+            return response({ success: true, notifications: [], total_unread: 0 });
+        };
         await window.openNotificationModal();
+        check(notificationRequest.pathname === '/api/universal-notifications' && notificationRequest.searchParams.get('limit') === '20', 'Notifications request the canonical API URL without a trailing-slash redirect');
         const notification = document.querySelector('#student-notifications .student-dialog');
         check(notification.getBoundingClientRect().width > 270 && notification.getBoundingClientRect().width <= 560, 'Empty notification dialog keeps a usable bounded width');
         check(document.getElementById('student-notifications').contains(document.activeElement) && document.body.style.overflow === 'hidden', 'Dialog focuses inside and locks background scrolling');

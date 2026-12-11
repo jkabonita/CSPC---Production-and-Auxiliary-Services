@@ -1,4 +1,5 @@
 <?php
+if (getenv('CI_ENVIRONMENT') !== 'development') { http_response_code(404); exit('Not found'); }
 echo "<h2>PHP Configuration Check</h2>";
 echo "<h3>PHP Version: " . phpversion() . "</h3>";
 

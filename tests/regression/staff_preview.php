@@ -4,7 +4,7 @@
  * ?page=cashier|pending|history|payments|gsu|applications|approved|details|statistics|receipt|login
  * &state=empty|populated|escaping &access=partial
  */
-if (PHP_SAPI !== 'cli-server') exit('Development fixture only.');
+if (PHP_SAPI !== 'cli-server' && !(PHP_SAPI === 'cli' && defined('STAFF_VIEW_REGRESSION'))) exit('Development fixture only.');
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 if (preg_match('#^/(assets|images|js|css)/#', $path) || $path === '/favicon.ico') return false;
 if ($path !== '/' || $_SERVER['REQUEST_METHOD'] !== 'GET') { http_response_code(404); exit('Application requests disabled in view fixture.'); }
@@ -53,6 +53,10 @@ $rows=$empty?[]:[$pass];
 $pending=array_replace($pass,['status'=>'pending','sticker_number'=>null,'approval_stage'=>'pending']);
 $data=['title'=>'Staff workspace','cashier'=>['name'=>$name],'gsu_admin'=>['name'=>$name,'full_name'=>$name],'access_level'=>($_GET['access'] ?? 'full'),'vehiclePassStats'=>$statistics,'statistics'=>$statistics,'applications'=>$rows,'application'=>$pass,'recentApplications'=>$rows,'pendingApprovals'=>$empty?[]:[$pending],'monthlyApplications'=>$empty?[]:[['year'=>2026,'month'=>10,'count'=>3],['year'=>2026,'month'=>11,'count'=>5],['year'=>2026,'month'=>12,'count'=>6]],'typeStats'=>['student'=>$empty?0:10,'employee'=>$empty?0:3,'non_cspcean'=>$empty?0:1],'monthlyStats'=>$empty?array_fill(0,12,0):[0,0,0,0,0,0,0,0,0,3,5,6],'currentFilters'=>['status'=>'all','applicant_type'=>'','search'=>''],'currentType'=>$_GET['type']??'all','currentStatus'=>'all','currentDate'=>'','currentSearch'=>'','is_partial_access'=>($_GET['access']??'')==='partial','transactions'=>$empty?[]:[$order],'vehiclePasses'=>$rows,'pending_orders'=>$empty?[]:[$order],'pending_vehicle_passes'=>$rows,'orders'=>$empty?[]:[$order],'stats'=>['total_transactions'=>14,'today_transactions'=>2,'completed_revenue'=>4300,'pending_transactions'=>3],'order'=>$order,'orderItems'=>[['product_name'=>'Campus notebook','product_description'=>'Demo item','quantity'=>2,'price'=>225]],'studentInfo'=>['name'=>$name,'student_id_number'=>'DEMO-001','auth_email'=>'alex@example.test'],'active_sessions'=>[],'has_active_session'=>false,'submissionHistory'=>[],'statusHistory'=>[],'reviewedBy'=>null,'approvedBy'=>null];
 if(($_GET['state']??'')==='sessions') $data['active_sessions']=[['type'=>'cashier','name'=>'Demo cashier'],['type'=>'gsu_admin','name'=>'Demo GSU staff']];
+if (($_GET['state'] ?? '') === 'documents') {
+    $data['application'] = array_replace($pass, ['or_document' => 'fixture.pdf', 'cr_document' => 'fixture.png', 'id_document' => 'lost.png']);
+    $data['documentAvailability'] = ['or_document' => true, 'cr_document' => true, 'id_document' => false, 'student_id_scan' => false];
+}
 $page=$_GET['page']??'cashier';
 $views=['cashier'=>'cashier/dashboard/index','pending'=>'cashier/pending_payments/index','history'=>'cashier/purchase_history/index','payments'=>'cashier/payment_status/index','gsu'=>'gsu_admin/dashboard/index','applications'=>'gsu_admin/vehicle_pass/index','approved'=>'gsu_admin/vehicle_pass/approved','details'=>'gsu_admin/vehicle_pass/view','statistics'=>'gsu_admin/vehicle_pass/statistics','receipt'=>'cashier/receipt/print_receipt','login'=>'auth/unified_login'];
 if(!isset($views[$page])) { http_response_code(404);exit; }

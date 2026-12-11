@@ -3,6 +3,8 @@
 use CodeIgniter\Boot;
 use Config\Paths;
 
+require __DIR__ . '/../app/Config/WasmerBootstrap.php';
+
 /*
  *---------------------------------------------------------------
  * CHECK PHP VERSION

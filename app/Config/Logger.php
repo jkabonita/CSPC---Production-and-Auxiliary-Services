@@ -4,9 +4,22 @@ namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Log\Handlers\FileHandler;
+use CodeIgniter\Log\Handlers\ErrorlogHandler;
 
 class Logger extends BaseConfig
 {
+    public function __construct()
+    {
+        parent::__construct();
+        // Expose failures to the deployment runtime logs without sending request payloads.
+        if (ENVIRONMENT === 'production') {
+            $this->handlers[ErrorlogHandler::class] = [
+                'handles' => ['critical', 'alert', 'emergency', 'error'],
+                'messageType' => ErrorlogHandler::TYPE_SAPI,
+            ];
+        }
+    }
+
     /**
      * --------------------------------------------------------------------------
      * Error Logging Threshold

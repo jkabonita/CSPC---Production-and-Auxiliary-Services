@@ -63,9 +63,9 @@ class NotificationController extends BaseController
         }
         
         // Check for GSU admin session
-        if ($session->get('gsu_logged_in')) {
+        if ($session->get('gsu_admin_logged_in')) {
             return [
-                'user_id' => $session->get('gsu_id'),
+                'user_id' => $session->get('gsu_admin_id'),
                 'user_type' => 'gsu',
                 'authenticated' => true
             ];
@@ -103,7 +103,7 @@ class NotificationController extends BaseController
         }
 
         try {
-            $count = $this->notificationModel->getUnreadCount($user['user_id']);
+            $count = $this->notificationModel->getUnreadCount($user['user_id'], $user['user_type'] !== 'student');
 
             return $this->response->setJSON([
                 'success' => true,
@@ -149,7 +149,8 @@ class NotificationController extends BaseController
                 'limit' => (int) $limit,
                 'offset' => (int) $offset,
                 'unread_only' => filter_var($unreadOnly, FILTER_VALIDATE_BOOLEAN),
-                'type' => $type
+                'type' => $type,
+                'is_admin' => $user['user_type'] !== 'student'
             ];
 
             // Get stored notifications
@@ -170,7 +171,7 @@ class NotificationController extends BaseController
                 $allNotifications = array_slice($allNotifications, $options['offset'], $options['limit']);
             }
 
-            $totalUnread = $this->notificationModel->getUnreadCount($user['user_id']);
+            $totalUnread = $this->notificationModel->getUnreadCount($user['user_id'], $user['user_type'] !== 'student');
 
             return $this->response->setJSON([
                 'success' => true,
@@ -257,7 +258,7 @@ class NotificationController extends BaseController
         
         try {
             // Recent orders
-            $recentOrders = $this->orderModel->where('user_id', $userId)
+            $recentOrders = $this->orderModel->where('student_id', $userId)
                                              ->where('created_at >', date('Y-m-d H:i:s', strtotime('-7 days')))
                                              ->orderBy('created_at', 'DESC')
                                              ->findAll(5);
@@ -606,7 +607,9 @@ class NotificationController extends BaseController
 
         // Get notification ID from URL parameter or POST data
         if (!$notificationId) {
-            $notificationId = $this->request->getPost('notification_id');
+            $input = str_contains($this->request->getHeaderLine('Content-Type'), 'application/json')
+                ? ($this->request->getJSON(true) ?? []) : $this->request->getPost();
+            $notificationId = $input['notification_id'] ?? null;
         }
 
         if (!$notificationId) {
@@ -617,11 +620,11 @@ class NotificationController extends BaseController
         }
 
         try {
-            $result = $this->notificationModel->markAsRead($notificationId, $user['user_id']);
+            $result = $this->notificationModel->markAsRead($notificationId, $user['user_id'], $user['user_type'] !== 'student');
 
             if ($result) {
                 // Get updated unread count
-                $unreadCount = $this->notificationModel->getUnreadCount($user['user_id']);
+                $unreadCount = $this->notificationModel->getUnreadCount($user['user_id'], $user['user_type'] !== 'student');
 
                 return $this->response->setJSON([
                     'success' => true,
@@ -659,7 +662,7 @@ class NotificationController extends BaseController
         }
 
         try {
-            $result = $this->notificationModel->markAllAsRead($user['user_id']);
+            $result = $this->notificationModel->markAllAsRead($user['user_id'], $user['user_type'] !== 'student');
 
             if ($result) {
                 return $this->response->setJSON([
@@ -707,7 +710,8 @@ class NotificationController extends BaseController
             $notifications = $this->notificationModel->getRecentNotifications(
                 $user['user_id'], 
                 $since, 
-                (int) $limit
+                max(1, min(100, (int) $limit)),
+                $user['user_type'] !== 'student'
             );
 
             // Add dynamic notifications if requested
@@ -724,7 +728,7 @@ class NotificationController extends BaseController
                 $notifications = array_slice($notifications, 0, (int) $limit);
             }
 
-            $unreadCount = $this->notificationModel->getUnreadCount($user['user_id']);
+            $unreadCount = $this->notificationModel->getUnreadCount($user['user_id'], $user['user_type'] !== 'student');
 
             return $this->response->setJSON([
                 'success' => true,
@@ -761,7 +765,7 @@ class NotificationController extends BaseController
         }
 
         try {
-            $stats = $this->notificationModel->getNotificationStats($user['user_id']);
+            $stats = $this->notificationModel->getNotificationStats($user['user_id'], $user['user_type'] !== 'student');
 
             return $this->response->setJSON([
                 'success' => true,
@@ -869,7 +873,7 @@ class NotificationController extends BaseController
             $lastCheck = $this->request->getGet('last_check');
             
             // Get notifications created after last check
-            $builder = $this->notificationModel->where('user_id', $user['user_id']);
+            $builder = $this->notificationModel->where($user['user_type'] === 'student' ? 'student_id' : 'admin_id', $user['user_id']);
             
             if ($lastCheck) {
                 $builder->where('created_at >', $lastCheck);
@@ -887,7 +891,7 @@ class NotificationController extends BaseController
                 }
             }
             
-            $unreadCount = $this->notificationModel->getUnreadCount($user['user_id']);
+            $unreadCount = $this->notificationModel->getUnreadCount($user['user_id'], $user['user_type'] !== 'student');
             
             return $this->response->setJSON([
                 'success' => true,

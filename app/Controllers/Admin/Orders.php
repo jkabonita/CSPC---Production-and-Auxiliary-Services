@@ -418,6 +418,16 @@ class Orders extends BaseController
             ]);
         }
         
+        $db = \Config\Database::connect();
+        $transactionOpen = $db->transBegin();
+        if (!$transactionOpen) return $this->response->setStatusCode(500)->setJSON(['success' => false, 'message' => 'Could not start order update']);
+        try {
+        $existingOrder = $db->table('orders')->where('id', $orderId)->get()->getRowArray();
+        if (!$existingOrder) return $this->response->setStatusCode(404)->setJSON(['success' => false, 'message' => 'Order not found']);
+        if ($existingOrder['status'] === 'completed') {
+            return $this->response->setJSON(['success' => $status === 'completed' && !$itemsAdjusted && !$hasNewItems, 'message' => 'This order is already completed. Its items and status cannot be changed.']);
+        }
+
         // STOCK VALIDATION - Check if admin adjusted quantities
         if ($itemsAdjusted && !empty($adjustedItems)) {
             log_message('info', '🔵 [STOCK-VALIDATION] Validating stock for adjusted items');
@@ -435,7 +445,7 @@ class Orders extends BaseController
                 
                 // Get original order item details
                 $orderItem = $db->table('order_items')
-                    ->where('id', $itemId)
+                    ->where('id', $itemId)->where('order_id', $orderId)
                     ->get()->getRowArray();
                 
                 if (!$orderItem) {
@@ -515,7 +525,7 @@ class Orders extends BaseController
                 
                 // Get current order item
                 $orderItem = $db->table('order_items')
-                    ->where('id', $itemId)
+                    ->where('id', $itemId)->where('order_id', $orderId)
                     ->get()->getRowArray();
                 
                 if (!$orderItem) {
@@ -532,7 +542,7 @@ class Orders extends BaseController
                     
                     // Update order item quantity
                     $db->table('order_items')
-                        ->where('id', $itemId)
+                        ->where('id', $itemId)->where('order_id', $orderId)
                         ->update(['quantity' => $newQuantity]);
                     
                     log_message('info', "🔵 [ORDER-ITEMS-UPDATE] Updated item {$itemId}: {$originalQuantity} → {$newQuantity} (price change: ₱{$priceChange})");
@@ -691,7 +701,7 @@ class Orders extends BaseController
             $currentStatus = $order['status'];
             
             // Skip update if status is already the same
-            if ($currentStatus === $status) {
+            if ($currentStatus === $status && !$itemsAdjusted && !$hasNewItems) {
                 return $this->response->setJSON([
                     'success' => true,
                     'message' => "Order is already in '{$status}' status",
@@ -727,7 +737,7 @@ class Orders extends BaseController
                     
                     if ($itemId && $newQuantity > 0) {
                         $orderItem = $db->table('order_items')
-                            ->where('id', $itemId)
+                            ->where('id', $itemId)->where('order_id', $orderId)
                             ->get()->getRowArray();
                         
                         if ($orderItem && (int)$orderItem['quantity'] != $newQuantity) {
@@ -769,93 +779,12 @@ class Orders extends BaseController
             
             try {
                 // Update order status
-                $updated = $db->table('orders')->where('id', $orderId)->update($updateData);
+                $updated = (new \App\Services\OrderCompletion($db))->save((int) $orderId, $updateData);
                 
                 if (!$updated) {
                     throw new \Exception('Failed to update order status');
                 }
                 
-                // Decrease stock when order is completed (and it wasn't already completed)
-                if ($status === 'completed' && $currentStatus !== 'completed') {
-                    log_message('info', '[ORDER-STATUS-UPDATE] Decreasing stock for completed order ' . $orderId);
-                    
-                    // Get all items in this order with variation details
-                    $orderItems = $db->table('order_items')
-                        ->select('product_id, quantity, selected_variations')
-                        ->where('order_id', $orderId)
-                        ->get()->getResultArray();
-                    
-                    if (!empty($orderItems)) {
-                        foreach ($orderItems as $item) {
-                            $productId = $item['product_id'];
-                            $quantity = (int)$item['quantity'];
-                            $selectedVariations = json_decode($item['selected_variations'] ?? '[]', true);
-                            
-                            log_message('info', '[ORDER-STATUS-UPDATE] Processing item - Product ID: ' . $productId . ', Quantity: ' . $quantity);
-                            
-                            if (!empty($selectedVariations)) {
-                                // Product has variations - decrement option stock
-                                log_message('info', '[ORDER-STATUS-UPDATE] Product has variations: ' . json_encode($selectedVariations));
-                                
-                                foreach ($selectedVariations as $variation) {
-                                    $optionId = $variation['option_id'] ?? null;
-                                    if ($optionId) {
-                                        // Get current stock before decrement
-                                        $currentOption = $db->table('product_variation_options')
-                                            ->select('option_name, stock_adjustment')
-                                            ->where('id', $optionId)
-                                            ->get()
-                                            ->getRowArray();
-                                        
-                                        if ($currentOption) {
-                                            $oldStock = $currentOption['stock_adjustment'];
-                                            
-                                            // Decrement stock
-                                            $db->table('product_variation_options')
-                                                ->where('id', $optionId)
-                                                ->set('stock_adjustment', 'stock_adjustment - ' . $quantity, FALSE)
-                                                ->update();
-                                            
-                                            $newStock = $oldStock - $quantity;
-                                            log_message('info', '[ORDER-STATUS-UPDATE] Decremented option "' . $currentOption['option_name'] . '" (ID: ' . $optionId . ') stock: ' . $oldStock . ' -> ' . $newStock);
-                                        } else {
-                                            log_message('warning', '[ORDER-STATUS-UPDATE] Variation option not found: ' . $optionId);
-                                        }
-                                    }
-                                }
-                            } else {
-                                // No variations - decrement base product stock
-                                log_message('info', '[ORDER-STATUS-UPDATE] Product has no variations, decrementing base stock');
-                                
-                                // Get current stock before decrement
-                                $currentProduct = $db->table('products')
-                                    ->select('name, stock')
-                                    ->where('id', $productId)
-                                    ->get()
-                                    ->getRowArray();
-                                
-                                if ($currentProduct) {
-                                    $oldStock = $currentProduct['stock'];
-                                    
-                                    // Decrement stock
-                                    $db->table('products')
-                                        ->where('id', $productId)
-                                        ->set('stock', 'stock - ' . $quantity, FALSE)
-                                        ->update();
-                                    
-                                    $newStock = $oldStock - $quantity;
-                                    log_message('info', '[ORDER-STATUS-UPDATE] Decremented product "' . $currentProduct['name'] . '" (ID: ' . $productId . ') stock: ' . $oldStock . ' -> ' . $newStock);
-                                } else {
-                                    log_message('warning', '[ORDER-STATUS-UPDATE] Product not found: ' . $productId);
-                                }
-                            }
-                        }
-                        
-                        log_message('info', '[ORDER-STATUS-UPDATE] Stock decrement completed for ' . count($orderItems) . ' items');
-                    } else {
-                        log_message('warning', '[ORDER-STATUS-UPDATE] No order items found for order ' . $orderId);
-                    }
-                }
                 
                 // Commit transaction
                 $db->transComplete();
@@ -863,6 +792,8 @@ class Orders extends BaseController
                 if ($db->transStatus() === false) {
                     throw new \Exception('Transaction failed - stock update rolled back');
                 }
+                if (!$db->transCommit()) throw new \RuntimeException('Could not commit order changes');
+                $transactionOpen = false;
                 
             } catch (\Exception $e) {
                 $db->transRollback();
@@ -950,6 +881,12 @@ class Orders extends BaseController
                 'success' => false,
                 'message' => 'Database error occurred while updating order status: ' . $e->getMessage()
             ]);
+        }
+        } catch (\Throwable $e) {
+            log_message('error', 'Order adjustment failed: ' . $e->getMessage());
+            return $this->response->setStatusCode(422)->setJSON(['success' => false, 'message' => 'Could not save the order changes.']);
+        } finally {
+            if ($transactionOpen) $db->transRollback();
         }
     }
 

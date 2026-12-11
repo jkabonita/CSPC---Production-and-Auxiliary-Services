@@ -59,4 +59,8 @@ class View extends BaseView
      * @var list<class-string<ViewDecoratorInterface>>
      */
     public array $decorators = [];
+
+    public bool $restrictParserConditionals = false;
+
+    public string $appOverridesFolder = 'overrides';
 }

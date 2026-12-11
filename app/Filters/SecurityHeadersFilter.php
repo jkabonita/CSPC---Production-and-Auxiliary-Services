@@ -28,7 +28,7 @@ class SecurityHeadersFilter implements FilterInterface
     {
         // Basic XSS Protection Headers
         $response->setHeader('X-Content-Type-Options', 'nosniff');
-        $response->setHeader('X-Frame-Options', 'DENY');
+        $response->setHeader('X-Frame-Options', 'SAMEORIGIN');
         $response->setHeader('X-XSS-Protection', '1; mode=block');
         
         // Referrer Policy for privacy
@@ -36,7 +36,7 @@ class SecurityHeadersFilter implements FilterInterface
         
         // Permissions Policy (restrict dangerous APIs)
         $response->setHeader('Permissions-Policy', 
-            'geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=()');
+            'geolocation=(), microphone=(), camera=(self), payment=(), usb=(), magnetometer=(), gyroscope=()');
         
         // HSTS (only for HTTPS environments)
         if ($request->isSecure() || ENVIRONMENT === 'production') {
@@ -45,7 +45,7 @@ class SecurityHeadersFilter implements FilterInterface
         
         // Cache Control for sensitive pages
         $uri = $request->getUri()->getPath();
-        $sensitiveRoutes = ['/admin', '/cashier', '/gsu-admin', '/student/profile', '/student/orders'];
+        $sensitiveRoutes = ['/admin', '/cashier', '/gsu', '/student/profile', '/student/orders', '/student/vehicle-pass', '/api/', '/document-serve/', '/serve-vehicle-pass-document/', '/serve-sticker-proof/'];
         
         foreach ($sensitiveRoutes as $route) {
             if (strpos($uri, $route) !== false) {
