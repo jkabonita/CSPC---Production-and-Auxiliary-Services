@@ -5,11 +5,11 @@ Options All -Indexes
 # CORS Headers
 # ----------------------------------------------------------------------
 <IfModule mod_headers.c>
-    Header always set Access-Control-Allow-Origin "*"
-    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, PATCH, OPTIONS"
-    Header always set Access-Control-Allow-Headers "*"
-    Header always set Access-Control-Expose-Headers "*"
-    Header always set Access-Control-Max-Age "86400"
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, PATCH, OPTIONS"
+    Header set Access-Control-Allow-Headers "*"
+    Header set Access-Control-Expose-Headers "*"
+    Header set Access-Control-Max-Age "86400"
 </IfModule>
 
 # Handle preflight OPTIONS requests
@@ -29,7 +29,7 @@ Options All -Indexes
     # SUBDIRECTORY DEPLOYMENT:
     # If you deploy to a subdirectory (e.g., http://example.com/app3/),
     # uncomment the following line and set your subdirectory path:
-    RewriteBase /app2/
+    RewriteBase /
     
     # For root deployment, you can use:
     # RewriteBase /
