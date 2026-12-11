@@ -32,6 +32,18 @@ function emailCheck(bool $ok, string $message): void
     echo 'PASS: ' . $message . PHP_EOL;
 }
 
+function messageEmbedsImage(array $message, string $filename): bool
+{
+    foreach ($message['attachments'] as $attachment) {
+        if ($attachment[2] === $filename && $attachment[6] === 'inline') {
+            $cid = $attachment[7];
+            return str_contains($message['mime'], 'Content-ID: <' . $cid . '>')
+                && str_contains($message['html'], 'src="cid:' . $cid . '"');
+        }
+    }
+    return false;
+}
+
 class CapturedTransactionalMail extends PHPMailer
 {
     public static array $messages = [];
@@ -146,11 +158,11 @@ file_put_contents($qr, base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HA
 try {
     $orders->sendOrderReadyEmail($to, $name, $order + ['qr_code_path' => $qr]);
     $ready = CapturedTransactionalMail::$messages[array_key_last(CapturedTransactionalMail::$messages)];
-    emailCheck(str_contains($ready['mime'], 'Content-ID: <qr_code_image>') && str_contains($ready['html'], 'cid:qr_code_image'), 'Order pickup QR embedded in MIME and HTML');
+    emailCheck(messageEmbedsImage($ready, 'qr_code_image.png'), 'Order pickup QR embedded in MIME and HTML');
     $pass['qr_code'] = 'cache/' . basename($qrDir) . '/qr.png';
     $passes->sendVehiclePassApprovedEmail($to, $name, $pass);
     $approved = CapturedTransactionalMail::$messages[array_key_last(CapturedTransactionalMail::$messages)];
-    emailCheck(str_contains($approved['mime'], 'Content-ID: <vehicle_pass_qr>'), 'Vehicle QR attachment preserved');
+    emailCheck(messageEmbedsImage($approved, 'vehicle_pass_qr.png'), 'Vehicle QR attachment preserved');
     $orders->sendOrderCompletedEmail('second@example.test', 'Second Student', $order);
     $next = CapturedTransactionalMail::$messages[array_key_last(CapturedTransactionalMail::$messages)];
     emailCheck($next['recipients'] === [['second@example.test', 'Second Student']] && count($next['attachments']) === 2 && !str_contains($next['mime'], 'qr_code_image'), 'Repeated sends isolate recipients and QR attachments');
@@ -165,8 +177,8 @@ foreach (CapturedTransactionalMail::$messages as $message) {
     }
     $mime = $message['mime'];
     if (!str_contains($mime, 'multipart/alternative') || !str_contains($mime, 'text/plain; charset=UTF-8')
-        || !str_contains($mime, 'text/html; charset=UTF-8') || !str_contains($mime, 'Content-ID: <prodaxsys_cspc>')
-        || !str_contains($mime, 'Content-ID: <prodaxsys_paxs>') || preg_match('/^(Precedence:|List-Unsubscribe:|X-MSMail-Priority: High)/mi', $mime)
+        || !str_contains($mime, 'text/html; charset=UTF-8') || !messageEmbedsImage($message, 'cspc.png')
+        || !messageEmbedsImage($message, 'paxs.png') || preg_match('/^(Precedence:|List-Unsubscribe:|X-MSMail-Priority: High)/mi', $mime)
         || $message['priority'] !== 3 || str_contains($message['html'], '<script') || str_contains($message['html'], '<svg')
         || str_contains($message['html'], '<img src=x') || strlen($message['html']) > 90000) {
         throw new RuntimeException('Invalid transactional message structure: ' . $message['subject']);
@@ -234,10 +246,20 @@ if ($output = getenv('EMAIL_PREVIEW_DIR')) {
     $previews['password-reset'] = CapturedTransactionalMail::$messages[array_key_last(CapturedTransactionalMail::$messages)];
     foreach ($previews as $label => $message) {
         $html = $message['html'];
-        foreach (['cspc', 'paxs'] as $brand) {
-            $html = str_replace('cid:prodaxsys_' . $brand, 'data:image/png;base64,' . base64_encode(file_get_contents(FCPATH . 'images/branding/email-' . $brand . '-96.png')), $html);
+        foreach ($message['attachments'] as $attachment) {
+            if ($attachment[6] === 'inline' && is_file($attachment[0])) {
+                $html = str_replace('cid:' . $attachment[7], 'data:' . $attachment[4] . ';base64,' . base64_encode(file_get_contents($attachment[0])), $html);
+            }
         }
         file_put_contents($output . '/' . $label . '.html', $html);
     }
 }
+// Export only fixture messages for an independent MIME parser. No SMTP is used.
+if ($output = getenv('EMAIL_MIME_DIR')) {
+    if (!is_dir($output)) mkdir($output, 0700, true);
+    foreach (CapturedTransactionalMail::$messages as $index => $message) {
+        file_put_contents($output . '/' . $index . '.eml', $message['mime']);
+    }
+}
+
 echo 'Captured ' . count(CapturedTransactionalMail::$messages) . ' messages; no SMTP messages sent.' . PHP_EOL;

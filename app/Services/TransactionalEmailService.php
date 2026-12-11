@@ -23,17 +23,21 @@ abstract class TransactionalEmailService
             $message['name'] = $name;
             $message['reply_to'] = $this->config->replyToEmail;
             $message['logos'] = [];
+            // RFC 2392 Content-IDs use unique addr-spec values. Bare, reused IDs
+            // can be treated as detached attachments instead of HTML resources.
+            $imageNamespace = bin2hex(random_bytes(12)) . '@prodaxsys.wasmer.app';
             foreach (['cspc', 'paxs'] as $brand) {
                 $path = FCPATH . 'images/branding/email-' . $brand . '-96.png';
-                if (is_file($path)) {
-                    $cid = 'prodaxsys_' . $brand;
-                    $mail->addEmbeddedImage($path, $cid, $brand . '.png', 'base64', 'image/png');
+                if (is_file($path) && is_readable($path)) {
+                    $cid = $brand . '.' . $imageNamespace;
+                    $mail->addEmbeddedImage($path, $cid, $brand . '.png', 'base64', 'image/png', 'inline');
                     $message['logos'][$brand] = 'cid:' . $cid;
                 }
             }
-            foreach ($images as $cid => $path) {
+            foreach ($images as $label => $path) {
                 if (is_string($path) && is_file($path) && is_readable($path)) {
-                    $mail->addEmbeddedImage($path, $cid, $cid . '.png', 'base64', 'image/png');
+                    $cid = $label . '.' . $imageNamespace;
+                    $mail->addEmbeddedImage($path, $cid, $label . '.png', 'base64', 'image/png', 'inline');
                     $message['qr'] = 'cid:' . $cid;
                 }
             }
