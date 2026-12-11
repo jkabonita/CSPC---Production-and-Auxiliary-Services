@@ -40,6 +40,7 @@ php tests/regression/vehicle_documents.php
 php tests/regression/vehicle_resubmission.php
 php tests/regression/gsu_status_update.php
 php tests/regression/google_login.php
+php tests/regression/firebase_certificates.php
 php tests/regression/codebase_security.php
 php tests/regression/dependencies.php
 php tests/regression/routes.php

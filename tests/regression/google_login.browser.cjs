@@ -66,6 +66,34 @@ const firebaseAuth = `
             console.log('PASS: ' + (setup.length ? 'New' : 'Existing') + ' user redirects immediately with one backend request and no forced token refresh');
             await page.close();
         }
+        for (const failure of [
+            { status: 401, json: { success: false, message: 'Google sign-in could not be verified. Please sign in again.' } },
+            { status: 503, contentType: 'text/html', body: '<h1>Upstream unavailable</h1>' },
+            { status: 401, json: { success: false, message: '<img src=x onerror=alert(1)> Please sign in again.' } },
+        ]) {
+            const failurePage = await browser.newPage();
+            let attempts = 0;
+            await failurePage.route('**/*', route => {
+                const url = new URL(route.request().url());
+                if (url.pathname.endsWith('/firebase-app.js')) return route.fulfill({ contentType: 'text/javascript', body: 'export const initializeApp = () => ({});' });
+                if (url.pathname.endsWith('/firebase-auth.js')) return route.fulfill({ contentType: 'text/javascript', body: firebaseAuth });
+                if (url.hostname !== 'login.test') return route.abort();
+                if (url.pathname === '/login') return route.fulfill({ contentType: 'text/html', body: rendered.stdout });
+                if (url.pathname === '/auth/firebaseAuth') { attempts++; return route.fulfill(failure); }
+                return route.fulfill({ body: '' });
+            });
+            await failurePage.goto('http://login.test/login');
+            await failurePage.waitForFunction(() => !document.getElementById('googleSignInBtn').disabled);
+            await failurePage.locator('#googleSignInBtn').click({ force: true });
+            const message = failure.json?.message || 'Google sign-in is temporarily unavailable. Please try again shortly.';
+            await failurePage.waitForFunction(expected => document.querySelector('#alertContainer p')?.textContent === expected, message);
+            assert.equal(await failurePage.locator('#googleSignInBtn').isDisabled(), false);
+            assert.equal(await failurePage.locator('#alertContainer img').count(), 0, 'Error messages must render as text');
+            assert.equal(attempts, 1);
+            assert.equal(new URL(failurePage.url()).pathname, '/login');
+            console.log('PASS: HTTP ' + failure.status + ' shows an actionable text-safe error and permits retry');
+            await failurePage.close();
+        }
         const page = await browser.newPage();
         await page.route('**/*', async route => {
             const path = new URL(route.request().url()).pathname;

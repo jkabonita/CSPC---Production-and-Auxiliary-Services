@@ -61,8 +61,20 @@ class FirebaseTokenVerifier
                 throw new UnexpectedValueException('Invalid signing keys.');
             }
         }
-        preg_match('/max-age=(\d+)/i', $response->getHeaderLine('Cache-Control'), $matches);
-        $cache->save('firebase_signing_certificates', $certificates, max(1, min(86400, (int) ($matches[1] ?? 300))));
+        // Google/proxies can send several Cache-Control header lines. CodeIgniter
+        // deliberately rejects getHeaderLine() for that representation. Read each
+        // value and honor the shortest lifetime, without blocking valid identities.
+        $headers = $response->getHeader('Cache-Control');
+        $values = [];
+        foreach (is_array($headers) ? $headers : ($headers === null ? [] : [$headers]) as $header) {
+            $values[] = $header->getValueLine();
+        }
+        $directives = implode(', ', $values);
+        preg_match_all('/(?:^|,)\s*max-age\s*=\s*"?(\d+)"?(?=\s*(?:,|$))/i', $directives, $matches);
+        $ttl = $matches[1] === [] ? 300 : min(86400, ...array_map('intval', $matches[1]));
+        if ($ttl > 0 && !preg_match('/(?:^|,)\s*(?:no-store|no-cache)\b/i', $directives)) {
+            $cache->save('firebase_signing_certificates', $certificates, $ttl);
+        }
         return $certificates;
     }
 }

@@ -482,11 +482,12 @@
                     <div class="ml-3">
                         <h3 class="text-sm font-medium">${type === 'error' ? 'Error' : type === 'success' ? 'Success' : 'Information'}</h3>
                         <div class="mt-1 text-sm">
-                            <p>${message}</p>
+                            <p></p>
                         </div>
                     </div>
                 </div>
             `;
+            alertDiv.querySelector('p').textContent = message;
             
             alertContainer.appendChild(alertDiv);
             
