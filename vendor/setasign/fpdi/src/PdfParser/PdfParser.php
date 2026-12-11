@@ -4,7 +4,7 @@
  * This file is part of FPDI
  *
  * @package   setasign\Fpdi
- * @copyright Copyright (c) 2024 Setasign GmbH & Co. KG (https://www.setasign.com)
+ * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
 
@@ -177,7 +177,7 @@ class PdfParser
                 PdfParserException::PDF_VERSION_NOT_FOUND
             );
         }
-        list(, $major, $minor) = $result;
+        [, $major, $minor] = $result;
 
         $catalog = $this->getCatalog();
         if (isset($catalog->value['Version'])) {
@@ -185,8 +185,8 @@ class PdfParser
                 '.',
                 PdfName::unescape(PdfType::resolve($catalog->value['Version'], $this)->value)
             );
-            if (count($versionParts) === 2) {
-                list($major, $minor) = $versionParts;
+            if (\count($versionParts) === 2) {
+                [$major, $minor] = $versionParts;
             }
         }
 
@@ -244,6 +244,27 @@ class PdfParser
      * @throws Type\PdfTypeException
      */
     public function readValue($token = null, $expectedType = null)
+    {
+        $value = $this->_readValue($token, $expectedType);
+        if ($expectedType !== null && !$value instanceof $expectedType) {
+            throw new Type\PdfTypeException(
+                'Got unexpected value type.',
+                Type\PdfTypeException::INVALID_DATA_TYPE
+            );
+        }
+
+        return $value;
+    }
+
+    /**
+     * Read a PDF value and checks its start token for an expected result type.
+     *
+     * @param null|bool|string $token
+     * @param null|string $expectedType
+     * @return false|PdfArray|PdfBoolean|PdfDictionary|PdfHexString|PdfIndirectObject|PdfIndirectObjectReference|PdfName|PdfNull|PdfNumeric|PdfStream|PdfString|PdfToken
+     * @throws Type\PdfTypeException
+     */
+    protected function _readValue($token = null, $expectedType = null)
     {
         if ($token === null) {
             $token = $this->tokenizer->getNextToken();

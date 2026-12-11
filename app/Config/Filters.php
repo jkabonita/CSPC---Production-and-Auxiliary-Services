@@ -1,6 +1,5 @@
 <?php
 
-// Cache buster: 2025-12-01 17:30 - ULTRA AGGRESSIVE CSRF DISABLE - PRODUCTION EMERGENCY FIX
 namespace Config;
 
 use CodeIgniter\Config\Filters as BaseFilters;
@@ -28,6 +27,9 @@ class Filters extends BaseFilters
      * or [filter_name => [classname1, classname2, ...]]
      */
     public array $aliases = [
+        'developmentOnly' => \App\Filters\DevelopmentOnlyFilter::class,
+        'sameOrigin' => \App\Filters\SameOriginFilter::class,
+        'portalAuth' => \App\Filters\PortalAuthFilter::class,
         // 'csrf'          => CSRF::class,  // ===== COMPLETELY DISABLED FOR PRODUCTION =====
         'debugcsrf'     => \App\Filters\DebugCSRFFilter::class, // Debug CSRF filter
         'nocsrf'        => \App\Filters\NoCSRFFilter::class, // No CSRF protection
@@ -84,18 +86,19 @@ class Filters extends BaseFilters
     public array $globals = [
         'before' => [
             'cors', // Enable CORS support
+            'developmentOnly',
+            'sameOrigin',
             'securityHeaders', // XSS Protection & Security Headers
             'rateLimiting', // Rate limiting for security
             // Session conflict filter DISABLED to prevent student session clearing
             // 'sessionConflict',
             
-            // ===== CSRF PROTECTION DISABLED FOR PRODUCTION =====
-            // CSRF completely disabled globally for https://cspcpaxs.unaux.com/
-            // This resolves all CSRF-related issues across the entire website
-            // 'csrf' => ['except' => [...]] // DISABLED GLOBALLY
+            // sameOrigin verifies browser origins and session CSRF tokens for other clients.
+
         ],
         'after' => [
             'toolbar',
+            'securityHeaders',
         ],
     ];
 

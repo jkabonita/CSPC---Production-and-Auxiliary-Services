@@ -80,6 +80,13 @@ function callGoogleController($class, $method, array $properties, array $payload
 $properties = ['session' => $session, 'studentModel' => $students, 'sessionManager' => $manager, 'verificationModel' => $verification];
 $payload = ['uid' => 'google-login-regression', 'email' => 'fixture@my.cspc.edu.ph', 'displayName' => 'Fixture Student',
     'photoURL' => 'https://lh3.googleusercontent.com/isolated-test', 'emailVerified' => true, 'fastLogin' => true, 'authTime' => 'now'];
+\Config\Services::injectMock('firebaseTokenVerifier', new class($payload) {
+    public function __construct(private array $payload) {}
+    public function verify(string $token): object {
+        if ($token !== 'isolated-test-token') throw new RuntimeException('Invalid test token');
+        return (object) ['sub' => $this->payload['uid'], 'email' => $this->payload['email'], 'name' => $this->payload['displayName'], 'picture' => $this->payload['photoURL']];
+    }
+});
 $photoFile = WRITEPATH . 'profile_photos/google_login_regression_' . getmypid() . '.jpg';
 try {
     [, $result] = callGoogleController(\App\Controllers\Auth::class, 'firebaseAuth', $properties, $payload, false);

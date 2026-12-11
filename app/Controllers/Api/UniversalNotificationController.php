@@ -137,7 +137,7 @@ class UniversalNotificationController extends ResourceController
     /**
      * Classify user based on email domain
      */
-    private function getEmailClassification(string $email): string
+    private function getEmailClassification(?string $email): string
     {
         if (!$email) {
             return 'non_cspcean';
@@ -166,8 +166,8 @@ class UniversalNotificationController extends ResourceController
         }
 
         try {
-            $limit = $this->request->getGet('limit') ?? 20;
-            $offset = $this->request->getGet('offset') ?? 0;
+            $limit = max(1, min(100, (int) ($this->request->getGet('limit') ?? 20)));
+            $offset = max(0, (int) ($this->request->getGet('offset') ?? 0));
             $unreadOnly = $this->request->getGet('unread_only') === 'true';
 
             log_message('info', '[UNIVERSAL-NOTIFICATIONS] Getting notifications for user: ' . json_encode([
@@ -319,6 +319,11 @@ class UniversalNotificationController extends ResourceController
             return $this->fail('Authentication required', 401);
         }
 
+        if (!$notificationId) {
+            $input = str_contains($this->request->getHeaderLine('Content-Type'), 'application/json')
+                ? ($this->request->getJSON(true) ?? []) : $this->request->getPost();
+            $notificationId = $input['notification_id'] ?? null;
+        }
         if (!$notificationId) {
             return $this->fail('Notification ID is required', 400);
         }

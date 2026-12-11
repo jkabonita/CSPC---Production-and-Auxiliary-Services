@@ -30,6 +30,29 @@ class CartController extends BaseController
         return $this->getItems();
     }
 
+    private function ownsItem($cartItemId, $studentId): bool
+    {
+        $item = $this->cartModel->find($cartItemId);
+        return $item && (int) $item['student_id'] === (int) $studentId;
+    }
+
+    public function getCartCount()
+    {
+        $studentId = session()->get('student_id');
+        if (!$studentId) return $this->response->setStatusCode(401)->setJSON(['success' => false, 'cart_count' => 0]);
+        $count = $this->cartModel->getCartItemCount($studentId);
+        return $this->response->setJSON(['success' => true, 'cart_count' => $count, 'count' => $count]);
+    }
+
+    public function clearCart()
+    {
+        $studentId = session()->get('student_id');
+        if (!$studentId) return $this->response->setStatusCode(401)->setJSON(['success' => false]);
+        if (!$this->cartModel->clearCart($studentId)) return $this->response->setStatusCode(500)->setJSON(['success' => false]);
+        session()->set('cart_count', 0);
+        return $this->response->setJSON(['success' => true, 'cart_count' => 0]);
+    }
+
     /**
      * Add item to cart - Enhanced for real-time updates
      */
@@ -68,8 +91,8 @@ class CartController extends BaseController
                 return $this->response->setJSON([
                     'success' => false,
                     'message' => 'Product ID is required',
-                    'cart_count' => $this->getCartCount($studentId),
-                    'cartCount' => $this->getCartCount($studentId)
+                    'cart_count' => $this->cartCountForStudent($studentId),
+                    'cartCount' => $this->cartCountForStudent($studentId)
                 ])->setStatusCode(400);
             }
 
@@ -111,8 +134,8 @@ class CartController extends BaseController
                 return $this->response->setJSON([
                     'success' => false,
                     'message' => 'Product not found or unavailable',
-                    'cart_count' => $this->getCartCount($studentId),
-                    'cartCount' => $this->getCartCount($studentId)
+                    'cart_count' => $this->cartCountForStudent($studentId),
+                    'cartCount' => $this->cartCountForStudent($studentId)
                 ])->setStatusCode(404);
             }
 
@@ -132,15 +155,15 @@ class CartController extends BaseController
                     return $this->response->setJSON([
                         'success' => false,
                         'message' => 'Cannot add more items. You already have the maximum available quantity (' . $availableStock . ') in your cart.',
-                        'cart_count' => $this->getCartCount($studentId),
-                        'cartCount' => $this->getCartCount($studentId)
+                        'cart_count' => $this->cartCountForStudent($studentId),
+                        'cartCount' => $this->cartCountForStudent($studentId)
                     ])->setStatusCode(409);
                 } else {
                     return $this->response->setJSON([
                         'success' => false,
                         'message' => 'Cannot add ' . $quantity . ' items. Only ' . $availableToAdd . ' more can be added (Total stock: ' . $availableStock . ', You have: ' . $existingQuantity . ').',
-                        'cart_count' => $this->getCartCount($studentId),
-                        'cartCount' => $this->getCartCount($studentId)
+                        'cart_count' => $this->cartCountForStudent($studentId),
+                        'cartCount' => $this->cartCountForStudent($studentId)
                     ])->setStatusCode(409);
                 }
             }
@@ -182,8 +205,8 @@ class CartController extends BaseController
                 return $this->response->setJSON([
                     'success' => false,
                     'message' => 'Failed to add item to cart',
-                    'cart_count' => $this->getCartCount($studentId),
-                    'cartCount' => $this->getCartCount($studentId)
+                    'cart_count' => $this->cartCountForStudent($studentId),
+                    'cartCount' => $this->cartCountForStudent($studentId)
                 ])->setStatusCode(500);
             }
 
@@ -192,8 +215,8 @@ class CartController extends BaseController
             return $this->response->setJSON([
                 'success' => false,
                 'message' => 'An error occurred while adding item to cart',
-                'cart_count' => $this->getCartCount($studentId ?? null),
-                'cartCount' => $this->getCartCount($studentId ?? null)
+                'cart_count' => $this->cartCountForStudent($studentId ?? null),
+                'cartCount' => $this->cartCountForStudent($studentId ?? null)
             ])->setStatusCode(500);
         }
     }
@@ -350,6 +373,9 @@ class CartController extends BaseController
                 ])->setStatusCode(400);
             }
 
+            if (!$this->ownsItem($cartItemId, $studentId)) {
+                return $this->response->setStatusCode(404)->setJSON(['success' => false, 'message' => 'Cart item not found']);
+            }
             if ($this->cartModel->updateCartItemQuantity($cartItemId, $quantity)) {
                 $cartCount = $this->cartModel->getCartItemCount($studentId);
                 session()->set('cart_count', $cartCount);
@@ -409,6 +435,9 @@ class CartController extends BaseController
                 ])->setStatusCode(400);
             }
 
+            if (!$this->ownsItem($cartItemId, $studentId)) {
+                return $this->response->setStatusCode(404)->setJSON(['success' => false, 'message' => 'Cart item not found']);
+            }
             // Update the cart item variations
             if ($this->cartModel->updateItemVariations($cartItemId, $selectedVariations, $variationPriceAdjustment)) {
                 // Get updated cart info
@@ -462,12 +491,20 @@ class CartController extends BaseController
             }
 
             if (!$cartItemId) {
+                $data = str_contains($this->request->getHeaderLine('Content-Type'), 'application/json')
+                    ? ($this->request->getJSON(true) ?? []) : $this->request->getPost();
+                $cartItemId = $data['cart_item_id'] ?? $data['id'] ?? null;
+            }
+            if (!$cartItemId) {
                 return $this->response->setJSON([
                     'success' => false,
                     'message' => 'Cart item ID is required'
                 ])->setStatusCode(400);
             }
 
+            if (!$this->ownsItem($cartItemId, $studentId)) {
+                return $this->response->setStatusCode(404)->setJSON(['success' => false, 'message' => 'Cart item not found']);
+            }
             if ($this->cartModel->removeFromCart($cartItemId)) {
                 $cartCount = $this->cartModel->getCartItemCount($studentId);
                 session()->set('cart_count', $cartCount);
@@ -684,7 +721,7 @@ class CartController extends BaseController
     /**
      * Get cart count helper
      */
-    private function getCartCount($studentId)
+    private function cartCountForStudent($studentId)
     {
         if (!$studentId) {
             return 0;

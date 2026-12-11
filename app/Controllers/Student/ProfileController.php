@@ -1950,7 +1950,7 @@ class ProfileController extends BaseController
             
             // Set headers
             $this->response->setHeader('Content-Type', $contentType);
-            $this->response->setHeader('Cache-Control', 'public, max-age=86400'); // Cache for 24 hours
+            $this->response->setHeader('Cache-Control', 'private, no-store');
             $this->response->setHeader('Last-Modified', gmdate('D, d M Y H:i:s', filemtime($filePath)) . ' GMT');
             
             // Return file content
@@ -2183,7 +2183,7 @@ class ProfileController extends BaseController
             
             // Set headers
             $this->response->setHeader('Content-Type', $contentType);
-            $this->response->setHeader('Cache-Control', 'public, max-age=86400'); // Cache for 24 hours
+            $this->response->setHeader('Cache-Control', 'private, no-store');
             $this->response->setHeader('Last-Modified', gmdate('D, d M Y H:i:s', filemtime($filePath)) . ' GMT');
             $this->response->setHeader('Content-Length', filesize($filePath));
             

@@ -104,188 +104,17 @@ class OrderModel extends Model
      */
     public function updateOrderStatus($orderId, $newStatus, $userId = null)
     {
-        $db = \Config\Database::connect();
-        $db->transStart();
-        
         try {
-            // Get current order details
-            $currentOrder = $this->find($orderId);
-            if (!$currentOrder) {
-                $db->transRollback();
-                return ['success' => false, 'message' => 'Order not found'];
-            }
-            
-            $oldStatus = $currentOrder['status'];
-            
-            // Update order status
-            $updateData = ['status' => $newStatus];
+            $data = ['status' => $newStatus];
             if ($userId) {
-                $updateData['admin_verified_by'] = $userId;
-                $updateData['admin_verified_at'] = date('Y-m-d H:i:s');
+                $data['admin_verified_by'] = $userId;
+                $data['admin_verified_at'] = date('Y-m-d H:i:s');
             }
-            
-            $updated = $this->update($orderId, $updateData);
-            if (!$updated) {
-                $db->transRollback();
-                return ['success' => false, 'message' => 'Failed to update order status'];
-            }
-            
-            // Handle stock management based on status changes
-            $stockResult = $this->handleStockManagement($orderId, $oldStatus, $newStatus);
-            if (!$stockResult['success']) {
-                $db->transRollback();
-                return $stockResult;
-            }
-            
-            $db->transComplete();
-            
-            if ($db->transStatus() === false) {
-                return ['success' => false, 'message' => 'Transaction failed'];
-            }
-            
-            return [
-                'success' => true, 
-                'message' => 'Order status updated successfully',
-                'stock_changes' => $stockResult['changes'] ?? []
-            ];
-            
-        } catch (\Exception $e) {
-            $db->transRollback();
+            (new \App\Services\OrderCompletion($this->db))->save((int) $orderId, $data);
+            return ['success' => true, 'message' => 'Order status updated successfully', 'stock_changes' => []];
+        } catch (\Throwable $e) {
             log_message('error', 'Order status update error: ' . $e->getMessage());
-            return ['success' => false, 'message' => 'Error updating order status: ' . $e->getMessage()];
-        }
-    }
-    
-    /**
-     * Handle stock management when order status changes
-     */
-    private function handleStockManagement($orderId, $oldStatus, $newStatus)
-    {
-        $db = \Config\Database::connect();
-        $changes = [];
-        
-        try {
-            // Get order items
-            $orderItems = $db->table('order_items')
-                            ->where('order_id', $orderId)
-                            ->get()
-                            ->getResultArray();
-            
-            if (empty($orderItems)) {
-                return ['success' => true, 'changes' => []];
-            }
-            
-            // Stock deduction: when order becomes 'ready' (ready for pickup)
-            if ($oldStatus !== 'ready' && $newStatus === 'ready') {
-                foreach ($orderItems as $item) {
-                    $productId = $item['product_id'];
-                    $quantity = $item['quantity'];
-                    
-                    // Get current stock
-                    $product = $db->table('products')
-                                 ->where('id', $productId)
-                                 ->get()
-                                 ->getRowArray();
-                    
-                    if (!$product) {
-                        return ['success' => false, 'message' => "Product ID {$productId} not found"];
-                    }
-                    
-                    $currentStock = $product['stock'];
-                    $newStock = max(0, $currentStock - $quantity);
-                    
-                    // Update product stock
-                    $updated = $db->table('products')
-                                 ->where('id', $productId)
-                                 ->update([
-                                     'stock' => $newStock,
-                                     'updated_at' => date('Y-m-d H:i:s')
-                                 ]);
-                    
-                    if (!$updated) {
-                        return ['success' => false, 'message' => "Failed to update stock for product ID {$productId}"];
-                    }
-                    
-                    $changes[] = [
-                        'product_id' => $productId,
-                        'product_name' => $product['name'],
-                        'action' => 'decreased',
-                        'quantity' => $quantity,
-                        'old_stock' => $currentStock,
-                        'new_stock' => $newStock
-                    ];
-                    
-                    // Log stock change
-                    $db->table('stock_changes')->insert([
-                        'product_id' => $productId,
-                        'order_id' => $orderId,
-                        'change_type' => 'order_ready',
-                        'quantity_changed' => -$quantity,
-                        'old_stock' => $currentStock,
-                        'new_stock' => $newStock,
-                        'created_at' => date('Y-m-d H:i:s')
-                    ]);
-                }
-            }
-            
-            // Stock restoration: when ready order is cancelled
-            elseif ($oldStatus === 'ready' && $newStatus === 'cancelled') {
-                foreach ($orderItems as $item) {
-                    $productId = $item['product_id'];
-                    $quantity = $item['quantity'];
-                    
-                    // Get current stock
-                    $product = $db->table('products')
-                                 ->where('id', $productId)
-                                 ->get()
-                                 ->getRowArray();
-                    
-                    if (!$product) {
-                        return ['success' => false, 'message' => "Product ID {$productId} not found"];
-                    }
-                    
-                    $currentStock = $product['stock'];
-                    $newStock = $currentStock + $quantity;
-                    
-                    // Update product stock
-                    $updated = $db->table('products')
-                                 ->where('id', $productId)
-                                 ->update([
-                                     'stock' => $newStock,
-                                     'updated_at' => date('Y-m-d H:i:s')
-                                 ]);
-                    
-                    if (!$updated) {
-                        return ['success' => false, 'message' => "Failed to restore stock for product ID {$productId}"];
-                    }
-                    
-                    $changes[] = [
-                        'product_id' => $productId,
-                        'product_name' => $product['name'],
-                        'action' => 'restored',
-                        'quantity' => $quantity,
-                        'old_stock' => $currentStock,
-                        'new_stock' => $newStock
-                    ];
-                    
-                    // Log stock change
-                    $db->table('stock_changes')->insert([
-                        'product_id' => $productId,
-                        'order_id' => $orderId,
-                        'change_type' => 'order_cancelled',
-                        'quantity_changed' => $quantity,
-                        'old_stock' => $currentStock,
-                        'new_stock' => $newStock,
-                        'created_at' => date('Y-m-d H:i:s')
-                    ]);
-                }
-            }
-            
-            return ['success' => true, 'changes' => $changes];
-            
-        } catch (\Exception $e) {
-            log_message('error', 'Stock management error: ' . $e->getMessage());
-            return ['success' => false, 'message' => 'Stock management error: ' . $e->getMessage()];
+            return ['success' => false, 'message' => $e->getMessage()];
         }
     }
 
@@ -413,10 +242,11 @@ class OrderModel extends Model
         }
         
         // Update the order
-        $updateResult = $this->update($orderId, $updateData);
+        $updateData = array_intersect_key($updateData, array_flip($this->allowedFields));
+        $updateResult = (new \App\Services\OrderCompletion($this->db))->save((int) $orderId, $updateData);
         
         // If status changed to completed and update was successful
-        if ($updateResult && $status === 'completed' && $orderDetails) {
+        if ($updateResult && $status === 'completed' && $orderDetails && $orderDetails['status'] !== 'completed') {
             // Send email notification
             $this->sendOrderCompletedEmail($orderDetails);
             

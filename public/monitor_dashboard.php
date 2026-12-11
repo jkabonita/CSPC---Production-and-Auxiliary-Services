@@ -1,4 +1,5 @@
 <?php
+if (getenv('CI_ENVIRONMENT') !== 'development') { http_response_code(404); exit('Not found'); }
 /**
  * Real-Time Order Monitoring Dashboard
  * AJAX-powered live monitoring with 5-second updates

@@ -16,6 +16,10 @@ Options All -Indexes
 # Handle preflight OPTIONS requests
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # Student identity documents must pass the controller's ownership check.
+    RewriteRule ^uploads/student_id_cards(?:/|$) - [F,L,NC]
+    RewriteRule ^uploads/.*\.(?:php[0-9]?|phtml|phar)(?:\.|$) - [F,L,NC]
     RewriteCond %{REQUEST_METHOD} OPTIONS
     RewriteRule ^(.*)$ $1 [R=200,L]
 </IfModule>

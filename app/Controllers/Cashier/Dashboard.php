@@ -1009,7 +1009,13 @@ class Dashboard extends BaseController
             'updated_at' => date('Y-m-d H:i:s')
         ];
 
-        if ($this->orderModel->update($orderId, $updateData)) {
+        try {
+            $saved = (new \App\Services\OrderCompletion($db))->save((int) $orderId, $updateData);
+        } catch (\Throwable $e) {
+            log_message('error', 'Order completion failed: ' . $e->getMessage());
+            return $this->response->setStatusCode(422)->setJSON(['success' => false, 'message' => $e->getMessage()]);
+        }
+        if ($saved) {
             log_message('info', '[CASHIER-OR-SUBMIT] Order ' . $orderId . ' marked as completed with OR: ' . $orNumber);
             
             // ===================================================================
@@ -1100,6 +1106,9 @@ class Dashboard extends BaseController
         }
 
         // Load OrderItemModel
+        if ($order['status'] === 'completed') {
+            return $this->response->setStatusCode(422)->setJSON(['success' => false, 'message' => 'Completed order items cannot be adjusted.']);
+        }
         $orderItemModel = new \App\Models\OrderItemModel();
         
         $db = \Config\Database::connect();
@@ -1114,7 +1123,10 @@ class Dashboard extends BaseController
                 foreach ($adjustedItems as $itemData) {
                     $itemId = $itemData['item_id'] ?? null;
                     $isChecked = $itemData['checked'] ?? false;
-                    $newQuantity = $itemData['quantity'] ?? null;
+                    $newQuantity = isset($itemData['quantity']) ? filter_var($itemData['quantity'], FILTER_VALIDATE_INT) : null;
+                    if ($isChecked && $newQuantity !== null && (!$newQuantity || $newQuantity < 1 || $newQuantity > 10000)) {
+                        throw new \RuntimeException('Choose a positive whole quantity.');
+                    }
 
                     if (!$itemId) continue;
 
@@ -1157,7 +1169,7 @@ class Dashboard extends BaseController
             }
 
             // Update order total if items were adjusted
-            if ($hasChanges && $newTotalAmount > 0) {
+            if ($hasChanges) {
                 $this->orderModel->update($orderId, ['total_amount' => $newTotalAmount]);
             }
 
@@ -1171,7 +1183,7 @@ class Dashboard extends BaseController
                 'payment_completed_at' => date('Y-m-d H:i:s')
             ];
 
-            $this->orderModel->update($orderId, $orderUpdateData);
+            (new \App\Services\OrderCompletion($db))->save((int) $orderId, $orderUpdateData);
 
             $db->transComplete();
 
@@ -1361,93 +1373,10 @@ class Dashboard extends BaseController
             }
 
             // Update order status
-            if (!$this->orderModel->update($orderId, $updateData)) {
+            if (!(new \App\Services\OrderCompletion($db))->save((int) $orderId, $updateData)) {
                 throw new \Exception('Failed to update order');
             }
 
-            // CRITICAL FIX: Only decrease stock for NEW completions (not OR number edits)
-            if (!$isUpdate) {
-                log_message('info', '[CASHIER-OR-ENTRY] Decreasing stock for order ' . $orderId);
-            
-            // Get all items in this order with variation details
-            $orderItems = $db->table('order_items')
-                ->select('product_id, quantity, selected_variations')
-                ->where('order_id', $orderId)
-                ->get()->getResultArray();
-            
-            if (!empty($orderItems)) {
-                foreach ($orderItems as $item) {
-                    $productId = $item['product_id'];
-                    $quantity = (int)$item['quantity'];
-                    $selectedVariations = json_decode($item['selected_variations'] ?? '[]', true);
-                    
-                    log_message('info', '[CASHIER-OR-ENTRY] Processing item - Product ID: ' . $productId . ', Quantity: ' . $quantity);
-                    
-                    if (!empty($selectedVariations)) {
-                        // Product has variations - decrement option stock
-                        log_message('info', '[CASHIER-OR-ENTRY] Product has variations: ' . json_encode($selectedVariations));
-                        
-                        foreach ($selectedVariations as $variation) {
-                            $optionId = $variation['option_id'] ?? null;
-                            if ($optionId) {
-                                // Get current stock before decrement
-                                $currentOption = $db->table('product_variation_options')
-                                    ->select('option_name, stock_adjustment')
-                                    ->where('id', $optionId)
-                                    ->get()
-                                    ->getRowArray();
-                                
-                                if ($currentOption) {
-                                    $oldStock = $currentOption['stock_adjustment'];
-                                    
-                                    // Decrement stock
-                                    $db->table('product_variation_options')
-                                        ->where('id', $optionId)
-                                        ->set('stock_adjustment', 'stock_adjustment - ' . $quantity, FALSE)
-                                        ->update();
-                                    
-                                    $newStock = $oldStock - $quantity;
-                                    log_message('info', '[CASHIER-OR-ENTRY] Decremented option "' . $currentOption['option_name'] . '" (ID: ' . $optionId . ') stock: ' . $oldStock . ' -> ' . $newStock);
-                                } else {
-                                    log_message('warning', '[CASHIER-OR-ENTRY] Variation option not found: ' . $optionId);
-                                }
-                            }
-                        }
-                    } else {
-                        // No variations - decrement base product stock
-                        log_message('info', '[CASHIER-OR-ENTRY] Product has no variations, decrementing base stock');
-                        
-                        // Get current stock before decrement
-                        $currentProduct = $db->table('products')
-                            ->select('name, stock')
-                            ->where('id', $productId)
-                            ->get()
-                            ->getRowArray();
-                        
-                        if ($currentProduct) {
-                            $oldStock = $currentProduct['stock'];
-                            
-                            // Decrement stock
-                            $db->table('products')
-                                ->where('id', $productId)
-                                ->set('stock', 'stock - ' . $quantity, FALSE)
-                                ->update();
-                            
-                            $newStock = $oldStock - $quantity;
-                            log_message('info', '[CASHIER-OR-ENTRY] Decremented product "' . $currentProduct['name'] . '" (ID: ' . $productId . ') stock: ' . $oldStock . ' -> ' . $newStock);
-                        } else {
-                            log_message('warning', '[CASHIER-OR-ENTRY] Product not found: ' . $productId);
-                        }
-                    }
-                }
-                
-                log_message('info', '[CASHIER-OR-ENTRY] Stock decrement completed for ' . count($orderItems) . ' items');
-            } else {
-                log_message('warning', '[CASHIER-OR-ENTRY] No order items found for order ' . $orderId);
-            }
-            } else {
-                log_message('info', '[CASHIER-OR-ENTRY] Skipping stock decrement - this is an OR number UPDATE for order ' . $orderId);
-            }
             
             // Commit transaction
             $db->transComplete();

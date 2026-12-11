@@ -193,4 +193,6 @@ class Email extends BaseConfig
         
         return true;
     }
+
+    public string $SMTPAuthMethod = 'login';
 }

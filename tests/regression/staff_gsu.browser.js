@@ -10,9 +10,17 @@
     "position:fixed;inset:0;width:100vw;height:100vh;border:0;z-index:99999;background:white";
   document.body.append(frame);
   async function page(name, extra = "") {
-    await new Promise((resolve) => {
-      frame.onload = resolve;
-      frame.src = "/?page=" + name + "&mock=1" + extra;
+    const target = "/?page=" + name + "&mock=1" + extra;
+    frame.src = target;
+    await new Promise((resolve, reject) => {
+      const started = Date.now();
+      const timer = setInterval(() => {
+        if (frame.contentWindow.location.href.endsWith(target) && frame.contentDocument.readyState !== "loading" && frame.contentWindow.StaffShell) {
+          clearInterval(timer); resolve();
+        } else if (Date.now() - started > 20000) {
+          clearInterval(timer); reject(new Error("Preview did not initialize: " + target));
+        }
+      }, 25);
     });
     await new Promise((r) => setTimeout(r, 100));
     return [frame.contentWindow, frame.contentDocument];

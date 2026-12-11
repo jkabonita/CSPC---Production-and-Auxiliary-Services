@@ -11,12 +11,13 @@
     },
     "require": {
         "php": "^8.1",
-        "codeigniter4/framework": "^4.0",
+        "codeigniter4/framework": "~4.7.6",
         "dompdf/dompdf": "^3.0",
         "endroid/qr-code": "^6.0",
+        "firebase/php-jwt": "~7.3.0",
         "khanamiryan/qrcode-detector-decoder": "^2.0",
         "mpdf/mpdf": "^8.2",
-        "phpmailer/phpmailer": "^6.10",
+        "phpmailer/phpmailer": "~7.4.0",
         "thiagoalessio/tesseract_ocr": "^2.13"
     },
     "require-dev": {
@@ -31,7 +32,11 @@
             "Config\\": "app/Config/"
         },
         "exclude-from-classmap": [
-            "**/Database/Migrations/**"
+            "**/Database/Migrations/**",
+            "app/Views/",
+            "app/Controllers/Admin/VehiclePassControllerPatch.php",
+            "app/Controllers/Reports.php",
+            "app/Controllers/QRLibrariesTest.php"
         ]
     },
     "autoload-dev": {
@@ -42,7 +47,10 @@
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
-        "sort-packages": true
+        "sort-packages": true,
+        "platform": {
+            "php": "8.3.0"
+        }
     },
     "scripts": {
         "test": [

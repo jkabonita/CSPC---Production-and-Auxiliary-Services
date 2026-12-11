@@ -292,6 +292,14 @@ class VehiclePassController extends BaseController
         }
     }
 
+    public function view($id)
+    {
+        $result = $this->getApplicationDetails($id);
+        $data = json_decode($result->getBody(), true);
+        if ($result->getStatusCode() !== 200 || empty($data['success'])) return $result;
+        return $this->response->setContentType('text/html')->setBody(view('admin/vehicle_pass/view', ['application' => $data['application'], 'page_title' => 'Vehicle Pass Details']));
+    }
+
     /**
      * Assign sticker number (alias for updateStickerNumber)
      * Used by JavaScript frontend

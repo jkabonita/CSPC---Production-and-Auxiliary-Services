@@ -1473,23 +1473,22 @@ class Auth extends BaseController
         
             $idToken = substr($authHeader, 7); // Remove 'Bearer ' prefix
         
-            // OPTIMIZED: Skip expensive validation for fast login if token is recent
-            if (!$isFastLogin || !isset($data->authTime)) {
-                // Validate token claims if provided
-                if (isset($data->claims)) {
-                    // Verify email verification claim
-                    if (isset($data->claims->email_verified) && !$data->claims->email_verified) {
-                        log_message('warning', 'Login attempt with unverified email: ' . $data->email);
-                    }
-                    
-                    // Verify token issuer
-                    if (isset($data->claims->iss) && $data->claims->iss !== 'https://securetoken.google.com/prodaxsys') {
-                        return $this->response->setJSON([
-                            'success' => false,
-                            'message' => 'Invalid token issuer'
-                        ]);
-                    }
+            try {
+                $identity = service('firebaseTokenVerifier')->verify($idToken);
+                if ($data->uid !== $identity->sub || !is_string($data->email)
+                    || strcasecmp($data->email, $identity->email) !== 0) {
+                    throw new \UnexpectedValueException('Identity mismatch.');
                 }
+                $data->email = $identity->email;
+                $data->uid = $identity->sub;
+                $data->emailVerified = true;
+                $data->displayName = $identity->name ?? explode('@', $identity->email)[0];
+                $data->photoURL = $identity->picture ?? null;
+            } catch (\Throwable $e) {
+                log_message('warning', '[GOOGLE-AUTH] Identity verification failed.');
+                return $this->response->setStatusCode(401)->setJSON([
+                    'success' => false, 'message' => 'Google sign-in could not be verified. Please sign in again.',
+                ]);
             }
         
             // Rate limiting check (simple implementation)

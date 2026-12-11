@@ -27,25 +27,25 @@ class NotificationController extends BaseController
             return [
                 'user_id' => session()->get('student_id'),
                 'user_type' => 'student',
-                'field_name' => 'user_id'  // notifications table uses user_id, not student_id
+                'field_name' => 'student_id'
             ];
         } elseif (session()->has('admin_id')) {
             return [
                 'user_id' => session()->get('admin_id'),
                 'user_type' => 'admin', 
-                'field_name' => 'user_id'
+                'field_name' => 'admin_id'
             ];
         } elseif (session()->has('cashier_id')) {
             return [
                 'user_id' => session()->get('cashier_id'),
                 'user_type' => 'cashier',
-                'field_name' => 'user_id'
+                'field_name' => 'admin_id'
             ];
-        } elseif (session()->has('gsu_id')) {
+        } elseif (session()->has('gsu_admin_id')) {
             return [
-                'user_id' => session()->get('gsu_id'),
+                'user_id' => session()->get('gsu_admin_id'),
                 'user_type' => 'gsu',
-                'field_name' => 'user_id'
+                'field_name' => 'admin_id'
             ];
         }
         
@@ -283,7 +283,7 @@ class NotificationController extends BaseController
                 $builder = $db->table('notifications');
                 
                 $affectedRows = $builder
-                    ->where('user_id', $userInfo['user_id'])
+                    ->where($userInfo['field_name'], $userInfo['user_id'])
                     ->where('is_read', 0)
                     ->update([
                         'is_read' => 1,

@@ -100,4 +100,25 @@ class DocumentServeController extends BaseController
             'session_student' => session()->get('student_logged_in') ? 'YES' : 'NO'
         ]);
     }
+
+    public function serveStickerProof(string $filename)
+    {
+        if (!session()->get('admin_logged_in') && !session()->get('gsu_admin_logged_in') && !session()->get('student_logged_in')) {
+            return $this->response->setStatusCode(401)->setJSON(['error' => 'Authentication required']);
+        }
+        if (!preg_match('/^[a-zA-Z0-9._-]+\.(jpg|jpeg|png|gif|webp)$/i', $filename)) {
+            return $this->response->setStatusCode(404);
+        }
+        $application = $this->vehiclePassModel->where('sticker_placement_proof', $filename)->first();
+        if (!$application || (!session()->get('admin_logged_in') && !session()->get('gsu_admin_logged_in')
+            && (int) $application['student_id'] !== (int) session()->get('student_id'))) {
+            return $this->response->setStatusCode(404);
+        }
+        $file = WRITEPATH . 'uploads/sticker_proof/' . $filename;
+        if (!is_file($file)) return $this->response->setStatusCode(404);
+        $mime = mime_content_type($file);
+        if (!$mime || !str_starts_with($mime, 'image/')) return $this->response->setStatusCode(404);
+        return $this->response->setHeader('Content-Type', $mime)
+            ->setHeader('Cache-Control', 'private, no-store')->setBody(file_get_contents($file));
+    }
 }

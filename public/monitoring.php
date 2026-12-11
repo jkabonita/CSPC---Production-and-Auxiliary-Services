@@ -1,4 +1,5 @@
 <?php
+if (getenv('CI_ENVIRONMENT') !== 'development') { http_response_code(404); exit('Not found'); }
 /**
  * Real-Time Monitoring Dashboard
  * Live log streaming with WebSocket-style updates

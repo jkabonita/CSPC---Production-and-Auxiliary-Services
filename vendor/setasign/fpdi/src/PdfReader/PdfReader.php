@@ -4,7 +4,7 @@
  * This file is part of FPDI
  *
  * @package   setasign\Fpdi
- * @copyright Copyright (c) 2024 Setasign GmbH & Co. KG (https://www.setasign.com)
+ * @copyright Copyright (c) 2026 Setasign GmbH & Co. KG (https://www.setasign.com)
  * @license   http://opensource.org/licenses/mit-license The MIT License
  */
 
@@ -124,6 +124,8 @@ class PdfReader
             );
         }
 
+        $pageNumber = (int)$pageNumber;
+
         if ($pageNumber < 1 || $pageNumber > $this->getPageCount()) {
             throw new \InvalidArgumentException(
                 \sprintf(
@@ -135,6 +137,12 @@ class PdfReader
         }
 
         $this->readPages();
+        if (!isset($this->pages[$pageNumber - 1])) {
+            throw new PdfReaderException(
+                \sprintf('Page %s not found in the page tree.', $pageNumber),
+                PdfReaderException::MISSING_DATA
+            );
+        }
 
         $page = $this->pages[$pageNumber - 1];
 
@@ -185,7 +193,12 @@ class PdfReader
                     // let's reset the pages array and read all page objects
                     $this->pages = [];
                     $this->readPages(true);
-                    // @phpstan-ignore-next-line
+                    if (!isset($this->pages[$pageNumber - 1])) {
+                        throw new PdfReaderException(
+                            \sprintf('Page %s not found in the page tree.', $pageNumber),
+                            PdfReaderException::MISSING_DATA
+                        );
+                    }
                     $page = $this->pages[$pageNumber - 1];
                 }
             } else {
@@ -242,7 +255,7 @@ class PdfReader
                 }
 
                 // stop if all pages are read - faulty documents exists with additional entries with invalid data.
-                if (count($this->pages) === $expectedPageCount) {
+                if (\count($this->pages) === $expectedPageCount) {
                     break;
                 }
             }

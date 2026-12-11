@@ -120,6 +120,9 @@ class PrintPreviewController extends BaseController
      */
     public function reportPreview()
     {
+        if (!session()->get('admin_logged_in') && !session()->get('gsu_admin_logged_in') && !session()->get('cashier_logged_in')) {
+            return $this->response->setStatusCode(403)->setJSON(['success' => false, 'message' => 'Staff access required']);
+        }
         try {
             $reportType = $this->request->getPost('report_type') ?? $this->request->getGet('report_type');
             $reportData = $this->request->getPost('report_data') ?? $this->request->getGet('report_data') ?? [];
@@ -324,6 +327,12 @@ class PrintPreviewController extends BaseController
         $order = $orderModel->find($orderId);
         if (!$order) {
             throw new \RuntimeException('Order not found');
+        }
+
+        if (!session()->get('admin_logged_in') && !session()->get('cashier_logged_in')
+            && !session()->get('gsu_admin_logged_in')
+            && (int) $order['student_id'] !== (int) session()->get('student_id')) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
         }
         
         // Get order items
