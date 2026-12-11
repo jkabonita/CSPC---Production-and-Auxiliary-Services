@@ -227,6 +227,17 @@ class Database extends Config
             $this->default['DBPrefix'] = getenv('database.default.DBPrefix');
         }
 
+        // Wasmer provides managed MySQL credentials using DB_* variables.
+        if (getenv('DB_HOST') !== false) {
+            foreach (['hostname' => 'DB_HOST', 'port' => 'DB_PORT', 'database' => 'DB_NAME', 'username' => 'DB_USERNAME', 'password' => 'DB_PASSWORD'] as $key => $variable) {
+                $value = getenv($variable);
+                if ($value !== false) {
+                    $this->default[$key] = $key === 'port' ? (int) $value : $value;
+                }
+            }
+            $this->default['pConnect'] = false;
+            $this->default['compress'] = false;
+        }
         // Ensure that we always set the database group to 'tests' if
         // we are currently running an automated test suite, so that
         // we don't overwrite live data on accident.
