@@ -23,19 +23,23 @@ const { root, rendered, firebaseAuth, serveAsset } = require('./login_fixture.cj
                     assert.equal(request.headers().authorization, 'Bearer fixture-token');
                     assert.deepEqual(await page.evaluate(() => window.tokenArguments), []);
                     respondedAt = Date.now();
-                    return route.fulfill({ json: { success: true, redirect: 'http://login.test/dashboard', setup_required: setup } });
+                    return route.fulfill({ json: { success: true, redirect: 'http://login.test/student/dashboard', setup_required: setup, welcome: { name: 'Fixture Student', photo_url: 'https://lh3.googleusercontent.com/fixture' } } });
                 }
-                if (url.pathname === '/dashboard') return route.fulfill({ contentType: 'text/html', body: '<h1>Signed-in dashboard</h1>' });
+                if (url.pathname === '/student/dashboard') return route.fulfill({ contentType: 'text/html', body: '<h1>Signed-in dashboard</h1>' });
                 return serveAsset(route);
             });
             await page.goto('http://login.test/login');
             await page.waitForFunction(() => !document.getElementById('googleSignInBtn').disabled);
             await page.locator('#googleSignInBtn').click({ force: true });
-            await page.waitForURL('http://login.test/dashboard*');
+            await page.locator('#login-welcome').waitFor({ state: 'visible' });
+            assert.equal(new URL(page.url()).pathname, '/login');
+            assert.equal(await page.locator('#welcome-title').textContent(), 'Welcome, Fixture Student!');
+            await page.waitForURL('http://login.test/student/dashboard*');
             assert.equal(authRequests, 1);
             assert.equal(new URL(page.url()).searchParams.get('setup'), setup.length ? setup.join(',') : null);
-            assert.ok(Date.now() - respondedAt < 750, 'Redirect still waits for an artificial timer');
-            console.log('PASS: ' + (setup.length ? 'New' : 'Existing') + ' user redirects immediately with one backend request and no forced token refresh');
+            const elapsed = Date.now() - respondedAt;
+            assert.ok(elapsed >= 3000 && elapsed < 4500, `Expected a three-second welcome, got ${elapsed}ms`);
+            console.log('PASS: ' + (setup.length ? 'New' : 'Existing') + ' user sees the welcome on /login for three seconds, then opens the dashboard with one backend request');
             await page.close();
         }
         for (const failure of [

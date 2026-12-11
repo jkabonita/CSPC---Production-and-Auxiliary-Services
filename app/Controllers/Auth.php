@@ -458,7 +458,6 @@ class Auth extends BaseController
         
         // Set student session using SessionManager
         $this->sessionManager->setUserSession('student', $sessionData);
-        session()->set('student_login_welcome', (int) $student['id']);
         
         // Log login activity
         try {
@@ -478,7 +477,8 @@ class Auth extends BaseController
         return $this->response->setJSON([
             'success' => true,
             'message' => 'Login successful!',
-            'redirect' => dynamic_site_url('student/dashboard')
+            'redirect' => dynamic_site_url('student/dashboard'),
+            'welcome' => ['name' => $student['name'], 'photo_url' => $finalPhotoUrl],
         ]);
     }
 
@@ -490,6 +490,25 @@ class Auth extends BaseController
 
     public function login()
     {
+        helper(['dynamic_url', 'photo']);
+        $session = session();
+        $loginWelcome = null;
+        $welcomeStudentId = (int) $session->get('student_login_welcome');
+        if ($welcomeStudentId > 0) {
+            // Only a completed non-AJAX sign-in may stage a welcome on /login.
+            $session->remove('student_login_welcome');
+            if ($session->get('student_logged_in') && $welcomeStudentId === (int) $session->get('student_id')) {
+                $loginWelcome = [
+                    'name' => (string) ($session->get('student_name') ?: 'there'),
+                    'photo_url' => getStudentPhotoSafe([
+                        'photo' => $session->get('student_photo'),
+                        'name' => $session->get('student_name'),
+                        'email' => $session->get('student_email'),
+                    ]),
+                ];
+            }
+        }
+
         // Check for existing sessions with minimal information disclosure
         $activeSessions = $this->sessionManager->getActiveSessions();
         $conflictWarning = null;
@@ -517,7 +536,8 @@ class Auth extends BaseController
             ->setHeader('Pragma', 'no-cache')
             ->setHeader('Expires', '0')
             ->setBody(view('auth/login_optimized', [
-                'conflict_warning' => $conflictWarning
+                'conflict_warning' => $conflictWarning,
+                'loginWelcome' => $loginWelcome,
             ]));
     }
 
@@ -1022,12 +1042,7 @@ class Auth extends BaseController
             $loginMethod = $isNewUser ? 'email_verification_registration' : 'email_verification';
             log_message('info', "Creating user session for successful email verification: {$student['email']}, method: {$loginMethod}");
             
-            // Add welcome message for new users
-            $welcomeMessage = $isNewUser ? 
-                'Welcome to ProdAxsys! Your account has been created successfully.' : 
-                'Welcome back, ' . $student['name'] . '!';
-            
-            return $this->createUserSession($student, $loginMethod)->with('success', $welcomeMessage);
+            return $this->createUserSession($student, $loginMethod);
         } else {
             log_message('warning', "Failed email verification attempt for user ID: {$userId}");
             return redirect()->to('/verify-email-code')->with('error', 'Invalid or expired verification code.');
@@ -1189,7 +1204,6 @@ class Auth extends BaseController
         
         // Set student session using SessionManager
         $this->sessionManager->setUserSession('student', $sessionData);
-        session()->set('student_login_welcome', (int) $student['id']);
         
         // Log login activity with proper method
         try {
@@ -1210,7 +1224,8 @@ class Auth extends BaseController
         return $this->response->setJSON([
             'success' => true,
             'message' => 'Welcome back, ' . $student['name'] . '!',
-            'redirect' => dynamic_site_url('')
+            'redirect' => dynamic_site_url('student/dashboard'),
+            'welcome' => ['name' => $student['name'], 'photo_url' => $finalPhotoUrl],
         ]);
     }
 
@@ -1285,7 +1300,7 @@ class Auth extends BaseController
 
         log_message('info', 'User login successful via ' . $loginMethod . ': ' . $student['email']);
 
-        return redirect()->to(dynamic_site_url(''))->with('success', 'Welcome back, ' . $student['name'] . '!');
+        return redirect()->to(dynamic_site_url('login'));
     }
 
     public function authenticate()
@@ -1560,7 +1575,6 @@ class Auth extends BaseController
         
             // Set student session using SessionManager (this handles conflicts automatically)
             $this->sessionManager->setUserSession('student', $sessionData);
-            session()->set('student_login_welcome', (int) $studentId);
             $this->session->set('google_photo_sync_' . $studentId, $needsPhotoSync);
         
             // CLEANUP: Auto-delete all verification codes for this user after successful Google OAuth login
@@ -1610,7 +1624,9 @@ class Auth extends BaseController
         
             return $this->response->setJSON([
                 'success' => true,
-                'redirect' => dynamic_site_url(''),
+                'redirect' => dynamic_site_url('student/dashboard'),
+                // The verified Google photo can render without delaying authentication to download it.
+                'welcome' => ['name' => $student['name'], 'photo_url' => $studentPhoto ? $finalPhotoUrl : ($data->photoURL ?: $finalPhotoUrl)],
                 'security_level' => $student['security_level'],
                 'email_verified' => $student['email_verified'],
                 'setup_required' => $setupRequired,

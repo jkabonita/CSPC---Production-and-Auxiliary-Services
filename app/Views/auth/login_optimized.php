@@ -1,12 +1,13 @@
 <?php
 helper('dynamic_url');
-$assetVersion = '20261211';
+$assetVersion = '20261212-welcome';
 $loginConfig = [
     'csrfHash' => csrf_hash(),
     'passwordUrl' => dynamic_site_url('attempt-login'),
     'emailCodeUrl' => dynamic_site_url('attempt-email-login'),
     'googleUrl' => dynamic_site_url('auth/firebaseAuth'),
-    'dashboardUrl' => dynamic_site_url('dashboard'),
+    'dashboardUrl' => dynamic_site_url('student/dashboard'),
+    'welcome' => $loginWelcome ?? null,
     'verifyCodeUrl' => dynamic_site_url('verify-email-code'),
     'firebase' => [
         'apiKey' => (string) env('FIREBASE_API_KEY', ''),
@@ -29,6 +30,10 @@ $loginConfig = [
     <meta name="description" content="Sign in to PRODAXSYS. Access your CSPC Campus Store orders and campus services.">
     <link rel="icon" type="image/png" href="<?= base_url('images/branding/paxs-icon-32.png') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/auth-login.css') ?>?v=<?= $assetVersion ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/login-welcome.css') ?>?v=<?= $assetVersion ?>">
+    <?php if (!empty($loginWelcome)): ?>
+        <noscript><meta http-equiv="refresh" content="3;url=<?= esc($loginConfig['dashboardUrl'], 'attr') ?>"></noscript>
+    <?php endif; ?>
     <script id="loginConfig" type="application/json"><?= json_encode($loginConfig, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) ?></script>
     <script src="<?= base_url('assets/js/auth-login.js') ?>?v=<?= $assetVersion ?>" defer></script>
 </head>
@@ -68,7 +73,7 @@ $loginConfig = [
                     <p>Everything you need for your campus day.</p>
                 </div>
                 <div id="alertContainer" aria-live="polite" aria-atomic="true">
-                    <?php foreach (['error', 'success'] as $type): ?>
+                    <?php foreach (empty($loginWelcome) ? ['error', 'success'] : [] as $type): ?>
                         <?php if ($message = session()->getFlashdata($type)): ?>
                             <div class="alert alert-<?= $type ?>"><p><?= esc($message) ?></p></div>
                         <?php endif; ?>
@@ -119,5 +124,6 @@ $loginConfig = [
         </section>
     </main>
     <footer class="site-footer">Camarines Sur Polytechnic Colleges <span aria-hidden="true">·</span> PRODAXSYS</footer>
+    <?= view('auth/components/login_welcome', ['loginWelcome' => $loginWelcome ?? null]) ?>
 </body>
 </html>

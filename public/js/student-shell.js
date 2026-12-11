@@ -131,21 +131,6 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') { mobile('mobile-menu', false); mobile('mobile-search', false); } });
     window.addEventListener('resize', () => { if (innerWidth >= 1200) { mobile('mobile-menu', false); mobile('mobile-search', false); } });
     document.querySelectorAll('#main-navigation a[href]').forEach(a => { if (new URL(a.href).pathname.replace(/\/$/, '') === location.pathname.replace(/\/$/, '')) a.setAttribute('aria-current', 'page'); });
-    let welcomeComplete = Promise.resolve();
-    const welcome = document.getElementById('login-welcome');
-    if (config.isStudent && config.showLoginWelcome && welcome) {
-        const photo = welcome.querySelector('img');
-        photo?.addEventListener('error', () => { photo.style.visibility = 'hidden'; });
-        photo?.addEventListener('load', () => { photo.style.visibility = ''; });
-        if (photo?.complete && photo.naturalWidth === 0) photo.style.visibility = 'hidden';
-        welcomeComplete = new Promise(resolve => {
-            welcome.addEventListener('student-dialog-closed', () => { welcome.remove(); resolve(); }, { once: true });
-        });
-        welcome.querySelectorAll('[data-dismiss-welcome]').forEach(button => {
-            button.addEventListener('click', () => window.StudentDialogs.close(welcome));
-        });
-        window.StudentDialogs.open(welcome);
-    }
     document.addEventListener('DOMContentLoaded', async () => {
         window.updateCartBadge(config.cartCount);
         if (!config.isStudent || !config.studentId) return;
@@ -153,8 +138,6 @@
             const result = await request('/api/profile/check-setup-status');
             window.studentSetupRequired = result.setup_required || [];
             window.updateSchoolIdReminder?.(result.student_status?.student_id_office_pending === true);
-            // Let the welcome finish before showing an account setup dialog.
-            await welcomeComplete;
             if (window.studentSetupRequired.includes('password') && !window.isPasswordSetupDeferred()) window.showPasswordSetupModal();
             else if (window.studentSetupRequired.includes('student_id')) window.showStudentIdSetupModal();
         } catch (_) { /* Setup is retried on the next navigation. */ }

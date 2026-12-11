@@ -74,8 +74,8 @@ function callGoogleController($class, $method, array $properties, array $payload
     $controller = $reflection->newInstanceWithoutConstructor();
     foreach ($properties as $key => $value) $reflection->getProperty($key)->setValue($controller, $value);
     $controller->initController($request, new \CodeIgniter\HTTP\Response(config('App')), service('logger'));
-    $response = $controller->$method();
-    return [$response->getStatusCode(), json_decode($response->getBody(), true)];
+    $response = $reflection->getMethod($method)->invoke($controller, ...($reflection->getMethod($method)->isPrivate() ? [$payload] : []));
+    return [$response->getStatusCode(), json_decode($response->getBody(), true), $response];
 }
 $properties = ['session' => $session, 'studentModel' => $students, 'sessionManager' => $manager, 'verificationModel' => $verification];
 $payload = ['uid' => 'google-login-regression', 'email' => 'fixture@my.cspc.edu.ph', 'displayName' => 'Fixture Student',
@@ -96,6 +96,9 @@ try {
     checkGoogleLogin($result['success'] && $db->table('students_auth')->countAllResults() === 1 && $db->table('student_profiles')->countAllResults() === 1, 'First Google login creates auth and profile without downloading a photo');
     checkGoogleLogin($result['setup_required'] === ['password', 'student_id'] && $session->get('google_photo_sync_' . $id), 'New students retain setup requirements and schedule photo sync');
     checkGoogleLogin($students->find($id)['google_photo'] === $payload['photoURL'] && $manager->last['photo'] === null, 'Google source is persisted while the session uses an avatar');
+    checkGoogleLogin($result['welcome'] === ['name' => 'Fixture Student', 'photo_url' => $payload['photoURL']]
+        && str_ends_with($result['redirect'], '/student/dashboard') && !$session->get('student_login_welcome'),
+        'Google returns the verified name and photo for a login-page welcome, with a direct dashboard destination');
     echo 'First-user controller time: ' . $result['performance']['auth_time_ms'] . ' ms (isolated SQLite)' . PHP_EOL;
     callGoogleController(\App\Controllers\Auth::class, 'firebaseAuth', $properties, $payload);
     checkGoogleLogin($db->table('students_auth')->countAllResults() === 1, 'Repeat sign-in reuses the account');
@@ -103,12 +106,25 @@ try {
     $students->update($id, ['photo' => basename($photoFile)]);
     callGoogleController(\App\Controllers\Auth::class, 'firebaseAuth', $properties, $payload);
     checkGoogleLogin(!$session->get('google_photo_sync_' . $id) && $manager->last['photo'] === basename($photoFile), 'Fresh cached photo is reused without a sync request');
+    [, $cachedResult] = callGoogleController(\App\Controllers\Auth::class, 'firebaseAuth', $properties, $payload);
+    checkGoogleLogin(str_contains($cachedResult['welcome']['photo_url'], '/profile-photo/' . basename($photoFile)), 'Welcome reuses an existing cached profile photo');
     touch($photoFile, time() - 8 * 86400); clearstatcache();
     callGoogleController(\App\Controllers\Auth::class, 'firebaseAuth', $properties, $payload);
     checkGoogleLogin($session->get('google_photo_sync_' . $id) && $manager->last['photo'] === basename($photoFile), 'Stale cached photo stays visible while refresh is deferred');
     unlink($photoFile); clearstatcache();
     [, $result] = callGoogleController(\App\Controllers\Auth::class, 'firebaseAuth', $properties, $payload);
     checkGoogleLogin($result['success'] && $manager->last['photo'] === null, 'Missing cached photo cannot trigger an emergency download during sign-in');
+
+    $properties['activityLogger'] = new class { public function logLogin($id, $method): void {} };
+    foreach (['createStudentSessionAjax', 'createUserSessionAjax'] as $method) {
+        [, $result] = callGoogleController(\App\Controllers\Auth::class, $method, $properties, $students->find($id));
+        checkGoogleLogin($result['success'] && $result['welcome']['name'] === 'Fixture Student'
+            && str_ends_with($result['redirect'], '/student/dashboard') && !$session->get('student_login_welcome'),
+            $method . ' returns a personalized login welcome without staging a dashboard modal');
+    }
+    [, , $response] = callGoogleController(\App\Controllers\Auth::class, 'createUserSession', $properties, $students->find($id));
+    checkGoogleLogin(str_ends_with($response->getHeaderLine('Location'), '/login') && $session->get('student_login_welcome') === (int) $id,
+        'Email verification and non-AJAX password sign-in redirect to /login with a one-time welcome');
 
     $image = new class($session) {
         public bool $fail = false;

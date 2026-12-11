@@ -3,7 +3,8 @@ const { spawnSync } = require('node:child_process');
 const { readFileSync, existsSync } = require('node:fs');
 const { resolve, extname, sep } = require('node:path');
 const root = resolve(__dirname, '../..');
-const rendered = spawnSync('php', ['-r', String.raw`
+function renderLogin(welcome = null) {
+const result = spawnSync('php', ['-r', String.raw`
     define('ENVIRONMENT', 'testing'); define('FCPATH', getcwd() . '/public/');
     require 'app/Config/Paths.php'; $paths = new \Config\Paths(); require $paths->systemDirectory . '/Boot.php';
     class LoginBrowserBoot extends \CodeIgniter\Boot {
@@ -17,9 +18,12 @@ const rendered = spawnSync('php', ['-r', String.raw`
         public function getHeaderName() { return 'X-CSRF-TOKEN'; }
     });
     \Config\Services::injectMock('session', new class { public function getFlashdata($key = null) { return null; } });
-    helper(['url', 'dynamic_url', 'form']); echo view('auth/login_optimized');
-`], { cwd: root, encoding: 'utf8' });
-assert.equal(rendered.status, 0, rendered.stderr || rendered.stdout);
+    helper(['url', 'dynamic_url', 'form']); echo view('auth/login_optimized', ['loginWelcome' => json_decode(getenv('LOGIN_WELCOME_FIXTURE') ?: 'null', true)]);
+`], { cwd: root, encoding: 'utf8', env: { ...process.env, LOGIN_WELCOME_FIXTURE: JSON.stringify(welcome) } });
+assert.equal(result.status, 0, result.stderr || result.stdout);
+return result;
+}
+const rendered = renderLogin();
 const firebaseAuth = `
     export const getAuth = () => ({});
     export class GoogleAuthProvider { addScope() {} setCustomParameters() {} }
@@ -41,4 +45,4 @@ function serveAsset(route) {
     const types = { '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.woff2': 'font/woff2' };
     return route.fulfill({ contentType: types[extname(path)] || 'application/octet-stream', body: readFileSync(path) });
 }
-module.exports = { root, rendered, firebaseAuth, serveAsset };
+module.exports = { root, rendered, renderLogin, firebaseAuth, serveAsset };

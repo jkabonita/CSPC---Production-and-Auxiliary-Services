@@ -10,6 +10,10 @@
     const panel = byId('sign-in');
     let pending = null;
     let googleSignIn = null;
+    let welcomeTimeout = null;
+    let welcomeInterval = null;
+    let welcomeBackground = [];
+    let previousOverflow = '';
     window.firebaseReady = false;
 
     function showAlert(message) {
@@ -72,6 +76,37 @@
         } finally { clearTimeout(timeout); }
     }
 
+    function showWelcome(profile, destination) {
+        const welcome = byId('login-welcome');
+        const name = String(profile.name || 'there').trim() || 'there';
+        byId('welcome-title').textContent = `Welcome, ${name}!`;
+        byId('welcome-initial').textContent = Array.from(name)[0].toLocaleUpperCase();
+        const photo = byId('welcome-photo');
+        photo.hidden = true;
+        photo.onload = () => { photo.hidden = false; };
+        photo.onerror = () => { photo.hidden = true; };
+        try {
+            const photoUrl = new URL(profile.photo_url, location.href);
+            if (profile.photo_url && ['https:', 'http:'].includes(photoUrl.protocol)) photo.src = photoUrl.href;
+        } catch { /* The initials remain visible if the photo is unavailable. */ }
+        welcomeBackground = [...document.body.children].filter(element => element !== welcome).map(element => [element, element.inert]);
+        welcomeBackground.forEach(([element]) => { element.inert = true; });
+        previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        welcome.hidden = false;
+        const dialog = welcome.querySelector('[role="dialog"]');
+        dialog.focus();
+        // Keep focus in the confirmation while the automatic redirect is pending.
+        dialog.onkeydown = event => { if (event.key === 'Tab') event.preventDefault(); };
+        const endsAt = performance.now() + 3000;
+        byId('welcome-seconds').textContent = '3';
+        welcomeInterval = setInterval(() => { byId('welcome-seconds').textContent = String(Math.max(1, Math.ceil((endsAt - performance.now()) / 1000))); }, 250);
+        welcomeTimeout = setTimeout(() => {
+            clearInterval(welcomeInterval);
+            window.location.assign(destination.toString());
+        }, 3000);
+    }
+
     function redirect(data, fallback) {
         const url = new URL(data.redirect || fallback, window.location.href);
         // Authentication responses must only navigate within this application.
@@ -81,7 +116,8 @@
         }
         setStatus(pending === 'code' ? 'Code sent. Opening verification…' : 'Signed in. Opening your account…');
         labels[pending].textContent = pending === 'code' ? 'Code sent…' : 'Signed in…';
-        window.location.assign(url.toString());
+        if (data.welcome && pending !== 'code') showWelcome(data.welcome, url);
+        else window.location.assign(url.toString());
     }
 
     function selectTab(index, focus = false) {
@@ -196,6 +232,18 @@
         } catch { googleUnavailable(); }
         finally { clearTimeout(timeout); }
     }
-    window.addEventListener('pageshow', event => { if (event.persisted && pending) finish(); });
-    initializeGoogle();
+    window.addEventListener('pageshow', event => {
+        if (!event.persisted) return;
+        clearTimeout(welcomeTimeout);
+        clearInterval(welcomeInterval);
+        byId('login-welcome').hidden = true;
+        welcomeBackground.forEach(([element, inert]) => { element.inert = inert; });
+        document.body.style.overflow = previousOverflow;
+        finish();
+        if (config.welcome && !googleSignIn) initializeGoogle();
+    });
+    if (config.welcome) {
+        Object.values(buttons).forEach(button => { button.disabled = true; });
+        showWelcome(config.welcome, new URL(config.dashboardUrl, location.href));
+    } else initializeGoogle();
 })();

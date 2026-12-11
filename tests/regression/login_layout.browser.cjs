@@ -21,7 +21,7 @@ async function fixture(browser, options = {}) {
         if (url.hostname !== 'login.test') return route.abort();
         if (url.pathname === '/login') return route.fulfill({ contentType: 'text/html', body: rendered.stdout });
         if (['/attempt-login', '/attempt-email-login', '/auth/firebaseAuth'].includes(url.pathname)) return options.auth(route);
-        if (['/dashboard', '/verify-email-code'].includes(url.pathname)) return route.fulfill({ contentType: 'text/html', body: '<h1>Fixture destination</h1>' });
+        if (['/student/dashboard', '/verify-email-code'].includes(url.pathname)) return route.fulfill({ contentType: 'text/html', body: '<h1>Fixture destination</h1>' });
         return serveAsset(route);
     });
     await page.goto('http://login.test/login');
@@ -82,7 +82,7 @@ async function fixture(browser, options = {}) {
                     requests++; payload = route.request().postData();
                     if (requests === 1) { await held; return route.fulfill({ status: 401, json: { success: false, message: '<img src=x onerror=alert(1)> Try again.' } }); }
                     respondedAt = Date.now();
-                    return route.fulfill({ json: { success: true, redirect: method === 'code' ? '/verify-email-code' : '/dashboard' } });
+                    return route.fulfill({ json: { success: true, redirect: method === 'code' ? '/verify-email-code' : '/student/dashboard', ...(method === 'code' ? {} : { welcome: { name: 'Fixture Student' } }) } });
                 }
             });
             if (method === 'code') await page.locator('#emailCodeTab').click();
@@ -109,11 +109,15 @@ async function fixture(browser, options = {}) {
             assert.equal(await page.locator(selector + ' .spinner').isVisible(), false);
             assert.equal(await page.locator('#passwordTab').isDisabled(), false);
             await page.locator(selector).click();
-            await page.waitForURL(`http://login.test/${method === 'code' ? 'verify-email-code' : 'dashboard'}`);
-            assert.ok(Date.now() - respondedAt < 750, 'Successful redirect has an artificial delay');
+            if (method !== 'code') {
+                await page.locator('#login-welcome').waitFor({ state: 'visible' });
+                assert.equal(new URL(page.url()).pathname, '/login');
+            }
+            await page.waitForURL(`http://login.test/${method === 'code' ? 'verify-email-code' : 'student/dashboard'}`);
+            assert.ok(method === 'code' ? Date.now() - respondedAt < 750 : Date.now() - respondedAt >= 3000, 'Incorrect welcome/verification timing');
             assert.equal(requests, 2);
             assert.deepEqual(errors, []);
-            console.log(`PASS: ${method} loading, duplicate protection, safe error recovery, retry and immediate redirect`);
+            console.log(`PASS: ${method} loading, duplicate protection, safe error recovery, retry and ${method === 'code' ? 'immediate code verification' : 'three-second login welcome'}`);
             await page.close();
         }
 
