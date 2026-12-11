@@ -632,15 +632,15 @@ class Auth extends BaseController
             log_message('warning', '[SESSION_CONFLICT] Active session types: ' . implode(', ', $sessionTypes));
         }
         
-        // If already logged in as student, redirect to homepage
-        if ($this->sessionManager->isUserLoggedIn('student')) {
-            helper('dynamic_url');
-            return redirect()->to(dynamic_site_url(''));
-        }
-        
-        return view('auth/login_optimized', [
-            'conflict_warning' => $conflictWarning
-        ]);
+        // Keep the sign-in form accessible when an existing student session is present.
+        // A visit to /login must not bounce through Home into the dashboard.
+        return $this->response
+            ->setHeader('Cache-Control', 'private, no-store, no-cache, must-revalidate')
+            ->setHeader('Pragma', 'no-cache')
+            ->setHeader('Expires', '0')
+            ->setBody(view('auth/login_optimized', [
+                'conflict_warning' => $conflictWarning
+            ]));
     }
 
     /**
