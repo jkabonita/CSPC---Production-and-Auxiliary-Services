@@ -62,6 +62,7 @@ documented preview servers running and Playwright available:
 node tests/regression/browser_audit.cjs
 node tests/regression/browser_audit.cjs --ocr
 node tests/regression/google_login.browser.cjs
+node tests/regression/login_layout.browser.cjs
 node tests/regression/vehicle_documents.browser.cjs
 node tests/regression/gsu_status_update.browser.cjs
 node tests/regression/vehicle_resubmission.browser.cjs

@@ -1,38 +1,10 @@
 // Run with Playwright on NODE_PATH: node tests/regression/google_login.browser.cjs
 // OAuth and HTTP responses are mocked. No application accounts or remote APIs are used.
 const assert = require('node:assert/strict');
-const { spawnSync } = require('node:child_process');
 const { readFileSync } = require('node:fs');
 const { resolve } = require('node:path');
 const { chromium } = require('playwright');
-const root = resolve(__dirname, '../..');
-const rendered = spawnSync('php', ['-r', String.raw`
-    define('ENVIRONMENT', 'testing'); define('FCPATH', getcwd() . '/public/');
-    require 'app/Config/Paths.php'; $paths = new \Config\Paths(); require $paths->systemDirectory . '/Boot.php';
-    class LoginBrowserBoot extends \CodeIgniter\Boot {
-        public static function initialize($paths): void { static::definePathConstants($paths); static::bootTest($paths); }
-    }
-    LoginBrowserBoot::initialize($paths); config('App')->baseURL = 'http://login.test/';
-    foreach (['FIREBASE_API_KEY', 'FIREBASE_AUTH_DOMAIN', 'FIREBASE_PROJECT_ID'] as $key) $_ENV[$key] = 'fixture';
-    \Config\Services::injectMock('security', new class {
-        public function getHash() { return 'fixture-csrf'; }
-        public function getTokenName() { return 'csrf_fixture'; }
-        public function getHeaderName() { return 'X-CSRF-TOKEN'; }
-    });
-    \Config\Services::injectMock('session', new class { public function getFlashdata($key = null) { return null; } });
-    helper(['url', 'dynamic_url', 'form']); echo view('auth/login_optimized');
-`], { cwd: root, encoding: 'utf8' });
-assert.equal(rendered.status, 0, rendered.stderr || rendered.stdout);
-const firebaseAuth = `
-    export const getAuth = () => ({});
-    export class GoogleAuthProvider { addScope() {} setCustomParameters() {} }
-    export const signInWithPopup = async () => ({ user: {
-        uid: 'fixture', email: 'fixture@my.cspc.edu.ph', displayName: 'Fixture Student',
-        photoURL: 'https://lh3.googleusercontent.com/fixture', emailVerified: true,
-        metadata: { lastSignInTime: 'now' },
-        getIdToken: async (...args) => { window.tokenArguments = args; return 'fixture-token'; }
-    } });
-`;
+const { root, rendered, firebaseAuth, serveAsset } = require('./login_fixture.cjs');
 (async () => {
     const browser = await chromium.launch({ channel: 'chrome', headless: true });
     try {
@@ -54,7 +26,7 @@ const firebaseAuth = `
                     return route.fulfill({ json: { success: true, redirect: 'http://login.test/dashboard', setup_required: setup } });
                 }
                 if (url.pathname === '/dashboard') return route.fulfill({ contentType: 'text/html', body: '<h1>Signed-in dashboard</h1>' });
-                return route.fulfill({ body: '' });
+                return serveAsset(route);
             });
             await page.goto('http://login.test/login');
             await page.waitForFunction(() => !document.getElementById('googleSignInBtn').disabled);
@@ -80,7 +52,7 @@ const firebaseAuth = `
                 if (url.hostname !== 'login.test') return route.abort();
                 if (url.pathname === '/login') return route.fulfill({ contentType: 'text/html', body: rendered.stdout });
                 if (url.pathname === '/auth/firebaseAuth') { attempts++; return route.fulfill(failure); }
-                return route.fulfill({ body: '' });
+                return serveAsset(route);
             });
             await failurePage.goto('http://login.test/login');
             await failurePage.waitForFunction(() => !document.getElementById('googleSignInBtn').disabled);
