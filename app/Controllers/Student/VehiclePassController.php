@@ -4,6 +4,7 @@ namespace App\Controllers\Student;
 
 use App\Controllers\BaseController;
 use App\Models\VehiclePassModel;
+use App\Services\VehiclePassDocumentStorage;
 use App\Models\StudentModel;
 use App\Services\OCRService;
 use App\Services\DocumentMatchingService;
@@ -404,10 +405,25 @@ class VehiclePassController extends BaseController
         foreach ($fileFields as $field) {
             $file = $this->request->getFile($field);
             if ($file && $file->isValid() && !$file->hasMoved()) {
-                $fileName = $field . '_' . $studentId . '_' . time() . '.' . $file->getExtension();
+                $fileName = $field . '_' . $studentId . '_' . bin2hex(random_bytes(12)) . '.' . $file->getExtension();
                 
                 if ($file->move($uploadPath, $fileName)) {
                     $uploadedFiles[$field] = $fileName;
+                    try {
+                        (new VehiclePassDocumentStorage())->store($fileName);
+                    } catch (\Throwable $e) {
+                        foreach ($uploadedFiles as $uploadedFile) {
+                            @unlink($uploadPath . $uploadedFile);
+                        }
+                        log_message('error', 'Vehicle document storage failed: {error}', ['error' => $e->getMessage()]);
+                        if ($this->request->isAJAX()) {
+                            return $this->response->setStatusCode(503)->setJSON([
+                                'success' => false,
+                                'message' => 'Documents could not be saved. Please try submitting again.',
+                            ]);
+                        }
+                        return redirect()->back()->withInput()->with('error', 'Documents could not be saved. Please try submitting again.');
+                    }
                 } else {
                     // Clean up already uploaded files on error
                     foreach ($uploadedFiles as $uploadedFile) {
@@ -572,36 +588,19 @@ class VehiclePassController extends BaseController
         $authCheck = $this->checkAuth();
         if ($authCheck) return $authCheck;
 
-        $studentId = $this->session->get('student_id');
-        
-        // Get application and verify ownership
         $application = $this->vehiclePassModel->find($applicationId);
-        
-        if (!$application || $application['student_id'] != $studentId) {
+        if (!$application || $application['student_id'] != $this->session->get('student_id')) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Application not found');
         }
-
-        $validTypes = ['or_document', 'cr_document', 'id_document', 'student_id_scan'];
-        if (!in_array($documentType, $validTypes)) {
+        if (!in_array($documentType, VehiclePassDocumentStorage::FIELDS, true)) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Invalid document type');
         }
-
-        $filename = $application[$documentType];
+        $filename = $application[$documentType] ?? null;
         if (!$filename) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Document not found');
         }
 
-        $filePath = WRITEPATH . 'uploads/vehicle_pass_documents/' . $filename;
-        if (!file_exists($filePath)) {
-            throw new \CodeIgniter\Exceptions\PageNotFoundException('File not found');
-        }
-
-        // Set headers for file download
-        $this->response->setHeader('Content-Type', 'application/octet-stream');
-        $this->response->setHeader('Content-Disposition', 'attachment; filename="' . $filename . '"');
-        $this->response->setHeader('Content-Length', filesize($filePath));
-
-        return $this->response->setBody(file_get_contents($filePath));
+        return (new VehiclePassDocumentStorage())->respond($this->response, $filename, true);
     }
 
     /**
@@ -629,50 +628,19 @@ class VehiclePassController extends BaseController
         $authCheck = $this->checkAuth();
         if ($authCheck) return $authCheck;
 
-        $studentId = $this->session->get('student_id');
-        
-        // Get application and verify ownership
         $application = $this->vehiclePassModel->find($applicationId);
-        
-        if (!$application || $application['student_id'] != $studentId) {
+        if (!$application || $application['student_id'] != $this->session->get('student_id')) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Application not found');
         }
-
-        $validTypes = ['or_document', 'cr_document', 'id_document', 'student_id_scan'];
-        if (!in_array($documentType, $validTypes)) {
+        if (!in_array($documentType, VehiclePassDocumentStorage::FIELDS, true)) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Invalid document type');
         }
-
-        $filename = $application[$documentType];
+        $filename = $application[$documentType] ?? null;
         if (!$filename) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Document not found');
         }
 
-        $filePath = WRITEPATH . 'uploads/vehicle_pass_documents/' . $filename;
-        if (!file_exists($filePath)) {
-            throw new \CodeIgniter\Exceptions\PageNotFoundException('File not found');
-        }
-
-        // Get file extension to determine MIME type
-        $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
-        $mimeTypes = [
-            'jpg' => 'image/jpeg',
-            'jpeg' => 'image/jpeg',
-            'png' => 'image/png',
-            'gif' => 'image/gif',
-            'pdf' => 'application/pdf',
-            'doc' => 'application/msword',
-            'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-        ];
-
-        $mimeType = $mimeTypes[$extension] ?? 'application/octet-stream';
-
-        // Set headers for inline viewing
-        $this->response->setHeader('Content-Type', $mimeType);
-        $this->response->setHeader('Content-Disposition', 'inline; filename="' . $filename . '"');
-        $this->response->setHeader('Content-Length', filesize($filePath));
-
-        return $this->response->setBody(file_get_contents($filePath));
+        return (new VehiclePassDocumentStorage())->respond($this->response, $filename);
     }
 
     /**
@@ -789,7 +757,7 @@ class VehiclePassController extends BaseController
                 }
 
                 // Generate unique filename
-                $newFileName = 'reupload_' . $application['application_number'] . '_' . $fieldName . '_' . time() . '.' . $extension;
+                $newFileName = 'reupload_' . $application['application_number'] . '_' . $fieldName . '_' . bin2hex(random_bytes(12)) . '.' . $extension;
                 
                 // Create upload directory if it doesn't exist
                 $uploadPath = WRITEPATH . 'uploads/vehicle_pass_documents/';
@@ -800,6 +768,7 @@ class VehiclePassController extends BaseController
                 try {
                     // Move the uploaded file
                     if ($file->move($uploadPath, $newFileName)) {
+                        (new VehiclePassDocumentStorage())->store($newFileName);
                         $uploadedFiles[$fieldName] = $newFileName;
                     } else {
                         $uploadErrors[] = 'Failed to upload ' . ucwords(str_replace('_', ' ', $fieldName));
@@ -2376,16 +2345,11 @@ class VehiclePassController extends BaseController
 
                 try {
                     // Generate unique filename
-                    $filename = $docField . '_' . $applicationId . '_reupload_' . time() . '.' . $file->getExtension();
+                    $filename = $docField . '_' . $applicationId . '_reupload_' . bin2hex(random_bytes(12)) . '.' . $file->getExtension();
                     $file->move($uploadDir, $filename);
                     
-                    // Delete old file if exists
-                    if (!empty($application[$docField])) {
-                        $oldFilePath = $uploadDir . $application[$docField];
-                        if (file_exists($oldFilePath)) {
-                            @unlink($oldFilePath);
-                        }
-                    }
+                    // Keep the previous document until the replacement is safely saved.
+                    (new VehiclePassDocumentStorage())->store($filename);
                     
                     $updateData[$docField] = $filename;
                     $uploadedFiles[] = $this->getDocumentLabel($docField);

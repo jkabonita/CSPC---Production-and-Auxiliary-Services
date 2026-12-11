@@ -4,6 +4,7 @@ namespace App\Controllers\GSUAdmin;
 
 use App\Controllers\BaseController;
 use App\Models\VehiclePassModel;
+use App\Services\VehiclePassDocumentStorage;
 use App\Models\StudentModel;
 use App\Models\AdminModel;
 use App\Services\ComprehensiveNotificationService;
@@ -427,7 +428,8 @@ class VehiclePassController extends BaseController
             'application' => $application,
             'reviewedBy' => $reviewedBy,
             'approvedBy' => $approvedBy,
-            'submissionHistory' => $submissionHistory
+            'submissionHistory' => $submissionHistory,
+            'documentAvailability' => (new VehiclePassDocumentStorage())->availability($application),
         ];
 
         return view('gsu_admin/vehicle_pass/view', $data);
@@ -841,52 +843,19 @@ class VehiclePassController extends BaseController
         $authCheck = $this->checkAuth();
         if ($authCheck) return $authCheck;
 
-        // Debug: Log the request
-        log_message('info', '[GSU-DOWNLOAD-DOC] Request: App ID = ' . $applicationId . ', Doc Type = ' . $documentType);
-
         $application = $this->vehiclePassModel->find($applicationId);
         if (!$application) {
-            log_message('error', '[GSU-DOWNLOAD-DOC] Application not found: ' . $applicationId);
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Application not found');
         }
-
-        // Debug: Log application data
-        log_message('info', '[GSU-DOWNLOAD-DOC] Application found: ' . json_encode($application));
-
-        $validTypes = ['or_document', 'cr_document', 'id_document', 'student_id_scan'];
-        if (!in_array($documentType, $validTypes)) {
-            log_message('error', '[GSU-DOWNLOAD-DOC] Invalid document type: ' . $documentType);
+        if (!in_array($documentType, VehiclePassDocumentStorage::FIELDS, true)) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Invalid document type');
         }
-
-        $filename = $application[$documentType];
+        $filename = $application[$documentType] ?? null;
         if (!$filename) {
-            log_message('error', '[GSU-DOWNLOAD-DOC] Document filename is empty for type: ' . $documentType);
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Document not found');
         }
 
-        // Debug: Log filename
-        log_message('info', '[GSU-DOWNLOAD-DOC] Filename: ' . $filename);
-
-        $filePath = WRITEPATH . 'uploads/vehicle_pass_documents/' . $filename;
-        log_message('info', '[GSU-DOWNLOAD-DOC] File path: ' . $filePath);
-        
-        if (!file_exists($filePath)) {
-            log_message('error', '[GSU-DOWNLOAD-DOC] File not found at path: ' . $filePath);
-            // List files in directory for debugging
-            $files = scandir(WRITEPATH . 'uploads/vehicle_pass_documents/');
-            log_message('info', '[GSU-DOWNLOAD-DOC] Files in directory: ' . json_encode($files));
-            throw new \CodeIgniter\Exceptions\PageNotFoundException('File not found');
-        }
-
-        log_message('info', '[GSU-DOWNLOAD-DOC] File exists, preparing download');
-
-        // Set headers for file download
-        $this->response->setHeader('Content-Type', 'application/octet-stream');
-        $this->response->setHeader('Content-Disposition', 'attachment; filename="' . $filename . '"');
-        $this->response->setHeader('Content-Length', filesize($filePath));
-
-        return $this->response->setBody(file_get_contents($filePath));
+        return (new VehiclePassDocumentStorage())->respond($this->response, $filename, true);
     }
 
     /**
@@ -897,65 +866,19 @@ class VehiclePassController extends BaseController
         $authCheck = $this->checkAuth();
         if ($authCheck) return $authCheck;
 
-        // Debug: Log the request
-        log_message('info', '[GSU-VIEW-DOC] Request: App ID = ' . $applicationId . ', Doc Type = ' . $documentType);
-
         $application = $this->vehiclePassModel->find($applicationId);
         if (!$application) {
-            log_message('error', '[GSU-VIEW-DOC] Application not found: ' . $applicationId);
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Application not found');
         }
-
-        // Debug: Log application data
-        log_message('info', '[GSU-VIEW-DOC] Application found: ' . json_encode($application));
-
-        $validTypes = ['or_document', 'cr_document', 'id_document', 'student_id_scan'];
-        if (!in_array($documentType, $validTypes)) {
-            log_message('error', '[GSU-VIEW-DOC] Invalid document type: ' . $documentType);
+        if (!in_array($documentType, VehiclePassDocumentStorage::FIELDS, true)) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Invalid document type');
         }
-
-        $filename = $application[$documentType];
+        $filename = $application[$documentType] ?? null;
         if (!$filename) {
-            log_message('error', '[GSU-VIEW-DOC] Document filename is empty for type: ' . $documentType);
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Document not found');
         }
 
-        // Debug: Log filename
-        log_message('info', '[GSU-VIEW-DOC] Filename: ' . $filename);
-
-        $filePath = WRITEPATH . 'uploads/vehicle_pass_documents/' . $filename;
-        log_message('info', '[GSU-VIEW-DOC] File path: ' . $filePath);
-        
-        if (!file_exists($filePath)) {
-            log_message('error', '[GSU-VIEW-DOC] File not found at path: ' . $filePath);
-            // List files in directory for debugging
-            $files = scandir(WRITEPATH . 'uploads/vehicle_pass_documents/');
-            log_message('info', '[GSU-VIEW-DOC] Files in directory: ' . json_encode($files));
-            throw new \CodeIgniter\Exceptions\PageNotFoundException('File not found');
-        }
-
-        // Get file extension to determine MIME type
-        $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
-        $mimeTypes = [
-            'jpg' => 'image/jpeg',
-            'jpeg' => 'image/jpeg',
-            'png' => 'image/png',
-            'gif' => 'image/gif',
-            'pdf' => 'application/pdf',
-            'doc' => 'application/msword',
-            'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-        ];
-
-        $mimeType = $mimeTypes[$extension] ?? 'application/octet-stream';
-        log_message('info', '[GSU-VIEW-DOC] MIME type: ' . $mimeType);
-
-        // Set headers for inline viewing
-        $this->response->setHeader('Content-Type', $mimeType);
-        $this->response->setHeader('Content-Disposition', 'inline; filename="' . $filename . '"');
-        $this->response->setHeader('Content-Length', filesize($filePath));
-
-        return $this->response->setBody(file_get_contents($filePath));
+        return (new VehiclePassDocumentStorage())->respond($this->response, $filename);
     }
 
     /**

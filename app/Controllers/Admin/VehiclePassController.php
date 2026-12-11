@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Models\VehiclePassModel;
+use App\Services\VehiclePassDocumentStorage;
 use App\Models\StudentModel;
 use App\Models\AdminModel;
 use App\Models\NotificationModel;
@@ -823,55 +824,19 @@ class VehiclePassController extends BaseController
         $authCheck = $this->checkAuth();
         if ($authCheck) return $authCheck;
 
-        log_message('info', '[ADMIN-VIEW-DOC] Request: App ID = ' . $applicationId . ', Doc Type = ' . $documentType);
-
         $application = $this->vehiclePassModel->find($applicationId);
         if (!$application) {
-            log_message('error', '[ADMIN-VIEW-DOC] Application not found: ' . $applicationId);
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Application not found');
         }
-
-        $validTypes = ['or_document', 'cr_document', 'id_document', 'student_id_scan'];
-        if (!in_array($documentType, $validTypes)) {
-            log_message('error', '[ADMIN-VIEW-DOC] Invalid document type: ' . $documentType);
+        if (!in_array($documentType, VehiclePassDocumentStorage::FIELDS, true)) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Invalid document type');
         }
-
-        $filename = $application[$documentType];
+        $filename = $application[$documentType] ?? null;
         if (!$filename) {
-            log_message('error', '[ADMIN-VIEW-DOC] Document filename is empty for type: ' . $documentType);
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Document not found');
         }
 
-        $filePath = WRITEPATH . 'uploads/vehicle_pass_documents/' . $filename;
-        log_message('info', '[ADMIN-VIEW-DOC] File path: ' . $filePath);
-        
-        if (!file_exists($filePath)) {
-            log_message('error', '[ADMIN-VIEW-DOC] File not found at path: ' . $filePath);
-            throw new \CodeIgniter\Exceptions\PageNotFoundException('File not found');
-        }
-
-        // Get file extension to determine MIME type
-        $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
-        $mimeTypes = [
-            'jpg' => 'image/jpeg',
-            'jpeg' => 'image/jpeg',
-            'png' => 'image/png',
-            'gif' => 'image/gif',
-            'pdf' => 'application/pdf',
-            'doc' => 'application/msword',
-            'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-        ];
-
-        $mimeType = $mimeTypes[$extension] ?? 'application/octet-stream';
-        log_message('info', '[ADMIN-VIEW-DOC] MIME type: ' . $mimeType);
-
-        // Set headers for inline viewing
-        $this->response->setHeader('Content-Type', $mimeType);
-        $this->response->setHeader('Content-Disposition', 'inline; filename="' . $filename . '"');
-        $this->response->setHeader('Content-Length', filesize($filePath));
-
-        return $this->response->setBody(file_get_contents($filePath));
+        return (new VehiclePassDocumentStorage())->respond($this->response, $filename);
     }
 
     /**
@@ -882,39 +847,19 @@ class VehiclePassController extends BaseController
         $authCheck = $this->checkAuth();
         if ($authCheck) return $authCheck;
 
-        log_message('info', '[ADMIN-DOWNLOAD-DOC] Request: App ID = ' . $applicationId . ', Doc Type = ' . $documentType);
-
         $application = $this->vehiclePassModel->find($applicationId);
         if (!$application) {
-            log_message('error', '[ADMIN-DOWNLOAD-DOC] Application not found: ' . $applicationId);
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Application not found');
         }
-
-        $validTypes = ['or_document', 'cr_document', 'id_document', 'student_id_scan'];
-        if (!in_array($documentType, $validTypes)) {
-            log_message('error', '[ADMIN-DOWNLOAD-DOC] Invalid document type: ' . $documentType);
+        if (!in_array($documentType, VehiclePassDocumentStorage::FIELDS, true)) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Invalid document type');
         }
-
-        $filename = $application[$documentType];
+        $filename = $application[$documentType] ?? null;
         if (!$filename) {
-            log_message('error', '[ADMIN-DOWNLOAD-DOC] Document filename is empty for type: ' . $documentType);
             throw new \CodeIgniter\Exceptions\PageNotFoundException('Document not found');
         }
 
-        $filePath = WRITEPATH . 'uploads/vehicle_pass_documents/' . $filename;
-        
-        if (!file_exists($filePath)) {
-            log_message('error', '[ADMIN-DOWNLOAD-DOC] File not found at path: ' . $filePath);
-            throw new \CodeIgniter\Exceptions\PageNotFoundException('File not found');
-        }
-
-        // Set headers for file download
-        $this->response->setHeader('Content-Type', 'application/octet-stream');
-        $this->response->setHeader('Content-Disposition', 'attachment; filename="' . $filename . '"');
-        $this->response->setHeader('Content-Length', filesize($filePath));
-
-        return $this->response->setBody(file_get_contents($filePath));
+        return (new VehiclePassDocumentStorage())->respond($this->response, $filename, true);
     }
 
     /**

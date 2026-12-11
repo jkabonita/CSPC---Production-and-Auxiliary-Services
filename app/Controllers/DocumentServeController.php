@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Controllers\BaseController;
 use App\Models\VehiclePassModel;
+use App\Services\VehiclePassDocumentStorage;
 
 class DocumentServeController extends BaseController
 {
@@ -22,7 +23,6 @@ class DocumentServeController extends BaseController
     {
         // Log the request for debugging
         log_message('info', '[DOCUMENT-SERVE] Request: App=' . $applicationId . ', Type=' . $documentType);
-        log_message('info', '[DOCUMENT-SERVE] Session: ' . json_encode(session()->get()));
         
         // Check for any admin authentication (admin OR gsu_admin)
         $adminLoggedIn = session()->get('admin_logged_in');
@@ -79,50 +79,7 @@ class DocumentServeController extends BaseController
         
         log_message('info', '[DOCUMENT-SERVE] Filename from DB: ' . $filename);
         
-        // Check if file exists on disk
-        $filePath = WRITEPATH . 'uploads/vehicle_pass_documents/' . $filename;
-        log_message('info', '[DOCUMENT-SERVE] Full file path: ' . $filePath);
-        
-        if (!file_exists($filePath)) {
-            log_message('error', '[DOCUMENT-SERVE] File not found on disk: ' . $filePath);
-            
-            // List directory contents for debugging
-            $uploadDir = WRITEPATH . 'uploads/vehicle_pass_documents/';
-            $dirContents = is_dir($uploadDir) ? scandir($uploadDir) : ['Directory not found'];
-            
-            return $this->response->setStatusCode(404)
-                ->setJSON([
-                    'error' => 'File not found on disk', 
-                    'path' => $filePath,
-                    'filename' => $filename,
-                    'upload_directory' => $uploadDir,
-                    'directory_exists' => is_dir($uploadDir),
-                    'directory_contents' => array_slice($dirContents, 0, 10) // First 10 files for debugging
-                ]);
-        }
-        
-        // Determine MIME type
-        $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
-        $mimeTypes = [
-            'jpg' => 'image/jpeg',
-            'jpeg' => 'image/jpeg', 
-            'png' => 'image/png',
-            'gif' => 'image/gif',
-            'pdf' => 'application/pdf'
-        ];
-        $mimeType = $mimeTypes[$extension] ?? 'application/octet-stream';
-        
-        log_message('info', '[DOCUMENT-SERVE] Serving file with MIME: ' . $mimeType . ', size: ' . filesize($filePath));
-        
-        // Set headers and serve the file
-        $this->response->setHeader('Content-Type', $mimeType);
-        $this->response->setHeader('Content-Disposition', 'inline; filename="' . $filename . '"');
-        $this->response->setHeader('Content-Length', filesize($filePath));
-        $this->response->setHeader('Cache-Control', 'public, max-age=3600');
-        $this->response->setHeader('X-Served-By', 'DocumentServeController');
-        $this->response->setHeader('X-Auth-Type', $adminLoggedIn ? 'admin' : ($gsuAdminLoggedIn ? 'gsu_admin' : 'student'));
-        
-        return $this->response->setBody(file_get_contents($filePath));
+        return (new VehiclePassDocumentStorage())->respond($this->response, $filename);
     }
     
     /**

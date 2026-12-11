@@ -462,12 +462,19 @@
                             <div class="text-center">
                                 <h3 class="text-sm font-medium text-slate-700 mb-3"><?= $doc['name'] ?></h3>
                                 
-                                <?php if ($application[$doc['type']]): ?>
+                                <?php if (!empty($application[$doc['type']]) && ($documentAvailability[$doc['type']] ?? true)): ?>
                                     <div class="mb-3">
+                                        <?php if (in_array(strtolower(pathinfo($application[$doc['type']], PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png', 'gif', 'webp'], true)): ?>
                                         <img src="<?= base_url('gsu/vehicle-pass/view-document/' . $application['id'] . '/' . $doc['type']) ?>" 
                                              class="mx-auto max-w-full max-h-32 rounded-lg shadow-sm cursor-pointer hover:shadow-md transition-shadow duration-200" 
                                              alt="<?= $doc['name'] ?>" 
+                                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden')"
                                              onclick="viewDocument('<?= base_url('gsu/vehicle-pass/view-document/' . $application['id'] . '/' . $doc['type']) ?>')">
+                                        <p class="hidden text-sm text-amber-700">Preview unavailable. Use View to check the document.</p>
+                                        <?php else: ?>
+                                        <i class="fas fa-file-pdf text-4xl text-purple-500 mb-2" aria-hidden="true"></i>
+                                        <p class="text-sm text-slate-500"><?= esc(strtoupper(pathinfo($application[$doc['type']], PATHINFO_EXTENSION))) ?> document</p>
+                                        <?php endif; ?>
                                     </div>
                                     <div class="flex justify-center space-x-2">
                                         <button onclick="viewDocument('<?= base_url('gsu/vehicle-pass/view-document/' . $application['id'] . '/' . $doc['type']) ?>')"
@@ -484,7 +491,7 @@
                                 <?php else: ?>
                                     <div class="mb-3">
                                         <i class="fas fa-file-times text-4xl text-slate-300 mb-2"></i>
-                                        <p class="text-sm text-slate-500">Not submitted</p>
+                                        <p class="text-sm text-slate-500"><?= empty($application[$doc['type']]) ? 'Not submitted' : 'Document unavailable. Request a reupload from the applicant.' ?></p>
                                     </div>
                                 <?php endif; ?>
                             </div>
@@ -1077,7 +1084,10 @@
             </button>
         </div>
         <div class="p-4 text-center overflow-auto max-h-[calc(90vh-8rem)]">
-            <img id="documentImage" src="" class="max-w-full h-auto rounded-lg shadow-lg" alt="Document">
+            <p id="documentPreviewStatus" role="status" class="text-sm text-slate-600"></p>
+            <img id="documentImage" class="hidden max-w-full h-auto mx-auto rounded-lg shadow-lg" alt="Document">
+            <iframe id="documentPdf" class="hidden w-full border-0" style="height:60vh" title="PDF document preview"></iframe>
+            <a id="documentPreviewDownload" class="hidden inline-block mt-3 text-blue-700 underline">Download document</a>
         </div>
         <div class="flex justify-end space-x-3 p-6 border-t border-slate-200 bg-slate-50">
             <button onclick="closeDocumentModal()" 
@@ -1200,16 +1210,8 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('page_scripts') ?>
+<script src="<?= base_url('js/vehicle-document-preview.js') ?>"></script>
 <script>
-function viewDocument(url) {
-    document.getElementById('documentImage').src = url;
-    document.getElementById('documentViewModal').classList.remove('hidden');
-}
-
-function closeDocumentModal() {
-    document.getElementById('documentViewModal').classList.add('hidden');
-}
-
 function updateStatus(applicationId, status) {
     console.log('🔵 [GSU-DEBUG] updateStatus called');
     console.log('🔵 [GSU-DEBUG] Application ID:', applicationId);
