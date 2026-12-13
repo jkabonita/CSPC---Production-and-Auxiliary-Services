@@ -48,7 +48,7 @@ class Filters extends BaseFilters
         'gsuAccessControl' => \App\Filters\GSUAccessControlFilter::class, // Access level control for GSU partial access users
         'imageSecurity' => \App\Filters\ImageMagickSecurityFilter::class, // CVE-2025-54418 protection
         'sessionConflict' => \App\Filters\SessionConflictFilter::class, // Session conflict resolution
-        'securityHeaders' => \App\Filters\SecurityHeadersFilter::class, // XSS Protection & Security Headers
+        'securityHeaders' => \App\Filters\SecurityHeadersFilter::class,
         'rateLimiting'  => \App\Filters\RateLimitFilter::class, // Rate limiting protection
     ];
 
@@ -74,6 +74,7 @@ class Filters extends BaseFilters
             // 'pagecache',   // Web Page Caching - TEMPORARILY DISABLED FOR DEBUGGING AUTO-LOGOUT
             'performance', // Performance Metrics
             'toolbar',     // Debug Toolbar
+            'securityHeaders',
         ],
     ];
 
@@ -88,7 +89,6 @@ class Filters extends BaseFilters
             'cors', // Enable CORS support
             'developmentOnly',
             'sameOrigin',
-            'securityHeaders', // XSS Protection & Security Headers
             'rateLimiting', // Rate limiting for security
             // Session conflict filter DISABLED to prevent student session clearing
             // 'sessionConflict',
@@ -98,7 +98,6 @@ class Filters extends BaseFilters
         ],
         'after' => [
             'toolbar',
-            'securityHeaders',
         ],
     ];
 

@@ -28,22 +28,10 @@ class Auth extends BaseController
     }
 
     /**
-     * Set CORS headers for AJAX requests
-     */
-    private function setCorsHeaders()
-    {
-        $this->response->setHeader('Access-Control-Allow-Origin', '*');
-        $this->response->setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
-        $this->response->setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Requested-With, Authorization, X-CSRF-TOKEN');
-        $this->response->setHeader('Access-Control-Allow-Credentials', 'true');
-    }
-
-    /**
      * Handle preflight OPTIONS requests
      */
     public function handlePreflight()
     {
-        $this->setCorsHeaders();
         return $this->response->setStatusCode(200)->setBody('');
     }
 
@@ -297,9 +285,6 @@ class Auth extends BaseController
      */
     public function attemptStudentLogin()
     {
-        // Set CORS headers for AJAX requests
-        $this->setCorsHeaders();
-        
         $validation = \Config\Services::validation();
         $isAjax = $this->request->isAJAX();
         
@@ -546,9 +531,6 @@ class Auth extends BaseController
      */
     public function attemptEmailLogin()
     {
-        // Set CORS headers for AJAX requests
-        $this->setCorsHeaders();
-        
         $validation = \Config\Services::validation();
         
         $loginMethod = $this->request->getPost('login_method') ?? 'email_verification';

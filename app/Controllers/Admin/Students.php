@@ -255,11 +255,6 @@ class Students extends AdminBaseController
      */
     public function getStats()
     {
-        // Enable CORS for this endpoint
-        header('Access-Control-Allow-Origin: *');
-        header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-        header('Access-Control-Allow-Headers: Content-Type, Authorization, X-CSRF-TOKEN');
-        
         // Initialize admin authentication
         $authResult = $this->initializeAdmin();
         if ($authResult !== true) {

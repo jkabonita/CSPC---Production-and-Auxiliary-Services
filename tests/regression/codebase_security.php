@@ -88,8 +88,43 @@ auditCheck($filter->before(auditRequest('POST', [], ['X-CSRF-TOKEN' => service('
 auditCheck($filter->before(auditRequest('GET')) === null, 'Read requests remain available');
 $headers = new \App\Filters\SecurityHeadersFilter();
 $response = new \CodeIgniter\HTTP\Response(config('App'));
+$response->setHeader('X-Powered-By', 'fixture');
 $headers->after(auditRequest('GET'), $response);
 auditCheck(str_contains($response->getHeaderLine('Permissions-Policy'), 'camera=(self)') && $response->getHeaderLine('X-Frame-Options') === 'SAMEORIGIN', 'Camera capture and same-site PDF previews remain available');
+auditCheck(! $response->hasHeader('X-Powered-By') && ! $response->hasHeader('X-Security-Filter'), 'Responses omit runtime identifiers');
+$policy = explode('; ', $response->getHeaderLine('Content-Security-Policy'));
+auditCheck(! array_diff(["base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'", "object-src 'none'"], $policy), 'Browser policy restricts forms, base URLs, framing and plugins');
+auditCheck(in_array('securityHeaders', config('Filters')->required['after'], true), 'Response policies run as a required filter');
+$cors = \CodeIgniter\HTTP\Cors::factory();
+$crossOrigin = auditRequest('GET', [], ['Origin' => 'https://attacker.test']);
+$response = new \CodeIgniter\HTTP\Response(config('App'));
+$cors->addResponseHeaders($crossOrigin, $response);
+auditCheck(! $response->hasHeader('Access-Control-Allow-Origin') && ! $response->hasHeader('Access-Control-Allow-Credentials'), 'Cross-site reads cannot access portal responses');
+$preflight = $cors->handlePreflightRequest(
+    auditRequest('OPTIONS', [], ['Origin' => 'https://attacker.test', 'Access-Control-Request-Method' => 'POST']),
+    new \CodeIgniter\HTTP\Response(config('App')),
+);
+auditCheck($preflight->getStatusCode() === 204 && ! $preflight->hasHeader('Access-Control-Allow-Origin'), 'Cross-site writes fail their browser preflight');
+auditCheck(! str_contains(file_get_contents(FCPATH . '.htaccess'), 'Access-Control-'), 'The web server leaves CORS to CodeIgniter');
+foreach (['app/Controllers/Auth.php', 'app/Controllers/Api/NotificationModalController.php', 'app/Controllers/Admin/Students.php'] as $controller) {
+    auditCheck(! str_contains(file_get_contents($root . '/' . $controller), 'Access-Control-Allow-Origin'), "No endpoint bypasses the global browser policy: $controller");
+}
+foreach (['student/dashboard', 'login', 'student/orders', 'api/notifications'] as $page) {
+    $request = auditRequest('GET');
+    $request->getUri()->setPath('/' . $page);
+    $response = new \CodeIgniter\HTTP\Response(config('App'));
+    $response->setHeader('Cache-Control', 'public, max-age=3600');
+    $headers->after($request, $response);
+    $cache = $response->getHeaderLine('Cache-Control');
+    auditCheck(str_contains($cache, 'private') && str_contains($cache, 'no-store') && ! str_contains($cache, 'public'), "Personalized content stays private on $page");
+}
+$request = auditRequest('GET');
+$request->getUri()->setPath('/product-thumbnail/catalog.jpg');
+$response = new \CodeIgniter\HTTP\Response(config('App'));
+$response->removeHeader('Cache-Control');
+$response->setHeader('Content-Type', 'image/jpeg')->setHeader('Cache-Control', 'public, max-age=3600');
+$headers->after($request, $response);
+auditCheck($response->getHeaderLine('Cache-Control') === 'public, max-age=3600', 'Public product thumbnails remain cacheable');
 foreach (['test/notifications/cleanup', 'test/email/all', 'debug/session', 'gsu/clear-reset-cache', 'admin/vehicle-passes/view-document-debug/1/id_document'] as $path) {
     auditCheck(\App\Filters\DevelopmentOnlyFilter::isDiagnostic($path), 'Production diagnostics are blocked: ' . $path);
 }

@@ -6,13 +6,17 @@
 
 $root = dirname(__DIR__, 2);
 
-if (in_array($argv[1] ?? '', ['--exception', '--exception-after-events'], true)) {
+if (in_array($argv[1] ?? '', ['--cookie-config', '--exception', '--exception-after-events'], true)) {
     define('ENVIRONMENT', $argv[2]);
     define('FCPATH', $root . '/public/');
     require $root . '/app/Config/Paths.php';
     $paths = new \Config\Paths();
     require $paths->systemDirectory . '/Boot.php';
     \CodeIgniter\Boot::bootConsole($paths);
+    if ($argv[1] === '--cookie-config') {
+        $cookie = config('Cookie');
+        exit($cookie->secure === ($argv[2] === 'production') && $cookie->httponly && $cookie->samesite === 'Lax' ? 0 : 1);
+    }
     if ($argv[1] === '--exception-after-events') {
         \CodeIgniter\Events\Events::trigger('pre_system');
         throw new RuntimeException('STARTUP_REGRESSION_EXPECTED');
@@ -51,6 +55,14 @@ try {
     echo "PASS: Spark ignores paths from an old checkout.\n";
 
     foreach (['production', 'development'] as $environment) {
+        [$cookieCode, $cookieOutput] = runStartupProcess([
+            PHP_BINARY, __FILE__, '--cookie-config', $environment,
+        ], $root);
+        if ($cookieCode !== 0) {
+            throw new RuntimeException("HTTPS-only cookie configuration failed for $environment: " . $cookieOutput);
+        }
+        echo "PASS: $environment cookie transport policy is correct.\n";
+
         foreach ([0, 1] as $ignoreArgs) {
             foreach (['--exception' => 'ErrorException', '--exception-after-events' => 'RuntimeException'] as $mode => $type) {
                 [$code, $output] = runStartupProcess([

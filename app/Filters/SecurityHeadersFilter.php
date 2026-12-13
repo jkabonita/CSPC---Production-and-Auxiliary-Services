@@ -6,59 +6,50 @@ use CodeIgniter\Filters\FilterInterface;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
 
-/**
- * Security Headers Filter - XSS Protection & Security Headers
- * Provides comprehensive security headers without breaking functionality
- */
+/** Apply the portal's browser policies to responses, including redirects. */
 class SecurityHeadersFilter implements FilterInterface
 {
-    /**
-     * Do whatever processing this filter needs to do.
-     */
     public function before(RequestInterface $request, $arguments = null)
     {
-        // No processing needed before request
         return null;
     }
 
-    /**
-     * Add security headers to response
-     */
     public function after(RequestInterface $request, ResponseInterface $response, $arguments = null)
     {
-        // Basic XSS Protection Headers
         $response->setHeader('X-Content-Type-Options', 'nosniff');
         $response->setHeader('X-Frame-Options', 'SAMEORIGIN');
-        $response->setHeader('X-XSS-Protection', '1; mode=block');
-        
-        // Referrer Policy for privacy
         $response->setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-        
-        // Permissions Policy (restrict dangerous APIs)
-        $response->setHeader('Permissions-Policy', 
+        $response->setHeader('Permissions-Policy',
             'geolocation=(), microphone=(), camera=(self), payment=(), usb=(), magnetometer=(), gyroscope=()');
-        
-        // HSTS (only for HTTPS environments)
+
+        // Preserve same-site PDF frames and the external resources used by Google sign-in.
+        if (! $response->hasHeader('Content-Security-Policy')) {
+            $response->setHeader('Content-Security-Policy',
+                "base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'");
+        }
+
+        // Remove legacy server fingerprints where the PHP runtime permits it.
+        $response->removeHeader('X-Powered-By');
+        if (function_exists('header_remove') && ! headers_sent()) {
+            header_remove('X-Powered-By');
+        }
+
         if ($request->isSecure() || ENVIRONMENT === 'production') {
             $response->setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
         }
-        
-        // Cache Control for sensitive pages
-        $uri = $request->getUri()->getPath();
-        $sensitiveRoutes = ['/admin', '/cashier', '/gsu', '/student/profile', '/student/orders', '/student/vehicle-pass', '/api/', '/document-serve/', '/serve-vehicle-pass-document/', '/serve-sticker-proof/'];
-        
-        foreach ($sensitiveRoutes as $route) {
-            if (strpos($uri, $route) !== false) {
-                $response->setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
-                $response->setHeader('Pragma', 'no-cache');
-                $response->setHeader('Expires', '0');
-                break;
-            }
+
+        // Static assets bypass PHP. Only public catalog images keep their controller's cache policy.
+        $catalogImage = $response->getStatusCode() === 200
+            && str_starts_with($response->getHeaderLine('Content-Type'), 'image/')
+            && preg_match('~^(?:product-image|product-thumbnail)/[^/]+$~', trim($request->getUri()->getPath(), '/'));
+        if (! $catalogImage) {
+            // CodeIgniter appends to array-valued cache headers unless they are removed first.
+            $response->removeHeader('Cache-Control');
+            $response->setHeader('Cache-Control', 'private, no-store, no-cache, must-revalidate');
+            $response->setHeader('Pragma', 'no-cache');
+            $response->setHeader('Expires', '0');
         }
-        
-        // Add security identifier
-        $response->setHeader('X-Security-Filter', 'ProdAxSys-SecurityHeaders-v1.0');
-        
+
         return $response;
     }
 }

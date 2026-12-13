@@ -88,7 +88,7 @@ class App extends BaseConfig
     public string $cookiePrefix = 'prodaxsys_';
     public string $cookieDomain = '';
     public string $cookiePath = '/';
-    public bool $cookieSecure = false;
+    public bool $cookieSecure = ENVIRONMENT === 'production';
     public bool $cookieHTTPOnly = true;
     public string $cookieSameSite = 'Lax';
 

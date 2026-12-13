@@ -6,12 +6,6 @@ use App\Controllers\BaseController;
 
 class NotificationModalController extends BaseController
 {
-    public function __construct()
-    {
-        // Note: Cannot set CORS headers in constructor as $this->response is not available yet
-        // CORS headers will be set in individual methods
-    }
-
     /**
      * Check if notification should be marked as read based on session timestamps
      */
@@ -41,19 +35,7 @@ class NotificationModalController extends BaseController
      */
     public function handlePreflight()
     {
-        $this->setCorsHeaders();
         return $this->response->setStatusCode(200);
-    }
-
-    /**
-     * Set CORS headers for AJAX requests
-     */
-    private function setCorsHeaders()
-    {
-        $this->response->setHeader('Access-Control-Allow-Origin', '*');
-        $this->response->setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
-        $this->response->setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Requested-With, Authorization, Accept');
-        $this->response->setHeader('Access-Control-Allow-Credentials', 'true');
     }
 
     /**
@@ -61,9 +43,6 @@ class NotificationModalController extends BaseController
      */
     public function getNotifications()
     {
-        // Set CORS headers first
-        $this->setCorsHeaders();
-        
         if (!$this->request->isAJAX()) {
             return $this->response->setJSON([
                 'success' => false,
@@ -1361,9 +1340,6 @@ class NotificationModalController extends BaseController
      */
     public function markAllRead()
     {
-        // Set CORS headers first
-        $this->setCorsHeaders();
-        
         if (!$this->request->isAJAX()) {
             return $this->response->setJSON([
                 'success' => false,
@@ -1427,9 +1403,6 @@ class NotificationModalController extends BaseController
      */
     public function getUnreadCount()
     {
-        // Set CORS headers first
-        $this->setCorsHeaders();
-        
         try {
             $userType = $this->getUserType();
             $userId = $this->getUserId();
