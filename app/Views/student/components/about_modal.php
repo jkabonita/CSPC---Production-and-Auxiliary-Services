@@ -14,6 +14,27 @@
                 <p id="about-description">A web-based management system for CSPC’s Production and Auxiliary Services, with inventory and sales tracking.</p>
                 <div class="about-capabilities" aria-label="System capabilities"><span>Production &amp; auxiliary services</span><span>Inventory management</span><span>Sales tracking</span></div>
             </section>
+            <section class="about-case-study" aria-labelledby="about-case-study-title">
+                <div class="about-case-study-heading">
+                    <div><p class="about-eyebrow">RECRUITER SNAPSHOT</p><h3 id="about-case-study-title">A complete workflow, from request to resolution.</h3></div>
+                    <span class="about-case-study-badge">FULL-STACK DELIVERY</span>
+                </div>
+                <p class="about-case-study-lead">PRODAXSYS brings campus ordering, inventory, cashier processing, vehicle-pass approvals, and reporting into one role-aware platform for CSPC.</p>
+                <div class="about-case-study-grid">
+                    <div class="about-case-study-card"><strong>4</strong><span>role-based workspaces</span><small>Student, Admin, GSU Admin, Cashier</small></div>
+                    <div class="about-case-study-card"><strong>3</strong><span>verification channels</span><small>QR, OCR, and email workflows</small></div>
+                    <div class="about-case-study-card"><strong>1</strong><span>shared operations view</span><small>Orders, inventory, passes, reports</small></div>
+                </div>
+                <div class="about-case-study-columns">
+                    <div><p class="about-mini-label">WHAT I BUILT</p><ul><li>Responsive student shopping and order flows</li><li>Role-aware dashboards with approval states</li><li>QR pickup and vehicle-pass verification</li><li>OCR-assisted document review and notifications</li></ul></div>
+                    <div><p class="about-mini-label">STACK</p><div class="about-stack"><span>PHP 8.1+</span><span>CodeIgniter 4</span><span>MySQL 8</span><span>JavaScript</span><span>Docker</span><span>Wasmer</span></div></div>
+                </div>
+                <div class="about-case-study-links" aria-label="Project links">
+                    <a href="https://prodaxsys.wasmer.app" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+                    <a href="https://github.com/jkabonita/CSPC---Production-and-Auxiliary-Services" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a>
+                    <a href="https://jancee.vercel.app/projects/prodaxsys" target="_blank" rel="noopener noreferrer">Portfolio case study <span aria-hidden="true">↗</span></a>
+                </div>
+            </section>
             <section class="about-team" aria-labelledby="about-team-title">
                 <div class="about-team-heading"><div><p class="about-eyebrow">THE PEOPLE BEHIND THE PLATFORM</p><h3 id="about-team-title">Meet the team</h3></div><span class="about-team-count">03 MEMBERS</span></div>
                 <div class="about-team-grid">
