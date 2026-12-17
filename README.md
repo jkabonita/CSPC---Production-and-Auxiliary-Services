@@ -11,6 +11,27 @@ PRODAXSYS is a CodeIgniter 4, PHP, JavaScript, and MySQL web application for Cam
 
 [Project case study by Jancee Kenn Escuro Abonita](https://jancee.vercel.app/projects/prodaxsys) · [CSPC Library thesis record](https://library.cspc.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=33022)
 
+## Recruiter Snapshot
+
+PRODAXSYS is a production-minded full-stack project that turns several campus service workflows into one role-aware platform. It demonstrates product thinking, backend business rules, responsive interface work, document verification, and deployment ownership.
+
+| Area | Evidence in the project |
+|------|--------------------------|
+| **Product problem** | Centralize campus ordering, inventory, cashier processing, vehicle-pass approvals, and reporting. |
+| **My contribution** | Full-stack system development across student, admin, GSU admin, and cashier experiences, including responsive UI and deployment. |
+| **Engineering depth** | CodeIgniter 4 MVC, PHP 8.1+, MySQL 8, role-based access, order state transitions, stock validation, QR verification, OCR-assisted review, PDF generation, and email notifications. |
+| **Delivery** | Docker-ready application deployed to Wasmer with a public live demo and GitHub source. |
+
+### Recruiter-ready highlights
+
+- Built end-to-end shopping, cart, checkout, order pickup, and receipt workflows for students and cashiers.
+- Designed approval flows for vehicle-pass applications with document uploads, QR codes, sticker assignment, and renewal handling.
+- Connected operational events to in-app and email notifications so users can follow each request.
+- Added reporting and export paths for sales, products, finance, and vehicle-pass activity.
+- Maintained the deployment path from GitHub to Wasmer and verified the public application after releases.
+
+**Live demo:** https://prodaxsys.wasmer.app  ·  **Source:** https://github.com/jkabonita/CSPC---Production-and-Auxiliary-Services
+
 ---
 
 ## Table of Contents
