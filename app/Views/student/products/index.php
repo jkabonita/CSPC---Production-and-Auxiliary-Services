@@ -183,7 +183,7 @@ $catalogUrl = static function (array $overrides = []) use ($currentSearch, $curr
             <div>
                 <p class="product-examples-kicker">ORSEM 2025 reference catalog</p>
                 <h2 id="product-examples-title">Real product examples and prices</h2>
-                <p>Photos and reference prices extracted from the supplied PAXS-ORSEM-2025 presentation. These examples are for showcasing the range of PAXS goods and services.</p>
+                <p>Explore PAXS goods and services with photos and prices from ORSEM 2025. For showcase only; confirm current prices and availability with the PAXS office.</p>
             </div>
             <span class="product-examples-count"><?= count($productExamples) ?> examples</span>
         </div>

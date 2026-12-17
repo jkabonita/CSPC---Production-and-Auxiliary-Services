@@ -8,7 +8,7 @@ if (PHP_SAPI !== 'cli-server') {
     exit("Run this fixture with the PHP development server.\n");
 }
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-if (preg_match('#^/(assets|images|js|css)/#', $path) || $path === '/favicon.ico') {
+if (preg_match('#^/(assets|images|js|css)/#', $path) || preg_match('#^/uploads/product-examples/[a-z0-9-]+\.webp$#', $path) || $path === '/favicon.ico') {
     return false;
 }
 if ($path !== '/' || $_SERVER['REQUEST_METHOD'] !== 'GET') {
