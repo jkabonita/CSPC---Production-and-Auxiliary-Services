@@ -30,7 +30,7 @@ PRODAXSYS is a production-minded full-stack project that turns several campus se
 - Added reporting and export paths for sales, products, finance, and vehicle-pass activity.
 - Maintained the deployment path from GitHub to Wasmer and verified the public application after releases.
 
-**Live demo:** https://prodaxsys.wasmer.app  ·  **Source:** https://github.com/jkabonita/CSPC---Production-and-Auxiliary-Services
+**Live demo:** https://pax.cspc.edu.ph  ·  **Wasmer preview:** https://prodaxsys.wasmer.app  ·  **Source:** https://github.com/jkabonita/CSPC---Production-and-Auxiliary-Services
 
 ---
 

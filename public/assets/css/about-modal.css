@@ -19,28 +19,7 @@
 #aboutModal .about-capabilities { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
 #aboutModal .about-capabilities span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; background: #fff; border: 1px solid #dbe7f9; border-radius: 5px; font-size: 9px; line-height: 1.5; color: #3f5c85; }
 #aboutModal .about-capabilities span::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: #60a5fa; }
-#aboutModal .about-case-study { margin-top: 22px; padding: 24px 28px; border: 1px solid #dce7f4; border-radius: 12px; background: linear-gradient(145deg, #fbfdff 0%, #f4f8fd 100%); }
-#aboutModal .about-case-study-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-#aboutModal .about-case-study-heading h3 { margin: 0; max-width: 470px; font-size: 21px; line-height: 1.25; letter-spacing: -.035em; }
-#aboutModal .about-case-study-badge { flex-shrink: 0; padding: 6px 9px; border: 1px solid #cfe0f7; border-radius: 999px; color: #35608e; background: #fff; font-size: 8px; font-weight: 700; letter-spacing: .1em; }
-#aboutModal .about-case-study-lead { max-width: 680px; margin: 10px 0 0; color: #526681; font-size: 11px; line-height: 1.75; }
-#aboutModal .about-case-study-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
-#aboutModal .about-case-study-card { padding: 13px 14px; border: 1px solid #e0eaf5; border-radius: 9px; background: #fff; }
-#aboutModal .about-case-study-card strong { display: block; color: #2563eb; font-size: 23px; line-height: 1; letter-spacing: -.04em; }
-#aboutModal .about-case-study-card span { display: block; margin-top: 6px; color: #213b63; font-size: 10px; font-weight: 700; }
-#aboutModal .about-case-study-card small { display: block; margin-top: 3px; color: #7b8ca2; font-size: 9px; line-height: 1.45; }
-#aboutModal .about-case-study-columns { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 24px; margin-top: 20px; padding-top: 18px; border-top: 1px solid #e4ebf4; }
-#aboutModal .about-mini-label { margin: 0 0 9px; color: #7b8ca2; font-size: 8px; font-weight: 700; letter-spacing: .13em; }
-#aboutModal .about-case-study-columns ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
-#aboutModal .about-case-study-columns li { position: relative; padding-left: 14px; color: #526681; font-size: 10px; line-height: 1.45; }
-#aboutModal .about-case-study-columns li::before { content: ''; position: absolute; top: .55em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: #60a5fa; }
-#aboutModal .about-stack { display: flex; flex-wrap: wrap; gap: 6px; }
-#aboutModal .about-stack span { padding: 5px 8px; border: 1px solid #dce7f4; border-radius: 5px; color: #416082; background: #fff; font-size: 9px; line-height: 1.3; }
-#aboutModal .about-case-study-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
-#aboutModal .about-case-study-links a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid #cfe0f7; border-radius: 6px; color: #1d4ed8; background: #fff; font-size: 10px; font-weight: 700; text-decoration: none; transition: background .15s, border-color .15s; }
-#aboutModal .about-case-study-links a:hover { border-color: #93c5fd; background: #eff6ff; }
-#aboutModal .about-case-study-links a span { font-size: 13px; line-height: 1; }
-#aboutModal .about-team { margin-top: 26px; }
+#aboutModal .about-team { margin-top: 0; }
 #aboutModal .about-team-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 #aboutModal .about-team-heading h3 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -.03em; }
 #aboutModal .about-team-count { padding-bottom: 3px; font-size: 9px; font-weight: 600; letter-spacing: .09em; color: #8a99ad; white-space: nowrap; }
@@ -56,11 +35,19 @@
 #aboutModal .about-socials a { display: inline-flex; flex-shrink: 0; justify-content: center; align-items: center; width: 36px; height: 36px; color: #55708f; border: 1px solid #e3eaf3; border-radius: 7px; background: #f8fafc; transition: color .15s, background .15s; }
 #aboutModal .about-socials a:hover { color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
 #aboutModal .about-socials svg { width: 14px; height: 14px; }
-#aboutModal .about-institution { display: flex; align-items: center; justify-content: center; gap: 13px; margin-top: 22px; padding-top: 20px; border-top: 1px solid #edf1f6; }
-#aboutModal .about-institution-logos { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
-#aboutModal .about-institution-logos img { width: 36px; height: 36px; object-fit: contain; }
-#aboutModal .about-institution p { margin: 0 0 3px; font-size: 10px; line-height: 1.5; font-weight: 600; }
-#aboutModal .about-institution span { display: block; color: var(--about-muted); font-size: 9px; line-height: 1.5; }
+#aboutModal .about-identity { margin-top: 26px; padding: 24px 28px 20px; border: 1px solid #dce7f4; border-radius: 12px; background: linear-gradient(145deg, #fbfdff 0%, #f4f8fd 100%); }
+#aboutModal .about-identity-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+#aboutModal .about-identity-heading h3 { margin: 0; color: var(--about-ink); font-size: 21px; line-height: 1.25; letter-spacing: -.035em; }
+#aboutModal .about-identity-copy { max-width: 620px; margin: 9px 0 0; color: #526681; font-size: 11px; line-height: 1.7; }
+#aboutModal .about-identity-domain { flex-shrink: 0; padding: 6px 9px; border: 1px solid #cfe0f7; border-radius: 999px; color: #35608e; background: #fff; font-size: 8px; font-weight: 700; letter-spacing: .08em; }
+#aboutModal .about-logo-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 19px; padding-top: 18px; border-top: 1px solid #e4ebf4; }
+#aboutModal .about-logo-item { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: 11px 8px 9px; border: 1px solid #e0eaf5; border-radius: 9px; background: #fff; text-align: center; }
+#aboutModal .about-logo-item img { display: block; width: 64px; height: 64px; object-fit: contain; }
+#aboutModal .about-logo-item span { color: #416082; font-size: 9px; line-height: 1.35; font-weight: 700; }
+#aboutModal .about-identity-note { margin: 16px 0 0; color: #526681; font-size: 10px; line-height: 1.65; }
+#aboutModal .about-identity-note strong { color: #213b63; }
+#aboutModal .about-identity-note a { color: #1d4ed8; font-weight: 700; text-decoration: none; }
+#aboutModal .about-identity-note a:hover { text-decoration: underline; }
 #aboutModal .about-footer { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; gap: 14px; padding: 16px 32px; border-top: 1px solid #e9eef5; background: #fafcfe; }
 #aboutModal .about-footer p { margin: 0; font-size: 9px; line-height: 1.6; color: #64748b; }
 #aboutModal .about-footer p span { display: block; color: #8795a8; font-size: 8px; }
@@ -79,14 +66,6 @@
     #aboutModal .about-body { padding: 18px; }
     #aboutModal .about-intro { padding: 20px; }
     #aboutModal .about-intro h3 { font-size: 29px; }
-    #aboutModal .about-case-study { padding: 20px; }
-    #aboutModal .about-case-study-heading { display: block; }
-    #aboutModal .about-case-study-heading h3 { font-size: 19px; }
-    #aboutModal .about-case-study-badge { display: inline-flex; margin-top: 12px; }
-    #aboutModal .about-case-study-grid { grid-template-columns: 1fr; }
-    #aboutModal .about-case-study-columns { grid-template-columns: 1fr; gap: 18px; }
-    #aboutModal .about-case-study-links { display: grid; }
-    #aboutModal .about-case-study-links a { justify-content: space-between; }
     #aboutModal .about-team-grid { grid-template-columns: 1fr; gap: 12px; }
     #aboutModal .about-team-card { display: grid; grid-template-columns: 100px minmax(0, 1fr); }
     #aboutModal .about-portrait { height: 100%; min-height: 166px; }
@@ -94,9 +73,12 @@
     #aboutModal .about-person { padding: 16px 14px; }
     #aboutModal .about-person h4 { font-size: 12px; }
     #aboutModal .about-team-heading .about-eyebrow { font-size: 8px; letter-spacing: .06em; }
-    #aboutModal .about-institution { align-items: center; justify-content: flex-start; gap: 10px; }
-    #aboutModal .about-institution-logos { gap: 4px; }
-    #aboutModal .about-institution-logos img { width: 30px; height: 30px; }
+    #aboutModal .about-identity { padding: 20px; }
+    #aboutModal .about-identity-heading { display: block; }
+    #aboutModal .about-identity-heading h3 { font-size: 19px; }
+    #aboutModal .about-identity-domain { display: inline-flex; margin-top: 12px; }
+    #aboutModal .about-logo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #aboutModal .about-logo-item img { width: 58px; height: 58px; }
     #aboutModal .about-footer { padding: 14px 18px; }
 }
 @media (prefers-reduced-motion: no-preference) { #aboutModal[open] { animation: about-enter .18s ease-out; } @keyframes about-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } } }
