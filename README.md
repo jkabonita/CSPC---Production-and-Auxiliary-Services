@@ -11,6 +11,21 @@ PRODAXSYS is a CodeIgniter 4, PHP, JavaScript, and MySQL web application for Cam
 
 [Project case study by Jancee Kenn Escuro Abonita](https://jancee.vercel.app/projects/prodaxsys) · [CSPC Library thesis record](https://library.cspc.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=33022)
 
+[![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![CodeIgniter](https://img.shields.io/badge/CodeIgniter-4-EF4223?logo=codeigniter&logoColor=white)](https://codeigniter.com/)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![jQuery](https://img.shields.io/badge/jQuery-0769AD?logo=jquery&logoColor=white)](https://jquery.com/)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+
+## Product screenshots
+
+| Student dashboard | Inventory management | Vehicle-pass review |
+| --- | --- | --- |
+| ![PRODAXSYS student dashboard with shopping, orders, and vehicle-pass shortcuts](docs/screenshots/customer-dashboard.webp) | ![PRODAXSYS product inventory management screen](docs/screenshots/inventory-management.webp) | ![PRODAXSYS vehicle-pass management screen for staff review](docs/screenshots/vehicle-pass-review.webp) |
+
+The screenshots show the student storefront, size-level stock tools, and staff vehicle-pass workflow. The public Wasmer demo is available for the student interface. The original institutional deployment is paused.
+
 ## Recruiter Snapshot
 
 PRODAXSYS is a production-minded full-stack project that turns several campus service workflows into one role-aware platform. It demonstrates product thinking, backend business rules, responsive interface work, document verification, and deployment ownership.
@@ -30,7 +45,7 @@ PRODAXSYS is a production-minded full-stack project that turns several campus se
 - Added reporting and export paths for sales, products, finance, and vehicle-pass activity.
 - Maintained the deployment path from GitHub to Wasmer and verified the public application after releases.
 
-**Live demo:** https://pax.cspc.edu.ph  ·  **Wasmer preview:** https://prodaxsys.wasmer.app  ·  **Source:** https://github.com/jkabonita/CSPC---Production-and-Auxiliary-Services
+**Institutional domain (paused):** https://pax.cspc.edu.ph  ·  **Current public demo:** https://prodaxsys.wasmer.app  ·  **Source:** https://github.com/jkabonita/CSPC---Production-and-Auxiliary-Services
 
 ---
 
@@ -82,22 +97,6 @@ Abonita, J. K. E., Hugo, K. T. I., & Padua, J. P. M. (2025). *Web-based manageme
 [Thesis Record (CSPC Library)](https://library.cspc.edu.ph/cgi-bin/koha/opac-detail.pl?biblionumber=33022) · [MARC metadata](https://library.cspc.edu.ph/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=33022) · [ISBD citation](https://library.cspc.edu.ph/cgi-bin/koha/opac-ISBDdetail.pl?biblionumber=33022)
 
 [Read the PRODAXSYS portfolio case study and academic reference](https://jancee.vercel.app/projects/prodaxsys#academic-reference). Catalog views reviewed December 10, 2026.
-
----
-
-### Default Credentials
-
-After deployment, use these credentials to access the system:
-
-| Role | Username | Password |
-|------|----------|----------|
-| **Admin** | prodaxsys | prodaxsys |
-| **GSU Admin** | gsuadmin | gsuadmin |
-| **Cashier** | cashierpaxs | cashierpaxs |
-
-> **Note:** For security, change these default credentials after your first login in a production environment.
-
----
 
 ## System Architecture
 
@@ -518,17 +517,9 @@ docker-compose down
 
 For detailed Docker deployment instructions, see [README.Docker.md](README.Docker.md).
 
-### Default Credentials
+### Demo access
 
-After deployment, use these credentials to access the system:
-
-| Role | Username | Password |
-|------|----------|----------|
-| **Admin** | prodaxsys | prodaxsys |
-| **GSU Admin** | gsuadmin | gsuadmin |
-| **Cashier** | cashierpaxs | cashierpaxs |
-
-> **Note:** For security, change these default credentials after your first login in a production environment.
+Authentication is configured per deployment. Use unique accounts managed through the private deployment environment. Contact the project owner for a demo walkthrough.
 
 ---
 
