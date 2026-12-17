@@ -3,38 +3,11 @@
         <header class="about-header">
             <div class="about-brand">
                 <img src="<?= base_url('images/branding/paxs-logo.png') ?>" alt="PAXS logo" width="44" height="44" loading="lazy" decoding="async">
-                <div><p class="about-eyebrow">THE CAMPUS SERVICES PLATFORM</p><h2 id="about-title">About PRODAXSYS</h2></div>
+                <div><p class="about-eyebrow">CSPC INFORMATION &amp; COMMUNICATIONS TECHNOLOGY</p><h2 id="about-title">About PRODAXSYS</h2></div>
             </div>
             <button class="about-icon-button about-close" type="button" onclick="closeAboutModal()" aria-label="Close About PRODAXSYS" autofocus><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></svg></button>
         </header>
         <div class="about-body">
-            <section class="about-intro" aria-labelledby="about-intro-title">
-                <span class="about-kicker">PURPOSE-BUILT FOR CSPC</span>
-                <h3 id="about-intro-title">Campus services.<br><span>Made simpler.</span></h3>
-                <p id="about-description">A web-based management system for CSPC’s Production and Auxiliary Services, with inventory and sales tracking.</p>
-                <div class="about-capabilities" aria-label="System capabilities"><span>Production &amp; auxiliary services</span><span>Inventory management</span><span>Sales tracking</span></div>
-            </section>
-            <section class="about-case-study" aria-labelledby="about-case-study-title">
-                <div class="about-case-study-heading">
-                    <div><p class="about-eyebrow">RECRUITER SNAPSHOT</p><h3 id="about-case-study-title">A complete workflow, from request to resolution.</h3></div>
-                    <span class="about-case-study-badge">FULL-STACK DELIVERY</span>
-                </div>
-                <p class="about-case-study-lead">PRODAXSYS brings campus ordering, inventory, cashier processing, vehicle-pass approvals, and reporting into one role-aware platform for CSPC.</p>
-                <div class="about-case-study-grid">
-                    <div class="about-case-study-card"><strong>4</strong><span>role-based workspaces</span><small>Student, Admin, GSU Admin, Cashier</small></div>
-                    <div class="about-case-study-card"><strong>3</strong><span>verification channels</span><small>QR, OCR, and email workflows</small></div>
-                    <div class="about-case-study-card"><strong>1</strong><span>shared operations view</span><small>Orders, inventory, passes, reports</small></div>
-                </div>
-                <div class="about-case-study-columns">
-                    <div><p class="about-mini-label">WHAT I BUILT</p><ul><li>Responsive student shopping and order flows</li><li>Role-aware dashboards with approval states</li><li>QR pickup and vehicle-pass verification</li><li>OCR-assisted document review and notifications</li></ul></div>
-                    <div><p class="about-mini-label">STACK</p><div class="about-stack"><span>PHP 8.1+</span><span>CodeIgniter 4</span><span>MySQL 8</span><span>JavaScript</span><span>Docker</span><span>Wasmer</span></div></div>
-                </div>
-                <div class="about-case-study-links" aria-label="Project links">
-                    <a href="https://prodaxsys.wasmer.app" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
-                    <a href="https://github.com/jkabonita/CSPC---Production-and-Auxiliary-Services" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a>
-                    <a href="https://jancee.vercel.app/projects/prodaxsys" target="_blank" rel="noopener noreferrer">Portfolio case study <span aria-hidden="true">↗</span></a>
-                </div>
-            </section>
             <section class="about-team" aria-labelledby="about-team-title">
                 <div class="about-team-heading"><div><p class="about-eyebrow">THE PEOPLE BEHIND THE PLATFORM</p><h3 id="about-team-title">Meet the team</h3></div><span class="about-team-count">03 MEMBERS</span></div>
                 <div class="about-team-grid">
@@ -79,10 +52,29 @@
                 </article>
                 </div>
             </section>
-            <div class="about-institution">
-                <div class="about-institution-logos"><img src="<?= base_url('images/about/cspc-logo.png') ?>" alt="CSPC logo" width="36" height="36" loading="lazy" decoding="async"><img src="<?= base_url('images/about/ccs-logo.png') ?>" alt="College of Computer Studies logo" width="36" height="36" loading="lazy" decoding="async"></div>
-                <div><p>Camarines Sur Polytechnic Colleges</p><span>College of Computer Studies</span></div>
-            </div>
+            <section class="about-identity" aria-labelledby="about-identity-title">
+                <div class="about-identity-heading">
+                    <div>
+                        <p class="about-kicker">CSPC PROJECT IDENTITY</p>
+                        <h3 id="about-identity-title">One platform for campus services.</h3>
+                        <p class="about-identity-copy">PRODAXSYS is the PAXS platform for CSPC Production and Auxiliary Services, delivered with the College of Computer Studies and CSPC ICTU.</p>
+                    </div>
+                    <span class="about-identity-domain">pax.cspc.edu.ph</span>
+                </div>
+                <div class="about-logo-row" aria-label="CSPC, College of Computer Studies, PAXS, and ICTU logos">
+                    <div class="about-logo-item"><img src="<?= base_url('images/about/cspc-logo.png') ?>" alt="Camarines Sur Polytechnic Colleges logo" width="64" height="64" loading="lazy" decoding="async"><span>CSPC</span></div>
+                    <div class="about-logo-item"><img src="<?= base_url('images/about/ccs-logo.png') ?>" alt="College of Computer Studies logo" width="64" height="64" loading="lazy" decoding="async"><span>College of Computer Studies</span></div>
+                    <div class="about-logo-item"><img src="<?= base_url('images/about/prodaxsys-logo.png') ?>" alt="PAXS Production and Auxiliary Services logo" width="64" height="64" loading="lazy" decoding="async"><span>PAXS</span></div>
+                    <div class="about-logo-item"><img src="<?= base_url('images/about/ictu-logo.png') ?>" alt="CSPC Information and Communications Technology Unit logo" width="64" height="64" loading="lazy" decoding="async"><span>ICTU</span></div>
+                </div>
+                <p class="about-identity-note"><strong>ICTU</strong> is CSPC’s Information and Communications Technology Unit, supporting the deployment of PAXS at <a href="https://pax.cspc.edu.ph" target="_blank" rel="noopener noreferrer">pax.cspc.edu.ph</a>.</p>
+            </section>
+            <section class="about-intro" aria-labelledby="about-intro-title">
+                <span class="about-kicker">PURPOSE-BUILT FOR CSPC</span>
+                <h3 id="about-intro-title">Campus services.<br><span>Made simpler.</span></h3>
+                <p id="about-description">A web-based management system for CSPC’s Production and Auxiliary Services, with inventory and sales tracking.</p>
+                <div class="about-capabilities" aria-label="System capabilities"><span>Production &amp; auxiliary services</span><span>Inventory management</span><span>Sales tracking</span></div>
+            </section>
         </div>
         <footer class="about-footer"><p>&copy; <?= date('Y') ?> PRODAXSYS <span>Production and Auxiliary Services System</span></p><button class="about-done" type="button" onclick="closeAboutModal()">Done<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></footer>
     </div>
