@@ -7,6 +7,7 @@ $studentName = trim((string) ($student['name'] ?? session()->get('student_name')
 $firstName = explode(' ', $studentName)[0] ?: 'Student';
 $featuredActive = is_array($featuredActive ?? null) ? $featuredActive : [];
 $featuredInactive = is_array($featuredInactive ?? null) ? $featuredInactive : [];
+$featuredExamples = is_array($featuredExamples ?? null) ? $featuredExamples : [];
 $arrow = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $icons = [
     'shop' => '<path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
@@ -96,6 +97,13 @@ $icons = [
                             </div>
                         <?php endif; ?>
                     <?php endforeach; ?>
+                <?php elseif ($featuredExamples): ?>
+                    <p class="home-reference-note">ORSEM 2025 reference examples · confirm current prices and availability with the PAXS office.</p>
+                    <div class="home-product-grid">
+                        <?php foreach ($featuredExamples as $product): ?>
+                            <?= view('student/dashboard/reference_product_card', ['product' => $product]) ?>
+                        <?php endforeach; ?>
+                    </div>
                 <?php else: ?>
                     <div class="home-empty home-empty-products">
                         <span class="home-empty-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><?= $icons['shop'] ?></svg></span>

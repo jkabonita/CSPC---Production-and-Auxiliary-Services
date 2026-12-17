@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use App\Models\OrderModel;
 use App\Models\ProductModel;
 use App\Models\OrderItemModel;
+use Config\PaxsProductExamples;
 
 class Dashboard extends BaseController
 {
@@ -33,15 +34,26 @@ class Dashboard extends BaseController
         // Simple console log for debugging
         log_message('debug', '[Student Dashboard] Access - Signed in: ' . ($isSignedIn ? 'YES' : 'NO') . ', Session ID: ' . session_id());
         
-        // Always fetch featured products so guests can browse
-        $featuredActive   = $this->productModel->getProductsByAvailability('in_stock', 6);
-        $featuredInactive = $this->productModel->getProductsByAvailability('out_of_stock', 6);
+        // Always fetch featured products so guests can browse. When the live
+        // catalog is empty, show the ORSEM reference examples instead.
+        try {
+            $featuredActive   = $this->productModel->getProductsByAvailability('in_stock', 6);
+            $featuredInactive = $this->productModel->getProductsByAvailability('out_of_stock', 6);
+        } catch (\Throwable $e) {
+            log_message('error', '[Student Dashboard] Featured products error: ' . $e->getMessage());
+            $featuredActive = [];
+            $featuredInactive = [];
+        }
+        $featuredExamples = (!$featuredActive && !$featuredInactive)
+            ? array_slice(PaxsProductExamples::all(), 0, 6)
+            : [];
 
         // Get student data if signed in
         $student = null;
         $dashboardData = [
             'featuredActive'   => $featuredActive,
             'featuredInactive' => $featuredInactive,
+            'featuredExamples' => $featuredExamples,
         ];
 
         if ($isSignedIn) {
@@ -90,11 +102,6 @@ class Dashboard extends BaseController
             // Get recent orders with product details
             $recentOrders = $this->getRecentOrdersWithDetails($studentId, 5);
             
-            // Featured products are already fetched at the top of index() for guests;
-            // re-fetch here so getDashboardData remains self-contained when called directly.
-            $featuredActive   = $this->productModel->getProductsByAvailability('in_stock', 6);
-            $featuredInactive = $this->productModel->getProductsByAvailability('out_of_stock', 6);
-            
             // Get member since date from database
             $db = \Config\Database::connect();
             $studentAuth = $db->table('students_auth')
@@ -119,8 +126,6 @@ class Dashboard extends BaseController
                 'completedOrders' => $orderStats['completed'],
                 'totalSpent' => $orderStats['total_spent'],
                 'recentOrders' => $recentOrders,
-                'featuredActive' => $featuredActive,
-                'featuredInactive' => $featuredInactive,
                 'memberSince' => $memberSince,
                 'cartCount' => $cartCount
             ];
@@ -135,7 +140,6 @@ class Dashboard extends BaseController
                 'completedOrders' => 0,
                 'totalSpent' => 0,
                 'recentOrders' => [],
-                'featuredProducts' => [],
                 'memberSince' => date('Y-m-d H:i:s'),
                 'cartCount' => 0
             ];

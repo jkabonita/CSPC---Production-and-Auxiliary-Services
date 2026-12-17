@@ -165,6 +165,7 @@ previewRender('student/dashboard/index', [
     'student' => ['name' => $name],
     'featuredActive' => $state === 'empty' ? [] : $products,
     'featuredInactive' => $state === 'empty' ? [] : [array_merge($products[0], ['id' => 900010, 'name' => 'Campus Jacket', 'stock' => 0])],
+    'featuredExamples' => $state === 'empty' ? array_slice(\Config\PaxsProductExamples::all(), 0, 6) : [],
     'totalOrders' => 12,
     'pendingOrders' => 2,
     'readyOrders' => 1,

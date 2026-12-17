@@ -178,7 +178,7 @@ $catalogUrl = static function (array $overrides = []) use ($currentSearch, $curr
         <input type="hidden" name="availability" id="availability-filter" value="<?= esc($currentAvailability, 'attr') ?>">
         <div class="catalog-filter-bottom"><nav class="catalog-availability" aria-label="Product availability"><?php foreach (['' => 'All products', 'active' => 'In stock', 'inactive' => 'Out of stock'] as $value => $label): ?><a href="<?= esc($catalogUrl(['availability' => $value]), 'attr') ?>" data-availability="<?= $value ?>" aria-current="<?= $currentAvailability === $value ? 'true' : 'false' ?>"><?= $label ?></a><?php endforeach; ?></nav><button type="button" class="page-reset" onclick="clearAllFilters()">Reset filters</button></div>
     </form>
-    <section class="product-examples page-panel" aria-labelledby="product-examples-title">
+    <section id="product-examples" class="product-examples page-panel" aria-labelledby="product-examples-title">
         <div class="product-examples-heading">
             <div>
                 <p class="product-examples-kicker">ORSEM 2025 reference catalog</p>
