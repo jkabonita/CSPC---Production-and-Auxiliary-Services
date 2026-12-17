@@ -3,6 +3,7 @@
 // Load required helpers
 helper('dynamic_url');
 helper('ProductImage');
+$productExamples = \Config\PaxsProductExamples::all();
 ?>
 
 <?= $this->section('title') ?>Campus shop · PAXS<?= $this->endSection() ?>
@@ -177,6 +178,29 @@ $catalogUrl = static function (array $overrides = []) use ($currentSearch, $curr
         <input type="hidden" name="availability" id="availability-filter" value="<?= esc($currentAvailability, 'attr') ?>">
         <div class="catalog-filter-bottom"><nav class="catalog-availability" aria-label="Product availability"><?php foreach (['' => 'All products', 'active' => 'In stock', 'inactive' => 'Out of stock'] as $value => $label): ?><a href="<?= esc($catalogUrl(['availability' => $value]), 'attr') ?>" data-availability="<?= $value ?>" aria-current="<?= $currentAvailability === $value ? 'true' : 'false' ?>"><?= $label ?></a><?php endforeach; ?></nav><button type="button" class="page-reset" onclick="clearAllFilters()">Reset filters</button></div>
     </form>
+    <section class="product-examples page-panel" aria-labelledby="product-examples-title">
+        <div class="product-examples-heading">
+            <div>
+                <p class="product-examples-kicker">ORSEM 2025 reference catalog</p>
+                <h2 id="product-examples-title">Real product examples and prices</h2>
+                <p>Photos and reference prices extracted from the supplied PAXS-ORSEM-2025 presentation. These examples are for showcasing the range of PAXS goods and services.</p>
+            </div>
+            <span class="product-examples-count"><?= count($productExamples) ?> examples</span>
+        </div>
+        <div class="product-examples-grid">
+            <?php foreach ($productExamples as $example): ?>
+                <article class="product-example-card">
+                    <div class="product-example-image"><img src="<?= esc(base_url('uploads/product-examples/' . $example['image']), 'attr') ?>" alt="<?= esc($example['name'], 'attr') ?> example" loading="lazy"></div>
+                    <div class="product-example-body">
+                        <span class="product-example-category"><?= esc($example['category']) ?></span>
+                        <h3><?= esc($example['name']) ?></h3>
+                        <p><?= esc($example['description']) ?></p>
+                        <strong><?= esc($example['price']) ?></strong>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </section>
     <div id="catalog-feedback" class="catalog-feedback" role="status" aria-live="polite"></div>
     <section id="catalog-results" aria-label="Products" aria-busy="false">
         <div class="catalog-results-heading"><h2><?= !empty($currentSearch) ? 'Results for “' . esc($currentSearch) . '”' : 'Explore the collection' ?></h2><p><?= number_format($totalProducts ?? count($products ?? [])) ?> products</p></div>
