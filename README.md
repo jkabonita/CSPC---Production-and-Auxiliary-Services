@@ -24,7 +24,7 @@ PRODAXSYS is a CodeIgniter 4, PHP, JavaScript, and MySQL web application for Cam
 | --- | --- | --- |
 | ![PRODAXSYS student dashboard with shopping, orders, and vehicle-pass shortcuts](docs/screenshots/customer-dashboard.webp) | ![PRODAXSYS product inventory management screen](docs/screenshots/inventory-management.webp) | ![PRODAXSYS vehicle-pass management screen for staff review](docs/screenshots/vehicle-pass-review.webp) |
 
-The screenshots show the student storefront, size-level stock tools, and staff vehicle-pass workflow. The public Wasmer demo is available for the student interface. The original institutional deployment is paused.
+The screenshots show the student storefront, size-level stock tools, and staff vehicle-pass workflow. The public Wasmer demo is available for the student interface. The original institutional deployment is paused. The Wasmer app was reachable at https://prodaxsys.wasmer.app on December 19, 2026.
 
 ## Recruiter Snapshot
 
@@ -51,6 +51,7 @@ PRODAXSYS is a production-minded full-stack project that turns several campus se
 
 ## Table of Contents
 
+- [Purpose and Operating Model](#purpose-and-operating-model)
 - [Overview](#overview)
 - [Academic Source and Library Citation](#academic-source-and-library-citation)
 - [System Architecture](#system-architecture)
@@ -83,6 +84,25 @@ ProdAxSys (Production and Auxiliary Services System) is a full-stack web applica
 - **Multi-Role Dashboard** - Separate interfaces for Students, Admins, GSU Admins, and Cashiers
 - **Real-time Notifications** - In-app and email notifications for all system events
 - **QR Code Integration** - Secure QR codes for order pickup and vehicle pass verification
+
+## Purpose and Operating Model
+
+PRODAXSYS exists to give CSPC Production and Auxiliary Services one operational system for two connected campus services:
+
+1. **Campus store operations.** Students browse products such as uniforms and books, choose the correct variant or size, place an order, and receive pickup updates. Staff maintain the catalog, monitor stock, record payment status, issue receipts, and complete pickup using QR codes.
+2. **Vehicle-pass operations.** Students submit a vehicle-pass request with supporting documents. General Services Unit staff review the documents, request corrections when needed, approve eligible applications, and assign stickers. Guards verify approved passes with a QR code and can use the most recently cached pass details during a temporary connection outage.
+
+The value of the project is the shared operational record behind both services. Product variants, stock movements, orders, cashier status, receipts, uploaded documents, approvals, notifications, and reports are handled by the same role-aware application. That gives students one place to follow their requests and gives staff a consistent source for daily processing and reporting.
+
+| User | What the system helps them do |
+| --- | --- |
+| **Student** | Browse products, select sizes or variants, place and track orders, receive receipts, apply for a vehicle pass, upload documents, and receive status notifications. |
+| **Administrator** | Manage products and inventory, review orders, manage users, inspect activity, and export operational reports. |
+| **Cashier** | Confirm payment status, assign official receipt numbers, look up orders, complete pickup, and review transaction totals. |
+| **GSU staff** | Review vehicle-pass documents, compare extracted fields, request corrections, approve applications, assign stickers, and manage renewals. |
+| **Guard or verifier** | Scan or enter a QR code to confirm the status of an approved order or vehicle pass. |
+
+The system is designed for workflow visibility and accountability. A request moves through explicit states, staff actions are logged, and notifications keep the requester informed. Stock deduction and order completion are committed together so the recorded inventory cannot silently diverge from the completed transaction.
 
 ---
 
